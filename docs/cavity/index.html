@@ -51,13 +51,34 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <h2>The remaining gap under the lid shrinks as the reference velocity grid is refined</h2>
 <p>The difference is concentrated in a thin layer below the lid, carried by molecules that leave the lid at grazing angles. The BGK PINN reaches a loss twenty times lower than the hard-sphere PINN, yet showed the same gap; refining the PINN's own velocity quadrature changes its moments by at most 0.0004 U. Refining the DVM velocity grid closes the gap:</p>
 <div class="scroll"><table>
-<thead><tr><th>DVM-BGK velocity grid</th><th>ρ</th><th>u<sub>x</sub></th><th>T</th><th>q<sub>x</sub></th><th>max |ρ|</th></tr></thead>
+<thead><tr><th>DVM-BGK velocity grid (96² cells)</th><th>ρ</th><th>u<sub>x</sub></th><th>T</th><th>q<sub>x</sub></th><th>max |ρ|</th></tr></thead>
 <tbody>
-<tr><td>48³</td><td>0.0060</td><td>0.0044</td><td>0.0020</td><td>0.0053</td><td>0.022</td></tr>
-<tr><td>64³</td><td>0.0041</td><td>0.0033</td><td>0.0013</td><td>0.0032</td><td>0.016</td></tr>
+<tr><td>48³</td><td>0.0060</td><td>0.0040</td><td>0.0020</td><td>0.0049</td><td>0.022</td></tr>
+<tr><td>64³</td><td>0.0043</td><td>0.0034</td><td>0.0014</td><td>0.0030</td><td>0.015</td></tr>
+<tr><td>80³</td><td>0.0037</td><td>0.0032</td><td>0.0011</td><td>0.0020</td><td>0.011</td></tr>
 </tbody></table></div>
-<p class="muted">rms of PINN − DVM in the layer y &gt; 0.85, units of U. A 48³ / 64³ / 80³ sequence at fixed space and a 64³ hard-sphere reference are in progress.</p>
+<p class="muted">rms of PINN − DVM in the layer y &gt; 0.85, units of U, at fixed space (96² cells; the remaining 0.002 elsewhere is the 96² spatial error). The gap falls monotonically as the reference velocity grid is refined. With a 64³ hard-sphere reference the lid-layer gap falls to ρ 0.0035, u<sub>x</sub> 0.0041, T 0.0014, q<sub>x</sub> 0.0031.</p>
 </section>
+
+<section>
+<h2>Other rarefaction levels and a faster lid</h2>
+<p>The same network and loss, retrained for each case, against a DVM of the same collision model (128² cells). rms of PINN − DVM in units of U, under the lid (y &gt; 0.85) / elsewhere. Updated 4 December 2026.</p>
+<div class="scroll"><table>
+<thead><tr><th>Case</th><th>Reference</th><th>ρ</th><th>u<sub>x</sub></th><th>T</th><th>σ<sub>xy</sub></th><th>q<sub>x</sub></th></tr></thead>
+<tbody>
+<tr><td>δ = 0.1, hard spheres</td><td>64³</td><td>0.0055 / –</td><td colspan="4" style="text-align:left">same pattern as BGK (BGK: ρ 0.0056); gap falls from 0.0081 at 48³</td></tr>
+<tr><td>δ = 10, BGK</td><td>48³</td><td>0.0040 / 0.0015</td><td>0.0055 / 0.0022</td><td>0.0006 / 0.0002</td><td>0.0019 / 0.0014</td><td>0.0008 / 0.0003</td></tr>
+<tr><td>δ = 10, hard spheres</td><td>48³</td><td>0.0200 / 0.0054</td><td>0.0211 / 0.0067</td><td>0.0021 / 0.0017</td><td>0.0044 / 0.0026</td><td>0.0054 / 0.0016</td></tr>
+<tr><td>Fast lid U = 0.71, hard spheres</td><td>64³</td><td>0.0050 / 0.0015</td><td>0.0036 / 0.0016</td><td>0.0017 / 0.0008</td><td>0.0030 / 0.0022</td><td>0.0030 / 0.0007</td></tr>
+</tbody></table></div>
+<p class="muted">The δ = 10 hard-sphere network is under-trained (loss 1.3·10⁻², against 6·10⁻⁴ for BGK) and is being trained further. For the fast lid, longer training halved the error (u<sub>x</sub> under the lid 0.0074 → 0.0036).</p>
+</section>
+
+<section>
+<h2>Ablations</h2>
+<p>None of these lowered the error under the lid at δ = 1, which supports the conclusion that the remaining gap is in the reference: wall-local input features (fine-tuned and from scratch), a heat-flux-moment loss, a second-order trunk, a separate lid branch, and a finer PINN velocity quadrature (24×8×20). With the finer quadrature: ρ 0.0057 / 0.0013, u<sub>x</sub> 0.0050 / 0.0012, q<sub>x</sub> 0.0054 / 0.0006, identical to the baseline.</p>
+</section>
+
 
 <section>
 <h2>Low moments: density, velocity, temperature</h2>
