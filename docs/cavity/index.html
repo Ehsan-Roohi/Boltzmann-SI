@@ -68,10 +68,10 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <tbody>
 <tr><td>δ = 0.1, hard spheres</td><td>64³</td><td>0.0055 / –</td><td colspan="4" style="text-align:left">same pattern as BGK (BGK: ρ 0.0056); gap falls from 0.0081 at 48³</td></tr>
 <tr><td>δ = 10, BGK</td><td>64³</td><td>0.0039 / 0.0015</td><td>0.0059 / 0.0023</td><td>0.0006 / 0.0002</td><td>0.0020 / 0.0014</td><td>0.0008 / 0.0003</td></tr>
-<tr><td>δ = 10, hard spheres</td><td>64³</td><td>0.0198 / 0.0053</td><td>0.0213 / 0.0067</td><td>0.0021 / 0.0017</td><td>0.0043 / 0.0027</td><td>0.0055 / 0.0015</td></tr>
+<tr><td>δ = 10, hard spheres</td><td>64³</td><td>0.0094 / 0.0020</td><td>0.0091 / 0.0026</td><td>0.0010 / 0.0010</td><td>0.0025 / 0.0015</td><td>0.0024 / 0.0008</td></tr>
 <tr><td>Fast lid U = 0.71, hard spheres</td><td>64³</td><td>0.0050 / 0.0015</td><td>0.0036 / 0.0016</td><td>0.0017 / 0.0008</td><td>0.0030 / 0.0022</td><td>0.0030 / 0.0007</td></tr>
 </tbody></table></div>
-<p class="muted">The δ = 10 hard-sphere network is under-trained (loss 1.3·10⁻², against 6·10⁻⁴ for BGK) and is being trained further. At δ = 10 the DVM is already converged in velocity: 48³ and 64³ give the same errors to within 0.0004 U, so here the remaining difference is the network's own, unlike at δ = 1. For the fast lid, longer training halved the error (u<sub>x</sub> under the lid 0.0074 → 0.0036).</p>
+<p class="muted">δ = 10, hard spheres: twice the random collocation stations per segment halved the error (ρ under the lid 0.0198 → 0.0094); updated 6 December 2026. At δ = 10 the DVM is converged in velocity (48³ and 64³ agree to 0.0004 U), so the remaining difference is the network's own. Its cause has been traced to the spectral collision operator of the loss, which does not vanish on Maxwellians; the defect is multiplied by 1/Kn. A well-balanced, conservative form of the collision term is in training. For the fast lid, longer training halved the error (u<sub>x</sub> under the lid 0.0074 → 0.0036).</p>
 </section>
 
 <section>
