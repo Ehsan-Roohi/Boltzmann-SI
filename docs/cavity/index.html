@@ -100,6 +100,19 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <figure><img src="fig/fig_centreline_vertical.png" alt="Profiles along the vertical centreline x = 0.5" loading="lazy"><figcaption>Vertical centreline x = 0.5. Lines: DVM; circles: PINN.</figcaption></figure>
 <figure><img src="fig/fig_centreline_horizontal.png" alt="Profiles along the horizontal centreline y = 0.5" loading="lazy"><figcaption>Horizontal centreline y = 0.5.</figcaption></figure>
 </section>
+<section>
+<h2>New cases: δ = 10 and fast lid</h2>
+<p>Same network and loss as δ = 1. Each figure: DVM 64³ reference (top), PINN (middle), PINN − DVM (bottom), all divided by the lid speed U; then centreline profiles.</p>
+<h3>δ = 10, hard spheres</h3>
+<figure><img src="fig/fig_d10_hs_maps.png" alt="delta 10 hard spheres: DVM, PINN and error maps" loading="lazy"><figcaption>The error sits in the thin layer under the lid (ρ, u<sub>x</sub> about 0.01 U rms there). A well-balanced conservative collision term is in training for this case.</figcaption></figure>
+<figure><img src="fig/fig_d10_hs_lines.png" alt="delta 10 hard spheres centrelines" loading="lazy"><figcaption>Lines: DVM; circles: PINN. The temperature rise is under-predicted by about 0.001 U.</figcaption></figure>
+<h3>δ = 10, BGK</h3>
+<figure><img src="fig/fig_d10_bgk_maps.png" alt="delta 10 BGK: DVM, PINN and error maps" loading="lazy"></figure>
+<figure><img src="fig/fig_d10_bgk_lines.png" alt="delta 10 BGK centrelines" loading="lazy"></figure>
+<h3>Fast lid, hard spheres</h3>
+<figure><img src="fig/fig_fast_hs_maps.png" alt="fast lid hard spheres: DVM, PINN and error maps" loading="lazy"></figure>
+<figure><img src="fig/fig_fast_hs_lines.png" alt="fast lid hard spheres centrelines" loading="lazy"></figure>
+</section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
 </body></html>
