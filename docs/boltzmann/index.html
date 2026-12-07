@@ -52,8 +52,19 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <figure><img src="fig/f_M10_hs_tcheremissine.png" alt="Mach 10 distribution function against Tcheremissine" loading="lazy"><figcaption>Mach 10: the distribution function itself at four stations, on three velocity grids of the deterministic solver (49 000 to 300 000 nodes).</figcaption></figure>
 <figure><img src="fig/M20_profiles_DSMC_vs_Dodulad_Tcheremissine_fig13.png" alt="Mach 20 shock profiles, DSMC against Dodulad and Tcheremissine" loading="lazy"><figcaption>Mach 20: our DSMC against the published profiles (Dodulad &amp; Tcheremissine 2013, Fig. 13). The Mach 15 and 20 PINN results are on the <a href="../shocks/#results">shocks page</a>.</figcaption></figure></section>
 
-<section id="cylinder"><h2>Cylinder, Mach 10</h2>
-<p>A deterministic Boltzmann solution for the cylinder (variable hard spheres) is being computed as the reference for the Boltzmann PINN. It will appear here when it is converged; the BGK and Shakhov results are on the <a href="../cylinder/">cylinder page</a>.</p></section>
+<section id="cylinder"><h2>Cylinder, Mach 10, Kn = 0.25</h2>
+<p>Argon (variable hard spheres) at Mach 10 past a cylinder with T<sub>w</sub> = 2.5 T<sub>∞</sub>. The full Boltzmann collision integral is evaluated by the fast spectral method on a polar grid around the body; this solution is the reference for the Boltzmann PINN.</p>
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>Boltzmann VHS, fast spectral</th><th>DSMC</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>Drag C<sub>d</sub></td><td>1.8087</td><td>1.8081</td><td>0.03%</td></tr>
+<tr><td>Stagnation pressure</td><td>166.46</td><td>166.38</td><td>0.05%</td></tr>
+<tr><td>Stagnation heat flux</td><td>675.26</td><td>674.2</td><td>0.16%</td></tr>
+<tr><td>Total heat load</td><td>660.84</td><td>659.7</td><td>0.17%</td></tr>
+</tbody></table></div>
+<p class="muted">An independent conservative-projection solve gives C<sub>d</sub> = 1.8078 and a total heat load within 0.11% of the fast-spectral value.</p>
+<figure><img src="fig/cyl_vhs_vs_bgk.png" alt="Boltzmann VHS fields against BGK for the Mach 10 cylinder" loading="lazy"><figcaption>Upper half: Boltzmann (VHS), fast spectral. Lower half: BGK, exact grid solution. Density, temperature, speed and heat flux. The two models agree in the shock layer to the eye and differ mostly in the heat flux of the wake. BGK and Shakhov PINN results are on the <a href="../cylinder/">cylinder page</a>.</figcaption></figure>
+</section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
 </body></html>

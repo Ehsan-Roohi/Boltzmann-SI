@@ -22,37 +22,59 @@ th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="../assets/method.css">
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>Hypersonic rarefied flow past a cylinder</h1>
-<p class="lede">Argon at Mach 10 past a cylinder, Kn = 0.25. The network outputs the distribution function f(x, v) itself, through the ansatz f = f<sub>b</sub>E + (1 − E)H, where E selects molecules that come from the cylinder wall. It is trained in closed loop: it reads no reference solution and enforces only the kinetic equation. Work in progress, December 2026.</p>
+<p class="lede">Argon at Mach 10 past a cylinder at Kn = 0.25, wall temperature 2.5 T<sub>∞</sub>. The network outputs the distribution function f(x, v) itself. It is trained in closed loop: it reads no reference solution and enforces only the integral form of the kinetic equation, f = K[f]. BGK and Shakhov models; a Boltzmann (VHS) version is in progress. December 2026.</p>
+<nav class="toc" aria-label="On this page"><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results</a></nav>
 
-<section>
-<h2>Accuracy of the distribution function</h2>
-<div class="scroll"><table>
-<thead><tr><th>Model</th><th>Reference</th><th>L1 error of f, 8 points</th></tr></thead>
-<tbody>
-<tr><td>BGK</td><td>DVM and exact characteristic solution</td><td>0.6 – 2.1 %</td></tr>
-<tr><td>Shakhov (Pr = 2/3)</td><td>exact characteristic Shakhov solution</td><td>1.5 – 4 %</td></tr>
-</tbody></table></div>
-<p class="muted">The Shakhov wall loads still read 2–5% high; this is being worked on.</p>
-</section>
+<section id="formula"><span class="step-no">1 · The formula</span>
+<h2>The boundary part of f is written in exactly</h2>
+<div class="ansatz"><p class="eq">f(x, v) = f<sub>b</sub>(v) E(x, v) + (1 − E(x, v)) H(x, v),&nbsp;&nbsp; E = exp(−τ / c),&nbsp;&nbsp; H = B exp(N<sub>1</sub>) [1 + N<sub>2</sub>]</p>
+<div class="parts"><div class="k"><h3>Known exactly</h3><ul><li>f<sub>b</sub>: the free-stream Maxwellian, or the diffuse-wall Maxwellian at T<sub>w</sub> = 2.5, whichever the backward ray meets</li><li>Wall density from zero net mass flux through the wall</li><li>E: probability that the molecule reached x without a collision; τ is the collision frequency integrated along the ray</li></ul></div>
+<div class="l"><h3>Learned by the network</h3><ul><li>N<sub>1</sub>: the log of the collided part about a base Maxwellian B</li><li>N<sub>2</sub>: the Shakhov heat-flux correction</li><li>A small moment network for n, u, T (and q)</li></ul></div></div></div>
+<p class="note">Behind the body the backward rays of some velocities end on the wall and the rest in the free stream, so f has a jump along the tangent directions. The ansatz carries that jump exactly; the network only learns the smooth collided part.</p></section>
 
-<section>
+<section id="f"><span class="step-no">2 · The distribution function</span>
 <h2>Where the molecules come from</h2>
-<figure><img src="fig/f_maps.png" alt="Maps of f in the plane v_z = 0 at four points" loading="lazy"><figcaption>log<sub>10</sub> f in the plane v<sub>z</sub> = 0 upstream, in the shock layer, at the shoulder and in the wake. Inside the dashed wedge molecules come from the wall, outside from the free stream (white +). Top: the collisionless start of training; bottom: an early BGK stage.</figcaption></figure>
+<figure><img src="fig/f_maps.png" alt="Maps of f in the plane v_z = 0 at four points" loading="lazy"><figcaption>log<sub>10</sub> f in the plane v<sub>z</sub> = 0 upstream, in the shock layer, at the shoulder and in the wake. Inside the dashed wedge molecules come from the wall, outside from the free stream (white +).</figcaption></figure>
+<h2 style="margin-top:28px">Shakhov: PINN against the exact Shakhov f</h2>
+<figure><img src="fig/f_shakhov.png" alt="Shakhov PINN distribution function at 8 points" loading="lazy"><figcaption>Reduced distribution ∫ f dv<sub>z</sub> at 8 points from ahead of the shock to the wake. Dotted: PINN; dashed: exact Shakhov f; solid: exact BGK f; grey: BGK DVM. Shakhov and BGK differ by up to 33% in the shock; the PINN follows Shakhov within 1.5–4% (L1).</figcaption></figure>
+<figure><img src="fig/f_bgk.png" alt="BGK PINN distribution function at 8 points against DVM" loading="lazy"><figcaption>BGK: the same 8 points against the DVM; L1 error 0.6–2.1%.</figcaption></figure>
+<figure><img src="fig/f_shk_vs_bgk.png" alt="Exact Shakhov against exact BGK distribution" loading="lazy"><figcaption>Exact Shakhov against exact BGK f: the difference the network has to resolve.</figcaption></figure>
 </section>
 
-<section>
-<h2>BGK: PINN against DVM</h2>
-<figure><img src="fig/f_bgk.png" alt="BGK PINN distribution function at 8 points against DVM" loading="lazy"><figcaption>Reduced distribution ∫ f dv<sub>z</sub> along two cuts at 8 points, from ahead of the shock to the wake.</figcaption></figure>
-</section>
+<section id="algorithm"><span class="step-no">3 · The algorithm</span>
+<h2>A closed-loop fixed point, f = K[f]</h2>
+<ol class="flow">
+<li><b>Ansatz and boundary</b>f<sub>b</sub> is the free-stream or the diffuse-wall Maxwellian; the wall density follows from zero net mass flux.</li>
+<li><b>Rays</b>Each backward ray is traced in closed form to the wall or the free stream; τ is integrated along it with 48 cosine points, giving E.</li>
+<li><b>Networks</b>An MLP 256×6 takes position features, the 3-D velocity, the local n, u, T, E and a body flag, and outputs N<sub>1</sub> (and N<sub>2</sub>).</li>
+<li><b>Loss, no data</b>The integral equation f = K[f], with K evaluated by ray quadrature at random stations including the wall; fitted in log space with the loss e<sup>e</sup> − 1 − e.</li>
+<li class="loop"><b>Outer loop</b>Compute K[f], take 40 Adam steps, move the moment network halfway to the moments of the network’s f, update the wall density.</li>
+<li><b>Fixed point</b>Stop when f = K[f]; no reference is read during training.</li>
+<li><b>Check</b>f at 8 points against an independent grid solution, the residual, wall loads, SPARTA and DSMC.</li>
+</ol></section>
 
-<section>
-<h2>Shakhov: PINN against the exact Shakhov f</h2>
-<figure><img src="fig/f_shakhov.png" alt="Shakhov PINN distribution function at 8 points" loading="lazy"><figcaption>Dotted: PINN; dashed: exact Shakhov f; solid: exact BGK f; grey: BGK DVM. Shakhov and BGK differ by up to 33% in the shock; the PINN follows Shakhov within 1.5–4%.</figcaption></figure>
-<figure><img src="fig/f_shk_vs_bgk.png" alt="Exact Shakhov against exact BGK distribution" loading="lazy"></figure>
+<section id="results"><span class="step-no">4 · Physical results</span>
+<h2>Flow fields from the network’s f</h2>
+<p>Each panel: PINN in the upper half, the exact grid solution of the same model mirrored in the lower half. All fields are moments of the network’s f.</p>
+<figure><img src="fig/contours_shakhov.png" alt="Shakhov PINN contours of density, temperature, speed and heat flux against the exact solution" loading="lazy"><figcaption>Shakhov model. Density, temperature, speed and heat-flux magnitude. Against the exact grid solution, density differs by 0.7% on average (2.9% at most), temperature by 1.4% (5.5% at most).</figcaption></figure>
+<figure><img src="fig/contours_bgk.png" alt="BGK PINN contours against the exact solution" loading="lazy"><figcaption>BGK model. Mean difference 0.56% in density and 0.62% in temperature.</figcaption></figure>
+<h2 style="margin-top:28px">Wall loads</h2>
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th>Drag C<sub>d</sub></th><th>Stagnation pressure p<sub>0</sub></th><th>Stagnation heat flux q<sub>0</sub></th></tr></thead>
+<tbody>
+<tr><td>BGK, PINN</td><td>1.8332</td><td>170.0</td><td>622.9</td></tr>
+<tr><td>BGK, exact grid solution</td><td>1.8349</td><td>169.1</td><td>623.1</td></tr>
+<tr><td>Shakhov, PINN</td><td>1.8667</td><td>172.9</td><td>700.3</td></tr>
+<tr><td>Shakhov, exact grid solution</td><td>1.824</td><td>167.8</td><td>669.5</td></tr>
+<tr><td>Boltzmann VHS, fast spectral</td><td>1.8087</td><td>166.46</td><td>675.26</td></tr>
+<tr><td>DSMC</td><td>1.8081</td><td>166.38</td><td>674.2</td></tr>
+</tbody></table></div>
+<p class="muted">BGK loads agree within 0.5%. The Shakhov PINN still reads 2–5% high at the wall; this is being worked on. The Boltzmann and DSMC rows are the targets for the Boltzmann PINN; see the <a href="../boltzmann/#cylinder">Boltzmann page</a>.</p>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
