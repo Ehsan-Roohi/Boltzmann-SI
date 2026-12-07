@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kinetic PINNs for monatomic and diatomic normal shocks to Mach 12: the velocity distribution and its higher moments.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/shocks/">
+<title>Kinetic Shocks | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;gap:clamp(16px,3vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:70ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+p{line-height:1.6;max-width:72ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:90ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+</style>
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/wordmark.png" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<main>
+<h1>Kinetic shock waves to Mach 12</h1>
+<p class="lede">A normal shock is a change in the velocity distribution, and its tails carry the heat flux and stress. We train physics-informed networks that output the distribution itself, for monatomic (BGK, Shakhov) and diatomic (Rykov) gases from Mach 2 to 12, and check every moment against discrete-velocity (DVM) solutions.</p>
+
+<section>
+<h2>APS DFD 2026 talk</h2>
+<p><strong>What do PINNs really learn in rarefied gases? Shocks, scalar-excess recovery, and cold-to-hot cavities.</strong> E. Roohi, 79th Annual Meeting of the APS Division of Fluid Dynamics, Orlando, 22 November 2026, session C38.2.</p>
+<p><a href="APS_DFD_2026_Roohi_C38.2.pptx" download>Download the slides (PowerPoint, 6.4 MB)</a> · <a href="https://arxiv.org/abs/2605.29211">Related preprint, arXiv:2605.29211</a></p>
+</section>
+
+<section>
+<h2>The distribution function across the shock</h2>
+<figure><img src="fig/f_mach12.png" alt="Velocity distribution across a Mach 12 shock" loading="lazy"><figcaption>Velocity distribution across a Mach 12 shock, from upstream (blue) to downstream (orange). Inside the shock the distribution is bimodal, far from any Maxwellian.</figcaption></figure>
+</section>
+
+<section>
+<h2>Monatomic shock</h2>
+<p>The PINN reaches 1.5% to Mach 6. A positive characteristic correction, solved with the network frozen, brings every moment to about 1% up to Mach 12.</p>
+<figure><img src="fig/mono_m12_moments.png" alt="Mach 12 higher moments against DVM" loading="lazy"><figcaption>Mach 12, BGK: the scalar heat-flux moment S and the fourth-order excess ⟨c<sub>x</sub>²c²⟩ − 5ρT² from the corrected distribution (line) against DVM (circles).</figcaption></figure>
+<figure><img src="fig/mono_m12_backup.png" alt="Mach 12 heat flux, stress and fourth-order moments" loading="lazy"><figcaption>Mach 12: heat flux, stress and fourth-order moments from one positive distribution.</figcaption></figure>
+</section>
+
+<section>
+<h2>Diatomic shock (Rykov model)</h2>
+<p>The same idea with a signed ansatz and reweighted tails: every moment within 1.4% of DVM from Mach 2 to 12.</p>
+<figure><img src="fig/diatomic_moments.png" alt="Diatomic shock moments against DVM" loading="lazy"></figure>
+<figure><img src="fig/diatomic_m8.png" alt="Diatomic shock at Mach 8" loading="lazy"><figcaption>Mach 8: translational temperature overshoot and higher moments.</figcaption></figure>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
+</body></html>

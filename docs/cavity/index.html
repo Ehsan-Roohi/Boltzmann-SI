@@ -25,7 +25,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </style>
 </head>
 <body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/wordmark.png" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../#research">Research</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/wordmark.png" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>A data-free kinetic PINN for the rarefied lid-driven cavity</h1>
 <p class="lede">Steady lid-driven cavity at rarefaction parameter δ = 1 (Kn ≈ 0.89), lid speed U sin²(πx) with U = 0.05√2. The network solves the BGK and the full hard-sphere Boltzmann equation with no field data. Each PINN is compared with a discrete-velocity (DVM) solution of the same collision model. Work in progress, December 2026.</p>
@@ -122,6 +122,11 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <h3>Fast lid, hard spheres</h3>
 <figure><img src="fig/fig_fast_hs_maps.png" alt="fast lid hard spheres: DVM, PINN and error maps" loading="lazy"></figure>
 <figure><img src="fig/fig_fast_hs_lines.png" alt="fast lid hard spheres centrelines" loading="lazy"></figure>
+</section>
+<section>
+<h2>The distribution function itself</h2>
+<p>The network outputs f(x, v), not only its moments. Below, the deviation of f from the Maxwellian at rest, (f − M<sub>0</sub>)/(U M<sub>0</sub>), in the plane v<sub>z</sub> = 0, hard spheres, at the centre, under the lid and near the upper-left corner.</p>
+<figure><img src="fig/f_cavity.png" alt="Deviation of f from the rest Maxwellian at three points for delta 0.1, 1 and 10" loading="lazy"><figcaption>Rows: δ = 0.1, 1, 10. Dashed lines: directions of molecules arriving from the four corners, where the wall part of f jumps. Right: f around the dotted circle (speed 1.2). The jumps are sharp at δ = 0.1 and smoothed out by collisions at δ = 10.</figcaption></figure>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
