@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The theory behind the Boltzmann-SI networks: characteristics and the integral form of the Boltzmann equation after Sone and Aristov, and the tests it suggests.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/">
+<title>Theory: the integral form behind the networks | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h3{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:22px 0 6px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:92ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;vertical-align:top}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+table.txt td,table.txt th{text-align:left;line-height:1.45}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px}.card h3{margin-top:0}.card p,.card li{font-size:.93rem}
+.card.euler{border-top:3px solid #8a9a9f}.card.boltz{border-top:3px solid var(--wine)}
+.card ul{margin:0;padding-left:18px;line-height:1.55}
+.quote{border-left:3px solid var(--wine);padding:6px 0 6px 16px;margin:16px 0;color:var(--ink);font:400 1.08rem/1.55 Georgia,serif;max-width:78ch}
+.tag{display:inline-block;font:600 .7rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.ok{background:#e4efe7;color:#256b3a}.tag.open{background:#fbeee2;color:#9a4a12}.tag.fix{background:#f3e6ea;color:var(--wine)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px;margin:14px 0 0;overflow-x:auto}.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/" aria-current="page">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<main>
+<h1>Theory: the networks are the integral form of the Boltzmann equation</h1>
+<p class="lede">We built the formula for f from one physical picture: a molecule flies in a straight line from where it last came from, and on the way it may collide. Reading the books of Yoshio Sone and of Vladimir Aristov afterwards, we found the same picture written as an exact equation: the exponential, or integral, form of the Boltzmann equation along its characteristics. This page explains that theory, shows where each of our networks sits in it, and reports the tests the theory suggested. Some passed, one found a fault and led to a fix, and some are still open. December 2026.</p>
+<nav class="toc" aria-label="On this page"><a href="#characteristics">1 · Characteristics</a><a href="#integral">2 · Integral form</a><a href="#jumps">3 · Discontinuities</a><a href="#limits">4 · Limits</a><a href="#conservation">5 · Conservation</a><a href="#aristov">6 · Aristov</a><a href="#hypersonic">7 · Hypersonic limit</a><a href="#summary">8 · Summary</a><a href="#refs">References</a></nav>
+
+<section id="characteristics"><span class="step-no">1 · Characteristics</span>
+<h2>What “along the characteristic” means for the Boltzmann equation</h2>
+<p>For the steady Boltzmann equation, v · ∇<sub>x</sub> f = J(f, f), the left side, free streaming, is linear. So for every fixed molecular velocity v there is one family of characteristics: straight lines in physical space in the direction of v. They are the paths of the molecules between collisions. Along such a line the partial differential equation becomes an ordinary one:</p>
+<div class="ansatz"><p class="eq">d f / d s = ( J<sub>G</sub> − ν f ) / |v|</p><p class="note" style="margin:0">s is the distance along the line, J<sub>G</sub> the gain term of the collision operator and ν the loss (collision) frequency. Both are functionals of f, so the equation is still nonlinear, but only through the right side.</p></div>
+<div class="two">
+<div class="card euler"><h3>Characteristics of the Euler equations</h3><ul><li>A few families; in 1-D three, with speeds u − a, u and u + a</li><li>The speeds depend on the solution, so characteristics bend</li><li>They can cross, and a shock forms where they do</li><li>A Riemann invariant is carried along each one</li></ul></div>
+<div class="card boltz"><h3>Characteristics of the Boltzmann equation</h3><ul><li>Infinitely many families, one for every molecular velocity v</li><li>The speed is v itself and does not depend on the solution, so the lines are straight (no external force)</li><li>They never cross, so no discontinuity forms inside the gas: a shock is a smooth layer a few mean free paths thick</li><li>f is carried along each line and relaxes toward the local collision gain, at rate ν</li></ul></div>
+</div>
+<p>So a discontinuity of f can only enter the gas from the boundary. If the boundary data jump, as where two walls meet or where a ray grazes a convex body, the jump travels along the line through that point and is damped by collisions over about one free path of molecules with that velocity.</p>
+<div class="diagram" role="img" aria-label="Two sketches. Left: a cavity with a point P; the backward ray of a molecule ends on the left wall, where the wall Maxwellian is known, and collisions along the way are marked. Right: a cylinder in a free stream; from a point P behind it the two tangent lines bound the wedge of velocities whose backward rays end on the body.">
+<svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#841737"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs>
+<text x="30" y="26" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#841737">CAVITY: ONE BACKWARD RAY</text>
+<rect x="60" y="50" width="250" height="250" fill="#fbfbf8" stroke="#1d282b" stroke-width="2"/>
+<line x1="60" y1="50" x2="310" y2="50" stroke="#841737" stroke-width="5"/><text x="148" y="43" font-size="13" fill="#841737">moving lid</text>
+<circle cx="230" cy="150" r="5" fill="#1d282b"/><text x="240" y="146">P</text>
+<line x1="60" y1="235" x2="225" y2="152" stroke="#841737" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="60" cy="235" r="5" fill="#2b6cb0"/>
+<text x="72" y="270" font-size="14" fill="#2b6cb0">f<tspan baseline-shift="sub" font-size="10">w</tspan>: wall Maxwellian</text>
+<g fill="none" stroke="#c0502a" stroke-width="1.6"><circle cx="118" cy="206" r="7"/><circle cx="170" cy="180" r="7"/></g>
+<text x="104" y="174" font-size="12.5" fill="#c0502a">collisions</text>
+<text x="330" y="100" font-size="14">f(P, v) = f<tspan baseline-shift="sub" font-size="10">w</tspan> E + (gain collected on the way)</text>
+<text x="330" y="128" font-size="14">E = exp(−∫ ν ds / |v|): no collision on the way</text>
+<text x="330" y="156" font-size="13" fill="#52636a">Concave walls: rays never graze the wall, so the</text>
+<text x="330" y="175" font-size="13" fill="#52636a">only jumps come from the four corners.</text>
+<line x1="630" y1="30" x2="630" y2="310" stroke="#ced7d4"/>
+<text x="660" y="26" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#841737">CYLINDER: THE WEDGE OF WALL RAYS</text>
+<g stroke="#2b6cb0" stroke-width="1.3" opacity=".7"><line x1="660" y1="100" x2="700" y2="100" marker-end="url(#ab)"/><line x1="660" y1="170" x2="700" y2="170" marker-end="url(#ab)"/><line x1="660" y1="250" x2="700" y2="250" marker-end="url(#ab)"/></g>
+<text x="652" y="142" font-size="13" fill="#2b6cb0">free stream</text>
+<path d="M943 170 L790 112 A62 62 0 0 1 790 228 Z" fill="#f3e6ea" opacity=".9"/>
+<circle cx="770" cy="170" r="62" fill="#c8c8c8" stroke="#1d282b" stroke-width="1.5"/>
+<circle cx="943" cy="170" r="5" fill="#1d282b"/><text x="951" y="166">P</text>
+<line x1="943" y1="170" x2="690" y2="73" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="943" y1="170" x2="690" y2="267" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="845" y="175" font-size="13" fill="#841737">wall rays</text>
+<text x="810" y="80" font-size="13" fill="#841737">tangent line: f jumps</text>
+<text x="660" y="304" font-size="13" fill="#52636a">Inside the wedge, molecules come from the body;</text><text x="660" y="322" font-size="13" fill="#52636a">outside it, from the free stream.</text>
+</svg></div>
+</section>
+
+<section id="integral"><span class="step-no">2 · The integral form</span>
+<h2>Integrating along the line gives our formula</h2>
+<p>Integrate the ordinary differential equation from the point where the backward ray meets the boundary, at distance s<sub>b</sub>, to the point x. Sone writes this exponential form in his Appendix A.4 (Eqs. A.168–A.169), and Aristov uses it as an iteration (his Eq. 3.1):</p>
+<div class="ansatz"><p class="eq">f(x, v) = f<sub>b</sub>(x<sub>b</sub>, v) E(x, v) + ∫<sub>0</sub><sup>s<sub>b</sub></sup> (J<sub>G</sub> / |v|) exp(−∫<sub>0</sub><sup>s</sup> ν ds′ / |v|) ds,</p><p class="eq">E(x, v) = exp(−∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds / |v|)</p>
+<div class="parts"><div class="k"><h3>First term: uncollided</h3><ul><li>The molecule left the boundary with the boundary distribution f<sub>b</sub> and arrived without a collision</li><li>Known exactly once the wall density (or the free stream) is known</li><li>It carries every jump of the boundary data</li></ul></div>
+<div class="l"><h3>Second term: collided</h3><ul><li>Molecules emitted by collisions somewhere on the ray, each damped on its way to x</li><li>An integral along the ray of a velocity-space integral, so smooth wherever ν and J<sub>G</sub> are smooth</li><li>This is the only part a network has to learn</li></ul></div></div></div>
+<p>Each of our geometries writes the first term in exactly and lets the network represent the second:</p>
+<div class="scroll"><table class="txt">
+<thead><tr><th>Problem</th><th>Our formula</th><th>Uncollided part, exact</th><th>Collided part, learned</th></tr></thead>
+<tbody>
+<tr><td><a href="../cavity/">Lid-driven cavity</a></td><td>f = f<sub>w</sub> E + (1 − E) F</td><td>diffuse-wall Maxwellian of the wall the ray meets; E = exp(−ν<sub>0</sub>(|v|) s / |v|)</td><td>F = M<sub>0</sub> exp(U · N)</td></tr>
+<tr><td><a href="../cylinder/">Hypersonic cylinder</a></td><td>f = f<sub>b</sub> E + (1 − E) H</td><td>free-stream Maxwellian, or wall Maxwellian inside the wedge; E = exp(−τ / c) with τ integrated along the traced ray</td><td>H = B exp(N<sub>1</sub>) [1 + N<sub>2</sub>]</td></tr>
+<tr><td><a href="../shocks/">Normal shock</a></td><td>f = [(1 − s) M<sub>1</sub> + s M<sub>2</sub>] [1 + g sinh N]</td><td>the two Rankine–Hugoniot Maxwellians (the Mott-Smith base)</td><td>the non-equilibrium factor N</td></tr>
+</tbody></table></div>
+<p class="note">For the BGK and Shakhov models ν depends on position only. For the Boltzmann equation it also depends on the molecular speed: for the VHS gas a molecule with peculiar speed five times the thermal speed collides 1.6 times as often as one at rest. On the cylinder, replacing ν(x, v) by its Maxwellian mean while keeping the same gain raises the stagnation heat flux of the reconstructed f by 24%. The speed dependence of E matters, and the Boltzmann networks keep it.</p>
+<p class="quote">We arrived at this form independently, from the picture of molecular paths and the need to give the network only the smooth part of f. The books showed us that it is the classical integral form, and what that form implies.</p>
+</section>
+
+<section id="jumps"><span class="step-no">3 · Discontinuities</span>
+<h2>Where f jumps, and how fast the jump decays</h2>
+<p>Sone (2007, §3.1.6) explains that around a convex body f is discontinuous across the velocities tangent to the body. The jump travels along the tangent characteristic and decays over the free path of molecules with that velocity. At small Knudsen numbers this produces the S layer at the bottom of the Knudsen layer, of thickness about ℓ²/R (Sone and Takata 1992). On a smooth concave boundary the characteristics do not enter the gas tangentially and there is no such jump. Finite-difference solvers therefore need hybrid schemes that split velocity space along the discontinuity (Sugimoto and Sone 1992; Takata, Sone and Aoki 1993; Sone 2007, §6.2). In our formula the split is built in: the jump sits exactly on the edge of the wedge of wall rays and decays like E.</p>
+<h3><span class="tag ok">passed</span>Cylinder: the jump decays like E for BGK, Shakhov and Boltzmann</h3>
+<figure><img src="fig/jump_decay.png" alt="Jump of f across the wedge edge along the tangent line from the shoulder, for four molecular speeds, against exp of minus the integrated collision frequency" loading="lazy"><figcaption>Jump of f across the edge of the wedge of wall rays, along the tangent line from the shoulder of the cylinder (Mach 10, Kn 0.25), for in-plane molecular speeds c = 1, 2.5, 5 and 10. Lines: exp(−∫ν ds/c) of the wall-side ray, the decay that Sone’s theory predicts. Circles: jump of K[f], the integral-form f that gives the wall loads. Crosses: jump of the network that represents f. The circles follow the lines to within 0.5% (median) and 2% (largest) wherever E &gt; 0.002: faster molecules carry the jump farther. The network f is a regression of K[f] and is less accurate far from the shoulder. See the <a href="../cylinder/">cylinder page</a>.</figcaption></figure>
+<h3><span class="tag fix">found and fixed</span>Cavity: the collided part must not jump</h3>
+<p>In the cavity the walls are concave, so jumps come only from the four corners. With the sin² lid the wall velocity is continuous at the lid corners. The jump is then just the difference between the diffuse-reflection densities of the two walls meeting at a corner. By the integral form, all of it belongs to the uncollided part f<sub>w</sub>E; the collided part is a ray integral and is continuous. We evaluated f at ±10<sup>−6</sup> rad about the direction of each corner, at five points and three speeds, and split the jump into the two parts.</p>
+<figure><img src="fig/cavity_corner_jumps.png" alt="Largest jump of f across corner directions in the cavity, wall part and collided part, for several rarefactions" loading="lazy"><figcaption>Largest jump across a corner direction, in units of U M<sub>0</sub>. Blue: wall part f<sub>w</sub>E, which decays with δ as the theory says. Orange: collided part (1 − E)F, which should be zero. At δ = 10 the network’s collided part jumped more than the physical part. The cause: the wall index and the hit position enter the trunk network as inputs, and both change abruptly across a corner direction. Multiplying them by E (the “ray gate”), so that they act only where the wall part is alive, halves the spurious jump in a 2.5-hour continuation. The gated run’s loss is still about 25% above the control’s, so its accuracy against the DVM is not settled yet; a longer run is under way. See the <a href="../cavity/">cavity page</a>.</figcaption></figure>
+</section>
+
+<section id="limits"><span class="step-no">4 · Limits</span>
+<h2>The two ends of the Knudsen range</h2>
+<div class="two">
+<div class="card"><h3><span class="tag ok">passed</span>Free-molecular limit, E → 1</h3><p>With no collisions the formula reduces to f = f<sub>b</sub>, which is the free-molecular solution (Sone 2007, Ch. 2; for the cylinder §6.2.3, Eqs. 6.20–6.22). Running the cylinder code with E ≡ 1 reproduces the exact free-molecular loads for Mach 10 argon and T<sub>w</sub> = 2.5 T<sub>∞</sub>:</p>
+<div class="scroll"><table style="min-width:0"><thead><tr><th></th><th>C<sub>d</sub></th><th>p<sub>0</sub></th><th>q<sub>0</sub></th></tr></thead><tbody>
+<tr><td>exact</td><td>2.2591</td><td>193.27</td><td>1043.7</td></tr><tr><td>ray code, E = 1</td><td>+0.038%</td><td>+0.042%</td><td>+0.046%</td></tr></tbody></table></div>
+<p class="muted">With finer quadrature rules the difference falls to 0.001%.</p></div>
+<div class="card"><h3>Slow molecules, at every Knudsen number</h3><p>The classical expansion about the free-molecular solution in powers of the inverse Knudsen number breaks down for slow molecules. The integral of its first correction diverges as the speed goes to zero, because slow molecules have short free paths however rarefied the gas (Sone 2007, §2.6). The integral form keeps the factor exp(−∫ν ds/|v|) unexpanded. Then E → 0 for slow molecules, f is collision-dominated there, and no expansion in the Knudsen number is made. One formula covers δ = 0.1 to 10 in the cavity without change.</p></div>
+</div>
+</section>
+
+<section id="conservation"><span class="step-no">5 · Conservation</span>
+<h2>Conservation laws with a discontinuous f</h2>
+<p>Sone’s supplementary notes make two points that matter for us. First, when f has jumps, moments and derivatives may be interchanged only in the conservation combination, where the surface terms on the two sides of the discontinuity cancel. Our conservation losses are written in exactly that combination. Second, the Darrozes–Guiraud inequality at a diffusely reflecting wall holds automatically when the boundary condition is satisfied exactly, and in our formula it is.</p>
+<p>Sone (2002, Prop. 3.2) gives a sharp global test: in a steady flow, the mass flux through any closed curve around the body is zero, and the total energy flux, ρu(|u|²/2 + 3T/2) + P·u + q, is the same through every curve and equals the heat given to the wall. A flux that changes with radius means energy is created or destroyed in between.</p>
+<figure><img src="fig/energy_flux_balance.png" alt="Energy flux through circles around the cylinder for the reference solutions and the PINNs" loading="lazy"><figcaption>(a) Energy flux through circles of radius r around the cylinder, scaled by the reference. The exact BGK and Shakhov grid solutions and the fast-spectral Boltzmann solution are constant to 0.1–0.3%; the fast-spectral flux equals twice its wall heat to 0.1%. The BGK PINN stays within 1%. The Shakhov PINN carries 2% too much energy inward at r ≤ 3 and up to 12% at r = 3.5–4.4. Almost all of it is convective and lies in the upstream foot of the bow shock, where the PINN temperature is 1–2% low. Its wall heat flux is high by the same 2.3–2.6%, so no energy is lost between the shock layer and the wall. (b) The Boltzmann PINN’s K[f]: constant to 0.3% from the wall to r = 1.25, with a calibrated quadrature error of 10<sup>−6</sup>, but sitting about 1% below the reference at the wall. Its 1% low heat flux is therefore a transport error in the wall layer, not an energy sink. Doubling the points per ray (48 → 96) recovers 0.45% of it. Further out, between r = 1.25 and 3, the fitted collision sources create a little gas at the local mean state, a zeroth-moment defect now being corrected.</figcaption></figure>
+</section>
+
+<section id="aristov"><span class="step-no">6 · Aristov</span>
+<h2>Why the classical iteration was abandoned, and why the network works</h2>
+<p>Aristov’s <i>Direct Methods for Solving the Boltzmann Equation</i> (2001) writes the same integral form as an iteration (Eq. 3.1), with a cell-by-cell version (Eq. 3.2). He sets it aside for two reasons: the iteration does not conserve mass, momentum and energy, and at small Knudsen numbers it converges slowly and over-damps. His working method, the conservative splitting method of Aristov and Tcheremissine (1980), fixes conservation at every step instead. Each of his remedies has a counterpart in our networks:</p>
+<div class="scroll"><table class="txt">
+<thead><tr><th>Problem of the iteration (Aristov)</th><th>What the networks do</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Not conservative</td><td>Losses on mass, momentum and energy flux; a well-balanced, conservative collision residual in the cavity</td><td><span class="tag ok">in use</span></td></tr>
+<tr><td>Slow at small Kn: each sweep moves information about one free path</td><td>No sweeps: the whole f is fitted at once by a quasi-Newton optimiser on the fixed point f = K[f]</td><td><span class="tag ok">in use</span>cavity to δ = 10</td></tr>
+<tr><td>Conservative correction: f multiplied by 1 + a<sub>0</sub> + a·ξ + a<sub>4</sub>ξ², with the coefficients fixed by conservation (Eqs. 5.10–5.13)</td><td>The correction network of the Boltzmann cylinder multiplies the gain by 1 + a·φ per position; a nine-function version also matches stress and heat flux</td><td><span class="tag ok">in use</span>no effect on the 1% heat-flux gap</td></tr>
+<tr><td>Wall flux balance on a discrete velocity grid (pp. 89, 92–93)</td><td>Net number flux at the cylinder wall 1.5 × 10<sup>−3</sup> with 96 wall angles; loads change by at most 0.03%</td><td><span class="tag ok">checked</span></td></tr>
+<tr><td>Heat flux needs finer velocity resolution than ρ and T (p. 133)</td><td>Velocity rules refined: no change in the loads; points per ray 48 → 96: +0.45% of q<sub>0</sub></td><td><span class="tag open">open</span>rest of the 1% gap under test</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="hypersonic"><span class="step-no">7 · Shocks and the hypersonic limit</span>
+<h2>Benchmarks from the books, on our shock data</h2>
+<p>Aristov tabulates the hard-sphere shock at Mach 3 (Table 10.1). He also observes that shock profiles stop changing with Mach number above about 8, while the normalised heat flux needs much higher Mach numbers to settle. We checked both on our PINN, DSMC and discrete-velocity shock profiles.</p>
+<figure><img src="fig/shock_book_checks.png" alt="Hard-sphere Mach 3 shock against Aristov Table 10.1, and the approach to the hypersonic limit for Boltzmann, Shakhov and BGK" loading="lazy"><figcaption>(a) Hard spheres, Mach 3: reduced density n̂ and temperature T̂ from our Boltzmann PINN and DSMC (lines, which coincide), against Aristov’s Table 10.1 (symbols). The book does not restate its length unit beside the table. With x<sub>book</sub> ≈ 1.16 λ<sub>1</sub>, both profiles match the table to 0.3% rms, inside its 0.5% statistical error; the shape agrees and only the unit differs. (b) Largest change of the temperature profile, plotted against x/δ, relative to the highest Mach number computed. The density profile is fixed to 0.1% from Mach 8 in all three models; the temperature to 0.3–0.6% from Mach 15. (c) Peak heat flux, normalised by ρ<sub>1</sub>u<sub>1</sub><sup>3</sup>. It is still rising at Mach 20 and, for BGK, settles only near Mach 40–50, as Aristov states. Boltzmann PINN and DSMC agree to three digits at every Mach number. The same check flagged a 2% error in the temperature shape of one Shakhov PINN at Mach 20, now being revisited. See the <a href="../shocks/">shocks page</a>.</figcaption></figure>
+</section>
+
+<section id="summary"><span class="step-no">8 · Summary</span>
+<h2>What the theory gave us</h2>
+<div class="scroll"><table class="txt">
+<thead><tr><th>From the books</th><th>What we did with it</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Integral (exponential) form, Sone A.168–A.169; Aristov Eq. 3.1</td><td>Recognised it as our formula; kept E unexpanded and speed-dependent</td><td>One formula from free-molecular to collision-dominated flow</td></tr>
+<tr><td>Jumps decay along the characteristic (Sone §3.1.6)</td><td>Measured the jump on the cylinder’s tangent line</td><td><span class="tag ok">passed</span>follows exp(−∫ν ds/c) to 0.5%</td></tr>
+<tr><td>The collided part is continuous</td><td>Split the cavity corner jumps into wall and collided parts</td><td><span class="tag fix">fixed</span>found a spurious jump; the ray gate halves it</td></tr>
+<tr><td>Free-molecular solution (Sone Ch. 2, §6.2.3)</td><td>Ran the cylinder code with E ≡ 1</td><td><span class="tag ok">passed</span>loads to 0.05%</td></tr>
+<tr><td>Energy flux through closed curves (Sone 2002)</td><td>Applied to every cylinder solution</td><td>Located the Shakhov error in the shock foot, and the Boltzmann heat-flux gap in the wall layer</td></tr>
+<tr><td>Conservative correction, quadrature resolution (Aristov)</td><td>Tested on the Boltzmann cylinder</td><td><span class="tag open">open</span>0.45% of the 1% gap recovered</td></tr>
+<tr><td>Hard-sphere table and hypersonic limit (Aristov)</td><td>Compared with our PINN, DSMC and DVM shocks</td><td><span class="tag ok">passed</span>shape to 0.3%; saturation as stated</td></tr>
+</tbody></table></div>
+<p>The networks were designed independently, but they are consistent with the kinetic theory of the Kyoto school. The formula is the integral form of the Boltzmann equation, the boundary carries the discontinuities, and collisions damp them along the characteristics. The theory has also become our test bench: it says what the exact solution must do, and those conditions can be checked without any reference solution.</p>
+</section>
+
+<section id="refs"><span class="step-no">References</span>
+<ol class="refs">
+<li>Y. Sone, <i>Molecular Gas Dynamics: Theory, Techniques, and Applications</i>, Birkhäuser, Boston (2007). App. A.4.1, Eqs. A.166–A.169; Ch. 2; §2.6; §3.1.6; §6.2.</li>
+<li>Y. Sone, <i>Kinetic Theory and Fluid Dynamics</i>, Birkhäuser, Boston (2002). Prop. 3.2.</li>
+<li>Y. Sone, supplementary notes to <i>Molecular Gas Dynamics</i>. §1.2, §8.4.</li>
+<li>V. V. Aristov, <i>Direct Methods for Solving the Boltzmann Equation and Study of Nonequilibrium Flows</i>, Kluwer, Dordrecht (2001). Eqs. 3.1–3.2, 5.10–5.13; Table 10.1.</li>
+<li>V. V. Aristov and F. G. Tcheremissine, the conservative splitting method (1980); described in Aristov (2001), Ch. 5.</li>
+<li>Y. Sone and S. Takata, Discontinuity of the velocity distribution function in a rarefied gas around a convex body and the S layer at the bottom of the Knudsen layer, <i>Transp. Theory Stat. Phys.</i> 21 (1992) 501–530.</li>
+<li>H. Sugimoto and Y. Sone, Numerical analysis of steady flows of a gas evaporating from its cylindrical condensed phase on the basis of kinetic theory, <i>Phys. Fluids A</i> 4 (1992) 419–440.</li>
+<li>S. Takata, Y. Sone and K. Aoki, Numerical analysis of a uniform flow of a rarefied gas past a sphere on the basis of the Boltzmann equation for hard-sphere molecules, <i>Phys. Fluids A</i> 5 (1993) 716–737.</li>
+<li>T. Ohwada, Structure of normal shock waves: direct numerical analysis of the Boltzmann equation for hard-sphere molecules, <i>Phys. Fluids A</i> 5, 217 (1993).</li>
+<li>H. M. Mott-Smith, The solution of the Boltzmann equation for a shock wave, <i>Phys. Rev.</i> 82 (1951) 885–892.</li>
+</ol></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi · University of Massachusetts Amherst</span></footer>
+</body></html>

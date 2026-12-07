@@ -24,7 +24,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </style>
 <link rel="stylesheet" href="../assets/method.css">
 </head><body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>Deterministic solutions of the Boltzmann equation</h1>
 <p class="lede">A network trained on the equation alone needs an independent check. For the full hard-sphere Boltzmann collision integral we compare with deterministic solvers — no statistical noise, convergence measured by grid refinement — and with DSMC. This page collects those solutions.</p>
@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </tbody></table></div>
 <p class="muted">An independent conservative-projection solve gives C<sub>d</sub> = 1.8078 and a total heat load within 0.11% of the fast-spectral value.</p>
 <figure><img src="fig/cyl_vhs_vs_bgk.png?v=2" alt="Boltzmann VHS fields against BGK for the Mach 10 cylinder" loading="lazy"><figcaption>Upper half: Boltzmann (VHS), fast spectral. Lower half: BGK, exact grid solution. Density, temperature, speed and heat flux. The two models agree in the shock layer to the eye and differ mostly in the heat flux of the wake. BGK and Shakhov PINN results are on the <a href="../cylinder/">cylinder page</a>.</figcaption></figure>
-</section>
+<p class="note">The theory behind the ray formula for the Boltzmann equation, including why the collision frequency in E must depend on the molecular speed, is on the <a href="../theory/#integral">Theory page</a>.</p></section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
 </body></html>

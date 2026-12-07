@@ -24,7 +24,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </style>
 <link rel="stylesheet" href="../assets/method.css">
 </head><body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>Hypersonic rarefied flow past a cylinder</h1>
 <p class="lede">Argon at Mach 10 past a cylinder at Kn = 0.25, wall temperature 2.5 T<sub>∞</sub>. The network outputs the distribution function f(x, v) itself. It is trained in closed loop: it reads no reference solution and enforces only the integral form of the kinetic equation, f = K[f]. BGK and Shakhov models; a Boltzmann (VHS) version is in progress. December 2026.</p>
@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <div class="ansatz"><p class="eq">f(x, v) = f<sub>b</sub>(v) E(x, v) + (1 − E(x, v)) H(x, v),&nbsp;&nbsp; E = exp(−τ / c),&nbsp;&nbsp; H = B exp(N<sub>1</sub>) [1 + N<sub>2</sub>]</p>
 <div class="parts"><div class="k"><h3>Known exactly</h3><ul><li>f<sub>b</sub>: the free-stream Maxwellian, or the diffuse-wall Maxwellian at T<sub>w</sub> = 2.5, whichever the backward ray meets</li><li>Wall density from zero net mass flux through the wall</li><li>E: probability that the molecule reached x without a collision; τ is the collision frequency integrated along the ray</li></ul></div>
 <div class="l"><h3>Learned by the network</h3><ul><li>N<sub>1</sub>: the log of the collided part about a base Maxwellian B</li><li>N<sub>2</sub>: the Shakhov heat-flux correction</li><li>A small moment network for n, u, T (and q)</li></ul></div></div></div>
-<p class="note">Behind the body the backward rays of some velocities end on the wall and the rest in the free stream, so f has a jump along the tangent directions. The ansatz carries that jump exactly; the network only learns the smooth collided part.</p></section>
+<p class="note">Behind the body the backward rays of some velocities end on the wall and the rest in the free stream, so f has a jump along the tangent directions. The ansatz carries that jump exactly; the network only learns the smooth collided part.</p><p class="note">The formula is the integral form of the Boltzmann equation along its characteristics (Sone 2007, Eqs. A.168–A.169). Why it works, and the tests it suggests — jump decay along the tangent lines, the free-molecular limit, energy flux through closed curves — are on the <a href="../theory/">Theory page</a>.</p></section>
 
 <section id="f"><span class="step-no">2 · The distribution function</span>
 <h2>Where the molecules come from</h2>
