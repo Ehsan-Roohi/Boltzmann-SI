@@ -23,14 +23,34 @@ th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="../assets/method.css">
 </head>
 <body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/wordmark.png" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/wordmark.png" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>A data-free kinetic PINN for the rarefied lid-driven cavity</h1>
 <p class="lede">Steady lid-driven cavity from δ = 0.1 to 10 (Kn ≈ 8.9 to 0.089), with lid speed U sin²(πx), U = 0.05√2, and a faster lid. The main case below is δ = 1 (Kn ≈ 0.89). The network solves the BGK and the full hard-sphere Boltzmann equation with no field data. Each PINN is compared with a discrete-velocity (DVM) solution of the same collision model. Work in progress, December 2026.</p>
 
-<section>
+<nav class="toc" aria-label="On this page"><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results</a></nav><section id="formula"><span class="step-no">1 · The formula</span>
+<h2>The walls are written into f exactly</h2>
+<div class="ansatz"><p class="eq">f(x, v) = f<sub>w</sub>(v) E(x, v) + (1 − E(x, v)) F(x, v),&nbsp;&nbsp; E = exp(−ν<sub>0</sub> s / |v|),&nbsp;&nbsp; F = M<sub>0</sub> exp(U · N)</p>
+<div class="parts"><div class="k"><h3>Known exactly</h3><ul><li>Diffuse-wall Maxwellian f<sub>w</sub> at the wall point the molecule came from</li><li>s: distance back along the ray to that wall; E: probability of no collision on the way, with a fixed rate ν<sub>0</sub></li><li>The jumps of f along the directions of the four corners</li></ul></div>
+<div class="l"><h3>Learned by the network</h3><ul><li>The collided part F, written as the rest Maxwellian M<sub>0</sub> times exp(U·N)</li><li>N(x, y, v): a network of position and molecular velocity</li></ul></div></div></div>
+<p class="note">Molecules that come straight from a wall carry its Maxwellian; the network only has to learn the part of f that has collided since. Because the wall part is exact, the boundary condition holds by construction and the corner discontinuities are reproduced without smoothing.</p></section><section id="f"><span class="step-no">2 · The distribution function</span>
+<h2>The distribution function itself, from Kn 0.09 to 8.9</h2>
+<p>The network outputs f(x, v), not only its moments. Below, the deviation of f from the Maxwellian at rest, (f − M<sub>0</sub>)/(U M<sub>0</sub>), in the plane v<sub>z</sub> = 0, hard spheres, at the centre, under the lid and near the upper-left corner.</p>
+<figure><img src="fig/f_cavity.png" alt="Deviation of f from the rest Maxwellian at three points for delta 0.1, 1 and 10" loading="lazy"><figcaption>Rows: δ = 0.1, 1, 10. Dashed lines: directions of molecules arriving from the four corners, where the wall part of f jumps. Right: f around the dotted circle (speed 1.2). The jumps are sharp at δ = 0.1 and smoothed out by collisions at δ = 10.</figcaption></figure>
+</section><section id="algorithm"><span class="step-no">3 · The algorithm</span>
+<h2>One procedure from free-molecular to near-continuum</h2>
+<ol class="flow">
+<li><b>Ray geometry</b>For every station and velocity, trace back to the wall: distance s, wall point, survival E.</li>
+<li><b>Velocity nodes</b>Polar nodes in the plane of motion plus v<sub>z</sub>; the streaming term v·∇f is exact through forward-mode differentiation.</li>
+<li><b>Collision term</b>BGK, or the hard-sphere Boltzmann integral by the fast spectral method (N = 32 modes), in well-balanced form Q(f) − Q(M[f]) with a conservative projection.</li>
+<li><b>Loss, no data</b>Kinetic residual v·∇f − Q[f] at random stations; the walls need no penalty.</li>
+<li><b>Optimise</b>Dense quasi-Newton (SSB) in segments, with new random stations each segment.</li>
+<li class="loop"><b>Rarefaction ladder</b>The same network, loss and optimiser for δ = 0.1, 1, 10 and a faster lid.</li>
+<li><b>Check</b>Against a discrete-velocity solution of the same collision model on refined grids, and an a-posteriori defect solve.</li>
+</ol></section><section id="results"><span class="step-no">4 · Physical results</span><h2>Fields against converged references</h2><p>Density, velocity, temperature, shear stress and heat flux, all computed from the network&#8217;s f.</p></section><section>
 <h2>Accuracy against converged references</h2>
 <p>Root-mean-square difference PINN − DVM, in units of U. The DVM is converged in space (128² and 192² cells differ by 0.0006 U); the hard-sphere result is also checked against an independent Tcheremissine conservative-projection solver.</p>
 <div class="scroll"><table>
@@ -45,9 +65,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <tr><td>q<sub>y</sub></td><td>0.0005</td><td>0.0007</td><td>0.0011</td><td>0.0005</td></tr>
 </tbody></table></div>
 <p class="muted">References: BGK, DVM with 128² cells and 64³ velocities; hard spheres, DVM with 192² cells and 48³ velocities.</p>
-</section>
-
-<section>
+</section><section>
 <h2>The remaining gap under the lid shrinks as the reference velocity grid is refined</h2>
 <p>The difference is concentrated in a thin layer below the lid, carried by molecules that leave the lid at grazing angles. The BGK PINN reaches a loss twenty times lower than the hard-sphere PINN, yet showed the same gap; refining the PINN's own velocity quadrature changes its moments by at most 0.0004 U. Refining the DVM velocity grid closes the gap:</p>
 <div class="scroll"><table>
@@ -58,9 +76,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <tr><td>80³</td><td>0.0037</td><td>0.0032</td><td>0.0011</td><td>0.0020</td><td>0.011</td></tr>
 </tbody></table></div>
 <p class="muted">rms of PINN − DVM in the layer y &gt; 0.85, units of U, at fixed space (96² cells; the remaining 0.002 elsewhere is the 96² spatial error). The gap falls monotonically as the reference velocity grid is refined. With a 64³ hard-sphere reference the lid-layer gap falls to ρ 0.0035, u<sub>x</sub> 0.0041, T 0.0014, q<sub>x</sub> 0.0031.</p>
-</section>
-
-<section>
+</section><section>
 <h2>Other rarefaction levels and a faster lid</h2>
 <p>The same network and loss, retrained for each case, against a DVM of the same collision model (128² cells). rms of PINN − DVM in units of U, under the lid (y &gt; 0.85) / elsewhere. Updated 4 December 2026.</p>
 <div class="scroll"><table>
@@ -76,35 +92,23 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <p class="muted"><b>δ = 10 reference corrected (6 December 2026).</b> The first-order upwind DVM is converged in velocity at δ = 10 but not in space: the 64² and 128² cell solutions differ by 0.0028 U in u<sub>x</sub> (numerical diffusion is about 10 % of the physical viscosity at this rarefaction). Against the first-order Richardson extrapolation 2·f<sub>128</sub> − f<sub>64</sub> the PINN error falls in every field; for BGK it falls monotonically 64² → 128² → extrapolated (u<sub>x</sub> under the lid 0.0104 → 0.0055 → 0.0026). Part of the δ = 10 error reported before was the reference's. A 256² DVM is running to confirm the first-order extrapolation. This was found with the new a-posteriori estimator below.</p>
 <p class="muted"><b>A-posteriori error estimate without a reference.</b> The error e = f − f<sub>PINN</sub> solves v·∇e + ν(g)e = G(g) − ν(g)f<sub>PINN</sub> − v·∇f<sub>PINN</sub> (g = f<sub>PINN</sub> + e), whose source is the PINN residual. The PINN streaming term is exact (automatic differentiation), so only the transport of the small error is discretised, and a coarse 64² grid suffices (2–3 minutes on one GPU). At δ = 10, hard spheres, the estimated error matches the true error within about 10 % for ρ, T, q<sub>x</sub>, q<sub>y</sub> (spatial correlation 0.9–0.99) and ranks the runs correctly; f<sub>PINN</sub> + e agrees with the extrapolated DVM to 0.0005 U, better than the 128² DVM itself (0.003 U).</p>
 <p class="muted">δ = 10, hard spheres: twice the random collocation stations per segment halved the error (ρ under the lid 0.0198 → 0.0094); updated 6 December 2026. At δ = 10 the DVM is converged in velocity (48³ and 64³ agree to 0.0004 U), so the remaining difference is the network's own. Its cause has been traced to the spectral collision operator of the loss, which does not vanish on Maxwellians; the defect is multiplied by 1/Kn. A well-balanced, conservative form of the collision term is in training. For the fast lid, longer training halved the error (u<sub>x</sub> under the lid 0.0074 → 0.0036).</p>
-</section>
-
-<section>
+</section><section>
 <h2>Ablations</h2>
 <p>None of these lowered the error under the lid at δ = 1, which supports the conclusion that the remaining gap is in the reference: wall-local input features (fine-tuned and from scratch), a heat-flux-moment loss, a second-order trunk, a separate lid branch, and a finer PINN velocity quadrature (24×8×20). With the finer quadrature: ρ 0.0057 / 0.0013, u<sub>x</sub> 0.0050 / 0.0012, q<sub>x</sub> 0.0054 / 0.0006, identical to the baseline.</p>
-</section>
-
-
-<section>
+</section><section>
 <h2>Low moments: density, velocity, temperature</h2>
 <figure><img src="fig/fig_contours_low.png" alt="Contours of density, velocity with streamlines and temperature for DVM and PINN, BGK and hard spheres" loading="lazy"><figcaption>Rows: DVM-BGK, PINN-BGK, DVM hard spheres, PINN hard spheres. Each column shares one colour scale; white lines on u<sub>x</sub> are streamlines.</figcaption></figure>
-</section>
-
-<section>
+</section><section>
 <h2>High moments: shear stress and heat flux</h2>
 <figure><img src="fig/fig_contours_high.png" alt="Contours of shear stress and heat flux with heat-flux arrows" loading="lazy"><figcaption>Arrows are the heat-flux vector. BGK (Prandtl number 1) and hard spheres (Prandtl number about 2/3) differ mainly in q<sub>x</sub>.</figcaption></figure>
-</section>
-
-<section>
+</section><section>
 <h2>Error maps</h2>
 <figure><img src="fig/fig_error_maps.png" alt="PINN minus DVM for seven fields, BGK and hard spheres" loading="lazy"><figcaption>PINN − DVM for each model against its own reference. The two models show nearly the same pattern, confined to the layer under the lid.</figcaption></figure>
-</section>
-
-<section>
+</section><section>
 <h2>Centrelines</h2>
 <figure><img src="fig/fig_centreline_vertical.png" alt="Profiles along the vertical centreline x = 0.5" loading="lazy"><figcaption>Vertical centreline x = 0.5. Lines: DVM; circles: PINN.</figcaption></figure>
 <figure><img src="fig/fig_centreline_horizontal.png" alt="Profiles along the horizontal centreline y = 0.5" loading="lazy"><figcaption>Horizontal centreline y = 0.5.</figcaption></figure>
-</section>
-<section>
+</section><section>
 <h2>New cases: δ = 0.1, δ = 10 and fast lid</h2>
 <p>Same network and loss as δ = 1. Each figure: DVM 64³ reference (top), PINN (middle), PINN − DVM (bottom), all divided by the lid speed U; then centreline profiles.</p>
 <h3>δ = 0.1, hard spheres</h3>
@@ -122,12 +126,6 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <h3>Fast lid, hard spheres</h3>
 <figure><img src="fig/fig_fast_hs_maps.png" alt="fast lid hard spheres: DVM, PINN and error maps" loading="lazy"></figure>
 <figure><img src="fig/fig_fast_hs_lines.png" alt="fast lid hard spheres centrelines" loading="lazy"></figure>
-</section>
-<section>
-<h2>The distribution function itself</h2>
-<p>The network outputs f(x, v), not only its moments. Below, the deviation of f from the Maxwellian at rest, (f − M<sub>0</sub>)/(U M<sub>0</sub>), in the plane v<sub>z</sub> = 0, hard spheres, at the centre, under the lid and near the upper-left corner.</p>
-<figure><img src="fig/f_cavity.png" alt="Deviation of f from the rest Maxwellian at three points for delta 0.1, 1 and 10" loading="lazy"><figcaption>Rows: δ = 0.1, 1, 10. Dashed lines: directions of molecules arriving from the four corners, where the wall part of f jumps. Right: f around the dotted circle (speed 1.2). The jumps are sharp at δ = 0.1 and smoothed out by collisions at δ = 10.</figcaption></figure>
-</section>
-</main>
+</section></main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
 </body></html>
