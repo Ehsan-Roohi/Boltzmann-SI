@@ -2,37 +2,81 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Boltzmann Super Intelligence (Boltzmann-SI): Ehsan Roohi's research in rarefied gas dynamics, molecular simulations and scientific machine learning.">
+<meta name="description" content="Boltzmann Super Intelligence (Boltzmann-SI): Ehsan Roohi's research on physics-informed neural networks that output the molecular distribution function, for shock waves, the rarefied cavity and hypersonic cylinder flow.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/">
 <title>Boltzmann-SI | Boltzmann Super Intelligence | Ehsan Roohi</title>
 <style>
-:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible,video:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
-header,main,footer{max-width:1500px;margin:auto;padding-inline:clamp(20px,5vw,86px)}
-header{min-height:98px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(220px,25vw,300px);height:auto}
-nav{display:flex;gap:clamp(16px,3.5vw,54px);font-weight:550;font-size:.95rem}nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
-.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.65fr);align-items:end;gap:clamp(20px,5vw,90px);margin:clamp(24px,3.3vw,52px) 0 clamp(20px,2.1vw,36px)}
-h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2.2rem,4.4vw,4.85rem);letter-spacing:-.047em;font-weight:500;line-height:.99;margin:0;text-wrap:balance}
-.intro p{margin:0;color:var(--muted);line-height:1.48;max-width:44ch;font-size:clamp(.96rem,1.2vw,1.16rem)}
-figure{margin:0}video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#f4f6f4;border:1px solid var(--line);border-radius:3px}
-figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:18px;color:var(--muted);padding:12px 0 21px;font-size:.91rem;line-height:1.48}figcaption a{white-space:nowrap}
-#research{padding:clamp(26px,5vw,70px) 0;display:grid;grid-template-columns:minmax(160px,.72fr) minmax(0,2fr);gap:6vw;border-top:1px solid var(--line)}
-h2{font:500 clamp(2rem,3.7vw,3.6rem)/1.12 Georgia,serif;letter-spacing:-.04em;margin:0}
-.article{padding:0 0 1.35rem;margin-bottom:1.35rem;border-bottom:1px solid var(--line)}.article:last-child{margin-bottom:0}h3{font-size:clamp(1.15rem,1.8vw,1.7rem);line-height:1.2;font-weight:600;margin:0 0 .55rem}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}
-.article p{margin:0;color:var(--muted);line-height:1.55}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
-@media(max-width:680px){header{min-height:80px;flex-wrap:wrap;padding-block:10px}header img{width:230px}nav{font-size:.85rem;gap:15px}.intro{grid-template-columns:1fr;gap:12px}.intro p{max-width:48ch}figcaption{display:block;font-size:.84rem}figcaption a{display:inline-block;margin-top:5px}#research{grid-template-columns:1fr;gap:22px}footer{flex-wrap:wrap}}
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr);align-items:end;gap:clamp(20px,5vw,80px);margin:clamp(28px,4vw,60px) 0 clamp(22px,3vw,40px)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2.1rem,4.3vw,4.5rem);letter-spacing:-.045em;font-weight:500;line-height:1;margin:0;text-wrap:balance}
+.intro p{margin:0;color:var(--muted);line-height:1.5;max-width:46ch;font-size:clamp(.98rem,1.2vw,1.14rem)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);font-weight:650;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-bottom:clamp(36px,5vw,64px)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--wine);transform:translateY(-2px)}
+.card .pic{aspect-ratio:6/5;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.card .pic img{width:100%;height:100%;object-fit:contain;display:block}
+.card .pic.fill img{object-fit:cover}
+.card .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:1.22rem;line-height:1.2}.card .eq{font-family:Georgia,serif;font-size:.98rem;color:var(--ink)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}.card .more{margin-top:auto;padding-top:8px;color:var(--wine);font-weight:600;font-size:.9rem}
+section{padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,2fr);gap:clamp(20px,5vw,72px)}
+h2{font:500 clamp(1.8rem,3.2vw,3rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.lead{color:var(--muted);line-height:1.6;margin:12px 0 0;max-width:40ch}
+.ladder{margin:0;background:#000;border-radius:6px;padding:clamp(8px,1.4vw,18px)}.ladder img{display:block;width:100%;height:auto}
+.ladder figcaption{color:#b9c2c5;font-size:.86rem;line-height:1.5;padding:10px 4px 2px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;font-size:.92rem;vertical-align:top;line-height:1.45}th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+td a{font-weight:600}.scroll{overflow-x:auto}
+.pub{padding:0 0 1.2rem;margin-bottom:1.2rem;border-bottom:1px solid var(--line)}.pub:last-child{border:0;margin:0}
+.pub h3{font-size:clamp(1.08rem,1.6vw,1.4rem);line-height:1.25;font-weight:600;margin:0 0 .4rem}.pub h3 a{text-decoration:none}.pub h3 a:hover{text-decoration:underline}
+.pub p{margin:0;color:var(--muted);line-height:1.55}
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,4vw,48px);align-items:center}
+video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#f4f6f4;border:1px solid var(--line);border-radius:4px}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.card{flex-direction:row}.card .pic{width:42%;flex:none;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}header img{width:220px}nav{font-size:.86rem;gap:14px}.intro,.split,.film{grid-template-columns:1fr;gap:14px}.card{flex-direction:column}.card .pic{width:auto;aspect-ratio:6/5;border-right:0;border-bottom:1px solid var(--line)}footer{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header><a href="#top" aria-label="Boltzmann-SI home"><img src="assets/wordmark.png" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><nav aria-label="Main"><a href="shocks/">Shocks</a><a href="cavity/">Cavity</a><a href="cylinder/">Cylinder</a><a href="#research">Research</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
-<main id="top">
-<section class="intro" aria-labelledby="vision"><h1 id="vision">From molecular collisions to spacecraft design and flight</h1><p>Ehsan Roohi studies how rarefied gases move, and how machine learning can extend the reach of molecular simulations.</p></section>
-<figure><video id="reel" controls muted loop playsinline preload="metadata" poster="assets/hero.jpg" aria-label="Boltzmann-SI scientific film" aria-describedby="film-note"><source src="assets/hero.mp4" type="video/mp4"><a href="assets/hero.mp4">Open the film</a></video><figcaption id="film-note"><span>Two DSMC simulations show gas temperature in a lid-driven cavity and in Mach 5 argon flow past a cylinder. The final shot shows an atmospheric entry capsule concept.</span><a href="assets/hero.mp4" download="Boltzmann-SI.mp4">Download the film</a></figcaption></figure>
-<section id="research" aria-labelledby="research-title"><h2 id="research-title">Selected research</h2><div><div class="article"><h3><a href="shocks/">Kinetic shock waves to Mach 12</a></h3><p>PINNs that output the velocity distribution for monatomic and diatomic shocks, with the APS DFD 2026 talk.</p></div><div class="article"><h3><a href="cavity/">Data-free kinetic PINN for the rarefied cavity</a></h3><p>BGK and hard-sphere Boltzmann from Kn 0.09 to 9, with the distribution function itself.</p></div><div class="article"><h3><a href="cylinder/">Hypersonic rarefied flow past a cylinder</a></h3><p>A Mach 10 PINN whose output is f(x, v), for BGK and Shakhov.</p></div>
-<article class="article"><h3><a href="https://arxiv.org/abs/2611.31996">Learning the structure of a normal shock</a></h3><p>A physics-informed neural network resolves nonequilibrium velocity distributions across a stationary shock. Ehsan Roohi, arXiv preprint, 2026.</p></article>
-<article class="article"><h3><a href="https://doi.org/10.1063/5.0334590">Neural networks for rarefied gas dynamics</a></h3><p>The Mach 5 cylinder in the film is a DSMC reference case from this study of relaxation, shock waves, and hypersonic cylinder flow. <i>Physics of Fluids</i>, 2026.</p></article>
-<article class="article"><h3><a href="https://doi.org/10.1016/j.jcp.2026.115261">Neural closures for Fokker–Planck simulation</a></h3><p>A neural surrogate evaluates a kinetic closure inside a particle solver. The internal-flow tests include planar Couette flow and a lid-driven cavity. Ehsan Roohi, <i>Journal of Computational Physics</i>, 2026.</p></article>
-</div></section></main>
-<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
-<script>const reel=document.querySelector("#reel");const motion=matchMedia("(prefers-reduced-motion: reduce)");function choosePlayback(){if(motion.matches)reel.pause();else reel.play().catch(()=>{});}choosePlayback();motion.addEventListener("change",choosePlayback);</script>
+<header><a href="./" aria-label="Boltzmann-SI home"><img src="assets/wordmark.png" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><nav aria-label="Main"><a href="shocks/">Shocks</a><a href="cavity/">Cavity</a><a href="cylinder/">Cylinder</a><a href="#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<main>
+<section class="intro" style="border:0;padding:0" aria-labelledby="vision"><h1 id="vision">Neural networks that learn the molecules, not only the flow</h1><p>Ehsan Roohi builds physics-informed neural networks whose output is the velocity distribution function f(x,&nbsp;v) itself. Trained on the kinetic equation alone, they give density, stress, heat flux and higher moments from one prediction, and are checked against DSMC and discrete-velocity solvers.</p></section>
+
+<p class="eyebrow">Three problems, one output: the distribution function</p>
+<div class="cards">
+<a class="card" href="shocks/"><div class="pic"><img src="assets/f_shock.png" alt="Velocity distributions across a Mach 12 shock, upstream in blue to downstream in orange"></div><div class="txt"><h3>Normal shock waves</h3><span class="eq">f = [(1 − s)M₁ + sM₂](1 + g sinh N)</span><p>Hard-sphere Boltzmann to Mach 20 within 0.25&nbsp;% of DSMC; BGK and Shakhov to Mach 20; nitrogen (Rykov) to Mach 30, blind.</p><p>Across the shock f turns from the cold upstream beam (blue) into the hot downstream Maxwellian (orange).</p><span class="more">Shock results and APS talk →</span></div></a>
+<a class="card" href="cavity/"><div class="pic fill"><img src="assets/f_cavity_hero.png" alt="Deviation of f from the rest Maxwellian under the lid of the cavity, showing sharp jumps along the corner directions"></div><div class="txt"><h3>Rarefied lid-driven cavity</h3><span class="eq">f = f<sub>w</sub>E + (1 − E)F</span><p>BGK and hard-sphere Boltzmann from Kn 0.09 to 8.9, no field data; all fields within about 0.01&nbsp;U of discrete-velocity references.</p><p>Under the lid at Kn 8.9, f jumps exactly along the directions of the cavity corners.</p><span class="more">Cavity results →</span></div></a>
+<a class="card" href="cylinder/"><div class="pic"><img src="assets/f_cyl_hero.png" alt="Reduced distribution at the shock on the stagnation line: PINN against the exact Shakhov solution"></div><div class="txt"><h3>Hypersonic cylinder</h3><span class="eq">f = f<sub>b</sub>E + (1 − E)H</span><p>Mach 10, Kn 0.25, closed-loop training. f within 0.6–2.1&nbsp;% (BGK) and 1.5–4&nbsp;% (Shakhov) of the exact solution at eight points.</p><p>In the bow shock f is bimodal: free-stream beam and gas reflected from the wall.</p><span class="more">Cylinder results →</span></div></a>
+</div>
+
+<section class="split" aria-labelledby="idea"><div><h2 id="idea">One idea, three geometries</h2><p class="lead">Each time, the part of f that is known exactly — Maxwellians from Rankine–Hugoniot, wall Maxwellians, free-stream beams and the jumps between them — is written into the formula. The network learns only the rest.</p></div>
+<figure class="ladder"><img src="assets/ansatz_ladder.png" alt="Ansatz for the normal shock, the lid-driven cavity and the cylinder: exact part and learned part" loading="lazy"><figcaption>Schematic. Blue: exact, written into the formula; dashed red: learned by the network; dashed grey: directions where f jumps.</figcaption></figure></section>
+
+<section class="split" aria-labelledby="status"><div><h2 id="status">Where the work stands</h2><p class="lead">December 2026. Errors are against independent DSMC or discrete-velocity references.</p></div>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Model</th><th>Range</th><th>Accuracy</th></tr></thead><tbody>
+<tr><td><a href="shocks/">Normal shock</a></td><td>Hard-sphere Boltzmann</td><td>Mach 3 – 20</td><td>Mach 20: ρ, u, T ≤ 0.02&nbsp;%, q, σ ≤ 0.1&nbsp;%, fourth order ≤ 0.25&nbsp;% vs DSMC</td></tr>
+<tr><td><a href="shocks/">Normal shock</a></td><td>BGK, Shakhov</td><td>to Mach 20 (BGK to 50, blind)</td><td>Shakhov Mach 20: ρ 0.03&nbsp;%, q 0.11&nbsp;%; BGK Mach 50: low moments 0.1&nbsp;%, R and Δ 14–21&nbsp;%</td></tr>
+<tr><td><a href="shocks/">Normal shock</a></td><td>Nitrogen, Rykov</td><td>to Mach 30 (20–30 blind)</td><td>To Mach 15: ρ, u, T 0.08&nbsp;%; Mach 30: q 1.3&nbsp;%</td></tr>
+<tr><td><a href="cavity/">Lid-driven cavity</a></td><td>BGK, hard spheres</td><td>Kn 0.09 – 8.9, fast lid</td><td>Fields within about 0.01&nbsp;U; δ&nbsp;=&nbsp;1: 0.002–0.003&nbsp;U rms</td></tr>
+<tr><td><a href="cylinder/">Cylinder</a></td><td>BGK, Shakhov</td><td>Mach 10, Kn 0.25</td><td>f within 0.6–2.1&nbsp;% (BGK), 1.5–4&nbsp;% (Shakhov); hard-sphere Boltzmann in progress</td></tr>
+</tbody></table></div></section>
+
+<section class="split" id="publications" aria-labelledby="pubs"><div><h2 id="pubs">Publications and talks</h2></div><div>
+<article class="pub"><h3><a href="shocks/">What do PINNs really learn in rarefied gases?</a></h3><p>Talk, 79th APS Division of Fluid Dynamics Meeting, Orlando, 22 November 2026, session C38.2. Slides on the shocks page.</p></article>
+<article class="pub"><h3><a href="https://arxiv.org/abs/2605.29211">Physics-informed neural networks for kinetic shock waves: lower- and higher-order moments</a></h3><p>Ehsan Roohi, arXiv:2605.29211, under revision at the <i>Journal of Fluid Mechanics</i>.</p></article>
+<article class="pub"><h3><a href="https://arxiv.org/abs/2611.31996">Learning the structure of a normal shock</a></h3><p>A physics-informed neural network resolves nonequilibrium velocity distributions across a stationary shock. Ehsan Roohi, arXiv preprint, 2026.</p></article>
+<article class="pub"><h3><a href="https://doi.org/10.1063/5.0334590">Neural networks for rarefied gas dynamics</a></h3><p>Relaxation, shock waves and hypersonic cylinder flow, with DSMC references. <i>Physics of Fluids</i>, 2026.</p></article>
+<article class="pub"><h3><a href="https://doi.org/10.1016/j.jcp.2026.115261">Neural closures for Fokker–Planck simulation</a></h3><p>A neural surrogate evaluates a kinetic closure inside a particle solver; tests include planar Couette flow and a lid-driven cavity. Ehsan Roohi, <i>Journal of Computational Physics</i>, 2026.</p></article>
+</div></section>
+
+<section class="film" aria-labelledby="film-title"><div><h2 id="film-title">DSMC film</h2><p class="lead">Gas temperature from two DSMC simulations: a lid-driven cavity and Mach 5 argon past a cylinder, ending with an atmospheric entry capsule concept.</p></div>
+<video controls muted playsinline preload="none" poster="assets/hero.jpg" aria-label="DSMC film"><source src="assets/hero.mp4" type="video/mp4"><a href="assets/hero.mp4">Open the film</a></video></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi · University of Massachusetts Amherst</span></footer>
 </body></html>
