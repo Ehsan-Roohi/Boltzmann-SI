@@ -176,7 +176,7 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 <h2>Where the molecules come from</h2>
 <figure><img src="fig/f_maps.png?v=2" alt="Shakhov PINN distribution function in the plane of the flow at eight points" loading="lazy"><figcaption>The trained Shakhov network: log<sub>10</sub> of the reduced distribution ∫ f dv<sub>z</sub> at eight points, from ahead of the shock to the outer wake. Colours and black lines: PINN; white dotted lines: exact Shakhov solution (the <a href="#notation">grid solution</a> of the same integral equation) at the same levels. Inside the white dashed wedge the molecules come from the cylinder wall, outside it from the free stream (+). Ahead of the shock the cold free-stream beam and the hot molecules reflected from the wall are separate; in the shock they merge into a bimodal f; in the wake f jumps across the edges of the wedge.</figcaption></figure>
 <h2 style="margin-top:28px">Shakhov PINN against the exact Shakhov f</h2>
-<figure><img src="fig/f_shakhov.png?v=2" alt="PDF of v_x at eight points: PINN, exact Shakhov and BGK" loading="lazy"><figcaption>PDF of v<sub>x</sub>/U<sub>∞</sub> (U<sub>∞</sub>: free-stream speed) at the same eight points. Black: PINN; red dashed: exact Shakhov; blue dash-dot: BGK (DVM). Shaded red: molecules moving upstream. The network follows Shakhov, not BGK, within L<sub>1</sub> = 1.5–4% of the full two-dimensional f (L<sub>1</sub> = ∫|g − g<sub>exact</sub>| / ∫ g<sub>exact</sub> over the velocity plane, g = ∫ f dv<sub>z</sub>).</figcaption></figure>
+<figure><img src="fig/f_shakhov.png?v=2" alt="PDF of v_x at eight points: PINN, exact Shakhov and BGK" loading="lazy"><figcaption>PDF of v<sub>x</sub>/U<sub>∞</sub> (U<sub>∞</sub>: free-stream speed) at the same eight points. Black: PINN; red dashed: exact Shakhov; blue dash-dot: BGK (DVM). Shaded red: molecules moving upstream. The network follows Shakhov, not BGK. In the run shown L<sub>1</sub> = 1.5–4% of the full two-dimensional f; the final run L7Bc reduces it to 0.55–1.63% at these eight points (0.95% mean over 48 stations) (L<sub>1</sub> = ∫|g − g<sub>exact</sub>| / ∫ g<sub>exact</sub> over the velocity plane, g = ∫ f dv<sub>z</sub>).</figcaption></figure>
 <figure><img src="fig/f_bgk.png?v=2" alt="BGK PINN PDF of v_x at eight points against DVM" loading="lazy"><figcaption>The same for the BGK network against the BGK discrete-velocity solution.</figcaption></figure>
 </section>
 
@@ -204,13 +204,13 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 <tbody>
 <tr><td>BGK, PINN</td><td>1.8332</td><td>170.0</td><td>622.9</td></tr>
 <tr><td>BGK, exact grid solution</td><td>1.8349</td><td>169.1</td><td>623.1</td></tr>
-<tr><td>Shakhov, PINN</td><td>1.8667</td><td>172.9</td><td>700.3</td></tr>
-<tr><td>Shakhov, exact grid solution</td><td>1.824</td><td>167.8</td><td>669.5</td></tr>
+<tr><td>Shakhov, PINN</td><td>1.8234</td><td>167.87</td><td>669.9</td></tr>
+<tr><td>Shakhov, exact grid solution</td><td>1.8239</td><td>167.8</td><td>669.5</td></tr>
 <tr><td>Boltzmann VHS, fast spectral</td><td>1.8087</td><td>166.46</td><td>675.26</td></tr>
 <tr><td>DSMC</td><td>1.8081</td><td>166.38</td><td>674.2</td></tr>
 </tbody></table></div>
 <p class="muted">C<sub>d</sub>: drag per unit length / (½ ρ<sub>∞</sub> U<sub>∞</sub><sup>2</sup> D). p<sub>0</sub>, q<sub>0</sub>: pressure and heat flux into the wall at the stagnation point, in units of n<sub>∞</sub>kT<sub>∞</sub> and n<sub>∞</sub>kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>.</p>
-<p class="muted">BGK loads agree within 0.5%. The Shakhov PINN still reads 2–5% high at the wall; this is being worked on. The Boltzmann and DSMC rows are the targets for the Boltzmann PINN; see the <a href="../boltzmann/#cylinder">Boltzmann page</a>.</p>
+<p class="muted">BGK loads agree within 0.5%. The Shakhov PINN (final run L7Bc, closed loop, no reference data) is within 0.06% of the exact solution in all three loads. The Boltzmann and DSMC rows are the targets for the Boltzmann PINN; see the <a href="../boltzmann/#cylinder">Boltzmann page</a>.</p>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
