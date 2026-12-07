@@ -65,7 +65,23 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <figure><img src="fig/hs_mach5_8.png" alt="Hard-sphere Boltzmann PINN, Mach 5 and 8" loading="lazy"><figcaption>Mach 5 and 8.</figcaption></figure>
 <figure><img src="fig/hs_mach10.png" alt="Hard-sphere Boltzmann PINN, Mach 10" loading="lazy"><figcaption>Mach 10: PINN (line) against our DSMC (circles) and Tcheremissine's solver (squares).</figcaption></figure>
 </section>
-<!--M15M20-->
+
+<section>
+<h2>Hard-sphere Boltzmann, Mach 15</h2>
+<p>PINN for the full hard-sphere Boltzmann equation against DSMC. RMS difference over |x| ≤ 17 λ<sub>1</sub>, as a percentage of each profile's jump (ρ, u, T) or largest magnitude (other moments).</p>
+<div class="scroll"><table><thead><tr><th>Mach</th><th>ρ</th><th>u</th><th>T</th><th>q</th><th>σ</th><th>m<sub>xxx</sub></th><th>R</th><th>Δ</th><th>thickness</th></tr></thead><tbody><tr><td>15</td><td>0.018 %</td><td>0.007 %</td><td>0.013 %</td><td>0.058 %</td><td>0.064 %</td><td>0.19 %</td><td>0.15 %</td><td>0.10 %</td><td>2.2127 vs 2.2128 (−0.006 %)</td></tr></tbody></table></div>
+<p class="muted">Peak heat flux within 0.008 %, peak stress within 0.04 %.</p>
+<figure><img src="fig/M15_profiles.png" alt="Mach 15 hard-sphere shock profiles, PINN against DSMC" loading="lazy"><figcaption>Mach 15 hard-sphere shock: Boltzmann PINN (lines) against DSMC (circles).</figcaption></figure>
+<figure><img src="fig/M15_difference.png" alt="Mach 15 PINN minus DSMC" loading="lazy"><figcaption>Difference PINN − DSMC.</figcaption></figure>
+</section>
+<section>
+<h2>Hard-sphere Boltzmann, Mach 20</h2>
+<p>PINN for the full hard-sphere Boltzmann equation against DSMC. RMS difference over |x| ≤ 18 λ<sub>1</sub>, as a percentage of each profile's jump (ρ, u, T) or largest magnitude (other moments).</p>
+<div class="scroll"><table><thead><tr><th>Mach</th><th>ρ</th><th>u</th><th>T</th><th>q</th><th>σ</th><th>m<sub>xxx</sub></th><th>R</th><th>Δ</th><th>thickness</th></tr></thead><tbody><tr><td>20</td><td>0.015 %</td><td>0.011 %</td><td>0.018 %</td><td>0.097 %</td><td>0.083 %</td><td>0.24 %</td><td>0.20 %</td><td>0.16 %</td><td>2.2045 vs 2.2030 (+0.07 %)</td></tr></tbody></table></div>
+<p class="muted">Peak heat flux within 0.009 %, peak stress within 0.04 %.</p>
+<figure><img src="fig/M20_profiles.png" alt="Mach 20 hard-sphere shock profiles, PINN against DSMC" loading="lazy"><figcaption>Mach 20 hard-sphere shock: Boltzmann PINN (lines) against DSMC (circles).</figcaption></figure>
+<figure><img src="fig/M20_difference.png" alt="Mach 20 PINN minus DSMC" loading="lazy"><figcaption>Difference PINN − DSMC.</figcaption></figure>
+</section>
 
 <section>
 <h2>Mach 5, three collision models: molecules running upstream</h2>
