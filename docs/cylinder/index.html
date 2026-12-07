@@ -39,11 +39,10 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 
 <section id="f"><span class="step-no">2 · The distribution function</span>
 <h2>Where the molecules come from</h2>
-<figure><img src="fig/f_maps.png" alt="Maps of f in the plane v_z = 0 at four points" loading="lazy"><figcaption>log<sub>10</sub> f in the plane v<sub>z</sub> = 0 upstream, in the shock layer, at the shoulder and in the wake. Inside the dashed wedge molecules come from the wall, outside from the free stream (white +).</figcaption></figure>
-<h2 style="margin-top:28px">Shakhov: PINN against the exact Shakhov f</h2>
-<figure><img src="fig/f_shakhov.png" alt="Shakhov PINN distribution function at 8 points" loading="lazy"><figcaption>Reduced distribution ∫ f dv<sub>z</sub> at 8 points from ahead of the shock to the wake. Dotted: PINN; dashed: exact Shakhov f; solid: exact BGK f; grey: BGK DVM. Shakhov and BGK differ by up to 33% in the shock; the PINN follows Shakhov within 1.5–4% (L1).</figcaption></figure>
-<figure><img src="fig/f_bgk.png" alt="BGK PINN distribution function at 8 points against DVM" loading="lazy"><figcaption>BGK: the same 8 points against the DVM; L1 error 0.6–2.1%.</figcaption></figure>
-<figure><img src="fig/f_shk_vs_bgk.png" alt="Exact Shakhov against exact BGK distribution" loading="lazy"><figcaption>Exact Shakhov against exact BGK f: the difference the network has to resolve.</figcaption></figure>
+<figure><img src="fig/f_maps.png?v=2" alt="Shakhov PINN distribution function in the plane of the flow at eight points" loading="lazy"><figcaption>The trained Shakhov network: log<sub>10</sub> of the reduced distribution ∫ f dv<sub>z</sub> at eight points, from ahead of the shock to the outer wake. Colours and black lines: PINN; white dotted lines: exact Shakhov solution at the same levels. Inside the white dashed wedge the molecules come from the cylinder wall, outside it from the free stream (+). Ahead of the shock the cold free-stream beam and the hot molecules reflected from the wall are separate; in the shock they merge into a bimodal f; in the wake f jumps across the edges of the wedge.</figcaption></figure>
+<h2 style="margin-top:28px">Shakhov PINN against the exact Shakhov f</h2>
+<figure><img src="fig/f_shakhov.png?v=2" alt="PDF of v_x at eight points: PINN, exact Shakhov and BGK" loading="lazy"><figcaption>PDF of v<sub>x</sub>/U<sub>∞</sub> at the same eight points. Black: PINN; red dashed: exact Shakhov; blue dash-dot: BGK (DVM). Shaded red: molecules moving upstream. The network follows Shakhov, not BGK, within L<sub>1</sub> = 1.5–4% of the full two-dimensional f.</figcaption></figure>
+<figure><img src="fig/f_bgk.png?v=2" alt="BGK PINN PDF of v_x at eight points against DVM" loading="lazy"><figcaption>The same for the BGK network against the BGK discrete-velocity solution.</figcaption></figure>
 </section>
 
 <section id="algorithm"><span class="step-no">3 · The algorithm</span>
@@ -61,8 +60,9 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <section id="results"><span class="step-no">4 · Physical results</span>
 <h2>Flow fields from the network’s f</h2>
 <p>Each panel: PINN in the upper half, the exact grid solution of the same model mirrored in the lower half. All fields are moments of the network’s f.</p>
-<figure><img src="fig/contours_shakhov.png" alt="Shakhov PINN contours of density, temperature, speed and heat flux against the exact solution" loading="lazy"><figcaption>Shakhov model. Density, temperature, speed and heat-flux magnitude. Against the exact grid solution, density differs by 0.7% on average (2.9% at most), temperature by 1.4% (5.5% at most).</figcaption></figure>
-<figure><img src="fig/contours_bgk.png" alt="BGK PINN contours against the exact solution" loading="lazy"><figcaption>BGK model. Mean difference 0.56% in density and 0.62% in temperature.</figcaption></figure>
+<figure><img src="fig/body_shakhov.png" alt="Density and temperature around the cylinder from the Shakhov PINN" loading="lazy"><figcaption>Shakhov PINN, Mach 10, Kn 0.25: density (upper half) and temperature (lower half). The density reaches about 20 ρ<sub>∞</sub> at the wall; the temperature peaks at 27 T<sub>∞</sub> inside the diffuse bow shock and falls to the wall value 2.5 T<sub>∞</sub>.</figcaption></figure>
+<figure><img src="fig/contours_shakhov.png?v=2" alt="Shakhov PINN contours of density, temperature, speed and heat flux against the exact solution" loading="lazy"><figcaption>Shakhov model. (a) density, (b) temperature, (c) speed with streamlines, (d) heat flux. Upper halves: PINN; lower halves: exact Shakhov solution. Against the exact grid solution, density differs by 0.7% on average (2.9% at most), temperature by 1.4% (5.5% at most).</figcaption></figure>
+<figure><img src="fig/contours_bgk.png?v=2" alt="BGK PINN contours against the exact solution" loading="lazy"><figcaption>BGK model. Mean difference 0.56% in density and 0.62% in temperature.</figcaption></figure>
 <h2 style="margin-top:28px">Wall loads</h2>
 <div class="scroll"><table>
 <thead><tr><th>Model</th><th>Drag C<sub>d</sub></th><th>Stagnation pressure p<sub>0</sub></th><th>Stagnation heat flux q<sub>0</sub></th></tr></thead>
