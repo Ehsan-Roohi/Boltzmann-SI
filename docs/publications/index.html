@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Publications and talks behind Boltzmann-SI: neural networks for rarefied gas flows, kinetic shock structure, lid-driven cavities and hypersonic cylinder flow.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/publications/">
+<title>Publications | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.pubs{list-style:none;margin:14px 0 0;padding:0;max-width:96ch}
+.pubs li{padding:14px 0 14px 18px;border-bottom:1px solid #e4e9e7;position:relative}
+.pubs li:last-child{border-bottom:0}
+.pubs li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pubs .t{display:block;font-weight:650;line-height:1.4;font-size:1rem;margin-bottom:4px}
+.pubs .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}.pubs .t a:hover{color:var(--wine);text-decoration-color:var(--wine)}
+.pubs .a,.pubs .v{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.pubs .a strong{color:var(--ink);font-weight:650}
+.pubs .v i{color:var(--ink)}
+.pubs .s{color:var(--wine);font-weight:550}
+.chips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{display:inline-block;font:600 .66rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:#eef2f1;color:var(--muted)}
+.chip.ml{background:#f3e6ea;color:var(--wine)}.chip.shock{background:#e7eef7;color:#2b5d94}.chip.cavity{background:#e4efe7;color:#256b3a}.chip.cyl{background:#fbeee2;color:#9a4a12}.chip.kin{background:#efecf5;color:#5a4a86}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}.pubs li{padding-left:14px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/" aria-current="page">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<main>
+<h1>Publications</h1>
+<p class="lede">Papers and talks on neural networks for rarefied and kinetic gas flows, the kinetic structure of shock waves, lid-driven cavities and hypersonic cylinder flow. An asterisk marks the corresponding author.</p>
+<nav class="toc" aria-label="On this page"><a href="#review">Under review and in revision</a><a href="#preprints">Preprints</a><a href="#journal">Journal articles</a><a href="#preparation">In preparation</a><a href="#talks">Talks</a></nav>
+
+<section id="review" aria-labelledby="review-h">
+<h2 id="review-h">Under review and in revision<span class="n">11</span></h2>
+<ol class="pubs">
+<li><span class="t">Fourth-order moments sustain anti-Fourier heat flow in a monatomic shock wave</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Submitted to</span> <i>Journal of Fluid Mechanics</i> (6 December 2026)</span><span class="chips"><span class="chip shock">Shock</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">Regional accuracy of physics-informed neural networks in deep lid-driven cavities</span><span class="a"><strong>Roohi, E.*</strong>, McDevitt, C.J.</span><span class="v"><span class="s">Submitted to</span> <i>Computer Methods in Applied Mechanics and Engineering</i> (29 November 2026)</span><span class="chips"><span class="chip ml">ML</span><span class="chip cavity">Cavity</span></span></li>
+<li><span class="t">Competing contributions of stress and fourth-order moments to anti-Fourier heat flow in a rarefied cavity</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Revised manuscript submitted to</span> <i>Journal of Fluid Mechanics</i> (29 November 2026)</span><span class="chips"><span class="chip cavity">Cavity</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">Regularised moment equations in strong shock waves: a kinetic-precursor closure and the origin of kinks</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Submitted to</span> <i>Journal of Fluid Mechanics</i> (29 November 2026)</span><span class="chips"><span class="chip shock">Shock</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">Rarefaction-induced inflation and similarity breakdown of hypersonic bow shocks over a circular cylinder</span><span class="a"><strong>Roohi, E.*</strong>, Shoja-Sani, A.</span><span class="v"><span class="s">Revision requested by</span> <i>Journal of Fluid Mechanics</i></span><span class="chips"><span class="chip cyl">Cylinder</span></span></li>
+<li><span class="t">Physics-informed neural networks for strong normal shocks in kinetic relaxation models and the hard-sphere Boltzmann equation</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Under review at</span> <i>Computer Methods in Applied Mechanics and Engineering</i></span><span class="chips"><span class="chip ml">ML</span><span class="chip shock">Shock</span></span></li>
+<li><span class="t">Viscosity-Matched and Unified Pair-Energy Lennard-Jones Collision Models for DSMC with DeepONet Scattering</span><span class="a"><strong>Roohi, E.*</strong>, Shoja-Sani, A., Stefanov, S.</span><span class="v"><span class="s">Under review at</span> <i>Journal of Computational Physics</i></span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t"><a href="https://arxiv.org/abs/2605.29211">Physics-informed neural networks (PINNs) for kinetic shock waves: simultaneous accuracy of lower- and higher-order moments, with and without moment supervision</a></span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Revision submitted to</span> <i>Journal of Fluid Mechanics</i> · arXiv:2605.29211</span><span class="chips"><span class="chip ml">ML</span><span class="chip shock">Shock</span></span></li>
+<li><span class="t">Closure-channel identifiability and two-channel recovery in monatomic kinetic normal shocks</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Revision submitted to</span> <i>Journal of Fluid Mechanics</i></span><span class="chips"><span class="chip shock">Shock</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">Population structure of the velocity distribution in normal shock waves: Gaussian representations, Mach-number similarity, and prediction</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Submitted to</span> <i>Journal of Fluid Mechanics</i></span><span class="chips"><span class="chip shock">Shock</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">Collective low-frequency dynamics of a rarefied hypersonic bow-shock layer forced by kinetic fluctuations</span><span class="a">Shoja-Sani, A., <strong>Roohi, E.*</strong></span><span class="v"><span class="s">Submitted to</span> <i>Journal of Fluid Mechanics</i></span><span class="chips"><span class="chip shock">Shock</span></span></li>
+</ol>
+</section>
+
+<section id="preprints" aria-labelledby="preprints-h">
+<h2 id="preprints-h">Preprints<span class="n">1</span></h2>
+<ol class="pubs">
+<li><span class="t"><a href="https://arxiv.org/abs/2611.31996">Learning the structure of a normal shock</a></span><span class="a"><strong>Ehsan Roohi</strong></span><span class="v">arXiv:2611.31996, 2026</span><span class="chips"><span class="chip ml">ML</span><span class="chip shock">Shock</span></span></li>
+</ol>
+</section>
+
+<section id="journal" aria-labelledby="journal-h">
+<h2 id="journal-h">Journal articles<span class="n">13</span></h2>
+<ol class="pubs">
+<li><span class="t">Machine learning for rarefied gas transport in vacuum and micro/nano systems: Demonstrated capabilities, deployment requirements, and a research roadmap</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><i>Vacuum</i>, 255, 115853, 2027</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">From Direct Simulation Monte Carlo to Physics-Aware Neural Operators: A Critical Review of Kinetic Modeling for Rarefied and Hypersonic Aerospace Flows</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><i>Progress in Aerospace Sciences</i>, 167, 101261, 2026</span><span class="chips"><span class="chip ml">ML</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t"><a href="https://doi.org/10.1016/j.jcp.2026.115261">Accelerating Kinetic Fokker-Planck Simulations via a GPU-Native Deep Neural Network Surrogate: Application to Rarefied Internal and Hypersonic External Flows</a></span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><i>Journal of Computational Physics</i>, 566, 115261, 2026</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">Shock-Centered Low-Rank Structure and Shock-Aligned Surrogate Modeling of Rarefied Micro-Nozzle Flows</span><span class="a"><strong>Roohi, E.*</strong>, Mahdavi, A.M.</span><span class="v"><i>Physics of Fluids</i>, 38, 082008, 2026</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">Physics Constrained Neural Collision Operators for Hard Sphere Surrogates and Ab Initio Angle Prediction in Direct Simulation Monte Carlo</span><span class="a"><strong>Roohi, E.*</strong>, Shoja-Sani, A., Stefanov, S.</span><span class="v"><i>Physics of Fluids</i>, 38, 057123, 2026</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">Analysis of the Rarefied Flow at Micro-Step using a DeepONet Surrogate Model with a Physics-Guided Zonal Loss Function</span><span class="a"><strong>Roohi, E.*</strong>, Mahdavi, A.M.</span><span class="v"><i>Microfluidics and Nanofluidics</i>, 30, 44, 2026</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t"><a href="https://doi.org/10.1063/5.0334590">Neural Networks for Rarefied Gas Dynamics: Relaxation Problem, Polyatomic Shock Waves, and Hypersonic Cylinder Flow</a></span><span class="a"><strong>Roohi, E.*</strong>, Shoja-Sani, A., Ebrahimzadeh Azghadi, F.</span><span class="v"><i>Physics of Fluids</i>, 38, 057108, 2026</span><span class="chips"><span class="chip ml">ML</span><span class="chip shock">Shock</span><span class="chip cyl">Cylinder</span></span></li>
+<li><span class="t">Data-Driven Surrogate Modeling of DSMC Solutions Using Deep Neural Networks</span><span class="a"><strong>Roohi, E.*</strong>, Shoja-Sani, A.</span><span class="v"><i>Aerospace Science and Technology</i>, 168, 110785, 2026</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">Computational Study of Rarefied Gas Flow and Heat Transfer in Lid-driven Cylindrical Cavities</span><span class="a">Zhu, M., <strong>Roohi, E.*</strong>, Ebrahimi, A.*</span><span class="v"><i>Physics of Fluids</i>, 35, 052012, 2023</span><span class="chips"><span class="chip cavity">Cavity</span></span></li>
+<li><span class="t">Ballistic and Collisional Flow Contributions on Anti-Fourier Heat Transfer in Rarefied Cavity Flows</span><span class="a">Akhlaghi, H., <strong>Roohi, E.*</strong>, Stefanov, S.</span><span class="v"><i>Scientific Reports</i>, 8, 13533, 2018</span><span class="chips"><span class="chip cavity">Cavity</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">On the vortical characteristics and cold-to-hot transfer of rarefied flow in a lid-driven isosceles orthogonal triangular cavity with isothermal walls</span><span class="a"><strong>Roohi, E.*</strong>, Shahabi, V., Bagherzadeh, A.</span><span class="v"><i>International Journal of Thermal Sciences</i>, 125, 381–394, 2018</span><span class="chips"><span class="chip cavity">Cavity</span></span></li>
+<li><span class="t">A Parallel DSMC Investigation of Monatomic/Diatomic Gas Flows in Micro/Nano Cavity</span><span class="a">Mohammadzadeh, A., <strong>Roohi, E.*</strong>, Niazmand, H.</span><span class="v"><i>Numerical Heat Transfer, Part A: Applications</i>, 63(4), 305–325, 2013</span><span class="chips"><span class="chip cavity">Cavity</span></span></li>
+<li><span class="t">Thermal and second-law analysis of a micro- or nanocavity using direct-simulation Monte Carlo</span><span class="a">Mohammadzadeh, A., <strong>Roohi, E.*</strong>, Niazmand, H., Stefanov, S., Myong, R.S.</span><span class="v"><i>Physical Review E</i>, 85, 056310, 2012</span><span class="chips"><span class="chip cavity">Cavity</span></span></li>
+</ol>
+</section>
+
+<section id="preparation" aria-labelledby="preparation-h">
+<h2 id="preparation-h">In preparation<span class="n">3</span></h2>
+<ol class="pubs">
+<li><span class="t">How collisions shape the rotational spectrum of a nitrogen shock</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">Under preparation</span></span><span class="chips"><span class="chip shock">Shock</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">Bulk-to-Wall Observability in Rarefied Hypersonic Flow: Moment Limits and Incident Half-Range Sufficiency</span><span class="a">Lekzian, E., <strong>Roohi, E.*</strong></span><span class="v"><span class="s">In preparation for resubmission</span></span><span class="chips"><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">Geometry-native machine learning reconstruction of DSMC moment fields with support monitoring</span><span class="a"><strong>Roohi, E.*</strong></span><span class="v"><span class="s">In preparation for resubmission</span></span><span class="chips"><span class="chip ml">ML</span></span></li>
+</ol>
+</section>
+
+<section id="talks" aria-labelledby="talks-h">
+<h2 id="talks-h">Talks<span class="n">7</span></h2>
+<ol class="pubs">
+<li><span class="t"><a href="../shocks/">What do PINNs really learn in rarefied gases?</a></span><span class="v">Talk, <i>79th APS Division of Fluid Dynamics Meeting</i>, Orlando, 22 November 2026, session C38.2 · <a href="../shocks/APS_DFD_2026_Roohi_C38.2.pptx">Slides (pptx)</a></span><span class="chips"><span class="chip ml">ML</span><span class="chip shock">Shock</span></span></li>
+<li><span class="t">AI-accelerated operator learning framework for rarefied microflows</span><span class="a"><strong>Roohi, E.</strong></span><span class="v"><i>Proceedings of the ASME 2026 Fluids Engineering Division Summer Meeting (FEDSM2026)</i>, July 26–29, 2026, Bellevue, Washington</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">Machine Learning Accelerated Rarefied Gas Dynamics Calculations Based on DSMC Dataset</span><span class="a"><strong>Roohi, E.</strong>, Shoja-Sani, A.</span><span class="v"><i>78th Annual Meeting of the APS Division of Fluid Dynamics</i>, November 23, 2025, Houston, Texas</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">Surrogate Modeling of DSMC Computations via Deep Neural Networks</span><span class="a"><strong>Roohi, E.</strong>, Shoja-Sani, A., Stefanov, S.K.</span><span class="v"><i>DSMC Workshop</i>, Santa Fe, New Mexico, USA, September 28 to October 1, 2025</span><span class="chips"><span class="chip ml">ML</span></span></li>
+<li><span class="t">Trustworthy Surrogates for Rarefied Flows: Physics-Constrained Neural Networks from BGK Equation to Hypersonic Aerothermodynamics</span><span class="v">Invited lecture, <i>Center for Computational Science and Engineering Community Seminar, Massachusetts Institute of Technology</i>, Cambridge, MA, 2025</span><span class="chips"><span class="chip ml">ML</span><span class="chip kin">Kinetic theory</span></span></li>
+<li><span class="t">DSMC Solution for the Adiabatic and Isothermal Micro/Nano Lid-Driven Cavity</span><span class="a">Mohammadzadeh, A., <strong>Roohi, E.</strong>, Niazmand, H., Stefanov, S.</span><span class="v"><i>Proceedings of the 3rd GASMEMS Workshop</i>, Bertinoro, Italy, June 2011</span><span class="chips"><span class="chip cavity">Cavity</span></span></li>
+<li><span class="t">Detailed Investigation of Rarefied Flow in Micro/Nano Lid-driven Cavities Using DSMC</span><span class="a">Mohammadzadeh, A., <strong>Roohi, E.</strong>, Niazmand, H.</span><span class="v"><i>19th Annual Conference on Mechanical Engineering (ISME2011)</i>, Iran, 2011</span><span class="chips"><span class="chip cavity">Cavity</span></span></li>
+</ol>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi · University of Massachusetts Amherst</span></footer>
+</body></html>

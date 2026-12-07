@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </style>
 <link rel="stylesheet" href="../assets/method.css">
 </head><body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/" aria-current="page">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/" aria-current="page">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>Theory: our cavity and cylinder networks are the integral form of the Boltzmann equation</h1>
 <p class="lede">We built the formula for f from one physical picture: a molecule flies in a straight line from where it last came from, and on the way it may collide. Reading the books of Yoshio Sone and of Vladimir Aristov afterwards, we found the same picture written as an exact equation: the exponential, or integral, form of the Boltzmann equation along its characteristics. This page explains that theory, shows where each of our networks sits in it, and reports the tests the theory suggested. Some passed, one found a fault and led to a fix, and some are still open. The shock networks follow the same principle in a different form (a Mott-Smith base, Section 2). December 2026.</p>
@@ -89,11 +89,32 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <div class="ansatz"><p class="eq">f(x, v) = f<sub>b</sub>(x<sub>b</sub>, v) E(x, v) + ∫<sub>0</sub><sup>s<sub>b</sub></sup> (J<sub>G</sub> / |v|) exp(−∫<sub>0</sub><sup>s</sup> ν ds′ / |v|) ds,</p><p class="eq">E(x, v) = exp(−∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds / |v|)</p>
 <div class="parts"><div class="k"><h3>First term: uncollided</h3><ul><li>The molecule left the boundary with the boundary distribution f<sub>b</sub> and arrived without a collision</li><li>Known exactly once the wall density (or the free stream) is known</li><li>It carries every jump of the boundary data</li></ul></div>
 <div class="l"><h3>Second term: collided</h3><ul><li>Molecules emitted by collisions somewhere on the ray, each damped on its way to x</li><li>An integral along the ray of the collision gain. It is continuous in v wherever the ray length s<sub>b</sub> is continuous, as across the cavity corner directions; across the cylinder tangent directions s<sub>b</sub> itself jumps, so this part may jump too (our reading of Eq. A.169, not a statement in the books)</li><li>This is the only part a network has to learn</li></ul></div></div></div>
+<h3 id="notation" style="margin-top:22px">Symbols</h3>
+<div class="scroll"><table class="txt">
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>x, v</td><td>position and molecular velocity; <span style="font-family:Georgia,serif">v̂ = v/|v|</span> is the direction of flight</td></tr>
+<tr><td>f(x, v)</td><td>velocity distribution function, the quantity every network outputs</td></tr>
+<tr><td>J(f, f) = J<sub>G</sub> − ν f</td><td>collision operator, split into the gain term J<sub>G</sub> (molecules scattered into v) and the loss term ν f (molecules scattered out of v)</td></tr>
+<tr><td>ν(x, v)</td><td>collision (loss) frequency; for BGK and Shakhov a function of position only, for the Boltzmann equation also of the molecular speed</td></tr>
+<tr><td>s, s<sub>b</sub></td><td>distance along the backward ray x − s v̂; s<sub>b</sub> is where the ray meets the boundary</td></tr>
+<tr><td>x<sub>b</sub> = x − s<sub>b</sub> v̂</td><td>boundary point where the molecule started</td></tr>
+<tr><td>f<sub>b</sub></td><td>distribution of molecules leaving the boundary at x<sub>b</sub>: the free-stream Maxwellian, or the wall Maxwellian of a diffusely reflecting wall (f<sub>w</sub>), with the wall density fixed by zero net mass flux</td></tr>
+<tr><td>E(x, v)</td><td>probability of no collision between x<sub>b</sub> and x: exp(−∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds / |v|)</td></tr>
+<tr><td>c</td><td>in-plane molecular speed (v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)<sup>1/2</sup>, which replaces |v| in plane flows</td></tr>
+<tr><td>τ</td><td>cylinder: optical depth ∫ν ds along the traced ray, so that E = exp(−τ/c)</td></tr>
+<tr><td>K[f]</td><td>the right side of the integral form evaluated with J<sub>G</sub> and ν computed from f; the exact solution satisfies f = K[f]</td></tr>
+<tr><td>F, H</td><td>collided part learned by the network: cavity F = M<sub>0</sub> exp(U N), cylinder H = B exp(N<sub>1</sub>)[1 + N<sub>2</sub>]</td></tr>
+<tr><td>M<sub>0</sub>, U</td><td>cavity: Maxwellian of the gas at rest at the wall temperature, and lid speed</td></tr>
+<tr><td>B, N, N<sub>1</sub>, N<sub>2</sub></td><td>fixed positive envelope; outputs of the networks</td></tr>
+<tr><td>M<sub>1</sub>, M<sub>2</sub>, s(x), g</td><td>shock: upstream and downstream Maxwellians, weight of M<sub>2</sub> (this s is not the ray distance), and the boundary gate 1 − exp(−d/(|v<sub>x</sub>|τ))</td></tr>
+<tr><td>δ, Kn</td><td>rarefaction parameter (cavity) and Knudsen number (cylinder): inverse and direct ratio of the mean free path to the body size; definitions on each page</td></tr>
+<tr><td>q, P, u, ρ, T</td><td>heat flux vector, pressure tensor, flow velocity, density, temperature (moments of f)</td></tr>
+</tbody></table></div>
 <p>The cavity and the cylinder write the first term in exactly and let the network represent the second. The shock is one-dimensional and has no ray or E; it follows the same principle (an exact base that carries the large-scale structure, a network for the non-equilibrium part) with the Mott-Smith bimodal base:</p>
 <div class="scroll"><table class="txt">
 <thead><tr><th>Problem</th><th>Our formula</th><th>Uncollided part, exact</th><th>Collided part, learned</th></tr></thead>
 <tbody>
-<tr><td><a href="../cavity/">Lid-driven cavity</a></td><td>f = f<sub>w</sub> E + (1 − E) F</td><td>diffuse-wall Maxwellian of the wall the ray meets; E = exp(−ν<sub>0</sub>(|v|) s / |v|), with ν<sub>0</sub> of the rest state M<sub>0</sub> (exact to leading order in the lid speed U)</td><td>F = M<sub>0</sub> exp(U · N)</td></tr>
+<tr><td><a href="../cavity/">Lid-driven cavity</a></td><td>f = f<sub>w</sub> E + (1 − E) F</td><td>diffuse-wall Maxwellian of the wall the ray meets; E = exp(−ν<sub>0</sub>(|v|) s / |v|), with ν<sub>0</sub> of the rest state M<sub>0</sub> (exact to leading order in the lid speed U)</td><td>F = M<sub>0</sub> exp(U N)</td></tr>
 <tr><td><a href="../cylinder/">Hypersonic cylinder</a></td><td>f = f<sub>b</sub> E + (1 − E) H</td><td>free-stream Maxwellian, or wall Maxwellian inside the wedge; E = exp(−τ / c) with τ integrated along the traced ray</td><td>H = B exp(N<sub>1</sub>) [1 + N<sub>2</sub>]</td></tr>
 <tr><td><a href="../shocks/">Normal shock</a> <span class="muted">(same principle, not the integral form)</span></td><td>f = [(1 − s) M<sub>1</sub> + s M<sub>2</sub>] [1 + g sinh N]</td><td>the two Rankine–Hugoniot Maxwellians (the Mott-Smith base)</td><td>the non-equilibrium factor N</td></tr>
 </tbody></table></div>

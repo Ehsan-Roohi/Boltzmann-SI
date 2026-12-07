@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Deterministic solutions of the hard-sphere Boltzmann equation used to check the kinetic PINNs: fast spectral discrete-velocity solver for the cavity, conservative projection solutions for the normal shock.">
+<meta name="description" content="Deterministic solvers of the full Boltzmann collision integral (fast spectral, conservative projection) for the normal shock, lid-driven cavity and Mach 10 cylinder, validated against DSMC and used to check the Boltzmann PINNs.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmann/">
-<title>Deterministic Boltzmann Solutions | Boltzmann-SI</title>
+<title>Deterministic Boltzmann | Boltzmann-SI</title>
 <style>
 :root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
@@ -21,50 +21,126 @@ figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color
 th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+.defs th,.defs td{text-align:left;vertical-align:top}
+h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 </style>
 <link rel="stylesheet" href="../assets/method.css">
 </head><body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Boltzmann</a><a href="../#publications">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
-<h1>Deterministic solutions of the Boltzmann equation</h1>
-<p class="lede">A network trained on the equation alone needs an independent check. For the full hard-sphere Boltzmann collision integral we compare with deterministic solvers — no statistical noise, convergence measured by grid refinement — and with DSMC. This page collects those solutions.</p>
-<nav class="toc" aria-label="On this page"><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#cylinder">Cylinder</a></nav>
+<h1>Deterministic Boltzmann</h1>
+<p class="lede">Deterministic solvers of the full Boltzmann collision integral, for hard spheres and variable hard spheres (VHS): the fast spectral method on a discrete velocity grid, and the conservative projection method. They have no statistical noise, and their error is measured by grid refinement. Each solution is checked against DSMC. The Boltzmann PINNs are compared with both.</p>
+<nav class="toc" aria-label="On this page"><a href="#notation">Notation</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#cylinder">Cylinder</a></nav>
+
+<section id="notation"><h2>Notation</h2>
+<figure style="padding:12px"><svg viewBox="0 0 960 250" width="100%" role="img" aria-label="The three test problems: a normal shock between upstream state 1 and downstream state 2; a square cavity with a lid moving at speed U; a cylinder of radius R in a Mach 10 stream, with a bow shock and the stagnation, 90 degree and wake rays." xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b" style="display:block;min-width:0;height:auto">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52636a"/></marker></defs>
+<!-- shock -->
+<text x="20" y="26" font-size="17">Normal shock</text>
+<line x1="20" y1="185" x2="290" y2="185" stroke="#ced7d4"/>
+<path d="M20 165 C120 165 130 165 155 120 S190 75 290 75" fill="none" stroke="#2b6cb0" stroke-width="2.4"/>
+<text x="24" y="158" fill="#52636a">ρ₁, u₁, T₁</text><text x="214" y="66" fill="#52636a">ρ₂, u₂, T₂</text>
+<line x1="40" y1="215" x2="120" y2="215" stroke="#52636a" stroke-width="1.5" marker-end="url(#ar)"/><text x="130" y="220" fill="#52636a">flow, Mach M</text>
+<text x="20" y="242" font-size="13" fill="#52636a">x in λ₁; hard spheres; M = 3 to 20</text>
+<!-- cavity -->
+<text x="350" y="26" font-size="17">Lid-driven cavity</text>
+<rect x="380" y="62" width="140" height="140" fill="none" stroke="#1d282b" stroke-width="1.6"/>
+<line x1="380" y1="62" x2="520" y2="62" stroke="#841737" stroke-width="4"/>
+<line x1="420" y1="48" x2="490" y2="48" stroke="#841737" stroke-width="1.5" marker-end="url(#ar)"/><text x="498" y="53" fill="#841737">U</text>
+<path d="M450 90 a40 40 0 1 1 -1 0" fill="none" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="530" y="140" fill="#52636a">L</text>
+<text x="350" y="242" font-size="13" fill="#52636a">diffuse walls at T₀; hard spheres; δ = 0.1 to 10</text>
+<!-- cylinder -->
+<text x="640" y="26" font-size="17">Cylinder</text>
+<line x1="640" y1="135" x2="940" y2="135" stroke="#ced7d4" stroke-dasharray="4 4"/>
+<path d="M800 60 C745 70 730 110 728 135 C730 160 745 200 800 210" fill="none" stroke="#c0502a" stroke-width="2"/>
+<circle cx="820" cy="135" r="30" fill="#ced7d4" stroke="#1d282b" stroke-width="1.4"/>
+<line x1="820" y1="135" x2="845" y2="117" stroke="#1d282b"/><text x="830" y="152" font-size="13">R</text>
+<line x1="790" y1="135" x2="740" y2="135" stroke="#841737" stroke-width="2"/><text x="642" y="153" font-size="12" fill="#841737">stagnation ray</text>
+<line x1="820" y1="105" x2="820" y2="55" stroke="#841737" stroke-width="2"/><text x="826" y="62" font-size="12" fill="#841737">90° ray</text>
+<line x1="850" y1="135" x2="935" y2="135" stroke="#841737" stroke-width="2"/><text x="866" y="128" font-size="12" fill="#841737">wake ray</text>
+<path d="M820 165 A30 30 0 0 1 794 150" fill="none" stroke="#2b6cb0" stroke-width="1.4"/><text x="768" y="178" font-size="12" fill="#2b6cb0">φ</text>
+<line x1="650" y1="80" x2="705" y2="80" stroke="#52636a" stroke-width="1.5" marker-end="url(#ar)"/><text x="650" y="72" font-size="13" fill="#52636a">M = 10</text>
+<text x="640" y="242" font-size="13" fill="#52636a">argon VHS; Kn = 0.25; T<tspan font-size="10" dy="3">w</tspan><tspan dy="-3"> = 2.5 T∞</tspan></text>
+</svg><figcaption>The three problems on this page. Red line in the cylinder sketch: bow shock. Dark red lines: the rays along which profiles are compared.</figcaption></figure>
+<div class="scroll"><table class="defs"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>f(x, v)</td><td>Velocity distribution function: number of molecules per unit volume of physical space x and of velocity space v</td></tr>
+<tr><td>v, c</td><td>Molecular velocity; peculiar velocity c = v − u</td></tr>
+<tr><td>n, ρ</td><td>Number density, mass density ρ = m n (m: molecular mass)</td></tr>
+<tr><td>u = (u<sub>x</sub>, u<sub>y</sub>)</td><td>Flow velocity; |u| is the speed</td></tr>
+<tr><td>T</td><td>Temperature, (T<sub>xx</sub> + T<sub>yy</sub> + T<sub>zz</sub>)/3</td></tr>
+<tr><td>T<sub>xx</sub>, T<sub>yy</sub></td><td>Directional temperatures, k T<sub>xx</sub> = (m/n) ∫ c<sub>x</sub><sup>2</sup> f dv; they differ from T when the gas is out of equilibrium</td></tr>
+<tr><td>p, τ</td><td>Pressure; at the cylinder wall, normal pressure p and shear stress τ</td></tr>
+<tr><td>q = (q<sub>x</sub>, q<sub>y</sub>)</td><td>Heat flux vector, q = (m/2) ∫ c c<sup>2</sup> f dv; at the wall, q is the heat flux into the surface</td></tr>
+<tr><td>σ (σ<sub>xx</sub>)</td><td>Normal viscous stress, σ = p<sub>xx</sub> − p (p<sub>xx</sub>: normal momentum flux)</td></tr>
+<tr><td>m<sub>xxx</sub>, R<sub>xx</sub>, Δ</td><td>Third- and fourth-order moments of the shock; definitions on the <a href="../shocks/">shocks page</a>. All vanish for a Maxwellian</td></tr>
+<tr><td>n̂, T̂, T̂<sub>xx</sub></td><td>Reduced shock profiles, Q̂ = (Q − Q<sub>1</sub>)/(Q<sub>2</sub> − Q<sub>1</sub>); 0 upstream, 1 downstream</td></tr>
+<tr><td>Subscripts 1, 2</td><td>Upstream and downstream equilibrium states of the shock</td></tr>
+<tr><td>λ, λ<sub>1</sub>, λ<sub>∞</sub></td><td>Mean free path; upstream (shock) and free-stream (cylinder) values</td></tr>
+<tr><td>M</td><td>Mach number of the incoming flow</td></tr>
+<tr><td>Kn</td><td>Knudsen number. Cylinder: Kn = λ<sub>∞</sub>/D (VHS mean free path, D = 2R)</td></tr>
+<tr><td>δ</td><td>Rarefaction parameter of the cavity, δ = p<sub>0</sub>L/(μ<sub>0</sub>v<sub>0</sub>) with v<sub>0</sub> = (2kT<sub>0</sub>/m)<sup>1/2</sup>; Kn = (√π/2)/δ</td></tr>
+<tr><td>U, L</td><td>Cavity lid speed and side length</td></tr>
+<tr><td>R, D</td><td>Cylinder radius and diameter</td></tr>
+<tr><td>T<sub>w</sub>, T<sub>∞</sub>, n<sub>∞</sub></td><td>Wall temperature; free-stream temperature and number density</td></tr>
+<tr><td>φ</td><td>Angle along the cylinder wall, measured from the stagnation point (0°) to the rear (180°)</td></tr>
+<tr><td>C<sub>d</sub></td><td>Drag coefficient, drag per unit length over ½ρ<sub>∞</sub>U<sub>∞</sub><sup>2</sup>D (pressure plus shear)</td></tr>
+<tr><td>p<sub>0</sub>, q<sub>0</sub></td><td>Wall pressure and wall heat flux at the stagnation point (first wall cell, φ = 1.4°)</td></tr>
+<tr><td>Q</td><td>Total heat load: wall heat flux integrated over the half cylinder</td></tr>
+<tr><td>VHS</td><td>Variable hard spheres: collision cross-section falls with relative speed so that viscosity μ ∝ T<sup>ω</sup>; argon ω = 0.81. Hard spheres: ω = 0.5</td></tr>
+<tr><td>DVM, FSM</td><td>Discrete-velocity method; fast spectral method for the collision integral</td></tr>
+<tr><td>DSMC</td><td>Direct simulation Monte Carlo, a stochastic particle method</td></tr>
+<tr><td>PINN</td><td>Physics-informed neural network; here the network outputs f(x, v) itself</td></tr>
+</tbody></table></div>
+<p class="note">Cylinder units: length R, velocity (kT<sub>∞</sub>/m)<sup>1/2</sup>, density n<sub>∞</sub>, temperature T<sub>∞</sub>, pressure and stress n<sub>∞</sub>kT<sub>∞</sub>, heat flux n<sub>∞</sub>kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>. Shock units: length λ<sub>1</sub>, density ρ<sub>1</sub>, velocity (RT<sub>1</sub>)<sup>1/2</sup>. Cavity units: length L, velocity and heat flux scaled by U.</p></section>
 
 <section id="solvers"><h2>The solvers</h2>
-<div class="scroll"><table><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
-<tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi); also BGK</td><td>Lid-driven cavity, δ = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
-<tr><td>Conservative projection method</td><td>Hard spheres, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at δ = 1</td></tr>
-<tr><td>DSMC (ours)</td><td>Hard spheres, stochastic</td><td>Normal shock, Mach 2 to 20</td></tr>
+<div class="scroll"><table class="defs"><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
+<tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi)</td><td>Lid-driven cavity, δ = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
+<tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (ω = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25; 60 × 64 polar cells, 144³ velocity cube</td></tr>
+<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at δ = 1; cylinder drag and heat load</td></tr>
+<tr><td>DSMC (ours)</td><td>Hard spheres and VHS, stochastic</td><td>Normal shock, Mach 2 to 20; cylinder, Mach 10</td></tr>
 </tbody></table></div></section>
 
 <section id="cavity"><h2>Lid-driven cavity, hard spheres, δ = 1</h2>
 <p>The discrete-velocity solution on 128² cells and a 48³ velocity cube, against the PINN. Top: PINN; bottom: DVM. Speed with streamlines, temperature, and heat flux with its direction.</p>
-<figure><img src="fig/cavity_fields.png" alt="Cavity flow fields, PINN against the hard-sphere DVM" loading="lazy"></figure>
+<figure><img src="fig/cavity_fields.png" alt="Cavity flow fields, PINN against the hard-sphere DVM" loading="lazy"><figcaption>|u|/U: speed; (T − 1)/U: temperature rise over the wall temperature, scaled by U; |q|/U: heat-flux magnitude.</figcaption></figure>
 <p>How converged is the reference? Differences between successive spatial grids fall at about first order; the velocity-grid error (about 0.0035 U in ρ and q<sub>x</sub>) is larger than the spatial one (about 0.001 U between 128² and 256²).</p>
 <figure><img src="fig/cavity_dvm_convergence.png" alt="Spatial convergence of the cavity DVM" loading="lazy"><figcaption>RMS (left) and maximum (right) difference between successive spatial grids, in units of U; grey: 32³ against 48³ velocity cube.</figcaption></figure>
-<p class="note">More cases (δ = 0.1 and 10, fast lid, BGK) are on the <a href="../cavity/">cavity page</a>.</p></section>
+<p class="note">For this case the reference is the deterministic DVM; no DSMC solution of the hard-sphere cavity at δ = 1 is available yet. More cases (δ = 0.1 and 10, fast lid) are on the <a href="../cavity/">cavity page</a>.</p></section>
 
 <section id="shock"><h2>Normal shock, hard spheres</h2>
-<p>Published conservative-projection solutions (Dodulad &amp; Tcheremissine 2013) at Mach 3 and 8, with our DSMC and the Boltzmann PINN. Reduced density, temperature and longitudinal temperature; right: difference from the published table.</p>
+<p>Published conservative-projection solutions (Dodulad &amp; Tcheremissine 2013) at Mach 3 and 8, with our DSMC and the Boltzmann PINN. Reduced density n̂, temperature T̂ and longitudinal temperature T̂<sub>xx</sub>; right: difference from the published table.</p>
 <figure><img src="fig/M8_dodulad_tcheremissine_2013.png" alt="Mach 8 shock: PINN and DSMC against Dodulad and Tcheremissine 2013" loading="lazy"><figcaption>Mach 8. PINN and DSMC differ from the table by less than 0.5 % of the jump.</figcaption></figure>
 <figure><img src="fig/M3_dodulad_tcheremissine_2013.png" alt="Mach 3 shock against Dodulad and Tcheremissine 2013" loading="lazy"><figcaption>Mach 3.</figcaption></figure>
-<figure><img src="fig/M10_eight_fields_G10_boltzmann.png" alt="Mach 10: eight moments, PINN against DSMC and Tcheremissine" loading="lazy"><figcaption>Mach 10: eight moments up to fourth order. Line: Boltzmann PINN; circles: our DSMC; squares: Tcheremissine, private communication (2026).</figcaption></figure>
+<figure><img src="fig/M10_eight_fields_G10_boltzmann.png" alt="Mach 10: eight moments, PINN against DSMC and Tcheremissine" loading="lazy"><figcaption>Mach 10: eight moments up to fourth order (ρ, u, T, q, σ<sub>xx</sub>, m<sub>xxx</sub>, R<sub>xx</sub>, Δ). Line: Boltzmann PINN; circles: our DSMC; squares: Tcheremissine, private communication (2026).</figcaption></figure>
 <figure><img src="fig/f_M10_hs_tcheremissine.png" alt="Mach 10 distribution function against Tcheremissine" loading="lazy"><figcaption>Mach 10: the distribution function itself at four stations, on three velocity grids of the deterministic solver (49 000 to 300 000 nodes).</figcaption></figure>
 <figure><img src="fig/M20_profiles_DSMC_vs_Dodulad_Tcheremissine_fig13.png" alt="Mach 20 shock profiles, DSMC against Dodulad and Tcheremissine" loading="lazy"><figcaption>Mach 20: our DSMC against the published profiles (Dodulad &amp; Tcheremissine 2013, Fig. 13). The Mach 15 and 20 PINN results are on the <a href="../shocks/#results">shocks page</a>.</figcaption></figure></section>
 
 <section id="cylinder"><h2>Cylinder, Mach 10, Kn = 0.25</h2>
-<p>Argon (variable hard spheres) at Mach 10 past a cylinder with T<sub>w</sub> = 2.5 T<sub>∞</sub>. The full Boltzmann collision integral is evaluated by the fast spectral method on a polar grid around the body; this solution is the reference for the Boltzmann PINN.</p>
+<p>Argon (VHS, ω = 0.81) at Mach 10 past a cylinder with diffuse wall at T<sub>w</sub> = 2.5 T<sub>∞</sub>. The full Boltzmann collision integral is evaluated by the fast spectral method on 60 × 64 polar cells around the body, with a 144³ velocity cube (nodes kept inside a ball around the flow). This solution is checked against DSMC, and both are references for the Boltzmann PINN.</p>
 <div class="scroll"><table>
-<thead><tr><th>Quantity</th><th>Boltzmann VHS, fast spectral</th><th>DSMC</th><th>Difference</th></tr></thead>
+<thead><tr><th>Quantity</th><th>Fast spectral</th><th>DSMC</th><th>Fast spectral − DSMC</th><th>PINN (run bz11)</th><th>PINN − DSMC</th></tr></thead>
 <tbody>
-<tr><td>Drag C<sub>d</sub></td><td>1.8087</td><td>1.8081</td><td>0.03%</td></tr>
-<tr><td>Stagnation pressure</td><td>166.46</td><td>166.38</td><td>0.05%</td></tr>
-<tr><td>Stagnation heat flux</td><td>675.26</td><td>674.2</td><td>0.16%</td></tr>
-<tr><td>Total heat load</td><td>660.84</td><td>659.7</td><td>0.17%</td></tr>
+<tr><td>Drag C<sub>d</sub></td><td>1.8087</td><td>1.8081</td><td>+0.03 %</td><td>1.8099</td><td>+0.10 %</td></tr>
+<tr><td>Wall pressure p<sub>0</sub></td><td>166.46</td><td>166.38</td><td>+0.05 %</td><td>166.52</td><td>+0.09 %</td></tr>
+<tr><td>Wall heat flux q<sub>0</sub></td><td>675.26</td><td>674.21</td><td>+0.16 %</td><td>671.59</td><td>−0.39 %</td></tr>
+<tr><td>Total heat load Q</td><td>660.84</td><td>659.73</td><td>+0.17 %</td><td>660.07</td><td>+0.05 %</td></tr>
 </tbody></table></div>
-<p class="muted">An independent conservative-projection solve gives C<sub>d</sub> = 1.8078 and a total heat load within 0.11% of the fast-spectral value.</p>
-<figure><img src="fig/cyl_vhs_vs_bgk.png?v=2" alt="Boltzmann VHS fields against BGK for the Mach 10 cylinder" loading="lazy"><figcaption>Upper half: Boltzmann (VHS), fast spectral. Lower half: BGK, exact grid solution. Density, temperature, speed and heat flux. The two models agree in the shock layer to the eye and differ mostly in the heat flux of the wake. BGK and Shakhov PINN results are on the <a href="../cylinder/">cylinder page</a>.</figcaption></figure>
-<p class="note">The theory behind the ray formula for the Boltzmann equation, including why the collision frequency in E must depend on the molecular speed, is on the <a href="../theory/#integral">Theory page</a>.</p></section>
+<p class="muted">p<sub>0</sub> and q<sub>0</sub> are taken in the first wall cell (φ = 1.4° for the fast-spectral and DSMC values, φ = 1.5° for the PINN). PINN values are moments of the network's f; the PINN run is in progress (7 December 2026). An independent conservative-projection solve gives C<sub>d</sub> = 1.8078 and a total heat load within 0.11 % of the fast-spectral value.</p>
+
+<h3>Stagnation line</h3>
+<p>Along the stagnation line the fast-spectral solution and DSMC agree to plotting accuracy in all six quantities. The peak temperature is 26.25 T<sub>∞</sub> (fast spectral), 26.23 T<sub>∞</sub> (DSMC) and 26.21 T<sub>∞</sub> (PINN); the peak of T<sub>xx</sub> is 51.3, 51.2 and 51.1 T<sub>∞</sub>.</p>
+<figure><img src="fig/cyl_stagline_fsm_dsmc_pinn.png" alt="Stagnation-line profiles of density, velocity, heat flux and three temperatures: fast spectral, DSMC and PINN" loading="lazy"><figcaption>Stagnation line, from the free stream (x/R = −6) to the wall (x/R = −1). Line: fast spectral; circles: DSMC; dashed: Boltzmann PINN. Fast-spectral and DSMC values are cell averages on the same polar cells (ray centre at φ = 1.4°); the PINN is sampled on y = 0 and reaches the wall itself, which is why its density ends higher (26.2 at x/R = −1.001, against 22.5 and 21.8 at the first cell centre, r = 1.01 R).</figcaption></figure>
+
+<h3>Wall distributions</h3>
+<figure><img src="fig/cyl_surface_fsm_dsmc_pinn.png" alt="Wall pressure, shear stress and heat flux against angle: fast spectral, DSMC and PINN" loading="lazy"><figcaption>Top: wall pressure p, shear stress τ and heat flux q against φ. Bottom: difference from DSMC in per cent of the maximum of each curve. Largest differences of the fast-spectral solution: 0.20 % (p), 0.62 % (τ), 0.31 % (q); of the PINN: 0.38 %, 0.60 %, 0.45 %. The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
+
+<h3>Flow field</h3>
+<p>Over the 3328 polar cells compared, the volume-weighted mean density difference between the fast-spectral solution and DSMC is 0.34 % (largest 8.9 %, in a single cell). Profiles along the 90° ray and the wake ray:</p>
+<figure><img src="fig/cyl_rays_fsm_dsmc.png" alt="Profiles of density, temperature, T_xx and heat flux along the 90 degree and wake rays: fast spectral against DSMC" loading="lazy"><figcaption>Top: ray at 90° (cell centres at φ = 88.6°). Bottom: wake ray (φ = 178.6°); density on a log scale. Line: fast spectral; circles: DSMC.</figcaption></figure>
+<figure><img src="fig/cyl_fsm_fields.png" alt="Fast-spectral fields of density, temperature, speed and heat flux around the cylinder" loading="lazy"><figcaption>Fast-spectral solution in the upper half plane: density (log scale), temperature, speed and heat-flux magnitude. Dashed white: the stagnation and wake rays (on y = 0) and the 90° ray. A side-by-side DSMC field map is not shown here: the full DSMC field file is not in this repository; the comparison is given by the rays above and the cell statistics.</figcaption></figure>
+<p class="note">BGK and Shakhov PINN results for the same cylinder are on the <a href="../cylinder/">cylinder page</a>. The ray form of the Boltzmann equation, including why the collision frequency must depend on the molecular speed, is on the <a href="../theory/#integral">Theory page</a>.</p></section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
 </body></html>
