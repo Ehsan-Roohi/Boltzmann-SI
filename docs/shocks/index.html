@@ -31,7 +31,7 @@ figure.schematic{padding:12px}figure.schematic svg{min-width:620px}
 <h1>Kinetic shock waves to Mach 20 and beyond</h1>
 <p class="lede">A normal shock is a change in the velocity distribution, and its tails carry the heat flux and stress. We train physics-informed networks that output the distribution itself, trained on the kinetic equation alone: hard-sphere Boltzmann to Mach 20 against DSMC, BGK and Shakhov to Mach 20 (BGK to Mach 50, blind), and nitrogen with the Rykov model to Mach 30 (Mach 20–30 blind). Every moment up to fourth order is checked against DSMC or discrete-velocity solutions.</p>
 
-<nav class="toc" aria-label="On this page"><a href="#notation">0 · Problem and notation</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results to Mach 20–50</a><a href="#talk">APS talk</a></nav><section id="notation"><span class="step-no">0 · Problem and notation</span>
+<nav class="toc" aria-label="On this page"><a href="#notation">0 · Problem and notation</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#network">4 · The neural network</a><a href="#results">5 · Results to Mach 20–50</a><a href="#talk">APS talk</a></nav><section id="notation"><span class="step-no">0 · Problem and notation</span>
 <h2>Problem and notation</h2>
 <figure class="schematic"><svg viewBox="0 0 960 440" width="100%" role="img" aria-label="Schematic of the normal-shock problem. Gas enters from the left in the known upstream state n1, u1, T1 at Mach number M and leaves on the right in the Rankine-Hugoniot downstream state n2, u2, T2. The switch s(x) rises from 0 to 1 across a shock of thickness delta centred at x = 0, on the domain from minus L to L. Below, the distribution f against the molecular velocity component v_x: a narrow cold Maxwellian M1 upstream, a broad hot Maxwellian M2 downstream, and a bimodal mixture of both inside the shock." xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b" style="display:block;height:auto">
 <defs><marker id="nsA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker><marker id="nsB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/></marker><marker id="nsO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0502a"/></marker><marker id="nsK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d282b"/></marker><marker id="nsW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#841737"/></marker></defs>
@@ -171,7 +171,189 @@ figure.schematic{padding:12px}figure.schematic svg{min-width:620px}
 <li class="loop"><b>Mach ladder</b>Each Mach number starts from the previous one; a Shakhov bridge precedes each Boltzmann stage.</li>
 <li><b>Accept, then compare</b>Declaration hashed first; three reference-free tests (flux error, residual at unseen stations, finer velocity grid); then one comparison with DSMC or DVM.</li>
 </ol>
-<p class="note">For BGK at very high Mach number the trained network can be frozen and the transport equation solved along characteristics with it (a positive characteristic correction), which recovers the fourth-order moments.</p></section><section id="results"><span class="step-no">4 · Physical results</span><h2>High Mach numbers first: hard-sphere Boltzmann to Mach 20</h2><p>Every comparison below was made once, after the network had passed the reference-free tests.</p></section><section>
+<p class="note">For BGK at very high Mach number the trained network can be frozen and the transport equation solved along characteristics with it (a positive characteristic correction), which recovers the fourth-order moments.</p></section><section id="network"><span class="step-no">4 · The neural network</span>
+<h2>What is trained, and how</h2>
+<p>The network does not output f directly. At each point (x, v<sub>x</sub>, v<sub>r</sub>) it outputs four numbers, o<sub>0</sub> to o<sub>3</sub>. These are the coefficients of the exponent N in the <a href="#formula">ansatz</a>. One more trainable number is the width w of the switch s(x). Everything else in f is fixed before training. Symbols are defined in <a href="#notation">Problem and notation</a>.</p>
+<figure class="schematic">
+<svg viewBox="0 0 960 540" width="100%" role="img" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1d282b" aria-label="Architecture of the shock network. The inputs x, v_x and v_r squared pass through a fixed feature map: x over L, tanh of x over 2.5, 8 and 25, the scaled velocity v-hat, tanh of (v_x minus u_1) over 2, and r-hat squared. A tanh network of 4 hidden layers of 48 neurons and a linear output layer gives four coefficients o_0 to o_3, which form the exponent N = o_0 + o_1 v-hat + o_2 v-hat squared + o_3 r-hat squared. The Rankine-Hugoniot Maxwellians M_1 and M_2, the switch s(x) with one learned width w, the inflow gate g and N are assembled into f = [(1 - s) M_1 + s M_2][1 + g sinh N]. Blue parts are exact and fixed; orange parts are learned.">
+<defs><marker id="nnA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52636a"/></marker><marker id="nnW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#841737"/></marker></defs>
+<text x="70" y="30" text-anchor="middle" font-size="13" fill="#52636a" font-weight="bold">Inputs</text>
+<text x="275" y="30" text-anchor="middle" font-size="13" fill="#52636a" font-weight="bold">Fixed feature map</text>
+<text x="532" y="30" text-anchor="middle" font-size="13" fill="#52636a" font-weight="bold">Hidden layers</text>
+<text x="705" y="30" text-anchor="middle" font-size="13" fill="#52636a" font-weight="bold">Output layer</text>
+<text x="867" y="30" text-anchor="middle" font-size="13" fill="#52636a" font-weight="bold">Exponent</text>
+<rect x="20" y="87" width="100" height="34" rx="4" fill="#52636a" fill-opacity="0" stroke="#52636a" stroke-width="1.4"/>
+<text x="70" y="109" text-anchor="middle" font-size="15"><tspan font-style="italic">x</tspan></text>
+<rect x="20" y="210" width="100" height="34" rx="4" fill="#52636a" fill-opacity="0" stroke="#52636a" stroke-width="1.4"/>
+<text x="70" y="232" text-anchor="middle" font-size="15"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">x</tspan></text>
+<rect x="20" y="264" width="100" height="34" rx="4" fill="#52636a" fill-opacity="0" stroke="#52636a" stroke-width="1.4"/>
+<text x="70" y="286" text-anchor="middle" font-size="15"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">r</tspan><tspan baseline-shift="super" font-size="10">2</tspan></text>
+<rect x="165" y="50" width="220" height="30" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="275" y="70" text-anchor="middle"><tspan font-style="italic">x</tspan> / <tspan font-style="italic">L</tspan></text>
+<rect x="165" y="86" width="220" height="30" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="275" y="106" text-anchor="middle">tanh(<tspan font-style="italic">x</tspan> / 2.5)</text>
+<rect x="165" y="122" width="220" height="30" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="275" y="142" text-anchor="middle">tanh(<tspan font-style="italic">x</tspan> / 8)</text>
+<rect x="165" y="158" width="220" height="30" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="275" y="178" text-anchor="middle">tanh(<tspan font-style="italic">x</tspan> / 25)</text>
+<rect x="165" y="194" width="220" height="30" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="275" y="214" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dx="-6.5" dy="-9" font-size="11">^</tspan><tspan dy="9" dx="1.0">​</tspan> = (<tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">x</tspan> − <tspan font-style="italic">ū</tspan>) / (3√<tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="10">2</tspan>)</text>
+<rect x="165" y="230" width="220" height="30" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="275" y="250" text-anchor="middle">tanh((<tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">x</tspan> − <tspan font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="10">1</tspan>) / 2)</text>
+<rect x="165" y="266" width="220" height="30" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="275" y="286" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan dx="-5.5" dy="-9" font-size="11">^</tspan><tspan dy="9" dx="0.0">​</tspan><tspan baseline-shift="super" font-size="10">2</tspan> = <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">r</tspan><tspan baseline-shift="super" font-size="10">2</tspan> / (9<tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="10">2</tspan>)</text>
+<line x1="120" y1="104" x2="163" y2="65" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<line x1="120" y1="104" x2="163" y2="101" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<line x1="120" y1="104" x2="163" y2="137" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<line x1="120" y1="104" x2="163" y2="173" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<line x1="120" y1="227" x2="163" y2="209" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<line x1="120" y1="227" x2="163" y2="245" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<line x1="120" y1="281" x2="163" y2="281" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<line x1="385" y1="65" x2="402" y2="65" stroke="#52636a" stroke-width="1.2"/>
+<line x1="385" y1="101" x2="402" y2="101" stroke="#52636a" stroke-width="1.2"/>
+<line x1="385" y1="137" x2="402" y2="137" stroke="#52636a" stroke-width="1.2"/>
+<line x1="385" y1="173" x2="402" y2="173" stroke="#52636a" stroke-width="1.2"/>
+<line x1="385" y1="209" x2="402" y2="209" stroke="#52636a" stroke-width="1.2"/>
+<line x1="385" y1="245" x2="402" y2="245" stroke="#52636a" stroke-width="1.2"/>
+<line x1="385" y1="281" x2="402" y2="281" stroke="#52636a" stroke-width="1.2"/>
+<line x1="402" y1="65" x2="402" y2="281" stroke="#52636a" stroke-width="1.2"/>
+<line x1="402" y1="173" x2="426" y2="173" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<text x="275" y="316" text-anchor="middle" font-size="12.5" fill="#52636a">7 inputs to the network</text>
+<rect x="428" y="50" width="36" height="246" rx="4" fill="#c0502a" fill-opacity=".07" stroke="#c0502a" stroke-width="1.4"/>
+<circle cx="446" cy="70" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="96" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="122" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="148" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="174" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="200" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="226" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="252" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="446" cy="278" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<line x1="464" y1="173" x2="477" y2="173" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<rect x="478" y="50" width="36" height="246" rx="4" fill="#c0502a" fill-opacity=".07" stroke="#c0502a" stroke-width="1.4"/>
+<circle cx="496" cy="70" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="96" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="122" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="148" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="174" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="200" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="226" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="252" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="496" cy="278" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<line x1="514" y1="173" x2="527" y2="173" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<rect x="528" y="50" width="36" height="246" rx="4" fill="#c0502a" fill-opacity=".07" stroke="#c0502a" stroke-width="1.4"/>
+<circle cx="546" cy="70" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="96" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="122" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="148" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="174" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="200" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="226" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="252" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="546" cy="278" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<line x1="564" y1="173" x2="577" y2="173" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<rect x="578" y="50" width="36" height="246" rx="4" fill="#c0502a" fill-opacity=".07" stroke="#c0502a" stroke-width="1.4"/>
+<circle cx="596" cy="70" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="96" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="122" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="148" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="174" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="200" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="226" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="252" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<circle cx="596" cy="278" r="6.5" fill="#fff" stroke="#c0502a" stroke-width="1.1"/>
+<text x="532" y="316" text-anchor="middle" font-size="12.5" fill="#52636a">4 layers × 48 neurons, tanh</text>
+<line x1="614" y1="173" x2="648" y2="173" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<rect x="650" y="100" width="110" height="146" rx="4" fill="#c0502a" fill-opacity=".07" stroke="#c0502a" stroke-width="1.4"/>
+<text x="705" y="128" text-anchor="middle" font-size="15"><tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<text x="705" y="160" text-anchor="middle" font-size="15"><tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="705" y="192" text-anchor="middle" font-size="15"><tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<text x="705" y="224" text-anchor="middle" font-size="15"><tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<text x="705" y="266" text-anchor="middle" font-size="12.5" fill="#52636a">linear, 48 → 4</text>
+<line x1="760" y1="173" x2="788" y2="173" stroke="#52636a" stroke-width="1.2" marker-end="url(#nnA)"/>
+<rect x="790" y="128" width="155" height="90" rx="4" fill="#2b6cb0" fill-opacity=".04" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="867" y="162" text-anchor="middle"><tspan font-style="italic">N</tspan> = <tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">0</tspan> + <tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">1</tspan> <tspan font-style="italic">v</tspan><tspan dx="-6.5" dy="-9" font-size="11">^</tspan><tspan dy="9" dx="1.0">​</tspan></text>
+<text x="867" y="190" text-anchor="middle">+ <tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">2</tspan> <tspan font-style="italic">v</tspan><tspan dx="-6.5" dy="-9" font-size="11">^</tspan><tspan dy="9" dx="1.0">​</tspan><tspan baseline-shift="super" font-size="10">2</tspan> + <tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">3</tspan> <tspan font-style="italic">r</tspan><tspan dx="-5.5" dy="-9" font-size="11">^</tspan><tspan dy="9" dx="0.0">​</tspan><tspan baseline-shift="super" font-size="10">2</tspan></text>
+<text x="867" y="236" text-anchor="middle" font-size="12.5" fill="#52636a">fixed form, learned</text>
+<text x="867" y="252" text-anchor="middle" font-size="12.5" fill="#52636a">coefficients</text>
+<line x1="867" y1="262" x2="867" y2="434" stroke="#841737" stroke-width="1.4" marker-end="url(#nnW)"/>
+<rect x="20" y="350" width="210" height="62" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="125" y="375" text-anchor="middle" font-size="15"><tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="10">1</tspan>, <tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<text x="125" y="398" text-anchor="middle" font-size="12.5" fill="#52636a">Rankine–Hugoniot Maxwellians</text>
+<rect x="250" y="350" width="250" height="62" rx="4" fill="#c0502a" fill-opacity=".07" stroke="#c0502a" stroke-width="1.4"/>
+<text x="375" y="375" text-anchor="middle" font-size="15"><tspan font-style="italic">s</tspan>(<tspan font-style="italic">x</tspan>) = logistic(<tspan font-style="italic">x</tspan> / <tspan font-style="italic">w</tspan>)</text>
+<text x="375" y="398" text-anchor="middle" font-size="12.5" fill="#52636a">one learned width <tspan font-style="italic">w</tspan>; <tspan font-style="italic">s</tspan>(−<tspan font-style="italic">L</tspan>) = 0, <tspan font-style="italic">s</tspan>(<tspan font-style="italic">L</tspan>) = 1</text>
+<rect x="520" y="350" width="260" height="62" rx="4" fill="#2b6cb0" fill-opacity=".07" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="650" y="375" text-anchor="middle" font-size="15"><tspan font-style="italic">g</tspan> = 1 − exp(−<tspan font-style="italic">d</tspan> / (|<tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">x</tspan>| τ))</text>
+<text x="650" y="398" text-anchor="middle" font-size="12.5" fill="#52636a">inflow gate: <tspan font-style="italic">g</tspan> = 0 where molecules enter</text>
+<line x1="125" y1="412" x2="125" y2="434" stroke="#841737" stroke-width="1.4" marker-end="url(#nnW)"/>
+<line x1="375" y1="412" x2="375" y2="434" stroke="#841737" stroke-width="1.4" marker-end="url(#nnW)"/>
+<line x1="650" y1="412" x2="650" y2="434" stroke="#841737" stroke-width="1.4" marker-end="url(#nnW)"/>
+<rect x="20" y="438" width="925" height="50" rx="4" fill="#fff" stroke="#841737" stroke-width="1.6"/>
+<text x="482" y="470" text-anchor="middle" font-size="19"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">v</tspan>) = [ (1 − <tspan font-style="italic">s</tspan>) <tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="10">1</tspan> + <tspan font-style="italic">s</tspan> <tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="10">2</tspan> ] · [ 1 + <tspan font-style="italic">g</tspan> sinh <tspan font-style="italic">N</tspan> ]</text>
+<rect x="20" y="510" width="16" height="12" fill="#2b6cb0" fill-opacity=".25" stroke="#2b6cb0"/>
+<text x="44" y="521" text-anchor="start" font-size="13">exact, fixed before training</text>
+<rect x="290" y="510" width="16" height="12" fill="#c0502a" fill-opacity=".25" stroke="#c0502a"/>
+<text x="314" y="521" text-anchor="start" font-size="13">learned (trainable parameters)</text>
+<text x="945" y="521" text-anchor="end" font-size="13" fill="#52636a">7637 trainable parameters in all</text>
+</svg>
+<figcaption>The network for the hard-sphere runs (<code>boltz_pinn.py</code>, class <code>ShockPINN</code>). Blue: exact and fixed. Orange: trainable. Here ū = (u<sub>1</sub> + u<sub>2</sub>)/2, and the lengths 2.5, 8 and 25 are in the length unit of x. The network sees v<sub>r</sub> only through v<sub>r</sub><sup>2</sup>, so f is even in v<sub>y</sub> and v<sub>z</sub>. Before training the output weights are drawn with standard deviation 10<sup>−3</sup> and the output biases are zero, so N ≈ 0 and f starts as the Rankine–Hugoniot mixture. The hard-sphere runs at Mach 8 to 20 use a two-scale version (table below): f = (1 − s) M<sub>1</sub> F<sub>b</sub> + s M<sub>2</sub> F<sub>h</sub>. Each factor F = 1 + g sinh N has its own network of the same shape. F<sub>b</sub> sees the velocity on the scale of the cold beam and F<sub>h</sub> on the hot downstream scale.</figcaption></figure>
+
+<h3>The network in numbers</h3>
+<p>Three versions are in use. The numbers below are taken from the code and from the run summaries.</p>
+<div class="scroll"><table class="notation"><thead><tr><th></th><th>Single factor</th><th>Two-scale</th><th>Reduced (BGK, Shakhov)</th></tr></thead><tbody>
+<tr><td>Code</td><td><code>boltz_pinn.py</code>, <code>ShockPINN</code></td><td><code>twoscale_pinn.py</code>, <code>ShockPINN2</code></td><td><code>mono_pinn.py</code>, <code>MonoPINN</code></td></tr>
+<tr><td>Used for</td><td>Hard spheres, Mach 2 to 5, and their Shakhov bridges</td><td>Hard spheres, Mach 8, 10, 15, 20 (runs G8 to G20)</td><td>BGK and Shakhov to Mach 20; BGK ladder to Mach 50</td></tr>
+<tr><td>Unknown</td><td>f(x, v<sub>x</sub>, v<sub>r</sub>)</td><td>f(x, v<sub>x</sub>, v<sub>r</sub>), as a beam part plus a hot part</td><td>Three reduced distributions, the integrals of f, v<sub>r</sub><sup>2</sup>f and v<sub>r</sub><sup>4</sup>f over the transverse velocity; functions of (x, v<sub>x</sub>)</td></tr>
+<tr><td>Inputs</td><td>x, v<sub>x</sub>, v<sub>r</sub><sup>2</sup></td><td>x, v<sub>x</sub>, v<sub>r</sub><sup>2</sup> (each network)</td><td>x, v<sub>x</sub></td></tr>
+<tr><td>Features</td><td>7: x/L; tanh(x/2.5), tanh(x/8), tanh(x/25); v̂; tanh((v<sub>x</sub> − u<sub>1</sub>)/2); r̂<sup>2</sup></td><td>6 per network: the four x features, and (v<sub>x</sub> − u<sub>1</sub>)/3, v<sub>r</sub><sup>2</sup>/9 (beam) or v̂, r̂<sup>2</sup> (hot)</td><td>6: the four x features; v̂; tanh((v<sub>x</sub> − u<sub>1</sub>)/2)</td></tr>
+<tr><td>Hidden layers</td><td>4 × 48, tanh</td><td>2 networks, each 4 × 48, tanh</td><td>4 × 48, tanh</td></tr>
+<tr><td>Outputs</td><td>4: o<sub>0</sub> … o<sub>3</sub> of N = o<sub>0</sub> + o<sub>1</sub>v̂ + o<sub>2</sub>v̂<sup>2</sup> + o<sub>3</sub>r̂<sup>2</sup></td><td>4 + 4: the same form for F<sub>b</sub> and F<sub>h</sub></td><td>9: o<sub>0</sub> + o<sub>1</sub>v̂ + o<sub>2</sub>v̂<sup>2</sup> for each of the three reduced distributions</td></tr>
+<tr><td>Other trainable</td><td>Width w of s(x)</td><td>Width w of s(x)</td><td>Width w of s(x)</td></tr>
+<tr><td>Parameters</td><td>7637 (run summary of M2_shakhov)</td><td>15 177 (summaries of G8_boltzmann, G20_boltzmann_v2)</td><td>7834 (README, <code>logs/RECIPE_DECLARED.md</code>)</td></tr>
+<tr><td>Arithmetic</td><td colspan="3">Double precision (float64) throughout. N is clipped to [−40, 40].</td></tr>
+</tbody></table></div>
+<p class="note">∂f/∂x enters the residual. It is not taken by automatic differentiation. The code carries the x-derivative of every layer along with the forward pass (forward mode). The gate g and the switch s have closed-form derivatives. Gradients with respect to the parameters are taken by ordinary back-propagation.</p>
+
+<h3>The loss: the equation only, in three norms</h3>
+<p>The formulas below are as coded in <code>boltz_pinn.py</code>; the reduced code has the same terms. No data enter the loss. At station x<sub>i</sub> and velocity node <b>v</b><sub>j</sub> (quadrature weight w<sub>j</sub>) the residual is r<sub>j</sub> = v<sub>x,j</sub> ∂f/∂x − C[f]. It is measured in three norms. The relative and tail norms divide by an envelope E = B<sub>3</sub> + M<sub>loc</sub> + |f|. Here B<sub>3</sub> is the two-Maxwellian mixture with a fixed width 3, and M<sub>loc</sub> is the Maxwellian with the local ρ, u, T of f. E, the tail weight t and the normalising sums carry no gradient. In Adam they are recomputed at every step. In a full-batch stage they are computed once at its start and then held fixed, so that the quasi-Newton method minimises one fixed function. Each term is averaged over the stations.</p>
+<div class="scroll"><table class="notation"><thead><tr><th>Term</th><th>Formula (one station)</th><th>Weight, hard spheres</th><th>Weight, BGK / Shakhov / Rykov</th><th>Why it is there</th></tr></thead><tbody>
+<tr><td>Relative norm<br><span class="muted">(<code>kinetic</code>)</span></td><td>Σ<sub>j</sub> w<sub>j</sub> r<sub>j</sub><sup>2</sup>/E<sub>j</sub> ÷ Σ<sub>j</sub> w<sub>j</sub> E<sub>j</sub></td><td>1</td><td>1</td><td>A 1 % error counts the same where f is small, such as the slow molecules ahead of the shock.</td></tr>
+<tr><td>Tail norm<br><span class="muted">(<code>tail</code>)</span></td><td>Σ<sub>j</sub> w<sub>j</sub> t<sub>j</sub> r<sub>j</sub><sup>2</sup>/E<sub>j</sub> ÷ Σ<sub>j</sub> w<sub>j</sub> t<sub>j</sub> E<sub>j</sub>, with t = 1 + (c<sup>2</sup>/(5T<sub>2</sub>))<sup>2</sup></td><td>0.1</td><td>w<sub>T</sub> = 1 → 0.1</td><td>Weights the fast molecules, which carry q, R and Δ. At BGK Mach 20, 20 lengths ahead of the shock, the hot molecules are 3 % of the gas and 99 % of the fourth moment (talk, slide 11).</td></tr>
+<tr><td>Raw norm<br><span class="muted">(<code>raw</code>)</span></td><td>Σ<sub>j</sub> w<sub>j</sub> r<sub>j</sub><sup>2</sup> / ρ<sub>2</sub><sup>2</sup></td><td>1</td><td>1</td><td>A plain sum of squares. It sees only where f is large, so it controls ρ, u and T.</td></tr>
+<tr><td>Flux conservation<br><span class="muted">(<code>flux</code>)</span></td><td>Σ<sub>k=1..3</sub> (J<sub>k</sub>(x<sub>i</sub>)/J<sub>k,1</sub> − 1)<sup>2</sup>, with J = (∫v<sub>x</sub>f, ∫v<sub>x</sub><sup>2</sup>f, ½∫v<sub>x</sub>|<b>v</b>|<sup>2</sup>f) and J<sub>k,1</sub> its upstream value</td><td>λ<sub>F</sub> = 30</td><td>λ<sub>F</sub> = 30 → 3000</td><td>In the exact solution the mass, momentum and energy fluxes keep their upstream values at every station. Without this term the nitrogen Mach 5 run was 3 to 35 % off the DVM (slide 12).</td></tr>
+<tr><td>Projection<br><span class="muted">(<code>projection</code>)</span></td><td>Σ<sub>m</sub> (∫ψ<sub>m</sub> r d<b>v</b> / S<sub>m</sub>)<sup>2</sup>, with ψ = 1, v<sub>x</sub>, |<b>v</b>|<sup>2</sup>/2, c<sub>x</sub><sup>2</sup> − c<sup>2</sup>/3, ½c<sub>x</sub>c<sup>2</sup> and S<sub>m</sub> fixed downstream scales</td><td>λ<sub>P</sub> = 0.1</td><td>λ<sub>P</sub> = 0.1 → 100</td><td>The balances of mass, momentum, energy, stress and heat flux, taken as moments of the residual. The two-scale network keeps only the first three, as x-derivatives of the fluxes.</td></tr>
+<tr><td>Phase pin<br><span class="muted">(<code>phase</code>)</span></td><td>((ρ(0) − ρ<sub>m</sub>)/ρ<sub>m</sub>)<sup>2</sup>, with ρ<sub>m</sub> = (ρ<sub>1</sub> + ρ<sub>2</sub>)/2; once per evaluation</td><td>λ<sub>0</sub> = 30</td><td>λ<sub>0</sub> = 30</td><td>The equation does not change when the shock is shifted in x. This term puts the density midpoint at x = 0.</td></tr>
+</tbody></table></div>
+<p class="note">Loss = relative + w<sub>T</sub> tail + raw + λ<sub>F</sub> flux + λ<sub>P</sub> projection + λ<sub>0</sub> phase. Hard spheres: the <code>WEIGHTS</code> dictionary of <code>boltz_pinn.py</code>, the same in every stage. BGK, Shakhov and Rykov (the recipe in <code>Monatomic_Shock_PINN/logs/RECIPE_DECLARED.md</code>, and slide 11 of the talk): the default weights in Adam and Levenberg–Marquardt; w<sub>T</sub> = 0.1 from the first quasi-Newton stage; λ<sub>F</sub> = 3000 and λ<sub>P</sub> = 100 in the last 300 quasi-Newton iterations of each Mach number. The ablations on slide 12 were run for nitrogen. With the three norms only, the Mach 5 run was 1 to 13 % off the DVM. Removing the projection or the tail term changed nothing at Mach 5. At Mach 7 the default weights stalled at 3.6 % error, and three weight changes brought it to 0.12 %.</p>
+
+<h3>The training points</h3>
+<ul class="note">
+<li><b>Stations in x, full batch.</b> Fixed cell midpoints in nested sets. BGK at Mach 20 (L = 300) uses 384 stations: 128 over the whole domain, 32 in each end interval of length L/6 (64 in all), 128 in the core |x| &lt; L/3 and 64 in the shock layer |x| &lt; 10 (slide 13; <code>fixed_points</code> in <code>mono_pinn.py</code>). The hard-sphere runs at Mach 8 to 20 use 320: 128 over the domain, 128 in |x| &lt; L/3 and 64 in |x| &lt; 10. Here L = 95.5 λ<sub>1</sub> at Mach 8 and 238.8 λ<sub>1</sub> at Mach 20.</li>
+<li><b>Stations in x, Adam.</b> New stratified random stations at every step: 144 per step in the BGK/Shakhov recipe (48 over the domain, 32 in the core, 8 at each end, 48 in the shock layer); 24 per step in the hard-sphere code (8 + 8 + 8).</li>
+<li><b>Test stations.</b> BGK, Shakhov and Rykov: 1523 stations never used in training. The hard-sphere code uses the midpoints between the training stations. The residual there must be within a factor 10 of the training value before a run is accepted.</li>
+<li><b>Velocity nodes, BGK and Shakhov.</b> v<sub>r</sub> is integrated out exactly, so only v<sub>x</sub> needs nodes. A stretched midpoint rule, v = u<sub>1</sub> + 4 sinh(0.5 ξ/4) at unit steps of ξ, has spacing 0.5 at the cold beam. The spacing grows away from the beam. Mach 20 has 60 nodes, spaced 0.5 to 11.4. Mach 5 has 39 nodes. In Adam the rule is shifted by a random fraction of a step at every step, so the equation is enforced between the fixed nodes too.</li>
+<li><b>Velocity nodes, hard spheres.</b> A uniform cube of N<sup>3</sup> nodes centred at (ū, 0, 0). The network is evaluated only on the distinct (v<sub>x</sub>, v<sub>r</sub>) pairs and expanded to the cube by symmetry. The two-scale runs add a block of 26<sup>3</sup> nodes, spacing 0.462, around the cold beam. At Mach 8 the cube is 80<sup>3</sup>, which gives 80 × 603 distinct pairs. At Mach 20 it is 192<sup>3</sup> (spacing 1.74), which gives 192 × 3160 distinct pairs. The collision integral uses 8 × 16 = 128 directions on the half sphere.</li>
+<li><b>Batch.</b> Levenberg–Marquardt and the quasi-Newton stages use the full set of stations at every iteration. For memory, the hard-sphere code processes the stations in blocks (8 by default) and adds up the gradients.</li>
+</ul>
+
+<h3>The optimiser</h3>
+<ol class="note">
+<li><b>Adam.</b> Learning rate 10<sup>−3</sup>, decayed exponentially to 10<sup>−5</sup>. Gradient norm clipped at 5. BGK and Shakhov: 40 000 steps, at Mach 5 only. Hard spheres: 15 000 steps, in the Mach 2 Shakhov bridge only (79 min on an RTX A4000, README).</li>
+<li><b>Levenberg–Marquardt on the output layer</b> (BGK, Shakhov and Rykov codes only). The hidden layers are fixed, so N is linear in the output weights and their Jacobian has few columns. Damped Gauss–Newton steps: at most 8, initial damping 10<sup>−3</sup>, once after Adam.</li>
+<li><b>Self-scaled Broyden</b> (Kiyani et al. 2025), a quasi-Newton method related to BFGS. It keeps a dense inverse-Hessian approximation over all parameters (7834 × 7834 or 15 177 × 15 177, float64). Each step uses a strong-Wolfe line search (c<sub>1</sub> = 10<sup>−4</sup>, c<sub>2</sub> = 0.9, at most 40 evaluations). The matrix is reset to the identity after a rejected step. BGK and Shakhov: 1500 iterations at Mach 5. Every later Mach number gets 800 iterations, started from the network of the Mach number below, and then 300 with the final weights. Hard spheres: each Mach number starts from a Shakhov bridge at the same Mach number (1500 to 2000 iterations at Mach 8 to 20). Then come the Broyden iterations with the Boltzmann operator: 1500 at Mach 2, 800 at Mach 8 to 20.</li>
+</ol>
+<p>Why the second stage matters (slide 14, nitrogen, Mach 5): Adam alone leaves a 22 % error in the heat flux. Adam followed by the quasi-Newton stage gives a loss over 250 times lower (5.2 × 10<sup>−3</sup> → 1.4 × 10<sup>−5</sup>) and an error of 0.2 %. On one CPU core the stages took 40 min (Adam), 4 min (Levenberg–Marquardt) and 42 min (self-scaled Broyden).</p>
+<figure><img src="fig/nn_loss_history.png" alt="Loss histories of three runs on a log scale: BGK Mach 5 through Adam, Levenberg-Marquardt and Broyden; BGK Mach 20; hard-sphere Boltzmann Mach 8" loading="lazy"><figcaption>Loss histories from the run logs (<code>history.jsonl</code>). Each term is plotted times its weight in that stage, and the terms add up to the logged total. Points are logged every 100 quasi-Newton iterations. (a) BGK, Mach 5, from scratch: the first rung of the BGK chain to Mach 20 (runs <code>bgk_M5_adam</code>, <code>_head</code>, <code>_u</code>, <code>_m</code>). Adam, 40 000 steps: 2.9 × 10<sup>−2</sup> → 2.0 × 10<sup>−4</sup>. Levenberg–Marquardt, 8 iterations: → 1.4 × 10<sup>−4</sup>. Broyden, 1500 iterations: → 1.8 × 10<sup>−7</sup>. Final weights, 300 iterations: 2.2 × 10<sup>−7</sup>. (b) BGK, Mach 20 (<code>bgk_M20_u</code>, <code>_m</code>): 1.9 × 10<sup>−1</sup> → 8.1 × 10<sup>−6</sup> in 800 iterations, then 300 with the final weights. (c) Hard-sphere Boltzmann, Mach 8 (<code>G8_boltzmann</code>): 0.88 → 1.1 × 10<sup>−6</sup> in 800 iterations. The objective changes at each stage boundary: the stations, the frozen weights or the term weights change. Jumps there are a change of objective, not a gain or loss of the optimiser.</figcaption></figure>
+
+<h3>Cost</h3>
+<ul class="note">
+<li><b>BGK and Shakhov, one CPU core:</b> about 1 h per Mach number (slide 27); the BGK chain to Mach 20 took 9 h (slide 28); the BGK ladder Mach 20 → 50 took 5 h (slide 18). From the logs of panel (a): Adam 39 min, Broyden 71 min, final stage 15 min. Panel (b): 56 min and 22 min.</li>
+<li><b>Nitrogen (Rykov), one CPU core:</b> 1 to 3 h per Mach number (slide 28).</li>
+<li><b>Hard-sphere Boltzmann, one GPU:</b> 2 h at Mach 2 and 9 h at Mach 3, against 62 and 47 core-hours of DSMC (slides 27–28). Mach 8: 800 Broyden iterations took 21.9 h on one A100 80 GB (run G8_boltzmann). The GPU time of the Mach 15 and 20 runs is not stated in the README.</li>
+<li><b>For comparison:</b> the DVM takes 1 to 10 min per case on one CPU core (slide 27). For these forward problems the DVM is faster. The PINN gives f(x, <b>v</b>) as one differentiable function, trained on the equation alone.</li>
+</ul>
+</section><section id="results"><span class="step-no">5 · Physical results</span><h2>High Mach numbers first: hard-sphere Boltzmann to Mach 20</h2><p>Every comparison below was made once, after the network had passed the reference-free tests.</p></section><section>
 <h2>Hard-sphere Boltzmann, Mach 20</h2>
 <p>PINN for the full hard-sphere Boltzmann equation against DSMC. RMS difference over |x| ≤ 18 λ<sub>1</sub> (λ<sub>1</sub> the upstream mean free path), as a percentage of each profile's jump (ρ, u, T) or largest magnitude (other moments). Thickness: maximum-slope density thickness δ, in λ<sub>1</sub>, PINN vs DSMC. Moment symbols: <a href="#notation">see notation</a>.</p>
 <div class="scroll"><table><thead><tr><th>Mach</th><th>ρ</th><th>u</th><th>T</th><th>q</th><th>σ</th><th>m<sub>xxx</sub></th><th>R</th><th>Δ</th><th>thickness</th></tr></thead><tbody><tr><td>20</td><td>0.015 %</td><td>0.011 %</td><td>0.018 %</td><td>0.097 %</td><td>0.083 %</td><td>0.24 %</td><td>0.20 %</td><td>0.16 %</td><td>2.2045 vs 2.2030 (+0.07 %)</td></tr></tbody></table></div>

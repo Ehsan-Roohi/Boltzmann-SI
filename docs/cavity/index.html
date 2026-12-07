@@ -23,6 +23,9 @@ th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
 .schematic svg{display:block;width:100%;max-width:900px;min-width:560px;height:auto}
 table.notation{min-width:640px;width:100%;max-width:1000px}table.notation th,table.notation td{text-align:left;vertical-align:top;line-height:1.45}table.notation td:first-child{white-space:nowrap;font-family:Georgia,"Times New Roman",serif}table.notation td:last-child{color:var(--muted)}
+table.nn{min-width:680px;width:100%;max-width:1100px}table.nn th,table.nn td{text-align:left;vertical-align:top;line-height:1.45}table.nn td.num,table.nn th.num{text-align:right;white-space:nowrap}table.nn td:first-child{white-space:nowrap}
+#network h3{font:500 1.25rem/1.3 Georgia,serif;margin:26px 0 8px}#network code{font-size:.88em;white-space:nowrap}.nnlist{max-width:80ch;padding-left:20px;margin:0 0 12px}.nnlist li{line-height:1.6;margin-bottom:6px}
+#network .schematic svg{max-width:1000px;min-width:640px}
 .notation-tbody-head td{font-weight:600;color:var(--wine)!important;padding-top:16px;font-family:inherit!important}
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
 </style>
@@ -34,7 +37,7 @@ table.notation{min-width:640px;width:100%;max-width:1000px}table.notation th,tab
 <h1>A data-free kinetic PINN for the rarefied lid-driven cavity</h1>
 <p class="lede">Steady lid-driven cavity from δ = 0.1 to 10 (Kn ≈ 8.9 to 0.089), with lid speed U sin²(πx), U = 0.05√2, and a faster lid. The main case below is δ = 1 (Kn ≈ 0.89). The network solves the BGK and the full hard-sphere Boltzmann equation with no field data. Each PINN is compared with a discrete-velocity (DVM) solution of the same collision model. Work in progress, December 2026. Symbols are defined under <a href="#notation">Problem and notation</a>.</p>
 
-<nav class="toc" aria-label="On this page"><a href="#notation">0 · Notation</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results</a></nav><section id="notation"><span class="step-no">Problem and notation</span>
+<nav class="toc" aria-label="On this page"><a href="#notation">0 · Notation</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#network">3 · Network</a><a href="#results">4 · Results</a></nav><section id="notation"><span class="step-no">Problem and notation</span>
 <h2>Problem and notation</h2>
 <figure class="schematic"><svg viewBox="0 0 760 440" role="img" aria-label="Schematic of the lid-driven cavity: a square of side L with the origin at the lower-left corner. The lid at y = L moves in the x direction with speed U sin squared of pi x over L; all walls are at temperature T_w and reflect diffusely. From a point P, a molecule with velocity v is traced back along a ray of length s to the wall point x_b it came from. Dashed lines join P to the four corners." font-family="Georgia, 'Times New Roman', serif" fill="#1d282b">
 <defs>
@@ -163,17 +166,185 @@ table.notation{min-width:640px;width:100%;max-width:1000px}table.notation th,tab
 <h2>The distribution function itself, from Kn 0.09 to 8.9</h2>
 <p>The network outputs f(x, v), not only its moments. Below, the deviation of f from the Maxwellian at rest M<sub>0</sub>, (f − M<sub>0</sub>)/(U M<sub>0</sub>), in the plane v<sub>z</sub> = 0, hard spheres, at the centre, under the lid and near the upper-left corner.</p>
 <figure><img src="fig/f_cavity.png" alt="Deviation of f from the rest Maxwellian at three points for delta 0.1, 1 and 10" loading="lazy"><figcaption>Rows: δ = 0.1, 1, 10. Dashed lines: directions of molecules arriving from the four corners, where the wall part of f jumps. Right: f around the dotted circle (in-plane speed c<sub>p</sub> = 1.2, units √(RT<sub>0</sub>)). The jumps are sharp at δ = 0.1 and smoothed out by collisions at δ = 10.</figcaption></figure>
-</section><section id="algorithm"><span class="step-no">3 · The algorithm</span>
-<h2>One procedure from free-molecular to near-continuum</h2>
+</section><section id="network"><span class="step-no">3 · The neural network</span>
+<h2>The neural network: what is trained, and how</h2>
+<p>Two small networks are trained. The trunk network gives the scalar N in the collided part F = M<sub>0</sub> exp(U N). The wall network gives the wall density ρ<sub>w</sub>. Everything else in f is computed exactly: the backward ray, its length s<sub>w</sub>, the wall it hits, the attenuation E, and the wall Maxwellian. Training minimises residuals of the kinetic equation and of the conservation laws. No solution data are used. Symbols are defined under <a href="#notation">Problem and notation</a>.</p>
+<p class="note">Sources: the code (<code>train_cavity.py</code>, <code>cavity_boltz.py</code>, <code>cavity_polar.py</code>, <code>ssb_optimizer.py</code>), the job scripts, the paper draft, and the training histories of two runs: <code>polar_bgk</code> (BGK) and <code>d10_hs_wbc</code> (hard spheres, δ = 10, well-balanced collision term). Every timing below names its run.</p>
+
+<h3 id="algorithm">The procedure</h3>
 <ol class="flow">
-<li><b>Ray geometry</b>For every station (collocation point) and velocity, trace back to the wall: distance s, wall point, survival E.</li>
-<li><b>Velocity nodes</b>Polar nodes in the plane of motion plus v<sub>z</sub>; the streaming term v·∇f is exact through forward-mode differentiation.</li>
-<li><b>Collision term</b>BGK, or the hard-sphere Boltzmann integral by the fast spectral method (32³ Fourier modes), in well-balanced form Q(f) − Q(M[f]) with a conservative projection.</li>
-<li><b>Loss, no data</b>Kinetic residual v·∇f − Q[f] at random stations; the walls need no penalty.</li>
-<li><b>Optimise</b>Dense quasi-Newton (SSB) in segments, with new random stations each segment.</li>
+<li><b>Ray geometry</b>For every station (collocation point) and velocity node, trace back to the wall: distance s<sub>w</sub>, wall point x<sub>b</sub>, survival E. Exact.</li>
+<li><b>Velocity nodes</b>Polar nodes in the plane of motion plus v<sub>z</sub>, split at the corner directions. The streaming term v·∇f is exact (forward-mode differentiation).</li>
+<li><b>Collision term</b>BGK, or the hard-sphere integral by the fast spectral method (32³ Fourier modes). Run <code>d10_hs_wbc</code>: well-balanced form Q(f) − Q(M[f]) with a conservative projection.</li>
+<li><b>Loss, no data</b>Kinetic residual v·∇f − Q(f) at random stations, plus conservation, wall-flux, line-flux and mass terms.</li>
+<li><b>Optimise</b>Adam for the BGK start, then the dense quasi-Newton method SSB in segments of 200 or 400 iterations, with new stations and nodes each segment.</li>
 <li class="loop"><b>Rarefaction ladder</b>The same network, loss and optimiser for δ = 0.1, 1, 10 and a faster lid.</li>
 <li><b>Check</b>Against a discrete-velocity solution of the same collision model on refined grids, and an a-posteriori defect solve.</li>
-</ol></section><section id="results"><span class="step-no">4 · Physical results</span><h2>Fields against converged references</h2><p>Density, velocity, temperature, shear stress and heat flux, all computed from the network&#8217;s f.</p></section><section>
+</ol>
+
+<h3>Architecture</h3>
+<figure class="schematic"><svg viewBox="0 0 1000 640" role="img" aria-label="Architecture of the cavity PINN. A station x and a velocity node v enter an exact ray tracing that returns the distance s_w back to the wall, the wall k that is hit, the hit point x_b and the attenuation E. Position features (22), velocity features (3) and ray features (10) enter a trunk network of four tanh layers of width 48 with four outputs o1 to o4, which give the scalar N = o1 + o2 vx + o3 vy + o4 (|v|^2 - 3)/2 and the collided part F = M0 exp(U N). A wall network of two tanh layers of width 24 maps the position features of the hit point to the wall density rho_w = exp(U z_k). The exact assembly is f = f_w E + (1 - E) F." font-family="Georgia, 'Times New Roman', serif" fill="#1d282b">
+<defs>
+<marker id="ah-n-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52636a"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/></marker>
+<marker id="ah-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0502a"/></marker>
+</defs>
+<rect x="20" y="30" width="210" height="44" rx="6" fill="#fff" stroke="#1d282b" stroke-width="1.5"/>
+<text x="125" y="57" font-size="13" fill="#1d282b" text-anchor="middle">Station x = (x, y)</text>
+<rect x="20" y="92" width="210" height="44" rx="6" fill="#fff" stroke="#1d282b" stroke-width="1.5"/>
+<text x="125" y="119" font-size="13" fill="#1d282b" text-anchor="middle">Velocity node v = (v<tspan dy="4" font-size="9">x</tspan><tspan dy="-4">, v</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">, v</tspan><tspan dy="4" font-size="9">z</tspan><tspan dy="-4">)</tspan></text>
+<rect x="20" y="172" width="210" height="168" rx="6" fill="#f3f7fb" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="32" y="194" font-size="13" fill="#2b6cb0" text-anchor="start" font-weight="bold">Ray tracing (exact)</text>
+<text x="32" y="218" font-size="12" fill="#1d282b" text-anchor="start">trace x back along −(v<tspan dy="4" font-size="9">x</tspan><tspan dy="-4">, v</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">)/c</tspan><tspan dy="4" font-size="9">p</tspan><tspan dy="-4">​</tspan></text>
+<text x="32" y="239" font-size="12" fill="#1d282b" text-anchor="start">s<tspan dy="4" font-size="9">w</tspan><tspan dy="-4">: distance to the wall</tspan></text>
+<text x="32" y="260" font-size="12" fill="#1d282b" text-anchor="start">k: wall that is hit (1 of 4)</text>
+<text x="32" y="281" font-size="12" fill="#1d282b" text-anchor="start">x<tspan dy="4" font-size="9">b</tspan><tspan dy="-4">: hit point; pos: its</tspan></text>
+<text x="32" y="302" font-size="12" fill="#1d282b" text-anchor="start">    coordinate along wall k</text>
+<text x="32" y="323" font-size="12" fill="#1d282b" text-anchor="start">t = ν<tspan dy="4" font-size="9">0</tspan><tspan dy="-4"> s</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4">/c</tspan><tspan dy="4" font-size="9">p</tspan><tspan dy="-4">,   E = e</tspan><tspan dy="-5" font-size="9">−t</tspan><tspan dy="5">​</tspan></text>
+<polyline points="125,74 125,92" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<polyline points="125,136 125,170" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<rect x="290" y="30" width="230" height="84" rx="6" fill="#fff" stroke="#1d282b" stroke-width="1.5"/>
+<text x="302" y="50" font-size="13" fill="#1d282b" text-anchor="start" font-weight="bold">Position features (22)</text>
+<text x="302" y="70" font-size="12" fill="#52636a" text-anchor="start">2x − 1, 2y − 1; 4 wall angles;</text>
+<text x="302" y="88" font-size="12" fill="#52636a" text-anchor="start">16 corner-direction terms</text>
+<text x="302" y="106" font-size="12" fill="#52636a" text-anchor="start">(direction to each corner)</text>
+<rect x="290" y="128" width="230" height="56" rx="6" fill="#fff" stroke="#1d282b" stroke-width="1.5"/>
+<text x="302" y="148" font-size="13" fill="#1d282b" text-anchor="start" font-weight="bold">Velocity features (3)</text>
+<text x="302" y="170" font-size="12" fill="#52636a" text-anchor="start">v<tspan dy="4" font-size="9">x</tspan><tspan dy="-4">/2,  v</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">/2,  (v</tspan><tspan dy="4" font-size="9">z</tspan><tspan dy="-9" font-size="9">2</tspan><tspan dy="5"> − 1)/2</tspan></text>
+<rect x="290" y="198" width="230" height="100" rx="6" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="302" y="218" font-size="13" fill="#2b6cb0" text-anchor="start" font-weight="bold">Ray features (10)</text>
+<text x="302" y="238" font-size="12" fill="#52636a" text-anchor="start">one-hot of wall k (4)</text>
+<text x="302" y="256" font-size="12" fill="#52636a" text-anchor="start">one-hot × (2 pos − 1) (4)</text>
+<text x="302" y="274" font-size="12" fill="#52636a" text-anchor="start">log(1 + t)  (1)</text>
+<text x="302" y="292" font-size="12" fill="#52636a" text-anchor="start">s<tspan dy="4" font-size="9">w</tspan><tspan dy="-4">  (1)</tspan></text>
+<polyline points="230,52 288,72" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<polyline points="230,114 288,156" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<polyline points="230,250 288,250" fill="none" stroke="#2b6cb0" stroke-width="1.4" marker-end="url(#ah-b)"/>
+<rect x="575" y="30" width="200" height="268" rx="6" fill="#fdf5f1" stroke="#c0502a" stroke-width="1.5"/>
+<text x="675.0" y="52" font-size="13" fill="#c0502a" text-anchor="middle" font-weight="bold">Trunk network (learned)</text>
+<text x="675.0" y="72" font-size="11.5" fill="#52636a" text-anchor="middle">sum of 3 linear maps, then tanh</text>
+<rect x="597" y="86" width="24" height="132" rx="4" fill="#fff" stroke="#c0502a" stroke-width="1.2"/>
+<text x="609" y="158" font-size="11" fill="#c0502a" text-anchor="middle">48</text>
+<rect x="635" y="86" width="24" height="132" rx="4" fill="#fff" stroke="#c0502a" stroke-width="1.2"/>
+<text x="647" y="158" font-size="11" fill="#c0502a" text-anchor="middle">48</text>
+<polyline points="621,152 633,152" fill="none" stroke="#c0502a" stroke-width="1.1" marker-end="url(#ah-o)"/>
+<rect x="673" y="86" width="24" height="132" rx="4" fill="#fff" stroke="#c0502a" stroke-width="1.2"/>
+<text x="685" y="158" font-size="11" fill="#c0502a" text-anchor="middle">48</text>
+<polyline points="659,152 671,152" fill="none" stroke="#c0502a" stroke-width="1.1" marker-end="url(#ah-o)"/>
+<rect x="711" y="86" width="24" height="132" rx="4" fill="#fff" stroke="#c0502a" stroke-width="1.2"/>
+<text x="723" y="158" font-size="11" fill="#c0502a" text-anchor="middle">48</text>
+<polyline points="697,152 709,152" fill="none" stroke="#c0502a" stroke-width="1.1" marker-end="url(#ah-o)"/>
+<circle cx="750" cy="110" r="9" fill="#fff" stroke="#c0502a" stroke-width="1.3"/>
+<text x="750" y="114" font-size="11" fill="#c0502a" text-anchor="middle">o<tspan dy="4" font-size="8">1</tspan><tspan dy="-4">​</tspan></text>
+<circle cx="750" cy="138" r="9" fill="#fff" stroke="#c0502a" stroke-width="1.3"/>
+<text x="750" y="142" font-size="11" fill="#c0502a" text-anchor="middle">o<tspan dy="4" font-size="8">2</tspan><tspan dy="-4">​</tspan></text>
+<circle cx="750" cy="166" r="9" fill="#fff" stroke="#c0502a" stroke-width="1.3"/>
+<text x="750" y="170" font-size="11" fill="#c0502a" text-anchor="middle">o<tspan dy="4" font-size="8">3</tspan><tspan dy="-4">​</tspan></text>
+<circle cx="750" cy="194" r="9" fill="#fff" stroke="#c0502a" stroke-width="1.3"/>
+<text x="750" y="198" font-size="11" fill="#c0502a" text-anchor="middle">o<tspan dy="4" font-size="8">4</tspan><tspan dy="-4">​</tspan></text>
+<polyline points="735,152 738,152" fill="none" stroke="#c0502a" stroke-width="1.1" marker-end="url(#ah-o)"/>
+<text x="675.0" y="242" font-size="12" fill="#1d282b" text-anchor="middle">4 tanh layers of width 48</text>
+<text x="675.0" y="260" font-size="12" fill="#1d282b" text-anchor="middle">linear output layer 48 → 4</text>
+<text x="675.0" y="280" font-size="12" fill="#52636a" text-anchor="middle">8 980 parameters</text>
+<polyline points="520,72 573,100" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<polyline points="520,156 573,156" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<polyline points="520,250 573,210" fill="none" stroke="#2b6cb0" stroke-width="1.4" marker-end="url(#ah-b)"/>
+<rect x="815" y="30" width="170" height="120" rx="6" fill="#fdf5f1" stroke="#c0502a" stroke-width="1.5"/>
+<text x="827" y="52" font-size="13" fill="#c0502a" text-anchor="start" font-weight="bold">Scalar N</text>
+<text x="827" y="74" font-size="12" fill="#1d282b" text-anchor="start">N = o<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> + o</tspan><tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> v</tspan><tspan dy="4" font-size="9">x</tspan><tspan dy="-4"> + o</tspan><tspan dy="4" font-size="9">3</tspan><tspan dy="-4"> v</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">​</tspan></text>
+<text x="827" y="94" font-size="12" fill="#1d282b" text-anchor="start">    + o<tspan dy="4" font-size="9">4</tspan><tspan dy="-4"> (|v|</tspan><tspan dy="-5" font-size="9">2</tspan><tspan dy="5"> − 3)/2</tspan></text>
+<text x="827" y="120" font-size="11.5" fill="#52636a" text-anchor="start">o<tspan dy="4" font-size="8">1</tspan><tspan dy="-4">…o</tspan><tspan dy="4" font-size="8">4</tspan><tspan dy="-4"> depend on x, v</tspan></text>
+<text x="827" y="138" font-size="11.5" fill="#52636a" text-anchor="start">and on the ray</text>
+<polyline points="760,152 813,110" fill="none" stroke="#c0502a" stroke-width="1.4" marker-end="url(#ah-o)"/>
+<rect x="815" y="182" width="170" height="72" rx="6" fill="#fdf5f1" stroke="#c0502a" stroke-width="1.5"/>
+<text x="827" y="204" font-size="13" fill="#c0502a" text-anchor="start" font-weight="bold">Collided part</text>
+<text x="827" y="226" font-size="13" fill="#1d282b" text-anchor="start">F = M<tspan dy="4" font-size="9">0</tspan><tspan dy="-4"> exp(U N)</tspan></text>
+<text x="827" y="245" font-size="11.5" fill="#52636a" text-anchor="start">positive by construction</text>
+<polyline points="900.0,150 900.0,180" fill="none" stroke="#c0502a" stroke-width="1.4" marker-end="url(#ah-o)"/>
+<rect x="290" y="360" width="230" height="64" rx="6" fill="#fff" stroke="#1d282b" stroke-width="1.5"/>
+<text x="302" y="382" font-size="13" fill="#1d282b" text-anchor="start" font-weight="bold">Position features (22)</text>
+<text x="302" y="404" font-size="12" fill="#52636a" text-anchor="start">of the hit point x<tspan dy="4" font-size="9">b</tspan><tspan dy="-4">​</tspan></text>
+<polyline points="125,340 125,392 288,392" fill="none" stroke="#2b6cb0" stroke-width="1.4" marker-end="url(#ah-b)"/>
+<rect x="575" y="360" width="200" height="96" rx="6" fill="#fdf5f1" stroke="#c0502a" stroke-width="1.5"/>
+<text x="675.0" y="382" font-size="13" fill="#c0502a" text-anchor="middle" font-weight="bold">Wall network (learned)</text>
+<text x="675.0" y="404" font-size="12" fill="#1d282b" text-anchor="middle">2 tanh layers of width 24</text>
+<text x="675.0" y="423" font-size="12" fill="#1d282b" text-anchor="middle">4 outputs z<tspan dy="4" font-size="9">1</tspan><tspan dy="-4">…z</tspan><tspan dy="4" font-size="9">4</tspan><tspan dy="-4">, one per wall</tspan></text>
+<text x="675.0" y="444" font-size="12" fill="#52636a" text-anchor="middle">1 252 parameters</text>
+<polyline points="520,392 573,392" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<rect x="815" y="360" width="170" height="96" rx="6" fill="#fff" stroke="#1d282b" stroke-width="1.5"/>
+<text x="827" y="382" font-size="13" fill="#1d282b" text-anchor="start" font-weight="bold">Wall Maxwellian</text>
+<text x="827" y="404" font-size="12.5" fill="#c0502a" text-anchor="start">ρ<tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> = exp(U z</tspan><tspan dy="4" font-size="9">k</tspan><tspan dy="-4">)</tspan></text>
+<text x="827" y="424" font-size="12.5" fill="#1d282b" text-anchor="start">f<tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> = ρ</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> M</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4">​</tspan></text>
+<text x="827" y="444" font-size="11.5" fill="#2b6cb0" text-anchor="start">M<tspan dy="4" font-size="8">w</tspan><tspan dy="-4">: exact, wall k, at x</tspan><tspan dy="4" font-size="8">b</tspan><tspan dy="-4">​</tspan></text>
+<polyline points="775,408 813,408" fill="none" stroke="#c0502a" stroke-width="1.4" marker-end="url(#ah-o)"/>
+<rect x="500" y="510" width="485" height="104" rx="6" fill="#fbf4f6" stroke="#841737" stroke-width="2"/>
+<text x="516" y="536" font-size="13" fill="#841737" text-anchor="start" font-weight="bold">Assembly (exact)</text>
+<text x="516" y="562" font-size="16" fill="#841737" text-anchor="start">f = f<tspan dy="4" font-size="12">w</tspan><tspan dy="-4"> E + (1 − E) F</tspan></text>
+<text x="516" y="586" font-size="12.5" fill="#1d282b" text-anchor="start">v·∇f = −ν<tspan dy="4" font-size="9">0</tspan><tspan dy="-4"> E (f</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> − F) + (1 − E) v·∇F</tspan></text>
+<text x="516" y="605" font-size="11.5" fill="#52636a" text-anchor="start">v·∇F by forward-mode differentiation</text>
+<polyline points="985,218 994,218 994,562 987,562" fill="none" stroke="#c0502a" stroke-width="1.4" marker-end="url(#ah-o)"/>
+<polyline points="900.0,456 900.0,508" fill="none" stroke="#52636a" stroke-width="1.4" marker-end="url(#ah-n-m)"/>
+<polyline points="70,340 70,562 498,562" fill="none" stroke="#2b6cb0" stroke-width="1.4" marker-end="url(#ah-b)"/>
+<text x="82" y="554" font-size="12" fill="#2b6cb0" text-anchor="start">E, s<tspan dy="4" font-size="9">w</tspan><tspan dy="-4">, k, x</tspan><tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> (exact)</tspan></text>
+<text x="20" y="600" font-size="12" fill="#52636a" text-anchor="start">Into the loss: R = v·∇f − Q(f) at every</text>
+<text x="20" y="618" font-size="12" fill="#52636a" text-anchor="start">station and velocity node (see below)</text>
+<rect x="92" y="458" width="14" height="14" rx="2" fill="#f3f7fb" stroke="#2b6cb0" stroke-width="1.4"/>
+<text x="114" y="470" font-size="12" fill="#2b6cb0" text-anchor="start">exact / known</text>
+<rect x="222" y="458" width="14" height="14" rx="2" fill="#fdf5f1" stroke="#c0502a" stroke-width="1.4"/>
+<text x="244" y="470" font-size="12" fill="#c0502a" text-anchor="start">learned</text>
+</svg><figcaption>Blue: exact. Orange: learned. The station x and the velocity node v first go through the exact ray tracing. Its outputs enter the trunk as ray features, and the hit point x<sub>b</sub> enters the wall network. E itself is not a network input; its exponent t = ν<sub>0</sub>s<sub>w</sub>/c<sub>p</sub> enters through log(1 + t). The output layers of both networks start at zero, so training starts from F = M<sub>0</sub> and ρ<sub>w</sub> = 1.</figcaption></figure>
+<div class="scroll"><table class="nn">
+<thead><tr><th>Network</th><th>Inputs</th><th>Width × depth</th><th>Activation</th><th class="num">Parameters</th><th>Outputs</th></tr></thead>
+<tbody>
+<tr><td>Trunk (collided part F)</td><td>35: 22 position, 3 velocity, 10 ray features</td><td>4 tanh layers of width 48, then a linear output layer</td><td>tanh</td><td class="num">8 980</td><td>o<sub>1</sub>…o<sub>4</sub>; N = o<sub>1</sub> + o<sub>2</sub>v<sub>x</sub> + o<sub>3</sub>v<sub>y</sub> + o<sub>4</sub>(|v|² − 3)/2</td></tr>
+<tr><td>Wall network (ρ<sub>w</sub>)</td><td>22 position features of the hit point x<sub>b</sub></td><td>2 tanh layers of width 24, then a linear output layer</td><td>tanh</td><td class="num">1 252</td><td>z<sub>1</sub>…z<sub>4</sub>, one per wall; ρ<sub>w</sub> = exp(U z<sub>k</sub>) for the wall k that is hit</td></tr>
+<tr><td><b>Total</b></td><td></td><td></td><td></td><td class="num"><b>10 232</b></td><td>all in float64</td></tr>
+</tbody></table></div>
+<p><b>Inputs.</b> Position features (22): 2x − 1, 2y − 1; the angle each of the four walls subtends at x, divided by π; and for each of the four corners the unit vector towards it and the cosine and sine of twice its angle. Velocity features (3): v<sub>x</sub>/2, v<sub>y</sub>/2, (v<sub>z</sub>² − 1)/2. Ray features (10): a one-hot code of the wall k the backward ray hits (4); the same code times the hit position along that wall, scaled to [−1, 1] (4); log(1 + t) with t = ν<sub>0</sub>s<sub>w</sub>/c<sub>p</sub>; and s<sub>w</sub>. The first layer adds three linear maps of these groups (one bias) and applies tanh. The velocity enters N twice: through the features and through the polynomial (1, v<sub>x</sub>, v<sub>y</sub>, (|v|² − 3)/2).</p>
+<p><b>The streaming derivative.</b> The derivative along v·∇ is carried through the layers together with the values. Along a characteristic the position features change at the rate v·∇, s<sub>w</sub> grows at c<sub>p</sub>, log(1 + t) at ν<sub>0</sub>/(1 + t), and the wall code and hit position are constant. With v·∇E = −ν<sub>0</sub>E and v·∇f<sub>w</sub> = 0 this gives v·∇f = −ν<sub>0</sub>E(f<sub>w</sub> − F) + (1 − E) v·∇F exactly, with no finite differences.</p>
+<p class="note">Code defaults; the job scripts add no optional inputs. Wall-local input features, a separate lid trunk and a second-order trunk exist in the code as options; they were ablations (see below) and are not part of the runs shown.</p>
+
+<h3>The loss</h3>
+<p>R = v·∇f − Q(f) is the kinetic residual at a station and velocity node. Σ<sub>v</sub> denotes the sum over the velocity nodes of a station with their quadrature weights w. Each term is a sum over the velocity nodes, averaged over the stations of its kind. The objective is the weighted sum below. The weights come from the code (<code>cavity_boltz.WEIGHTS</code>) and the run flags <code>--w-wall 10 --w-flux 10</code>. In both histories the logged objective equals this sum to a relative 10<sup>−13</sup>.</p>
+<div class="scroll"><table class="nn">
+<thead><tr><th>Term</th><th>Formula</th><th class="num">Weight</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>kin<sub>i</sub></td><td>U<sup>−2</sup> Σ<sub>v</sub> w M<sub>0</sub>/(M<sub>0</sub> + ε)² R², interior stations; ε = e<sup>−8</sup>M<sub>0</sub>(0)</td><td class="num">1</td><td>The kinetic equation inside the cavity, in a relative norm (weight about 1/M<sub>0</sub> up to |v| ≈ 4).</td></tr>
+<tr><td>kin<sub>w</sub></td><td>the same at stations on the four walls</td><td class="num">1</td><td>The kinetic equation on the walls, where the incoming half of f is fixed by the formula.</td></tr>
+<tr><td>proj<sub>i</sub>, proj<sub>w</sub></td><td>Σ<sub>ψ</sub> (U<sup>−1</sup> Σ<sub>v</sub> w ψ v·∇f)², ψ = 1, v<sub>x</sub>, v<sub>y</sub>, |v|²/2; interior and wall stations</td><td class="num">1</td><td>Local conservation of mass, momentum and energy. The moments of the exact Q vanish, so those of v·∇f must vanish too.</td></tr>
+<tr><td>wall</td><td>(U<sup>−1</sup> Σ<sub>v</sub> w (n·v) f)², wall stations, n the inward normal</td><td class="num">10</td><td>Zero net mass flux through the wall. This fixes ρ<sub>w</sub>.</td></tr>
+<tr><td>flux</td><td>mean over 8 lines of (U<sup>−1</sup>∫ρu<sub>n</sub> dl)²; 4 vertical and 4 horizontal lines at random positions, 32 Gauss points each</td><td class="num">10</td><td>Zero net mass flux through any line across the closed cavity.</td></tr>
+<tr><td>mass</td><td>((∫ρ dx − 1)/U)², 12 × 12 Gauss rule</td><td class="num">10</td><td>Mean density 1.</td></tr>
+<tr><td>hmom</td><td>Σ (U<sup>−1</sup> Σ<sub>v</sub> w ψ<sub>q</sub> R)², ψ<sub>q</sub> = v<sub>x</sub>(|v|² − 5)/2, v<sub>y</sub>(|v|² − 5)/2</td><td class="num">0</td><td>Heat-flux moments of the residual. Logged only; weighted (<code>--w-hmom</code>) only in an ablation.</td></tr>
+</tbody></table></div>
+<p><b>Collision term.</b> For BGK, the local Maxwellian is built from the moments of f on the polar nodes. For hard spheres, the Fourier coefficients of f on a 32³ frequency cube (support S = 4.5) are the exact coefficients of M<sub>0</sub> plus a non-uniform sum of f − M<sub>0</sub> over the polar nodes. Gain and loss are computed by the Mouhot–Pareschi fast spectral method (4 × 8 directions on the sphere) and evaluated back at the polar nodes from their Fourier series. This discrete operator Q<sub>h</sub> does not vanish on a Maxwellian. In the residual the defect is multiplied by 1/Kn, and at δ = 10 its part was 1.0 × 10<sup>−3</sup> of a kinetic residual of 3.1 × 10<sup>−3</sup> (paper draft). Run <code>d10_hs_wbc</code> therefore uses the well-balanced form Q<sub>h</sub>(f) − Q<sub>h</sub>(M[f]), which is zero on Maxwellians. A projection then subtracts M<sub>0</sub>λ·ψ, with λ chosen so that the discrete moments of the collision term vanish (to 10<sup>−17</sup>).</p>
+
+<h3>Training points</h3>
+<ul class="nnlist">
+<li><b>Stations.</b> Each SSB segment draws new random stations: interior stations (half uniform, half clustered towards the walls), 128 more in the lid layer 0.85 &lt; y &lt; 1, and stations on the walls. Two recipes are in use. Paper draft: 896 interior stations per segment, segments of 400 iterations. Job scripts of the sine-lid runs: 448 interior stations and 16 per wall, segments of 200. The segment lengths of the plotted runs, 400 in <code>d10_hs_wbc</code> and 200 in <code>polar_bgk</code>, match these two recipes; their station counts are not recorded in the histories. At δ = 10, 896 interior stations halved the error against 448 (paper draft). The Adam stage draws a small new batch of random stations at every step.</li>
+<li><b>Velocity quadrature, per station.</b> 64 directions (16 Gauss nodes in each of the four sectors bounded by the corner directions) × 40 in-plane speeds c<sub>p</sub> (5 Gauss nodes on each of 8 panels clustered at zero, up to 6.4) × 14 nodes in v<sub>z</sub> on (0, 6.4), using evenness in v<sub>z</sub>: 35 840 nodes. No rule crosses a corner direction. The panel breaks are jittered each segment.</li>
+<li><b>Batch.</b> Within a segment all stations enter every evaluation, so the objective is deterministic, as a quasi-Newton method needs. With 448 + 128 + 64 stations this is about 23 million (station, velocity) pairs per evaluation; with 896 + 128 + 64, about 39 million. These counts leave out the 256 line-flux and 144 mass stations. Stations are processed in chunks of 16 with the gradients accumulated.</li>
+</ul>
+
+<h3>Optimiser</h3>
+<ul class="nnlist">
+<li><b>Adam (BGK start).</b> From the zero output, 2000 steps (run <code>polar_bgk</code>), learning rate 10<sup>−3</sup> decaying geometrically to 10<sup>−5</sup>, gradient norm clipped at 5, new stations each step. The cavity code has no Levenberg–Marquardt stage.</li>
+<li><b>Self-scaled Broyden (SSB).</b> A quasi-Newton method of the Broyden family (Kiyani et al. 2025). It stores the dense inverse-Hessian approximation H, 10 232 × 10 232 in float64 (0.84 GB). Step direction p = −H∇L. Strong-Wolfe line search with c<sub>1</sub> = 10<sup>−4</sup> and c<sub>2</sub> = 0.9: first trial step 1, doubled up to 10, then bisection, at most 40 objective evaluations per iteration. Update H ← (H − uu<sup>T</sup>/q + φ q ww<sup>T</sup>)/τ + ρ ss<sup>T</sup>, with s the step, y the gradient change, u = Hy, q = y<sup>T</sup>Hy, ρ = 1/y<sup>T</sup>s, w = ρs − u/q. The scaling τ and the Broyden parameter φ are recomputed each iteration. The secant condition Hy = s is checked to 10<sup>−6</sup>.</li>
+<li><b>Segments.</b> H is reset to the identity at the start of each segment and after a rejected step. Training stops after six rejections in a row. Segment length: 200 iterations in <code>polar_bgk</code>, 400 in <code>d10_hs_wbc</code>, read from where the logged objective jumps (within a segment it can only fall).</li>
+<li><b>Starts.</b> In the earlier uniform-lid job script, a hard-sphere run starts from a BGK-trained network: Adam and SSB with BGK, then Adam and SSB with hard spheres. Run <code>d10_hs_wbc</code> is a continuation from an earlier δ = 10 checkpoint: it has no Adam stage, and its first objective is 8.4 × 10<sup>−3</sup>.</li>
+</ul>
+<figure><img src="fig/fig_loss_history.png" alt="Training loss history: objective and weighted loss terms against iteration, on a log scale, for the BGK run polar_bgk and the hard-sphere delta 10 run d10_hs_wbc" loading="lazy"><figcaption>Objective and its weighted terms, from the training histories (logged every 25 iterations). (a) Run <code>polar_bgk</code>: 2000 Adam steps on random batches, then 5000 SSB iterations; the objective falls from 0.85 to 4.9 × 10<sup>−5</sup>. (b) Run <code>d10_hs_wbc</code>: 3000 SSB iterations from a checkpoint; the objective falls from 8.4 × 10<sup>−3</sup> to 4.1 × 10<sup>−3</sup>. Each upward step marks a new segment (new stations and velocity nodes) and is not a divergence. The mass term is not drawn: 10 × mass stays below 5 × 10<sup>−4</sup> in (a) and 5 × 10<sup>−6</sup> in (b).</figcaption></figure>
+
+<h3>Time and cost</h3>
+<div class="scroll"><table class="nn">
+<thead><tr><th>Run</th><th>Stage</th><th class="num">Iterations</th><th class="num">Seconds per iteration (median per job)</th><th class="num">Wall time</th></tr></thead>
+<tbody>
+<tr><td><code>polar_bgk</code></td><td>Adam</td><td class="num">2000</td><td class="num">1.4</td><td class="num">1.7 h</td></tr>
+<tr><td><code>polar_bgk</code></td><td>SSB</td><td class="num">5000</td><td class="num">7.2, 9.1, 9.4, 9.6</td><td class="num">13.8 h</td></tr>
+<tr><td><code>d10_hs_wbc</code></td><td>SSB (continuation)</td><td class="num">3000</td><td class="num">18.7, 13.2</td><td class="num">16.9 h</td></tr>
+</tbody></table></div>
+<p class="muted">Wall times are sums of the <code>seconds</code> field over the jobs of each run. They include a few iterations repeated after a preemption, so they are approximate. One SSB iteration includes its line search, so it costs several objective evaluations. Each job uses one GPU. The histories do not record the GPU model. The paper draft gives A100, H100 or B200 GPUs, with several runs packed on one GPU. Cost per case (paper draft): 5–17 GPU-hours for the PINN, against 1–70 minutes on one B200 for a DVM reference. The 8–16 h quoted for the cavity in the APS talk refers to the earlier BGK/Shakhov cavity PINN; the talk's summary gives 8 h on one CPU core for it.</p>
+</section><section id="results"><span class="step-no">4 · Physical results</span><h2>Fields against converged references</h2><p>Density, velocity, temperature, shear stress and heat flux, all computed from the network&#8217;s f.</p></section><section>
 <h2>Accuracy against converged references</h2>
 <p>Root-mean-square difference PINN − DVM, divided by the lid speed U (<a href="#notation">notation</a>). The DVM is converged in space (128² and 192² cells differ by 0.0006 U); the hard-sphere result is also checked against an independent Tcheremissine conservative-projection solver.</p>
 <div class="scroll"><table>
