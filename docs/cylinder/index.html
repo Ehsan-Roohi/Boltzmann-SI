@@ -396,7 +396,7 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 <h3>Wall distributions</h3>
 <figure><img src="fig/cyl_surface_fsm_dsmc_pinn.png" alt="Wall pressure, shear stress and heat flux against angle: PINN, DSMC and fast spectral" loading="lazy"><figcaption>Top: wall pressure p, shear stress τ and heat flux q against φ. Bottom: difference from DSMC in per cent of the maximum of each curve. Largest difference of the PINN: 0.27 % (p), 0.81 % (τ), 0.42 % (q); of the deterministic solution: 0.20 %, 0.62 %, 0.31 %. The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
 <h3 id="kn01">Denser gas: Kn = 0.1</h3>
-<p>The same Boltzmann PINN, continued to Kn = 0.1 (run bz25, closed loop, no reference data). The collided part needs a finer rule along each backward ray here, 1536 points per ray; the loads below are averages over loops 2001–2400. Deterministic reference: the <a href="../boltzmann/#cylinder-projection">conservative projection solution</a>.</p>
+<p>The same Boltzmann PINN, continued to Kn = 0.1 (run bz25, closed loop, no reference data). The collided part needs a finer rule along each backward ray here, 1536 points per ray; the loads below are averages over loops 2001–2400. Deterministic references: the <a href="../boltzmann/#cylinder-projection">conservative projection solution</a> and the <a href="../boltzmann/#cylinder-kn">fast-spectral solution</a>, which gives C<sub>d</sub> 1.6528 and Q 495.5 at this Kn.</p>
 <div class="scroll"><table>
 <thead><tr><th>Quantity</th><th>PINN (bz25)</th><th>DSMC</th><th>PINN − DSMC</th><th>Conservative projection</th></tr></thead>
 <tbody>
