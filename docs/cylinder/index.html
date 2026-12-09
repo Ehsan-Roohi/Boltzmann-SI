@@ -395,6 +395,17 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 <figure><img src="fig/cyl_stagline_fsm_dsmc_pinn.png" alt="Stagnation-line profiles of density, velocity, heat flux and three temperatures: PINN, DSMC and fast spectral" loading="lazy"><figcaption>From the free stream (x/R = −6) to the wall (x/R = −1). Dashed: Boltzmann PINN; circles: DSMC; line: fast spectral. Peak temperature 26.21 T<sub>∞</sub> (PINN), 26.23 (DSMC), 26.25 (fast spectral); peak T<sub>xx</sub> 51.1, 51.2, 51.3 T<sub>∞</sub>. DSMC and fast spectral are cell averages (cell centre r = 1.01 R); the PINN is sampled on y = 0 up to the wall itself, which is why its density ends higher (26.0 at x/R = −1.001, against 21.8 and 22.5 at the first cell centre).</figcaption></figure>
 <h3>Wall distributions</h3>
 <figure><img src="fig/cyl_surface_fsm_dsmc_pinn.png" alt="Wall pressure, shear stress and heat flux against angle: PINN, DSMC and fast spectral" loading="lazy"><figcaption>Top: wall pressure p, shear stress τ and heat flux q against φ. Bottom: difference from DSMC in per cent of the maximum of each curve. Largest difference of the PINN: 0.27 % (p), 0.81 % (τ), 0.42 % (q); of the deterministic solution: 0.20 %, 0.62 %, 0.31 %. The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
+<h3 id="kn01">Denser gas: Kn = 0.1</h3>
+<p>The same Boltzmann PINN, continued to Kn = 0.1 (run bz25, closed loop, no reference data). The collided part needs a finer rule along each backward ray here, 1536 points per ray; the loads below are averages over loops 2001–2400. Deterministic reference: the <a href="../boltzmann/#cylinder-projection">conservative projection solution</a>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>PINN (bz25)</th><th>DSMC</th><th>PINN − DSMC</th><th>Conservative projection</th></tr></thead>
+<tbody>
+<tr><td>Drag C<sub>d</sub></td><td>1.6524</td><td>1.6517</td><td>+0.04 %</td><td>1.6517</td></tr>
+<tr><td>Stagnation pressure p<sub>0</sub></td><td>160.10</td><td>160.55</td><td>−0.28 %</td><td>160.6</td></tr>
+<tr><td>Stagnation heat flux q<sub>0</sub></td><td>504.4</td><td>507.95</td><td>−0.70 %</td><td>508.2</td></tr>
+<tr><td>Total heat load Q</td><td>495.2</td><td>493.99</td><td>+0.24 %</td><td>494.5</td></tr>
+</tbody></table></div>
+<p class="muted">With standard errors from the loop-to-loop scatter: p<sub>0</sub> −0.22 ± 0.19 %, q<sub>0</sub> −0.55 ± 0.19 %. The q<sub>0</sub> deficit falls as the ray rule is refined: −4.1 % (192 points per ray), −2.7 % (384), −1.8 % (768), −0.7 % (1536). Kn = 0.05 (3072 points per ray) is running.</p>
 <h2 style="margin-top:28px">Model equations: Shakhov and BGK</h2>
 <p>Each panel: PINN in the upper half, the exact grid solution of the same model mirrored in the lower half. All fields are moments of the network’s f.</p>
 <figure><img src="fig/body_shakhov.png" alt="Density and temperature around the cylinder from the Shakhov PINN" loading="lazy"><figcaption>Shakhov PINN, Mach 10, Kn 0.25: density (upper half) and temperature (lower half). The density reaches about 20 ρ<sub>∞</sub> at the wall; the temperature peaks at 27 T<sub>∞</sub> inside the diffuse bow shock and falls to the wall value 2.5 T<sub>∞</sub>.</figcaption></figure>
