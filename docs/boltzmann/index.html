@@ -30,7 +30,7 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <main>
 <h1>Deterministic Boltzmann</h1>
 <p class="lede">Deterministic solvers of the full Boltzmann collision integral, for hard spheres and variable hard spheres (VHS): the fast spectral method on a discrete velocity grid, and the conservative projection method. They have no statistical noise, and their error is measured by grid refinement. Each solution is checked against DSMC. The Boltzmann PINNs are compared with both.</p>
-<nav class="toc" aria-label="On this page"><a href="#notation">Notation</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#cylinder">Cylinder</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#notation">Notation</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cylinder">Cylinder</a></nav>
 
 <section id="notation"><h2>Notation</h2>
 <figure style="padding:12px"><svg viewBox="0 0 960 250" width="100%" role="img" aria-label="The three test problems: a normal shock between upstream state 1 and downstream state 2; a square cavity with a lid moving at speed U; a cylinder of radius R in a Mach 10 stream, with a bow shock and the stagnation, 90 degree and wake rays." xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b" style="display:block;min-width:0;height:auto">
@@ -99,6 +99,7 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi)</td><td>Lid-driven cavity, δ = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
 <tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (ω = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25; 60 × 64 polar cells, 144³ velocity cube</td></tr>
 <tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at δ = 1; cylinder drag and heat load</td></tr>
+<tr><td>Conservative projection, Wang Chang&ndash;Uhlenbeck (ours, GPU)</td><td>Nitrogen with 60 discrete rotational levels; trajectory-based collision kernel (two-centre Lennard-Jones N<sub>2</sub>); mass, momentum and total energy conserved point by point</td><td>Normal shock in nitrogen, Mach 7.0, against DSMC with the same kernel and Robben &amp; Talbot (1966)</td></tr>
 <tr><td>DSMC (ours)</td><td>Hard spheres and VHS, stochastic</td><td>Normal shock, Mach 2 to 20; cylinder, Mach 10</td></tr>
 </tbody></table></div></section>
 
@@ -116,6 +117,38 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <figure><img src="fig/M10_eight_fields_G10_boltzmann.png" alt="Mach 10: eight moments, PINN against DSMC and Tcheremissine" loading="lazy"><figcaption>Mach 10: eight moments up to fourth order (ρ, u, T, q, σ<sub>xx</sub>, m<sub>xxx</sub>, R<sub>xx</sub>, Δ). Line: Boltzmann PINN; circles: our DSMC; squares: Tcheremissine, private communication (2026).</figcaption></figure>
 <figure><img src="fig/f_M10_hs_tcheremissine.png" alt="Mach 10 distribution function against Tcheremissine" loading="lazy"><figcaption>Mach 10: the distribution function itself at four stations, on three velocity grids of the deterministic solver (49 000 to 300 000 nodes).</figcaption></figure>
 <figure><img src="fig/M20_profiles_DSMC_vs_Dodulad_Tcheremissine_fig13.png" alt="Mach 20 shock profiles, DSMC against Dodulad and Tcheremissine" loading="lazy"><figcaption>Mach 20: our DSMC against the published profiles (Dodulad &amp; Tcheremissine 2013, Fig. 13). The Mach 15 and 20 PINN results are on the <a href="../shocks/#results">shocks page</a>.</figcaption></figure></section>
+
+<section id="n2shock"><h2>Normal shock in nitrogen, Mach 7.0, rotational levels</h2>
+<p>A diatomic shock solved without particles: the Wang Chang&ndash;Uhlenbeck (WCU) kinetic equation for nitrogen with discrete rotational levels, by the conservative projection method of Tcheremissine (2012), on GPUs. The collision probabilities are not modelled: they are the trajectory kernel of our DSMC of the same shock, so the two methods share the collisions. Upstream temperature T<sub>1</sub> = 28.3 K, as in the experiment of Robben &amp; Talbot (1966).</p>
+<h3>Equation</h3>
+<p>Molecules in rotational level <i>i</i> (<i>i</i> = 1, &hellip;, <i>L</i>), of energy <i>e<sub>i</sub></i> and width <i>q<sub>i</sub></i>, have the distribution <i>f<sub>i</sub></i>(<i>x</i>, <b>&xi;</b>, <i>t</i>):</p>
+<p style="text-align:center">&part;<i>f<sub>i</sub></i>/&part;<i>t</i> + <i>&xi;<sub>x</sub></i> &part;<i>f<sub>i</sub></i>/&part;<i>x</i> = <i>J<sub>i</sub></i>(<i>f</i>),&emsp;
+<i>J<sub>i</sub></i> = &sum;<sub><i>j,k,l</i></sub> &int;&int; [ (<i>q<sub>i</sub>q<sub>j</sub></i>/<i>q<sub>k</sub>q<sub>l</sub></i>) <i>f<sub>k</sub></i>(<b>&xi;</b>&prime;) <i>f<sub>l</sub></i>(<b>&xi;</b><sub>1</sub>&prime;) &minus; <i>f<sub>i</sub></i>(<b>&xi;</b>) <i>f<sub>j</sub></i>(<b>&xi;</b><sub>1</sub>) ] <i>g</i> &sigma;<sub><i>ij</i></sub><sup><i>kl</i></sup> d&Omega; d<b>&xi;</b><sub>1</sub>,</p>
+<p>with &frac14;<i>g</i><sup>2</sup> + <i>e<sub>i</sub></i> + <i>e<sub>j</sub></i> = &frac14;<i>g</i>&prime;<sup>2</sup> + <i>e<sub>k</sub></i> + <i>e<sub>l</sub></i>: translational and rotational energy are exchanged in each collision. The weights <i>q<sub>i</sub>q<sub>j</sub></i>/(<i>q<sub>k</sub>q<sub>l</sub></i>) follow from microreversibility of the transition probabilities. Below 200 K the collision is elastic VHS (&omega; = 0.74), as in the DSMC.</p>
+<h3>Algorithm</h3>
+<ol>
+<li><b>Grids.</b> 60 rotational levels (four of width T<sub>1</sub>/4, then geometric, ratio 1.067, to 14 T<sub>2</sub>); a cubic velocity grid of step 0.5 (kT<sub>1</sub>/m)<sup>1/2</sup> inside a sphere of radius 5.7 (kT<sub>2</sub>/m)<sup>1/2</sup>; symmetry in &xi;<sub>y</sub>, &xi;<sub>z</sub> leaves 52 541 nodes, so <i>f</i> has 3.15&times;10<sup>6</sup> entries in each of 400 cells of 0.1 mean free path (&minus;15 to 25 &lambda;<sub>1</sub>).</li>
+<li><b>Cubature.</b> In each collision substep one table of 5.0&times;10<sup>7</sup> points (16 per entry of <i>f</i>) from a scrambled 12-dimensional Sobol sequence: a pair of nodes, two levels, the energies within the levels, the kernel variables and the direction of <b>g</b>&prime;. The same table serves every cell, so kernel sampling and projection are done once per substep.</li>
+<li><b>Conservative projection.</b> The post-collision velocities fall between nodes; each is replaced by two pairs of nodes symmetric about the pair centre (momentum conserved), with weights 1 &minus; <i>r</i> and <i>r</i> that conserve energy exactly. The inverse term uses the power interpolation <i>f</i><sub>&lambda;</sub><sup>1&minus;<i>r</i></sup> <i>f</i><sub>&lambda;+<i>s</i></sub><sup><i>r</i></sup>, so that an equilibrium is a fixed point.</li>
+<li><b>Positivity.</b> A point that would make an entry negative is rejected (0.3 % of the collision amount); a conservative cell-wise scaling is the last resort.</li>
+<li><b>Time stepping.</b> Strang splitting: transport &tau;/2 (second order, van Leer) &rarr; collisions &tau; in 5 substeps &rarr; transport &tau;/2, CFL 0.5. Boundary states are discrete equilibria satisfying the discrete Rankine&ndash;Hugoniot relations.</li>
+<li><b>GPUs.</b> PyTorch, <i>f</i> in single precision. Eight NVIDIA B200: every GPU collides its own block of 50 cells with the same point table; blocks are exchanged after each collision step. Bit-identical to the one-GPU code; 3.9&times;10<sup>9</sup> cell-points per second.</li>
+</ol>
+<figure><img src="fig/n2_M7_wcu_cubature.png" alt="Sample of the cubature points and the rotational transitions they carry" loading="lazy"><figcaption>Left: a sample of the cubature points (pairs of velocity nodes). Right: rotational transitions (level before, level after) carried by the sample.</figcaption></figure>
+<h3>Steady state and comparison</h3>
+<p>Run to <i>t</i> = 19.6 (24 h on one GPU, then 24 h on 8 GPUs; about 215 GPU-hours). The fluxes of mass, momentum and energy are then uniform over the domain to 6.7&times;10<sup>&minus;4</sup>, 2.2&times;10<sup>&minus;4</sup> and 5.6&times;10<sup>&minus;4</sup>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Mach 7.0, same collision kernel</th><th>WCU (deterministic)</th><th>DSMC</th></tr></thead>
+<tbody>
+<tr><td>Largest difference of normalised n, T<sub>tr</sub>, T<sub>rot</sub></td><td colspan="2">0.005, 0.012, 0.006</td></tr>
+<tr><td>Peak of normalised T<sub>tr</sub></td><td>1.099</td><td>1.090</td></tr>
+<tr><td>Density thickness (L*)</td><td>5.73</td><td>5.86</td></tr>
+<tr><td>Lead of the T<sub>rot</sub> midpoint over the density midpoint (L*)</td><td>2.76</td><td>2.73</td></tr>
+</tbody></table></div>
+<figure><img src="fig/n2_M7_wcu_vs_dsmc_rykov_rt.png" alt="Mach 7 nitrogen shock: WCU against DSMC, Rykov model and Robben and Talbot" loading="lazy"><figcaption>Normalised density and translational and rotational temperatures against (x &minus; x<sub>n</sub>)/L*: WCU, DSMC with the same kernel, Rykov model (Z = 3.16), and Robben &amp; Talbot (1966).</figcaption></figure>
+<figure><img src="fig/n2_M7_wcu_station.png" alt="Distribution function inside the Mach 7 nitrogen shock" loading="lazy"><figcaption>Inside the shock, x = &minus;1.0 &lambda;<sub>1</sub>. Left: f(&xi;<sub>x</sub>, &xi;<sub>y</sub>) summed over levels; middle: marginal f(&xi;<sub>x</sub>) with the local Maxwellian and the two Mott-Smith parts; right: level populations against Boltzmann lines at T<sub>rot</sub> and T<sub>tr</sub>.</figcaption></figure>
+<figure><video controls preload="metadata" style="width:100%" src="fig/n2_M7_wcu_movie.mp4"></video><figcaption>Film (2 min 15 s): the equation, the grids, the cubature and projection, and the solution at six stations across the shock.</figcaption></figure>
+<p class="note">The inflow (Boltzmann at T<sub>1</sub>) and the rule for the cold stream differ from the DSMC, so the comparison concerns the normalised macroscopic profiles. It is the check reported in the JFM Rapids submission on rotational spectra in nitrogen shocks (supplementary material B). A Mach 12.9 run is queued.</p></section>
 
 <section id="cylinder"><h2>Cylinder, Mach 10, Kn = 0.25</h2>
 <p>Argon (VHS, ω = 0.81) at Mach 10 past a cylinder with diffuse wall at T<sub>w</sub> = 2.5 T<sub>∞</sub>. The full Boltzmann collision integral is evaluated by the fast spectral method on 60 × 64 polar cells around the body, with a 144³ velocity cube (nodes kept inside a ball around the flow). The solution is compared here with DSMC (SPARTA). The Boltzmann PINN for this case is on the <a href="../cylinder/">cylinder page</a>.</p>
