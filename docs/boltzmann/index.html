@@ -98,7 +98,7 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <div class="scroll"><table class="defs"><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
 <tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi)</td><td>Lid-driven cavity, δ = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
 <tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (ω = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25; 60 × 64 polar cells, 144³ velocity cube</td></tr>
-<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at δ = 1; cylinder drag and heat load</td></tr>
+<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at δ = 1; <a href="#cylinder-projection">cylinder at Kn 0.25 and 0.1</a> against DSMC</td></tr>
 <tr><td>Conservative projection, Wang Chang&ndash;Uhlenbeck (ours, GPU)</td><td>Nitrogen with 60 discrete rotational levels; trajectory-based collision kernel (two-centre Lennard-Jones N<sub>2</sub>); mass, momentum and total energy conserved point by point</td><td>Normal shock in nitrogen, Mach 7.0, against DSMC with the same kernel and Robben &amp; Talbot (1966)</td></tr>
 <tr><td>DSMC (ours)</td><td>Hard spheres and VHS, stochastic</td><td>Normal shock, Mach 2 to 20; cylinder, Mach 10</td></tr>
 </tbody></table></div></section>
@@ -160,7 +160,7 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <tr><td>Wall heat flux q<sub>0</sub></td><td>675.26</td><td>674.21</td><td>+0.16 %</td></tr>
 <tr><td>Total heat load Q</td><td>660.84</td><td>659.73</td><td>+0.17 %</td></tr>
 </tbody></table></div>
-<p class="muted">p<sub>0</sub> and q<sub>0</sub> are taken in the first wall cell (φ = 1.4°). An independent conservative-projection solve gives C<sub>d</sub> = 1.8078 and a total heat load within 0.11 % of the fast-spectral value.</p>
+<p class="muted">p<sub>0</sub> and q<sub>0</sub> are taken in the first wall cell (φ = 1.4°). An independent conservative-projection solve gives C<sub>d</sub> = 1.8078 and a total heat load within 0.11 % of the fast-spectral value (<a href="#cylinder-projection">below</a>).</p>
 <h3>Stagnation line</h3>
 <p>Along the stagnation line the fast-spectral solution and DSMC agree to plotting accuracy in all six quantities. The peak temperature is 26.25 T<sub>∞</sub> (fast spectral) and 26.23 T<sub>∞</sub> (DSMC); the peak of T<sub>xx</sub> is 51.3 and 51.2 T<sub>∞</sub>.</p>
 <figure><img src="fig/cyl_stagline_fsm_dsmc.png" alt="Stagnation-line profiles of density, velocity, heat flux and three temperatures: fast spectral against DSMC" loading="lazy"><figcaption>Stagnation line, from the free stream (x/R = −6) to the first wall cell. Line: fast spectral; circles: DSMC. Both are cell averages on the same polar cells (ray centre at φ = 1.4°).</figcaption></figure>
@@ -174,6 +174,24 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <p>Test molecules are followed through the fast-spectral density field, with VHS collisions against partners drawn from the simulated gas. As a check, the number flux and heat flux they deliver to the wall within 20° of the stagnation point are 21.2 and 662, against 21.5 and 657 in the fast-spectral solution. The mean free path is 0.55 R upstream and 0.04 R at the wall. A molecule collides 4 times (median) in the disturbed gas before it first reaches the wall, and 7.7 % arrive with no collision there at all. Molecules with at most two collisions are 34 % of the arrivals but bring 47 % of the energy. Each molecule touches the wall 2.8 times on average.</p>
 <figure><img src="fig/cyl_collisions_summary.png" alt="Free path, number of collisions before reaching the wall, where molecules first collide, and the cumulative share of molecules and energy" loading="lazy"><figcaption>(a) Free path along the stagnation line; (b) collisions in the disturbed gas before the first wall contact; (c) where the first collision happens; (d) cumulative share of arriving molecules and of the energy they bring. <a href="fig/cyl_collisions_movie.mp4">Movie of the molecule paths (MP4, 10 MB)</a>.</figcaption></figure>
 <p class="note">The PINNs for this cylinder (Boltzmann, BGK and Shakhov) are on the <a href="../cylinder/">cylinder page</a>. The ray form of the Boltzmann equation, including why the collision frequency must depend on the molecular speed, is on the <a href="../theory/#integral">Theory page</a>.</p></section>
+
+<section id="cylinder-projection"><h2>Cylinder, Mach 10: conservative projection method, Kn = 0.25 and 0.1</h2>
+<p>The same cylinder (argon, VHS ω = 0.81, Mach 10, diffuse wall at T<sub>w</sub> = 2.5 T<sub>∞</sub>) solved by a second, independent deterministic method: the conservative projection method of Tcheremissine for the full Boltzmann collision integral, on one GPU. The velocity grid has step 0.5 and 329 764 nodes; mass, momentum and energy are conserved exactly in every collision and f stays positive. In space: a body-fitted ray grid, second-order limited finite volumes and local time stepping to the steady state. Reference: DSMC (SPARTA) with the same molecular model.</p>
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>Projection, Kn 0.25 (64 × 90 cells)</th><th>DSMC</th><th>Projection, Kn 0.1 (96 × 72 cells)</th><th>DSMC</th></tr></thead>
+<tbody>
+<tr><td>Drag C<sub>d</sub></td><td>1.8078</td><td>1.8081</td><td>1.6517</td><td>1.6517</td></tr>
+<tr><td>Heat load to the half cylinder</td><td>660.3</td><td>659.7</td><td>494.5</td><td>494.0</td></tr>
+<tr><td>Stagnation pressure</td><td>–</td><td>–</td><td>160.6</td><td>160.5</td></tr>
+<tr><td>Stagnation heat flux</td><td>–</td><td>–</td><td>508.2</td><td>507.8</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Kn 0.25.</b> Root-mean-square differences of wall pressure, shear stress and heat flux: 0.06, 0.19 and 0.09 % of their maxima, the same as the DSMC noise (0.06, 0.15, 0.09 %). Flow fields within 0.01–0.15 % rms. Refining the spatial grid changes C<sub>d</sub> by less than 0.01 % and the heat load by 0.02 %.</li>
+<li><b>Kn 0.1.</b> Windward and side wall values within 0.1–0.2 %; wall rms differences 0.04, 0.14 and 0.07 %, again at the DSMC noise (0.04, 0.14, 0.06 %). Flow fields within 0.1–0.2 % rms. The grid change moves C<sub>d</sub> by less than 0.1 % and the heat load by 0.14 %.</li>
+</ul>
+<figure><img src="fig/cyl_proj_kn025_vs_dsmc.png" alt="Kn 0.25: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line density, temperatures, velocity and heat flux: projection method against DSMC" loading="lazy"><figcaption>Kn 0.25. Top: wall pressure, shear stress and heat flux against the angle from the stagnation point (line: DSMC; dots: projection method). Middle: projection / DSMC, with two standard errors of the DSMC in grey. Bottom: stagnation line, density, T, T<sub>xx</sub>, T<sub>yy</sub>, u<sub>x</sub> and q<sub>x</sub>.</figcaption></figure>
+<figure><img src="fig/cyl_proj_kn01_vs_dsmc.png" alt="Kn 0.1: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.1, same layout.</figcaption></figure>
+<p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell. Kn 0.05 (solution done, DSMC reference running) and Kn 0.01 (in progress) will be added when compared.</p></section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Ehsan Roohi</span></footer>
 </body></html>
