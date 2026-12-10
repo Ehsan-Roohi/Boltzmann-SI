@@ -45,7 +45,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <main>
 <h1>Theory: our cavity and cylinder networks are the integral form of the Boltzmann equation</h1>
 <p class="lede">We built the formula for f from one physical picture: a molecule flies in a straight line from where it last came from, and on the way it may collide. Reading the books of Yoshio Sone and of Vladimir Aristov afterwards, we found the same picture written as an exact equation: the exponential, or integral, form of the Boltzmann equation along its characteristics. This page explains that theory, shows where each of our networks sits in it, and reports the tests the theory suggested. Some passed, one found a fault and led to a fix, and some are still open. The shock networks follow the same principle in a different form (a Mott-Smith base, Section 2). December 2026.</p>
-<nav class="toc" aria-label="On this page"><a href="#characteristics">1 · Characteristics</a><a href="#integral">2 · Integral form</a><a href="#jumps">3 · Discontinuities</a><a href="#limits">4 · Limits</a><a href="#conservation">5 · Conservation</a><a href="#aristov">6 · Aristov</a><a href="#hypersonic">7 · Hypersonic limit</a><a href="#summary">8 · Summary</a><a href="#refs">References</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#characteristics">1 · Characteristics</a><a href="#integral">2 · Integral form</a><a href="#jumps">3 · Discontinuities</a><a href="#limits">4 · Limits</a><a href="#conservation">5 · Conservation</a><a href="#aristov">6 · Aristov</a><a href="#hypersonic">7 · Hypersonic limit</a><a href="#summary">8 · Summary</a><a href="#slides">9 · Slides</a><a href="#refs">References</a></nav>
 
 <section id="characteristics"><span class="step-no">1 · Characteristics</span>
 <h2>What “along the characteristic” means for the Boltzmann equation</h2>
@@ -169,6 +169,12 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <tr><td>Hard-sphere table and hypersonic limit (Aristov)</td><td>Compared with our PINN, DSMC and DVM shocks</td><td><span class="tag ok">passed</span>shape to 0.3%; saturation as stated</td></tr>
 </tbody></table></div>
 <p>The networks were designed independently, but they are consistent with the kinetic theory of the Kyoto school. The formula is the integral form of the Boltzmann equation, the boundary carries the discontinuities, and collisions damp them along the characteristics. The theory has also become our test bench: it says what the exact solution must do, and those conditions can be checked without any reference solution.</p>
+</section>
+
+<section id="slides"><span class="step-no">9 · Slides</span>
+<h2>Teaching slides: the method step by step</h2>
+<p><em>Teaching a Neural Network the Boltzmann Equation: kinetic PINNs from Sone’s characteristic theory to shock waves, cavities and a Mach-10 cylinder.</em> A 56-slide tutorial lecture: the characteristics and the integral form, the formula each problem uses, the training algorithm, and the results for shocks, the lid-driven cavity and the hypersonic cylinder, with films and speaker notes.</p>
+<p><a href="Kinetic_PINN_teaching_deck.pptx" style="color:var(--wine);font-weight:600">Download the slides (PowerPoint, 56 slides, 82 MB) →</a></p>
 </section>
 
 <section id="refs"><span class="step-no">References</span>
