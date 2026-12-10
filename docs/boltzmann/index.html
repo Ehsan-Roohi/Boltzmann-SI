@@ -75,7 +75,7 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <div class="scroll"><table class="defs"><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
 <tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi)</td><td>Lid-driven cavity, \(\delta\) = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
 <tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (\(\omega\) = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25 (60 × 64 polar cells, 144³ velocity cube); <a href="#cylinder-kn">Kn = 0.1, 0.05, 0.01 and 0.002</a></td></tr>
-<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at \(\delta\) = 1; <a href="#cylinder-projection">cylinder at Kn 0.25 and 0.1</a> against DSMC</td></tr>
+<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at \(\delta\) = 1; <a href="#cylinder-projection">cylinder at Kn 0.25, 0.1 and 0.05</a> against DSMC</td></tr>
 <tr><td>Conservative projection, Wang Chang&ndash;Uhlenbeck (ours, GPU)</td><td>Nitrogen with 60 discrete rotational levels; trajectory-based collision kernel (two-centre Lennard-Jones \(N_{2}\)); mass, momentum and total energy conserved point by point</td><td>Normal shock in nitrogen, Mach 7.0, against DSMC with the same kernel and Robben &amp; Talbot (1966)</td></tr>
 <tr><td>DSMC (ours)</td><td>Hard spheres and VHS, stochastic</td><td>Normal shock, Mach 2 to 20; cylinder, Mach 10</td></tr>
 </tbody></table></div></section>
@@ -169,23 +169,25 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <figure><img src="fig/cyl_fsm_kn001_stagline.png" alt="Kn 0.01: stagnation-line density, temperatures, velocity and heat flux, fast spectral against DSMC" loading="lazy"><figcaption>Kn = 0.01, stagnation line: density (log scale), T, \(u_{x}\), \(T_{xx}\), \(T_{yy}\) and \(q_{x}\). The shock is now a thin layer well ahead of the body; \(T_{xx}\) still overshoots inside it.</figcaption></figure>
 <figure><img src="fig/cyl_fsm_kn001_contours.png" alt="Kn 0.01: density and temperature contours, fast spectral in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Kn = 0.01: density (left) and temperature (right). Upper half, red: fast spectral; lower half, black: DSMC, at the same levels.</figcaption></figure></section>
 
-<section id="cylinder-projection"><h2>Cylinder, Mach 10: conservative projection method, Kn = 0.25 and 0.1</h2>
+<section id="cylinder-projection"><h2>Cylinder, Mach 10: conservative projection method, Kn = 0.25, 0.1 and 0.05</h2>
 <p>The same cylinder (argon, VHS \(\omega\) = 0.81, Mach 10, diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\)) solved by a second, independent deterministic method: the conservative projection method of Tcheremissine for the full Boltzmann collision integral, on one GPU. The velocity grid has step 0.5 and 329 764 nodes; mass, momentum and energy are conserved exactly in every collision and f stays positive. In space: a body-fitted ray grid, second-order limited finite volumes and local time stepping to the steady state. Reference: DSMC (SPARTA) with the same molecular model.</p>
 <div class="scroll"><table>
-<thead><tr><th>Quantity</th><th>Projection, Kn 0.25 (64 × 90 cells)</th><th>DSMC</th><th>Projection, Kn 0.1 (96 × 72 cells)</th><th>DSMC</th></tr></thead>
+<thead><tr><th>Quantity</th><th>Projection, Kn 0.25 (64 × 90 cells)</th><th>DSMC</th><th>Projection, Kn 0.1 (96 × 72 cells)</th><th>DSMC</th><th>Projection, Kn 0.05 (64 × 48 cells)</th><th>DSMC</th></tr></thead>
 <tbody>
-<tr><td>Drag \(C_{d}\)</td><td>1.8078</td><td>1.8081</td><td>1.6517</td><td>1.6517</td></tr>
-<tr><td>Heat load to the half cylinder</td><td>660.3</td><td>659.7</td><td>494.5</td><td>494.0</td></tr>
-<tr><td>Stagnation pressure</td><td>–</td><td>–</td><td>160.6</td><td>160.5</td></tr>
-<tr><td>Stagnation heat flux</td><td>–</td><td>–</td><td>508.2</td><td>507.8</td></tr>
+<tr><td>Drag \(C_{d}\)</td><td>1.8078</td><td>1.8081</td><td>1.6517</td><td>1.6517</td><td>1.5355</td><td>1.5371</td></tr>
+<tr><td>Heat load to the half cylinder</td><td>660.3</td><td>659.7</td><td>494.5</td><td>494.0</td><td>375.2</td><td>376.0</td></tr>
+<tr><td>Stagnation pressure</td><td>–</td><td>–</td><td>160.6</td><td>160.5</td><td>155.6</td><td>155.5</td></tr>
+<tr><td>Stagnation heat flux</td><td>–</td><td>–</td><td>508.2</td><td>507.8</td><td>382.9</td><td>383.8</td></tr>
 </tbody></table></div>
 <ul>
 <li><b>Kn 0.25.</b> Root-mean-square differences of wall pressure, shear stress and heat flux: 0.06, 0.19 and 0.09 % of their maxima, the same as the DSMC noise (0.06, 0.15, 0.09 %). Flow fields within 0.01–0.15 % rms. Refining the spatial grid changes \(C_{d}\) by less than 0.01 % and the heat load by 0.02 %.</li>
 <li><b>Kn 0.1.</b> Windward and side wall values within 0.1–0.2 %; wall rms differences 0.04, 0.14 and 0.07 %, again at the DSMC noise (0.04, 0.14, 0.06 %). Flow fields within 0.1–0.2 % rms. The grid change moves \(C_{d}\) by less than 0.1 % and the heat load by 0.14 %.</li>
+<li><b>Kn 0.05.</b> \(C_{d}\) −0.10 % and heat load −0.21 % from DSMC; wall rms differences 0.04, 0.24 and 0.14 % of the maxima (DSMC noise 0.03, 0.17, 0.06 %); flow fields within 0.05–0.3 % rms; shock position within 0.005 R. The lee side, which converged last, ends within 1 % of DSMC, with no rear-face excess as at Kn 0.1. One spatial grid so far.</li>
 </ul>
 <figure><img src="fig/cyl_proj_kn025_vs_dsmc.png" alt="Kn 0.25: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line density, temperatures, velocity and heat flux: projection method against DSMC" loading="lazy"><figcaption>Kn 0.25. Top: wall pressure, shear stress and heat flux against the angle from the stagnation point (line: DSMC; dots: projection method). Middle: projection / DSMC, with two standard errors of the DSMC in grey. Bottom: stagnation line, density, T, \(T_{xx}\), \(T_{yy}\), \(u_{x}\) and \(q_{x}\).</figcaption></figure>
 <figure><img src="fig/cyl_proj_kn01_vs_dsmc.png" alt="Kn 0.1: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.1, same layout.</figcaption></figure>
-<p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell. Kn 0.05 (solution done, DSMC reference running) and Kn 0.01 (in progress) will be added when compared.</p></section>
+<figure><img src="fig/cyl_proj_kn005_vs_dsmc.png" alt="Kn 0.05: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.05, same layout.</figcaption></figure>
+<p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell. Kn 0.01 (in progress) will be added when compared.</p></section>
 <section id="notation"><span class="step-no">Notation</span>
 <h2>Symbols used on this page</h2>
 <div class="scroll"><table class="defs"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
