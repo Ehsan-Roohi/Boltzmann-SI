@@ -33,8 +33,8 @@ table.nn{min-width:680px;width:100%;max-width:1100px}table.nn th,table.nn td{tex
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.eq').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
-<style>.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
 </head>
 <body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
@@ -42,7 +42,7 @@ table.nn{min-width:680px;width:100%;max-width:1100px}table.nn th,table.nn td{tex
 <h1>A data-free kinetic PINN for the rarefied lid-driven cavity</h1>
 <p class="lede">Steady lid-driven cavity from δ = 0.1 to 10 (Kn ≈ 8.9 to 0.089), with lid speed U sin²(πx), U = 0.05√2, and a faster lid. The main case below is δ = 1 (Kn ≈ 0.89). The network solves the BGK and the full hard-sphere Boltzmann equation with no field data. Each PINN is compared with a discrete-velocity (DVM) solution of the same collision model. Work in progress, December 2026. Symbols are defined under the <a href="#notation">notation table</a>.</p>
 
-<nav class="toc" aria-label="On this page"><a href="#problem">0 · Problem</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#network">3 · Network</a><a href="#results">4 · Results</a><a href="#notation">Notation</a></nav><section id="problem"><span class="step-no">The problem</span>
+<nav class="toc" aria-label="On this page"><a href="#problem">0 · Problem</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#network">3 · Network</a><a href="#results">4 · Results</a><a href="#notation">Problem and notation</a></nav><section id="problem"><span class="step-no">The problem</span>
 <h2>The problem</h2>
 <figure class="schematic"><svg viewBox="0 0 760 440" role="img" aria-label="Schematic of the lid-driven cavity: a square of side L with the origin at the lower-left corner. The lid at y = L moves in the x direction with speed U sin squared of pi x over L; all walls are at temperature T_w and reflect diffusely. From a point P, a molecule with velocity v is traced back along a ray of length s to the wall point x_b it came from. Dashed lines join P to the four corners." font-family="Georgia, 'Times New Roman', serif" fill="#1d282b">
 <defs>
@@ -104,12 +104,7 @@ table.nn{min-width:680px;width:100%;max-width:1100px}table.nn th,table.nn td{tex
 <text x="470" y="366" font-size="15" fill="#841737">f = f<tspan dy="4" font-size="11">w</tspan><tspan dy="-4"> E + (1 − E) F</tspan></text>
 </g>
 </svg><figcaption>The cavity in the (x, y) plane. A molecule with velocity v at the point P is traced back along −v to the wall point x<sub>b</sub> where it was emitted. The ray is drawn projected onto the plane; s is its length in three dimensions, so s/|v| is the time of flight. Orange dots: collisions along the ray, which feed the collided part. The lid profile above the lid is drawn to scale in shape, not in magnitude.</figcaption></figure>
-<p class="note">Symbols are defined in the <a href="#notation">notation table</a> at the end of the page.</p>
-<p><b>What is solved.</b> The steady kinetic equation v·∇f = Q(f) for the distribution function f(x, v), with x = (x, y) in the square cavity of side L and v = (v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub>) three-dimensional. Q is either the BGK model, Q = (M[f] − f)/τ, or the full hard-sphere Boltzmann collision integral. All walls are at temperature T<sub>w</sub> = T<sub>0</sub> and reflect molecules diffusely with full accommodation. The lid y = L moves in +x with speed U sin²(πx/L), which vanishes with zero slope at the two upper corners; the other three walls are at rest.</p>
-<p>The rarefaction parameter is δ = L p<sub>0</sub> / (μ<sub>0</sub> √(2RT<sub>0</sub>)), with p<sub>0</sub> and μ<sub>0</sub> the pressure and viscosity at the mean density and T<sub>0</sub>. The Knudsen number Kn = λ/L uses the hard-sphere mean free path λ at the mean density; the two are related by Kn = 1/(√2 μ<sub>HS</sub> δ) ≈ 0.888/δ. So δ = 0.1, 1, 10 is Kn ≈ 8.9, 0.89, 0.089. For BGK, τ = 1/(√2 δ).</p>
-<p>The network represents f itself, not only its moments: f = f<sub>w</sub>E + (1 − E)F, with E = exp(−ν<sub>0</sub>(|v|) s/|v|) and F = M<sub>0</sub> exp(U N). Two quantities are learned: the scalar N(x, v) in F, by the main network, and the wall density ρ<sub>w</sub> in f<sub>w</sub>, by a small wall network. Everything else in f<sub>w</sub>E (the ray, s, the wall velocity and temperature, E) is analytic. Training minimises the kinetic residual v·∇f − Q(f) at random collocation points (“stations”), with additional terms on the collision invariants and on mass. The diffuse-reflection condition holds by construction; ρ<sub>w</sub> is set so that no net mass crosses the wall. No solution data from any reference enter the training.</p>
-<p><b>Units.</b> Lengths are scaled by L, molecular velocities by √(RT<sub>0</sub>), density by its mean value, temperature by T<sub>0</sub>. Note that δ is defined with √(2RT<sub>0</sub>): the lid speed U = 0.05√2 ≈ 0.071 (units √(RT<sub>0</sub>)) is 0.05 in units of √(2RT<sub>0</sub>); the faster lid is U = 0.5√2 ≈ 0.71. Errors and fields in the tables and figures are divided by U, for example (ρ − 1)/U.</p>
-
+<p class="note">The full problem statement and all symbols are at the <a href="#notation">end of the page</a>.</p>
 </section><section id="formula"><span class="step-no">1 · The formula</span>
 <h2>The walls are written into f exactly</h2>
 <div class="ansatz"><p class="eq">\[\begin{gathered}f(\boldsymbol x,\boldsymbol v)=f_w(\boldsymbol v)\,E(\boldsymbol x,\boldsymbol v)+\big(1-E(\boldsymbol x,\boldsymbol v)\big)\,F(\boldsymbol x,\boldsymbol v),\\[2pt] E=\exp\!\big(-\nu_0\,s/|\boldsymbol v|\big),\qquad F=M_0\exp(U N)\end{gathered}\]</p>
@@ -373,8 +368,15 @@ table.nn{min-width:680px;width:100%;max-width:1100px}table.nn th,table.nn td{tex
 <h3>Fast lid, hard spheres</h3>
 <figure><img src="fig/fig_fast_hs_maps.png" alt="fast lid hard spheres: DVM, PINN and error maps" loading="lazy"></figure>
 <figure><img src="fig/fig_fast_hs_lines.png" alt="fast lid hard spheres centrelines" loading="lazy"></figure>
-</section><section id="notation"><span class="step-no">Notation</span>
-<h2>Symbols used on this page</h2>
+</section><section id="notation"><span class="step-no">Problem and notation</span>
+<h2>Problem statement and notation</h2>
+<h3>What is solved</h3>
+<p><b>What is solved.</b> The steady kinetic equation v·∇f = Q(f) for the distribution function f(x, v), with x = (x, y) in the square cavity of side L and v = (v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub>) three-dimensional. Q is either the BGK model, Q = (M[f] − f)/τ, or the full hard-sphere Boltzmann collision integral. All walls are at temperature T<sub>w</sub> = T<sub>0</sub> and reflect molecules diffusely with full accommodation. The lid y = L moves in +x with speed U sin²(πx/L), which vanishes with zero slope at the two upper corners; the other three walls are at rest.</p>
+<p>The rarefaction parameter is δ = L p<sub>0</sub> / (μ<sub>0</sub> √(2RT<sub>0</sub>)), with p<sub>0</sub> and μ<sub>0</sub> the pressure and viscosity at the mean density and T<sub>0</sub>. The Knudsen number Kn = λ/L uses the hard-sphere mean free path λ at the mean density; the two are related by Kn = 1/(√2 μ<sub>HS</sub> δ) ≈ 0.888/δ. So δ = 0.1, 1, 10 is Kn ≈ 8.9, 0.89, 0.089. For BGK, τ = 1/(√2 δ).</p>
+<p>The network represents f itself, not only its moments: f = f<sub>w</sub>E + (1 − E)F, with E = exp(−ν<sub>0</sub>(|v|) s/|v|) and F = M<sub>0</sub> exp(U N). Two quantities are learned: the scalar N(x, v) in F, by the main network, and the wall density ρ<sub>w</sub> in f<sub>w</sub>, by a small wall network. Everything else in f<sub>w</sub>E (the ray, s, the wall velocity and temperature, E) is analytic. Training minimises the kinetic residual v·∇f − Q(f) at random collocation points (“stations”), with additional terms on the collision invariants and on mass. The diffuse-reflection condition holds by construction; ρ<sub>w</sub> is set so that no net mass crosses the wall. No solution data from any reference enter the training.</p>
+<p><b>Units.</b> Lengths are scaled by L, molecular velocities by √(RT<sub>0</sub>), density by its mean value, temperature by T<sub>0</sub>. Note that δ is defined with √(2RT<sub>0</sub>): the lid speed U = 0.05√2 ≈ 0.071 (units √(RT<sub>0</sub>)) is 0.05 in units of √(2RT<sub>0</sub>); the faster lid is U = 0.5√2 ≈ 0.71. Errors and fields in the tables and figures are divided by U, for example (ρ − 1)/U.</p>
+<h3 style="margin-top:26px">Symbols</h3>
+
 <div class="scroll"><table class="notation">
 <thead><tr><th>Symbol</th><th>Meaning</th><th>Notes</th></tr></thead>
 <tbody>
