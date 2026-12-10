@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 .refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
 @media(max-width:780px){.two{grid-template-columns:1fr}}
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
-</style>
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}</style>
 <link rel="stylesheet" href="../assets/method.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -48,96 +48,257 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <nav class="toc" aria-label="On this page"><a href="#characteristics">1 · Characteristics</a><a href="#integral">2 · Integral form</a><a href="#jumps">3 · Discontinuities</a><a href="#limits">4 · Limits</a><a href="#conservation">5 · Conservation</a><a href="#solving">6 · Solving</a><a href="#aristov">7 · Aristov</a><a href="#hypersonic">8 · Hypersonic limit</a><a href="#summary">9 · Summary</a><a href="#slides">10 · Slides</a><a href="#refs">References</a></nav>
 
 <section id="characteristics"><span class="step-no">1 · Characteristics</span>
-<h2>What “along the characteristic” means for the Boltzmann equation</h2>
-<h3>How the characteristics are found: the same recipe as in gas dynamics</h3>
+<h2>Characteristics: from gas dynamics to the Boltzmann equation</h2>
 
-<p>In gas dynamics the method of characteristics asks one question: along which curves in the
-\((x,t)\) plane does a combination of the governing partial differential equations reduce to an
-ordinary differential equation? For one-dimensional isentropic flow the answer is the two families
-\(dx/dt=u\pm a\) (plus the particle paths \(dx/dt=u\) when the entropy varies). Along them the
-compatibility relations say that the Riemann invariants \(J^\pm=u\pm 2a/(\gamma-1)\) are constant.
-The solution is then built by marching from known data along these curves. We ask the same question
-of the Boltzmann equation. It turns out to be shorter, because the transport part of the Boltzmann
-equation is already linear and of first order.</p>
+<p class="lede">This section is written for a reader who knows gas dynamics but not kinetic theory. It
+introduces the distribution function, writes the Boltzmann equation term by term, recalls the method of
+characteristics as it is taught for the Euler equations, and then applies exactly the same recipe to the
+Boltzmann equation. Section 2 then integrates the result and arrives at the formula our networks use.</p>
 
-<p><b>Step 1: the equation.</b> With no external force the Boltzmann equation for the velocity
-distribution function \(f(\boldsymbol x,\boldsymbol v,t)\) is</p>
-<p class="eq">\[\frac{\partial f}{\partial t}+\boldsymbol v\cdot\nabla_{\boldsymbol x} f = J(f,f).\]</p>
-<p>The left side is the change of \(f\) by free flight: molecules with velocity \(\boldsymbol v\)
-stream through space. The right side is the change by collisions. Note what the variables are: \(f\)
-depends on position, time <em>and</em> molecular velocity, so \(\boldsymbol v\) is an independent
-variable, like \(x\) and \(t\), not an unknown like the gas velocity \(u\) of the Euler equations.</p>
+<h3>1.1 What the unknown is: the velocity distribution function</h3>
 
-<p><b>Step 2: how \(f\) changes along an arbitrary curve.</b> Follow a curve \(\boldsymbol x(t)\) in
-physical space, keeping the molecular velocity \(\boldsymbol v\) fixed. By the chain rule,</p>
-<p class="eq">\[\frac{df}{dt}=\frac{\partial f}{\partial t}+\frac{d\boldsymbol x}{dt}\cdot\nabla_{\boldsymbol x} f .\]</p>
+<p>In gas dynamics the unknowns are a few fields of position and time: density \(\rho\), velocity
+\(\boldsymbol u\), temperature \(T\). Kinetic theory goes one level deeper and asks how the molecules
+at a point are distributed over velocities. The unknown is the <b>velocity distribution function</b>
+\(f(\boldsymbol x,\boldsymbol v,t)\):</p>
+<p class="eq">\[f(\boldsymbol x,\boldsymbol v,t)\,d\boldsymbol x\,d\boldsymbol v=\text{mass of the molecules in }d\boldsymbol x\text{ around }\boldsymbol x\text{ whose velocity lies in }d\boldsymbol v\text{ around }\boldsymbol v .\]</p>
+<p>Here \(\boldsymbol v\) is the velocity of an individual molecule. It is an <em>independent
+variable</em>, like \(\boldsymbol x\) and \(t\); this is the single most important difference from gas
+dynamics, where the velocity \(\boldsymbol u\) is an unknown. All the familiar quantities are averages
+(moments) of \(f\) over \(\boldsymbol v\):</p>
+<p class="eq">\[\rho=\int f\,d\boldsymbol v,\qquad \rho\boldsymbol u=\int\boldsymbol v f\,d\boldsymbol v,\qquad \tfrac32\rho RT=\int\tfrac12|\boldsymbol v-\boldsymbol u|^2 f\,d\boldsymbol v,\qquad \boldsymbol q=\int\tfrac12|\boldsymbol v-\boldsymbol u|^2(\boldsymbol v-\boldsymbol u)f\,d\boldsymbol v .\]</p>
+<p>In equilibrium \(f\) is the <b>Maxwellian</b>
+\(M=\rho\,(2\pi RT)^{-3/2}\exp\!\big(-|\boldsymbol v-\boldsymbol u|^2/2RT\big)\), a Gaussian in velocity
+centred on the gas velocity. Everything non-equilibrium (heat flux, shear stress, slip, the corner
+jumps of our cavity) is the difference \(f-M\).</p>
 
-<p><b>Step 3: choose the curve so that the left side of the equation becomes \(df/dt\).</b>
-Comparing with Step 1, the two coincide exactly when</p>
-<p class="eq">\[\frac{d\boldsymbol x}{dt}=\boldsymbol v,\qquad \frac{d\boldsymbol v}{dt}=0 .\]</p>
-<p>These are the characteristics. They are straight lines traced at the molecular velocity, i.e. the
-path a molecule would follow if it did not collide. With a force per unit mass \(\boldsymbol F\) the
-second condition becomes \(d\boldsymbol v/dt=\boldsymbol F\) and the characteristics bend like
-particle orbits; in our problems there is no force.</p>
+<p>Two length scales decide how far from equilibrium the gas is: the <b>mean free path</b> \(\lambda\),
+the average distance a molecule travels between collisions, and the size \(L\) of the flow. Their ratio is
+the <b>Knudsen number</b> \(\mathrm{Kn}=\lambda/L\) (the cavity papers use the rarefaction parameter
+\(\delta\propto1/\mathrm{Kn}\)). For \(\mathrm{Kn}\ll1\) collisions keep \(f\) close to \(M\) and the
+Navier–Stokes equations hold; for \(\mathrm{Kn}\gtrsim0.1\) they fail and \(f\) itself must be computed.</p>
 
-<p><b>Step 4: the compatibility relation.</b> Along each characteristic the partial differential
-equation becomes an ordinary one:</p>
-<p class="eq">\[\frac{df}{dt}=J(f,f).\]</p>
-<p>This plays the role of \(dJ^\pm=0\) in gas dynamics. The difference is that \(f\) is not constant
-along the line: it is changed by collisions, and the change depends on \(f\) at the same point for
-<em>all</em> other velocities (<a href="#integral">Section 2</a>).</p>
+<h3>1.2 The Boltzmann equation, term by term</h3>
 
-<p><b>Step 5: steady flow, written along the line.</b> In steady flow \(\partial f/\partial t=0\). Let
-\(s\) be the distance along the line, so \(ds=|\boldsymbol v|\,dt\) and
-\(\boldsymbol v\cdot\nabla f=|\boldsymbol v|\,df/ds\). Split the collision term into a gain
-\(J_G\) (molecules scattered <em>into</em> velocity \(\boldsymbol v\)) and a loss \(\nu f\)
-(molecules scattered <em>out</em> of it), with \(\nu\) the collision frequency:</p>
-<p class="eq">\[\frac{df}{ds}+\frac{\nu}{|\boldsymbol v|}\,f=\frac{J_G}{|\boldsymbol v|}.\]</p>
-<p>If \(J_G\) and \(\nu\) are regarded as given, this is a linear first-order ordinary differential
-equation in \(s\), the same type as the equation for the intensity of light in an absorbing and
-emitting medium. \(\nu/|\boldsymbol v|\) is the inverse of the local mean free path of a molecule of
-that speed.</p>
+<p>\(f\) changes for two reasons only: molecules move, and molecules collide. Without external forces,</p>
+<p class="eq">\[\underbrace{\frac{\partial f}{\partial t}}_{\text{change at a fixed point}}+\underbrace{\boldsymbol v\cdot\nabla_{\boldsymbol x} f}_{\text{free flight (streaming)}}=\underbrace{J(f,f)}_{\text{collisions}} .\]</p>
+<ul>
+<li><b>Streaming.</b> Between collisions a molecule keeps its velocity and moves in a straight line.
+The term \(\boldsymbol v\cdot\nabla f\) is the net inflow of molecules of velocity \(\boldsymbol v\) into
+a small volume. It is <em>linear</em> in \(f\) and has the form of a pure advection with velocity
+\(\boldsymbol v\).</li>
+<li><b>Collisions.</b> A binary collision takes two molecules with velocities
+\(\boldsymbol v',\boldsymbol v_*'\) and returns them with \(\boldsymbol v,\boldsymbol v_*\) (or the
+reverse). \(J\) is the net rate at which molecules are scattered <em>into</em> velocity \(\boldsymbol v\)
+minus the rate at which they are scattered <em>out</em> of it:</li>
+</ul>
+<p class="eq">\[J(f,f)=\underbrace{\int\!\!\int f(\boldsymbol v')\,f(\boldsymbol v_*')\,B\,d\Omega\,d\boldsymbol v_*}_{J_G:\ \text{gain}}\;-\;\nu(\boldsymbol x,\boldsymbol v)\,f(\boldsymbol v),\qquad \nu=\int\!\!\int f(\boldsymbol v_*)\,B\,d\Omega\,d\boldsymbol v_* .\]</p>
+<p>\(B\) is the collision kernel (for hard spheres, proportional to the relative speed and the
+cross-section), \(d\Omega\) the solid angle of the scattering direction, and \(\nu\) the
+<b>collision frequency</b>: the number of collisions per unit time suffered by a molecule of velocity
+\(\boldsymbol v\). Its inverse is the mean free time; \(|\boldsymbol v|/\nu\) is the mean free path of
+that molecule. Three properties matter below:</p>
+<ol>
+<li>\(J\) is <em>quadratic</em> in \(f\) and <em>non-local in velocity</em>: \(J_G\) and \(\nu\) at
+\(\boldsymbol v\) involve \(f\) at all other velocities at the same point.</li>
+<li>\(J\) conserves mass, momentum and energy, and vanishes when \(f\) is a Maxwellian.</li>
+<li>\(J_G\ge0\) and \(\nu>0\).</li>
+</ol>
+<p><b>Simpler model equations</b> replace \(J\) by a relaxation term. The <b>BGK model</b> writes
+\(J=\nu\,(M[f]-f)\): the gain is simply \(\nu M\), with \(M[f]\) the local Maxwellian having the same
+\(\rho,\boldsymbol u,T\) as \(f\), and \(\nu\) depends on position only. It keeps conservation and the
+H-theorem but gives a Prandtl number of 1 instead of 2/3. The <b>Shakhov model</b> adds a heat-flux
+correction to \(M\) to recover \(\Pr=2/3\). The full Boltzmann equation, with \(\nu\) depending on the
+molecular speed and \(J_G\) a genuine five-fold integral, is what our hard-sphere networks solve.</p>
 
-<p><b>Step 6: integrate it.</b> Multiply by the integrating factor
-\(\exp\!\big(\int^{s}\nu\,ds'/|\boldsymbol v|\big)\) and integrate along the line, from the point where it,
-traced backward from \(\boldsymbol x\), meets the boundary, up to \(\boldsymbol x\). Measuring the distance backward from \(\boldsymbol x\)
-(so \(\boldsymbol x\) is at \(s=0\) and the boundary at \(s=s_b\)), the result is the integral form of Section 2: the value at the boundary, carried along
-the line and attenuated by collisions, plus the molecules created by collisions on the way. In words:
-<em>what arrives at \(\boldsymbol x\) with velocity \(\boldsymbol v\) is what left the wall and
-survived, plus what was scattered into \(\boldsymbol v\) somewhere on the line and survived the rest
-of the way.</em></p>
-<h3 style="margin-top:22px">The steady equation along a characteristic</h3>
-<p>For the steady Boltzmann equation, v · ∇<sub>x</sub> f = J(f, f), the left side, free streaming, is linear. So for every fixed molecular velocity v there is one family of characteristics: straight lines in physical space in the direction of v. They are the paths of the molecules between collisions. Along such a line the partial differential equation becomes an ordinary one:</p>
-<div class="ansatz"><p class="eq">\[\frac{df}{ds}=\frac{J_G-\nu f}{|\boldsymbol v|}\]</p><p class="note" style="margin:0">s is the distance along the line, \(J_{G}\) the gain term of the collision operator and \(\nu\) the loss (collision) frequency. Both are functionals of f, so the equation is still nonlinear, but only through the right side.</p></div>
-<h3>Euler and Boltzmann characteristics side by side</h3>
+<h3>1.3 The method of characteristics in gas dynamics: a reminder</h3>
+
+<p>Take one-dimensional, unsteady, isentropic flow of a perfect gas:</p>
+<p class="eq">\[\frac{\partial\rho}{\partial t}+u\frac{\partial\rho}{\partial x}+\rho\frac{\partial u}{\partial x}=0,\qquad \frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+\frac{a^2}{\rho}\frac{\partial\rho}{\partial x}=0 .\]</p>
+<p>Each equation contains derivatives in two different directions of the \((x,t)\) plane. The method of
+characteristics looks for a <em>combination</em> of the two equations in which all derivatives act in
+one direction only, so that they combine into a total derivative along a curve. Multiply the continuity
+equation by \(a/\rho\) and add it to, or subtract it from, the momentum equation:</p>
+<p class="eq">\[\Big[\frac{\partial}{\partial t}+(u\pm a)\frac{\partial}{\partial x}\Big]u\;\pm\;\frac{a}{\rho}\Big[\frac{\partial}{\partial t}+(u\pm a)\frac{\partial}{\partial x}\Big]\rho=0 .\]</p>
+<p>The operator in brackets is the rate of change seen by an observer moving with speed \(u\pm a\). So
+on the curves \(C^\pm:\ dx/dt=u\pm a\) the partial differential equations become ordinary ones,
+\(du\pm(a/\rho)\,d\rho=0\). For an isentropic perfect gas \(\int a\,d\rho/\rho=2a/(\gamma-1)\), so</p>
+<p class="eq">\[J^\pm=u\pm\frac{2a}{\gamma-1}=\text{constant on } C^\pm:\ \frac{dx}{dt}=u\pm a .\]</p>
+<p>The recipe has three steps: <b>(i)</b> find the directions in which the equations reduce to total
+derivatives (the characteristic directions; here the eigenvalues \(u\pm a\)); <b>(ii)</b> write the
+ordinary differential equation that holds along them (the compatibility relation); <b>(iii)</b> march the
+solution from known data along these curves. Two features of gas dynamics make step (iii) hard: the
+characteristic speeds \(u\pm a\) depend on the unknown solution, so the curves bend and must be found
+together with it; and curves of the same family can converge and cross, which is how a shock forms.</p>
+
+<h3>1.4 The same recipe applied to the Boltzmann equation</h3>
+
+<p><b>Step (i): the characteristic directions.</b> The Boltzmann equation contains derivatives in
+\(t\) and \(\boldsymbol x\) only through \(\partial f/\partial t+\boldsymbol v\cdot\nabla f\); no
+derivative with respect to \(\boldsymbol v\) appears (there is no force). Follow a curve
+\(\boldsymbol x(t)\) at a fixed molecular velocity \(\boldsymbol v\). By the chain rule,</p>
+<p class="eq">\[\frac{df}{dt}=\frac{\partial f}{\partial t}+\frac{d\boldsymbol x}{dt}\cdot\nabla_{\boldsymbol x}f .\]</p>
+<p>This equals the left side of the Boltzmann equation exactly when</p>
+<p class="eq">\[\frac{d\boldsymbol x}{dt}=\boldsymbol v,\qquad\frac{d\boldsymbol v}{dt}=0 .\]</p>
+<p>No combination of equations is needed, because there is only one equation and it is already in
+characteristic form. The characteristics are <b>straight lines in the direction of the molecular
+velocity, traversed at speed \(|\boldsymbol v|\)</b>: the path a molecule would follow if it never
+collided. (With a body force \(\boldsymbol F\) per unit mass, \(d\boldsymbol v/dt=\boldsymbol F\) and the
+lines bend like particle trajectories.)</p>
+
+<p><b>Step (ii): the compatibility relation.</b> Along each line,</p>
+<p class="eq">\[\frac{df}{dt}=J(f,f)=J_G-\nu f .\]</p>
+<p>Compare with gas dynamics: there the transported quantity \(J^\pm\) is <em>constant</em> on its
+curve; here \(f\) changes along its line, gaining molecules scattered into \(\boldsymbol v\) and losing
+those scattered out.</p>
+
+<p><b>How many characteristics?</b> In gas dynamics there is one curve per eigenvalue: two (or three)
+families. Here there is one family for <em>every</em> molecular velocity \(\boldsymbol v\), i.e. a
+continuum of families. In one dimension, \(\partial f/\partial t+v_x\,\partial f/\partial x=J\), and the
+lines are \(x=x_0+v_xt\): for each value of \(v_x\) a family of parallel straight lines in the
+\((x,t)\) plane (figure 1).</p>
+
+<figure class="tfig">
+<img loading="lazy" src="fig_characteristics_xt.svg" alt="Left: characteristics of the Euler equations in the x-t plane converge and cross where a shock forms. Right: characteristics of the Boltzmann equation are parallel straight lines, one family for each molecular velocity.">
+<figcaption><b>Figure 1.</b> Characteristics in the \((x,t)\) plane. Left: Euler equations; the
+speed \(u+a\) depends on the solution, lines of one family converge in a compression and cross, and a
+shock forms. Right: Boltzmann equation; the speed is the molecular velocity \(v_x\), fixed in advance,
+so every family is a set of parallel straight lines that never cross each other. Lines of different
+families do cross: at each point molecules of all velocities meet, and that is where they collide.</figcaption>
+</figure>
+
+<p><b>Step (iii): marching along the lines.</b> If \(J\) were known, each line could be integrated
+independently, exactly as in gas dynamics. It is not: \(J_G\) and \(\nu\) at a point depend on \(f\)
+for all velocities at that point, so the lines of all families are coupled through the collision term.
+This coupling, not the geometry of the lines, is what makes kinetic problems hard (Section 2.6).</p>
+
+<h3>1.5 Euler and Boltzmann characteristics, side by side</h3>
 
 <div class="scroll"><table class="txt cmp">
 <thead><tr><th></th><th>Euler equations (gas dynamics)</th><th>Boltzmann equation</th></tr></thead>
 <tbody>
-<tr><td>Unknowns</td><td>\(\rho,\ u,\ p\) (a few fields of \(x,t\))</td><td>\(f(\boldsymbol x,\boldsymbol v,t)\): one function, but of position, time and molecular velocity</td></tr>
-<tr><td>Number of characteristic families</td><td>Three in 1-D: \(u-a,\ u,\ u+a\)</td><td>Infinitely many: one for every molecular velocity \(\boldsymbol v\)</td></tr>
-<tr><td>Characteristic speed</td><td>Depends on the solution (\(u\) and \(a\))</td><td>The molecular velocity \(\boldsymbol v\) itself, an independent variable; known before the problem is solved</td></tr>
-<tr><td>Shape of the lines</td><td>Curved, because the speed changes with the solution</td><td>Straight (no external force)</td></tr>
-<tr><td>Can lines of one family cross?</td><td>Yes: compression waves steepen and a shock forms where they cross</td><td>No: parallel lines for each \(\boldsymbol v\). No discontinuity forms inside the gas; a shock is a smooth layer a few mean free paths thick</td></tr>
-<tr><td>What is carried along a line</td><td>A Riemann invariant, unchanged (isentropic flow)</td><td>\(f\) itself, changed by collisions: it relaxes toward the local collision gain at rate \(\nu\)</td></tr>
-<tr><td>Compatibility relation</td><td>\(dJ^\pm=0\) on \(dx/dt=u\pm a\)</td><td>\(df/dt=J(f,f)\) on \(d\boldsymbol x/dt=\boldsymbol v\)</td></tr>
-<tr><td>Coupling between lines</td><td>Through the speeds \(u\pm a\) (the lines bend)</td><td>Only through the collision term, which at each point involves \(f\) for all velocities</td></tr>
-<tr><td>Where discontinuities come from</td><td>From the solution itself (shocks, contact surfaces)</td><td>Only from the boundary data: a corner, a jump of wall temperature or velocity, or a line grazing a convex body. They travel along the line and are damped by collisions</td></tr>
-<tr><td>Numerical method</td><td>Unit processes on a characteristic net</td><td>Discretise \(\boldsymbol v\); for each velocity, integrate along the lines; iterate on the collision term (<a href="#solving">Section 6</a>)</td></tr>
+<tr><td>Unknown</td><td>A few fields of \((x,t)\): \(\rho,\ u,\ p\)</td><td>One function of \((\boldsymbol x,\boldsymbol v,t)\): \(f\)</td></tr>
+<tr><td>Characteristic directions</td><td>Eigenvalues of the system: \(u-a,\ u,\ u+a\) (1-D)</td><td>The molecular velocity \(\boldsymbol v\): one direction for every \(\boldsymbol v\)</td></tr>
+<tr><td>Number of families</td><td>Three in 1-D</td><td>Infinitely many</td></tr>
+<tr><td>Does the speed depend on the solution?</td><td>Yes: the curves must be found with the solution</td><td>No: \(\boldsymbol v\) is an independent variable; the lines are known in advance</td></tr>
+<tr><td>Shape</td><td>Curved in general</td><td>Straight (no force)</td></tr>
+<tr><td>Lines of one family crossing</td><td>Possible: a shock forms</td><td>Impossible (parallel). A shock is a smooth layer a few mean free paths thick</td></tr>
+<tr><td>Compatibility relation</td><td>\(dJ^\pm=0\): the invariant is constant</td><td>\(df/dt=J_G-\nu f\): \(f\) relaxes toward \(J_G/\nu\)</td></tr>
+<tr><td>Coupling between curves</td><td>Through the speeds \(u\pm a\)</td><td>Only through the collision term, at each point, over all velocities</td></tr>
+<tr><td>Origin of discontinuities</td><td>The solution itself (shocks, contact surfaces)</td><td>Only the boundary data (corners, wall jumps, lines grazing a convex body); they are carried along the line and damped by collisions</td></tr>
+<tr><td>Main difficulty</td><td>Finding the curves</td><td>The number of lines (3 velocity dimensions at every point) and their coupling by collisions</td></tr>
 </tbody>
 </table></div>
 
-<p>The two pictures are connected. When collisions are frequent, \(f\) is close to a local
-Maxwellian, and taking moments of the Boltzmann equation gives the Euler equations: the infinite
-family of molecular characteristics then acts collectively, and only the few collective speeds
-\(u-a,\ u,\ u+a\) survive. Sound and shocks are such collective motions of many molecules, each of
-which still flies on its own straight line between collisions.</p>
+<p>The two descriptions are consistent. When collisions are frequent, \(f\) stays close to the local
+Maxwellian and the moments of the Boltzmann equation reduce to the Euler (and then Navier–Stokes)
+equations. The individual molecular characteristics are still there, but their collective effect
+propagates only at the speeds \(u\) and \(u\pm a\): sound and shock waves are collective motions of
+many molecules, each of which flies on its own straight line between collisions.</p>
+</section>
 
-<p>The difference also explains why the kinetic problem is expensive even though its characteristics
-are trivial. In gas dynamics the hard part is finding the curves; the compatibility relations are
-simple. In kinetic theory the curves are known straight lines, but there are infinitely many of them
-(three velocity components at every point, so steady 2-D flow is a 5-D problem), and the collision
-term couples them all.</p>
+<section id="integral"><span class="step-no">2 · The integral form</span>
+<h2>Integrating along a characteristic: the integral form and our formula</h2>
+
+<h3>2.1 The steady equation along one line</h3>
+
+<p>From here on the flow is steady, \(\partial f/\partial t=0\). Fix a point \(\boldsymbol x\) (call it
+\(P\)) and a molecular velocity \(\boldsymbol v\). Trace the characteristic through \(P\)
+<b>backward</b>, against \(\boldsymbol v\), until it hits the boundary at \(\boldsymbol x_b\) (a wall,
+or the edge of the free stream); see figure 2. Measure the distance backward from \(P\) by \(s\), so the
+point at distance \(s\) behind \(P\) is \(\boldsymbol y(s)=\boldsymbol x-s\,\boldsymbol v/|\boldsymbol v|\),
+with \(s=0\) at \(P\) and \(s=s_b\) at the boundary. A molecule moving with velocity \(\boldsymbol v\)
+covers this distance in the time \(s/|\boldsymbol v|\). In terms of \(s\) the compatibility relation of
+Section 1.4 reads</p>
+<p class="eq">\[-\frac{df}{ds}=\frac{J_G-\nu f}{|\boldsymbol v|}\qquad\Longleftrightarrow\qquad \frac{df}{ds}-\frac{\nu}{|\boldsymbol v|}\,f=-\frac{J_G}{|\boldsymbol v|}\]</p>
+<p>(the minus sign only because \(s\) is measured against the motion). The ratio \(\nu/|\boldsymbol v|\)
+is the inverse of the mean free path of a molecule of that speed, so it is natural to measure distance
+in mean free paths. Define the <b>optical distance</b> from \(P\) back to the point \(s\),</p>
+<p class="eq">\[\tau(s)=\int_0^{s}\frac{\nu(\boldsymbol y(s'),\boldsymbol v)}{|\boldsymbol v|}\,ds',\qquad \tau_b=\tau(s_b) .\]</p>
+<p>\(\tau\) is the number of mean free paths between the point \(s\) and \(P\). The same quantity appears
+in radiative transfer and neutron transport, whose equations have the same structure: a ray of light in
+an absorbing and emitting medium obeys exactly this equation, with \(\nu\) the absorption coefficient
+and \(J_G\) the emission.</p>
+
+<h3>2.2 Solving it: the integrating factor</h3>
+
+<p>Treat \(J_G\) and \(\nu\) along the line as given functions of \(s\) (Section 2.6 returns to the fact
+that they are not). The equation is then linear and of first order. Multiply it by the integrating
+factor \(e^{-\tau(s)}\); since \(d\tau/ds=\nu/|\boldsymbol v|\),</p>
+<p class="eq">\[\frac{d}{ds}\Big(f\,e^{-\tau(s)}\Big)=-\frac{J_G}{|\boldsymbol v|}\,e^{-\tau(s)} .\]</p>
+<p>Integrate from \(s=0\) (the point \(P\), where \(f=f(\boldsymbol x,\boldsymbol v)\) is wanted) to
+\(s=s_b\) (the boundary, where \(f=f_b\) is known from the boundary condition):</p>
+<p class="eq">\[f_b\,e^{-\tau_b}-f(\boldsymbol x,\boldsymbol v)=-\int_0^{s_b}\frac{J_G}{|\boldsymbol v|}\,e^{-\tau(s)}\,ds,\]</p>
+<p>and therefore</p>
+<div class="box">
+<p class="eq">\[\boxed{\;f(\boldsymbol x,\boldsymbol v)=\underbrace{f_b(\boldsymbol x_b,\boldsymbol v)\,E}_{\text{uncollided}}\;+\;\underbrace{\int_0^{s_b}\frac{J_G(\boldsymbol y(s),\boldsymbol v)}{|\boldsymbol v|}\,e^{-\tau(s)}\,ds}_{\text{collided}},\qquad E=e^{-\tau_b}\;}\]</p>
+<p>This is the <b>integral (exponential) form</b> of the Boltzmann equation, as written by Sone
+(<em>Molecular Gas Dynamics</em>, App. A.4, Eqs. A.168–A.169) and used by Aristov as an iteration (his
+Eq. 3.1). It is exact: no approximation has been made, only an integration along the characteristic.</p>
+</div>
+
+<h3>2.3 What the two terms mean</h3>
+
+<figure class="tfig">
+<img loading="lazy" src="fig_backward_ray.svg" alt="Left: a cavity with a backward ray from point P to the lid, with the point of the last collision marked. Right: survival probability exp(-tau) against optical distance; the area up to the wall is the collided share 1-E, and E is the share that arrives from the wall without collision.">
+<figcaption><b>Figure 2.</b> Left: to find \(f\) at \(P\) for one velocity \(\boldsymbol v\), trace the
+line backward to the wall. A molecule arriving at \(P\) either left the wall and never collided, or had
+its last collision somewhere on the line. Right: the probability of flying an optical distance
+\(\tau\) without a collision is \(e^{-\tau}\). The share of molecules that come uncollided from the wall
+is \(E=e^{-\tau_b}\); the shaded area, \(1-E\), is the share whose last collision was on the line.</figcaption>
+</figure>
+
+<p><b>\(E\): the survival probability.</b> \(e^{-\tau}\) is the probability that a molecule travels an
+optical distance \(\tau\) without colliding (the same law as radioactive decay or the absorption of
+light). So \(E=e^{-\tau_b}\) is the probability that a molecule leaving the wall reaches \(P\) without
+a collision. One mean free path gives \(E=e^{-1}=0.37\); three give \(0.05\).</p>
+
+<p><b>Uncollided term \(f_bE\).</b> The molecules at \(P\) with velocity \(\boldsymbol v\) that left the
+boundary with the boundary distribution \(f_b\) (for a diffusely reflecting wall, the wall Maxwellian
+\(f_w\)) and survived. It is known as soon as the boundary data are known, and it carries everything the
+boundary does, including its jumps.</p>
+
+<p><b>Collided term.</b> Read the integrand from right to left: at the point \(s\) on the line,
+collisions create molecules of velocity \(\boldsymbol v\) at the rate \(J_G\); a fraction
+\(e^{-\tau(s)}\) of them reaches \(P\) without being scattered again. The integral adds up all such
+contributions along the line.</p>
+
+<p><b>A useful rewriting.</b> Since \(\int_0^{s_b}(\nu/|\boldsymbol v|)\,e^{-\tau(s)}\,ds
+=\int_0^{\tau_b}e^{-\tau}\,d\tau=1-E\), the collided term can be written as</p>
+<p class="eq">\[\int_0^{s_b}\frac{J_G}{|\boldsymbol v|}\,e^{-\tau}\,ds=(1-E)\,\bar F,\qquad
+\bar F=\frac{\displaystyle\int_0^{s_b}\frac{J_G}{\nu}\;\frac{\nu}{|\boldsymbol v|}e^{-\tau(s)}\,ds}{1-E} .\]</p>
+<p>\(\bar F\) is an <b>average of \(J_G/\nu\) along the line</b>, weighted by the probability that the
+molecule's last collision took place at \(s\). And \(J_G/\nu\) has a clear meaning: it is the velocity
+distribution of the molecules that have just come out of a collision at that point. For the BGK model
+\(J_G/\nu=M\), the local Maxwellian, so \(\bar F\) is simply a weighted average of the local Maxwellians
+met along the line. Hence the exact result</p>
+<div class="box">
+<p class="eq">\[f(\boldsymbol x,\boldsymbol v)=E\,f_b+(1-E)\,\bar F,\qquad 0\le E\le1,\quad \bar F\ge0 .\]</p>
+<p>The distribution at any point is a <b>mixture</b> of what comes from the wall and what comes out of
+collisions, with weights \(E\) and \(1-E\) given by the survival probability. This is the formula on
+which the cavity and cylinder networks are built.</p>
+</div>
+
+<h3>2.4 Two worked examples</h3>
+
+<p><b>Example 1: free-molecular flow</b> (\(\mathrm{Kn}\to\infty\), no collisions). Then \(\nu=0\),
+\(\tau_b=0\), \(E=1\), and \(f(\boldsymbol x,\boldsymbol v)=f_b(\boldsymbol x_b,\boldsymbol v)\): every
+molecule comes straight from a wall, carrying that wall's Maxwellian. In the lid-driven cavity, at a
+point \(P\), the molecules whose backward line hits the moving lid have the lid Maxwellian (shifted by
+the lid speed); those whose line hits a side wall have the rest Maxwellian. As \(\boldsymbol v\) turns
+past the direction from \(P\) to a corner, the backward line switches from one wall to the other and
+\(f\) <b>jumps</b>. These are the corner discontinuities of Section 3.</p>
+
+<p><b>Example 2: BGK with uniform collision frequency and a uniform gas along the line.</b> If
+\(\nu\) and the local Maxwellian \(M\) do not change along the line, \(\tau=\nu s/|\boldsymbol v|\),
+\(\bar F=M\), and</p>
+<p class="eq">\[f(\boldsymbol x,\boldsymbol v)=f_w\,e^{-\nu s_b/|\boldsymbol v|}+\big(1-e^{-\nu s_b/|\boldsymbol v|}\big)\,M .\]</p>
+<p>Near the wall (\(s_b\ll\) mean free path) \(f\approx f_w\); far from it, \(f\approx M\); in between,
+a smooth blend whose rate depends on the molecular speed, because slow molecules have short free paths.
+<b>Our cavity formula \(f=f_wE+(1-E)F\) is exactly this example, with the constant \(M\) replaced by a
+learned function \(F\)</b> that represents the true average \(\bar F\) of Section 2.3. Because \(\bar F\)
+is positive, the network writes it as \(F=M_0\,e^{N}\).</p>
+
 <p>So a discontinuity of f can only enter the gas from the boundary. If the boundary data jump, as where two walls meet or where a ray grazes a convex body, the jump travels along the line through that point and is damped by collisions over about one free path of molecules with that velocity.</p>
 <div class="diagram" role="img" aria-label="Two sketches. Left: a cavity with a point P; the backward ray of a molecule ends on the left wall, where the wall Maxwellian is known, and collisions along the way are marked. Right: a cylinder in a free stream; from a point P behind it the two tangent lines bound the wedge of velocities whose backward rays end on the body.">
 <svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b">
@@ -168,16 +329,19 @@ term couples them all.</p>
 <text x="845" y="175" font-size="13" fill="#841737">wall rays</text>
 <text x="810" y="80" font-size="13" fill="#841737">tangent line: f jumps</text>
 <text x="660" y="304" font-size="13" fill="#52636a">Inside the wedge, molecules come from the body;</text><text x="660" y="322" font-size="13" fill="#52636a">outside it, from the free stream.</text>
-</svg></div>
-</section>
+</svg></div>  
 
-<section id="integral"><span class="step-no">2 · The integral form</span>
-<h2>Integrating along the line gives our formula</h2>
-<p>Integrate the ordinary differential equation from the point where the backward ray meets the boundary, at distance \(s_{b}\), to the point x. Sone writes this exponential form in his Appendix A.4 (Eqs. A.168–A.169), and Aristov uses it as an iteration (his Eq. 3.1):</p>
-<div class="ansatz"><p class="eq">\[f(\boldsymbol x,\boldsymbol v)=f_b(\boldsymbol x_b,\boldsymbol v)\,E(\boldsymbol x,\boldsymbol v)+\int_0^{s_b}\frac{J_G}{|\boldsymbol v|}\,\exp\!\Big(-\int_0^{s}\frac{\nu\,ds'}{|\boldsymbol v|}\Big)\,ds,\]</p><p class="eq">\[E(\boldsymbol x,\boldsymbol v)=\exp\!\Big(-\int_0^{s_b}\frac{\nu\,ds}{|\boldsymbol v|}\Big)\]</p>
-<div class="parts"><div class="k"><h3>First term: uncollided</h3><ul><li>The molecule left the boundary with the boundary distribution \(f_{b}\) and arrived without a collision</li><li>Known exactly once the wall density (or the free stream) is known</li><li>It carries every jump of the boundary data</li></ul></div>
-<div class="l"><h3>Second term: collided</h3><ul><li>Molecules emitted by collisions somewhere on the ray, each damped on its way to x</li><li>An integral along the ray of the collision gain. It is continuous in v wherever the ray length \(s_{b}\) is continuous, as across the cavity corner directions; across the cylinder tangent directions \(s_{b}\) itself jumps, so this part may jump too (our reading of Eq. A.169, not a statement in the books)</li><li>This is the only part a network has to learn</li></ul></div></div></div>
-<p class="note">Symbols are defined in the <a href="#notation">notation table</a> at the end of the page.</p>
+<h3>2.5 The limits, and where the networks sit</h3>
+
+<ul>
+<li><b>\(\mathrm{Kn}\to\infty\):</b> \(E\to1\), \(f\to f_b\). The gas is a superposition of wall
+sectors (cavity at \(\delta=0.1\): about 90% of the density at the centre is in the wall term).</li>
+<li><b>\(\mathrm{Kn}\to0\):</b> \(E\to0\) except within a mean free path of a wall (the Knudsen layer),
+and \(\bar F\) tends to the local Maxwellian, so \(f\to M\): the continuum limit.</li>
+<li><b>In between</b> (cavity at \(\delta=1\), cylinder at \(\mathrm{Kn}=0.25\)) both terms matter, and
+the uncollided term still carries the discontinuities. This is the range the networks were built for.</li>
+</ul>
+
 <p>The cavity and the cylinder write the first term in exactly and let the network represent the second. The shock is one-dimensional and has no ray or E; it follows the same principle (an exact base that carries the large-scale structure, a network for the non-equilibrium part) with the Mott-Smith bimodal base:</p>
 <div class="scroll"><table class="txt">
 <thead><tr><th>Problem</th><th>Our formula</th><th>Uncollided part, exact</th><th>Collided part, learned</th></tr></thead>
@@ -186,41 +350,31 @@ term couples them all.</p>
 <tr><td><a href="../cylinder/">Hypersonic cylinder</a></td><td>\(f=f_b\,E+(1-E)\,H\)</td><td>free-stream Maxwellian, or wall Maxwellian inside the wedge; \(E=e^{-\tau/c}\) with \(\tau\) integrated along the traced ray</td><td>\(H=B\,e^{N_1}[1+N_2]\)</td></tr>
 <tr><td><a href="../shocks/">Normal shock</a> <span class="muted">(same principle, not the integral form)</span></td><td>\(f=\big[(1-s)M_1+s\,M_2\big]\big[1+g\sinh N\big]\)</td><td>the two Rankine–Hugoniot Maxwellians (the Mott-Smith base)</td><td>the non-equilibrium factor \(N\)</td></tr>
 </tbody></table></div>
-<p class="note">For the BGK and Shakhov models \(\nu\) depends on position only. For the Boltzmann equation it also depends on the molecular speed: for the VHS gas a molecule with peculiar speed five times the thermal speed collides 1.6 times as often as one at rest. On the cylinder, replacing \(\nu\)(x, v) by its Maxwellian mean while keeping the same gain raises the stagnation heat flux of the reconstructed f by 24%. The speed dependence of E matters, and the Boltzmann networks keep it.</p>
-<h3>The collision term, and what the two parts of \(f\) mean physically</h3>
+<p class="note">For the BGK and Shakhov models \(\nu\) depends on position only. For the Boltzmann equation it also depends on the molecular speed: for the VHS gas a molecule with peculiar speed five times the thermal speed collides 1.6 times as often as one at rest. On the cylinder, replacing \(\nu\)(x, v) by its Maxwellian mean while keeping the same gain raises the stagnation heat flux of the reconstructed f by 24%. The speed dependence of E matters, and the Boltzmann networks keep it.</p>  
 
-<p>The collision term of the Boltzmann equation is an integral over the velocities of the collision
-partners:</p>
-<p class="eq">\[J(f,f)=\underbrace{\int\!\!\int f(\boldsymbol v')f(\boldsymbol v_*')\,B\,d\Omega\,d\boldsymbol v_*}_{J_G:\ \text{gain}}\;-\;f(\boldsymbol v)\underbrace{\int\!\!\int f(\boldsymbol v_*)\,B\,d\Omega\,d\boldsymbol v_*}_{\nu(\boldsymbol x,\boldsymbol v):\ \text{collision frequency}},\]</p>
-<p>where primes denote post-collision velocities and \(B\) the collision kernel. Two facts follow.</p>
-<ul>
-<li><b>The lines are coupled.</b> \(J_G\) and \(\nu\) at a point depend on \(f\) at that point for
-<em>all</em> velocities. So the ordinary differential equation of Step 5 is linear only if \(J_G\) and
-\(\nu\) are known; in reality they are unknown functionals of the solution, and the whole problem
-remains nonlinear.</li>
-<li><b>The model changes \(\nu\) and \(J_G\).</b> For the BGK model, \(J_G=\nu M[f]\) with
-\(M[f]\) the local Maxwellian and \(\nu\) a function of position only. The Shakhov model corrects
-\(M\) so that the Prandtl number is 2/3. For the Boltzmann equation \(\nu\) also depends on the
-molecular speed: for hard spheres a fast molecule collides more often than a slow one.</li>
-</ul>
+<p><b>The approximation we make in the cavity.</b> The exact \(E\) uses the true collision frequency
+\(\nu[f]\) along the line, which depends on the unknown solution. The cavity network uses instead
+\(E_0\), computed with the collision frequency of the gas at rest. The formula
+\(f=f_wE_0+(1-E_0)F\) is still able to represent the solution (whatever \(F\) is needed is learned), but
+the split into "wall term" and "remainder" is then only approximately the split into uncollided and
+collided molecules. The cylinder network traces \(\tau\) along each ray instead.</p>
 
-<p>The integral form (Section 2) splits \(f\) into two parts with a clear physical meaning:</p>
-<p class="eq">\[f(\boldsymbol x,\boldsymbol v)=\underbrace{f_b\,E}_{\text{uncollided}}\;+\;\underbrace{\int_0^{s_b}\frac{J_G}{|\boldsymbol v|}\,e^{-\int_0^{s}\nu\,ds'/|\boldsymbol v|}\,ds}_{\text{collided}},\qquad E=\exp\!\Big(-\int_0^{s_b}\frac{\nu\,ds}{|\boldsymbol v|}\Big).\]</p>
-<ul>
-<li><b>\(E\)</b> is the probability that a molecule travels from the boundary to \(\boldsymbol x\)
-without a collision. Its exponent is the <em>optical distance</em>: the number of mean free paths
-along the line.</li>
-<li><b>Uncollided part \(f_bE\)</b>: molecules that left the wall (or came from the free stream) and
-have not collided since. It is known as soon as the boundary distribution is known, and it carries
-every jump of the boundary data.</li>
-<li><b>Collided part</b>: molecules scattered into \(\boldsymbol v\) at some point of the line and
-not scattered out again before reaching \(\boldsymbol x\).</li>
-</ul>
-<p>The two limits make the meaning concrete. In free-molecular flow (\(\mathrm{Kn}\to\infty\))
-\(E\to1\) and \(f=f_b\): every molecule comes straight from a wall. In near-continuum flow
-(\(\mathrm{Kn}\to0\)) \(E\to0\) except within a mean free path of the wall, and the collided part
-becomes the local equilibrium, \(f\to M\). Between the two, both parts matter, and the cavity at
-\(\delta=1\) or the cylinder at \(\mathrm{Kn}=0.25\) sits exactly there.</p>
+<h3>2.6 Why the integral form is not yet a solution</h3>
+
+<p>The formula of Section 2.2 gives \(f\) at \(P\) <em>if</em> \(J_G\) and \(\nu\) are known along the
+line. But \(J_G\) and \(\nu\) are integrals of \(f\) over all velocities at every point of the line. So
+the formula is an <b>integral equation</b> for \(f\): every line depends, through collisions, on every
+other line that crosses it. There are three ways to deal with this coupling; Section 6 describes them
+(the classical iteration of Aristov, the finite-difference computations of the Kyoto school, and the
+networks).</p>
+
+<p>The simplest is to iterate: guess \(f\), compute \(J_G\) and \(\nu\), evaluate the integral form for
+every point and velocity, repeat. Each sweep lets a molecule's information travel about one mean free
+path, so in a domain \(L/\lambda\) mean free paths across the error of the slowest mode is reduced only
+by a factor of roughly \(1-c\,(\lambda/L)^2\) per sweep, and the number of sweeps grows like
+\((L/\lambda)^2\sim\mathrm{Kn}^{-2}\): tens of sweeps at \(\mathrm{Kn}=0.1\), thousands at
+\(\mathrm{Kn}=0.01\). This is the slow convergence that Aristov reports and that acceleration schemes
+(synthetic acceleration, general synthetic iterative schemes) were invented to cure.</p>
 <p class="quote">We arrived at this form independently, from the picture of molecular paths and the need to give the network only the smooth part of f. The books showed us that it is the classical integral form, and what that form implies.</p>
 </section>
 
@@ -290,6 +444,56 @@ and jump conditions, ghost effects), collected in Sone's books.</li>
 <p>Their solutions are the benchmark for deterministic kinetic computations, and the discontinuities
 they identified are exactly the corner and tangent-line jumps of our cavity and cylinder.</p>
 
+<div class="box">
+<h4>Why did the Kyoto school mostly use the BGK model?</h4>
+<p>Not because the Boltzmann equation was unknown to them; their asymptotic theory is written for the
+Boltzmann equation, and they did solve it where it was feasible. The reasons were practical:</p>
+<ol>
+<li><b>Cost of the collision integral.</b> For each point and each velocity, \(J_G\) is a five-fold
+integral (three dimensions of the partner velocity, two of the scattering angle). With \(N\) velocity
+nodes per direction, evaluating it directly costs of order \(N^6\) operations per spatial point, against
+\(N^3\) for BGK, where the gain is just \(\nu M\) and \(M\) needs only the first moments. For a
+two-dimensional flow with a few thousand spatial points this was far beyond the computers of the 1980s
+and 1990s.</li>
+<li><b>Discontinuities.</b> Their problems (bodies, corners, evaporation) have discontinuous \(f\).
+A quadrature of the collision integral is accurate only where \(f\) is resolved on the velocity
+grid, so the discontinuities had to be resolved by fine velocity grids, which made the Boltzmann operator
+even more expensive. (The fast spectral methods used today came later, and they too assume a smooth
+\(f\).)</li>
+<li><b>BGK keeps the structure.</b> BGK conserves mass, momentum and energy and satisfies the
+H-theorem, so it reproduces the qualitative phenomena (Knudsen layers, thermal creep, the S layer, ghost
+effects) that their theory predicts; the Boltzmann equation changes the numerical coefficients, which
+they computed separately in simpler (one-dimensional or linearised) problems.</li>
+</ol>
+<p>So the full hard-sphere Boltzmann equation was solved deterministically where the problem allowed it:
+one-dimensional problems such as the normal shock (Ohwada 1993), and slow, linearised flows such as the
+flow past a sphere (Takata, Sone and Aoki 1993). Two-dimensional nonlinear flows were computed mostly
+with BGK.</p>
+</div>
+
+<div class="box">
+<p><b>What we did that makes the full Boltzmann equation tractable in two dimensions:</b></p>
+<ol>
+<li><b>The discontinuity is taken out of the unknown.</b> The uncollided term \(f_bE\), which carries
+every jump, is written in closed form. What remains for the network to represent, and what the
+collision operator acts on, is smooth or piecewise smooth.</li>
+<li><b>The gain and the collision frequency are smooth even where \(f\) is not.</b> Both are integrals
+over the partner velocity, which average the jumps out. We exploit this: the Fourier coefficients of
+\(f\) are formed accurately from the rest Maxwellian plus the deviation on non-uniform velocity nodes,
+and \(J_G\) and \(\nu\) are then evaluated from their Fourier series.</li>
+<li><b>A fast spectral collision operator</b> (Mouhot and Pareschi 2006) on \(32^3\) Fourier modes
+reduces the cost from order \(N^6\) to order \(N^3\log N\) (times the number of angular
+directions used) per point, and runs on a GPU.</li>
+<li><b>No grid in velocity for the unknown.</b> The network is a continuous function of
+\((\boldsymbol x,\boldsymbol v)\); the collision operator is evaluated only at the collocation points
+used in training, not on a full 5-D grid.</li>
+<li><b>No sweeps.</b> The whole \(f\) is fitted at once by minimising the residual of the kinetic
+equation (cavity), or by an outer iteration with a refitted network (cylinder), so the
+\(\mathrm{Kn}^{-2}\) growth of the classical iteration does not appear in the same form.</li>
+</ol>
+<p>With this, the cavity is solved with the hard-sphere Boltzmann equation from \(\delta=0.1\) to
+\(\delta=10\) and for lid Mach numbers up to 1.1, with BGK and Shakhov only as comparisons.</p>
+</div>
 <h3>3. Our networks</h3>
 <p>We start from the same integral form but do not iterate on a grid. The uncollided part
 \(f_bE\), which carries the discontinuities, is written into the formula for \(f\) in closed form, so
