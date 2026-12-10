@@ -30,9 +30,9 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <main>
 <h1>Deterministic Boltzmann</h1>
 <p class="lede">Deterministic solvers of the full Boltzmann collision integral, for hard spheres and variable hard spheres (VHS): the fast spectral method on a discrete velocity grid, and the conservative projection method. They have no statistical noise, and their error is measured by grid refinement. Each solution is checked against DSMC. The Boltzmann PINNs are compared with both.</p>
-<nav class="toc" aria-label="On this page"><a href="#notation">Notation</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cylinder">Cylinder</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cylinder">Cylinder</a><a href="#notation">Notation</a></nav>
 
-<section id="notation"><h2>Notation</h2>
+<section id="problem"><h2>The three problems</h2>
 <figure style="padding:12px"><svg viewBox="0 0 960 250" width="100%" role="img" aria-label="The three test problems: a normal shock between upstream state 1 and downstream state 2; a square cavity with a lid moving at speed U; a cylinder of radius R in a Mach 10 stream, with a bow shock and the stagnation, 90 degree and wake rays." xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b" style="display:block;min-width:0;height:auto">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52636a"/></marker></defs>
 <!-- shock -->
@@ -63,36 +63,8 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <line x1="650" y1="80" x2="705" y2="80" stroke="#52636a" stroke-width="1.5" marker-end="url(#ar)"/><text x="650" y="72" font-size="13" fill="#52636a">M = 10</text>
 <text x="640" y="242" font-size="13" fill="#52636a">argon VHS; Kn = 0.25; T<tspan font-size="10" dy="3">w</tspan><tspan dy="-3"> = 2.5 T∞</tspan></text>
 </svg><figcaption>The three problems on this page. Red line in the cylinder sketch: bow shock. Dark red lines: the rays along which profiles are compared.</figcaption></figure>
-<div class="scroll"><table class="defs"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>f(x, v)</td><td>Velocity distribution function: number of molecules per unit volume of physical space x and of velocity space v</td></tr>
-<tr><td>v, c</td><td>Molecular velocity; peculiar velocity c = v − u</td></tr>
-<tr><td>n, ρ</td><td>Number density, mass density ρ = m n (m: molecular mass)</td></tr>
-<tr><td>u = (u<sub>x</sub>, u<sub>y</sub>)</td><td>Flow velocity; |u| is the speed</td></tr>
-<tr><td>T</td><td>Temperature, (T<sub>xx</sub> + T<sub>yy</sub> + T<sub>zz</sub>)/3</td></tr>
-<tr><td>T<sub>xx</sub>, T<sub>yy</sub></td><td>Directional temperatures, k T<sub>xx</sub> = (m/n) ∫ c<sub>x</sub><sup>2</sup> f dv; they differ from T when the gas is out of equilibrium</td></tr>
-<tr><td>p, τ</td><td>Pressure; at the cylinder wall, normal pressure p and shear stress τ</td></tr>
-<tr><td>q = (q<sub>x</sub>, q<sub>y</sub>)</td><td>Heat flux vector, q = (m/2) ∫ c c<sup>2</sup> f dv; at the wall, q is the heat flux into the surface</td></tr>
-<tr><td>σ (σ<sub>xx</sub>)</td><td>Normal viscous stress, σ = p<sub>xx</sub> − p (p<sub>xx</sub>: normal momentum flux)</td></tr>
-<tr><td>m<sub>xxx</sub>, R<sub>xx</sub>, Δ</td><td>Third- and fourth-order moments of the shock; definitions on the <a href="../shocks/">shocks page</a>. All vanish for a Maxwellian</td></tr>
-<tr><td>n̂, T̂, T̂<sub>xx</sub></td><td>Reduced shock profiles, Q̂ = (Q − Q<sub>1</sub>)/(Q<sub>2</sub> − Q<sub>1</sub>); 0 upstream, 1 downstream</td></tr>
-<tr><td>Subscripts 1, 2</td><td>Upstream and downstream equilibrium states of the shock</td></tr>
-<tr><td>λ, λ<sub>1</sub>, λ<sub>∞</sub></td><td>Mean free path; upstream (shock) and free-stream (cylinder) values</td></tr>
-<tr><td>M</td><td>Mach number of the incoming flow</td></tr>
-<tr><td>Kn</td><td>Knudsen number. Cylinder: Kn = λ<sub>∞</sub>/D (VHS mean free path, D = 2R)</td></tr>
-<tr><td>δ</td><td>Rarefaction parameter of the cavity, δ = p<sub>0</sub>L/(μ<sub>0</sub>v<sub>0</sub>) with v<sub>0</sub> = (2kT<sub>0</sub>/m)<sup>1/2</sup>; Kn = (√π/2)/δ</td></tr>
-<tr><td>U, L</td><td>Cavity lid speed and side length</td></tr>
-<tr><td>R, D</td><td>Cylinder radius and diameter</td></tr>
-<tr><td>T<sub>w</sub>, T<sub>∞</sub>, n<sub>∞</sub></td><td>Wall temperature; free-stream temperature and number density</td></tr>
-<tr><td>φ</td><td>Angle along the cylinder wall, measured from the stagnation point (0°) to the rear (180°)</td></tr>
-<tr><td>C<sub>d</sub></td><td>Drag coefficient, drag per unit length over ½ρ<sub>∞</sub>U<sub>∞</sub><sup>2</sup>D (pressure plus shear)</td></tr>
-<tr><td>p<sub>0</sub>, q<sub>0</sub></td><td>Wall pressure and wall heat flux at the stagnation point (first wall cell, φ = 1.4°)</td></tr>
-<tr><td>Q</td><td>Total heat load: wall heat flux integrated over the half cylinder</td></tr>
-<tr><td>VHS</td><td>Variable hard spheres: collision cross-section falls with relative speed so that viscosity μ ∝ T<sup>ω</sup>; argon ω = 0.81. Hard spheres: ω = 0.5</td></tr>
-<tr><td>DVM, FSM</td><td>Discrete-velocity method; fast spectral method for the collision integral</td></tr>
-<tr><td>DSMC</td><td>Direct simulation Monte Carlo, a stochastic particle method</td></tr>
-<tr><td>PINN</td><td>Physics-informed neural network; here the network outputs f(x, v) itself</td></tr>
-</tbody></table></div>
-<p class="note">Cylinder units: length R, velocity (kT<sub>∞</sub>/m)<sup>1/2</sup>, density n<sub>∞</sub>, temperature T<sub>∞</sub>, pressure and stress n<sub>∞</sub>kT<sub>∞</sub>, heat flux n<sub>∞</sub>kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>. Shock units: length λ<sub>1</sub>, density ρ<sub>1</sub>, velocity (RT<sub>1</sub>)<sup>1/2</sup>. Cavity units: length L, velocity and heat flux scaled by U.</p></section>
+<p class="note">Symbols are defined in the <a href="#notation">notation table</a> at the end of the page.</p>
+</section>
 
 <section id="solvers"><h2>The solvers</h2>
 <div class="scroll"><table class="defs"><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
@@ -209,6 +181,39 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <figure><img src="fig/cyl_proj_kn025_vs_dsmc.png" alt="Kn 0.25: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line density, temperatures, velocity and heat flux: projection method against DSMC" loading="lazy"><figcaption>Kn 0.25. Top: wall pressure, shear stress and heat flux against the angle from the stagnation point (line: DSMC; dots: projection method). Middle: projection / DSMC, with two standard errors of the DSMC in grey. Bottom: stagnation line, density, T, T<sub>xx</sub>, T<sub>yy</sub>, u<sub>x</sub> and q<sub>x</sub>.</figcaption></figure>
 <figure><img src="fig/cyl_proj_kn01_vs_dsmc.png" alt="Kn 0.1: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.1, same layout.</figcaption></figure>
 <p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell. Kn 0.05 (solution done, DSMC reference running) and Kn 0.01 (in progress) will be added when compared.</p></section>
+<section id="notation"><span class="step-no">Notation</span>
+<h2>Symbols used on this page</h2>
+<div class="scroll"><table class="defs"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>f(x, v)</td><td>Velocity distribution function: number of molecules per unit volume of physical space x and of velocity space v</td></tr>
+<tr><td>v, c</td><td>Molecular velocity; peculiar velocity c = v − u</td></tr>
+<tr><td>n, ρ</td><td>Number density, mass density ρ = m n (m: molecular mass)</td></tr>
+<tr><td>u = (u<sub>x</sub>, u<sub>y</sub>)</td><td>Flow velocity; |u| is the speed</td></tr>
+<tr><td>T</td><td>Temperature, (T<sub>xx</sub> + T<sub>yy</sub> + T<sub>zz</sub>)/3</td></tr>
+<tr><td>T<sub>xx</sub>, T<sub>yy</sub></td><td>Directional temperatures, k T<sub>xx</sub> = (m/n) ∫ c<sub>x</sub><sup>2</sup> f dv; they differ from T when the gas is out of equilibrium</td></tr>
+<tr><td>p, τ</td><td>Pressure; at the cylinder wall, normal pressure p and shear stress τ</td></tr>
+<tr><td>q = (q<sub>x</sub>, q<sub>y</sub>)</td><td>Heat flux vector, q = (m/2) ∫ c c<sup>2</sup> f dv; at the wall, q is the heat flux into the surface</td></tr>
+<tr><td>σ (σ<sub>xx</sub>)</td><td>Normal viscous stress, σ = p<sub>xx</sub> − p (p<sub>xx</sub>: normal momentum flux)</td></tr>
+<tr><td>m<sub>xxx</sub>, R<sub>xx</sub>, Δ</td><td>Third- and fourth-order moments of the shock; definitions on the <a href="../shocks/">shocks page</a>. All vanish for a Maxwellian</td></tr>
+<tr><td>n̂, T̂, T̂<sub>xx</sub></td><td>Reduced shock profiles, Q̂ = (Q − Q<sub>1</sub>)/(Q<sub>2</sub> − Q<sub>1</sub>); 0 upstream, 1 downstream</td></tr>
+<tr><td>Subscripts 1, 2</td><td>Upstream and downstream equilibrium states of the shock</td></tr>
+<tr><td>λ, λ<sub>1</sub>, λ<sub>∞</sub></td><td>Mean free path; upstream (shock) and free-stream (cylinder) values</td></tr>
+<tr><td>M</td><td>Mach number of the incoming flow</td></tr>
+<tr><td>Kn</td><td>Knudsen number. Cylinder: Kn = λ<sub>∞</sub>/D (VHS mean free path, D = 2R)</td></tr>
+<tr><td>δ</td><td>Rarefaction parameter of the cavity, δ = p<sub>0</sub>L/(μ<sub>0</sub>v<sub>0</sub>) with v<sub>0</sub> = (2kT<sub>0</sub>/m)<sup>1/2</sup>; Kn = (√π/2)/δ</td></tr>
+<tr><td>U, L</td><td>Cavity lid speed and side length</td></tr>
+<tr><td>R, D</td><td>Cylinder radius and diameter</td></tr>
+<tr><td>T<sub>w</sub>, T<sub>∞</sub>, n<sub>∞</sub></td><td>Wall temperature; free-stream temperature and number density</td></tr>
+<tr><td>φ</td><td>Angle along the cylinder wall, measured from the stagnation point (0°) to the rear (180°)</td></tr>
+<tr><td>C<sub>d</sub></td><td>Drag coefficient, drag per unit length over ½ρ<sub>∞</sub>U<sub>∞</sub><sup>2</sup>D (pressure plus shear)</td></tr>
+<tr><td>p<sub>0</sub>, q<sub>0</sub></td><td>Wall pressure and wall heat flux at the stagnation point (first wall cell, φ = 1.4°)</td></tr>
+<tr><td>Q</td><td>Total heat load: wall heat flux integrated over the half cylinder</td></tr>
+<tr><td>VHS</td><td>Variable hard spheres: collision cross-section falls with relative speed so that viscosity μ ∝ T<sup>ω</sup>; argon ω = 0.81. Hard spheres: ω = 0.5</td></tr>
+<tr><td>DVM, FSM</td><td>Discrete-velocity method; fast spectral method for the collision integral</td></tr>
+<tr><td>DSMC</td><td>Direct simulation Monte Carlo, a stochastic particle method</td></tr>
+<tr><td>PINN</td><td>Physics-informed neural network; here the network outputs f(x, v) itself</td></tr>
+</tbody></table></div>
+<p class="note">Cylinder units: length R, velocity (kT<sub>∞</sub>/m)<sup>1/2</sup>, density n<sub>∞</sub>, temperature T<sub>∞</sub>, pressure and stress n<sub>∞</sub>kT<sub>∞</sub>, heat flux n<sub>∞</sub>kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>. Shock units: length λ<sub>1</sub>, density ρ<sub>1</sub>, velocity (RT<sub>1</sub>)<sup>1/2</sup>. Cavity units: length L, velocity and heat flux scaled by U.</p>
+</section>
 </main>
-<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Roohi Research Group · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
 </body></html>

@@ -35,6 +35,11 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
 </style>
 <link rel="stylesheet" href="../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.eq').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/" aria-current="page">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
@@ -45,7 +50,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <section id="characteristics"><span class="step-no">1 · Characteristics</span>
 <h2>What “along the characteristic” means for the Boltzmann equation</h2>
 <p>For the steady Boltzmann equation, v · ∇<sub>x</sub> f = J(f, f), the left side, free streaming, is linear. So for every fixed molecular velocity v there is one family of characteristics: straight lines in physical space in the direction of v. They are the paths of the molecules between collisions. Along such a line the partial differential equation becomes an ordinary one:</p>
-<div class="ansatz"><p class="eq">d f / d s = ( J<sub>G</sub> − ν f ) / |v|</p><p class="note" style="margin:0">s is the distance along the line, J<sub>G</sub> the gain term of the collision operator and ν the loss (collision) frequency. Both are functionals of f, so the equation is still nonlinear, but only through the right side.</p></div>
+<div class="ansatz"><p class="eq">\[\frac{df}{ds}=\frac{J_G-\nu f}{|\boldsymbol v|}\]</p><p class="note" style="margin:0">s is the distance along the line, J<sub>G</sub> the gain term of the collision operator and ν the loss (collision) frequency. Both are functionals of f, so the equation is still nonlinear, but only through the right side.</p></div>
 <div class="two">
 <div class="card euler"><h3>Characteristics of the Euler equations</h3><ul><li>A few families; in 1-D three, with speeds u − a, u and u + a</li><li>The speeds depend on the solution, so characteristics bend</li><li>They can cross, and a shock forms where they do</li><li>A Riemann invariant is carried along each one</li></ul></div>
 <div class="card boltz"><h3>Characteristics of the Boltzmann equation</h3><ul><li>Infinitely many families, one for every molecular velocity v</li><li>The speed is v itself and does not depend on the solution, so the lines are straight (no external force)</li><li>They never cross, so no discontinuity forms inside the gas: a shock is a smooth layer a few mean free paths thick</li><li>f is carried along each line and relaxes toward the local collision gain, at rate ν</li></ul></div>
@@ -86,30 +91,10 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <section id="integral"><span class="step-no">2 · The integral form</span>
 <h2>Integrating along the line gives our formula</h2>
 <p>Integrate the ordinary differential equation from the point where the backward ray meets the boundary, at distance s<sub>b</sub>, to the point x. Sone writes this exponential form in his Appendix A.4 (Eqs. A.168–A.169), and Aristov uses it as an iteration (his Eq. 3.1):</p>
-<div class="ansatz"><p class="eq">f(x, v) = f<sub>b</sub>(x<sub>b</sub>, v) E(x, v) + ∫<sub>0</sub><sup>s<sub>b</sub></sup> (J<sub>G</sub> / |v|) exp(−∫<sub>0</sub><sup>s</sup> ν ds′ / |v|) ds,</p><p class="eq">E(x, v) = exp(−∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds / |v|)</p>
+<div class="ansatz"><p class="eq">\[f(\boldsymbol x,\boldsymbol v)=f_b(\boldsymbol x_b,\boldsymbol v)\,E(\boldsymbol x,\boldsymbol v)+\int_0^{s_b}\frac{J_G}{|\boldsymbol v|}\,\exp\!\Big(-\int_0^{s}\frac{\nu\,ds'}{|\boldsymbol v|}\Big)\,ds,\]</p><p class="eq">\[E(\boldsymbol x,\boldsymbol v)=\exp\!\Big(-\int_0^{s_b}\frac{\nu\,ds}{|\boldsymbol v|}\Big)\]</p>
 <div class="parts"><div class="k"><h3>First term: uncollided</h3><ul><li>The molecule left the boundary with the boundary distribution f<sub>b</sub> and arrived without a collision</li><li>Known exactly once the wall density (or the free stream) is known</li><li>It carries every jump of the boundary data</li></ul></div>
 <div class="l"><h3>Second term: collided</h3><ul><li>Molecules emitted by collisions somewhere on the ray, each damped on its way to x</li><li>An integral along the ray of the collision gain. It is continuous in v wherever the ray length s<sub>b</sub> is continuous, as across the cavity corner directions; across the cylinder tangent directions s<sub>b</sub> itself jumps, so this part may jump too (our reading of Eq. A.169, not a statement in the books)</li><li>This is the only part a network has to learn</li></ul></div></div></div>
-<h3 id="notation" style="margin-top:22px">Symbols</h3>
-<div class="scroll"><table class="txt">
-<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>x, v</td><td>position and molecular velocity; <span style="font-family:Georgia,serif">v̂ = v/|v|</span> is the direction of flight</td></tr>
-<tr><td>f(x, v)</td><td>velocity distribution function, the quantity every network outputs</td></tr>
-<tr><td>J(f, f) = J<sub>G</sub> − ν f</td><td>collision operator, split into the gain term J<sub>G</sub> (molecules scattered into v) and the loss term ν f (molecules scattered out of v)</td></tr>
-<tr><td>ν(x, v)</td><td>collision (loss) frequency; for BGK and Shakhov a function of position only, for the Boltzmann equation also of the molecular speed</td></tr>
-<tr><td>s, s<sub>b</sub></td><td>distance along the backward ray x − s v̂; s<sub>b</sub> is where the ray meets the boundary</td></tr>
-<tr><td>x<sub>b</sub> = x − s<sub>b</sub> v̂</td><td>boundary point where the molecule started</td></tr>
-<tr><td>f<sub>b</sub></td><td>distribution of molecules leaving the boundary at x<sub>b</sub>: the free-stream Maxwellian, or the wall Maxwellian of a diffusely reflecting wall (f<sub>w</sub>), with the wall density fixed by zero net mass flux</td></tr>
-<tr><td>E(x, v)</td><td>probability of no collision between x<sub>b</sub> and x: exp(−∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds / |v|)</td></tr>
-<tr><td>c</td><td>in-plane molecular speed (v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)<sup>1/2</sup>, which replaces |v| in plane flows</td></tr>
-<tr><td>τ</td><td>cylinder: optical depth ∫ν ds along the traced ray, so that E = exp(−τ/c)</td></tr>
-<tr><td>K[f]</td><td>the right side of the integral form evaluated with J<sub>G</sub> and ν computed from f; the exact solution satisfies f = K[f]</td></tr>
-<tr><td>F, H</td><td>collided part learned by the network: cavity F = M<sub>0</sub> exp(U N), cylinder H = B exp(N<sub>1</sub>)[1 + N<sub>2</sub>]</td></tr>
-<tr><td>M<sub>0</sub>, U</td><td>cavity: Maxwellian of the gas at rest at the wall temperature, and lid speed</td></tr>
-<tr><td>B, N, N<sub>1</sub>, N<sub>2</sub></td><td>fixed positive envelope; outputs of the networks</td></tr>
-<tr><td>M<sub>1</sub>, M<sub>2</sub>, s(x), g</td><td>shock: upstream and downstream Maxwellians, weight of M<sub>2</sub> (this s is not the ray distance), and the boundary gate 1 − exp(−d/(|v<sub>x</sub>|τ))</td></tr>
-<tr><td>δ, Kn</td><td>rarefaction parameter (cavity) and Knudsen number (cylinder): inverse and direct ratio of the mean free path to the body size; definitions on each page</td></tr>
-<tr><td>q, P, u, ρ, T</td><td>heat flux vector, pressure tensor, flow velocity, density, temperature (moments of f)</td></tr>
-</tbody></table></div>
+<p class="note">Symbols are defined in the <a href="#notation">notation table</a> at the end of the page.</p>
 <p>The cavity and the cylinder write the first term in exactly and let the network represent the second. The shock is one-dimensional and has no ray or E; it follows the same principle (an exact base that carries the large-scale structure, a network for the non-equilibrium part) with the Mott-Smith bimodal base:</p>
 <div class="scroll"><table class="txt">
 <thead><tr><th>Problem</th><th>Our formula</th><th>Uncollided part, exact</th><th>Collided part, learned</th></tr></thead>
@@ -199,6 +184,29 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <li>T. Ohwada, Structure of normal shock waves: direct numerical analysis of the Boltzmann equation for hard-sphere molecules, <i>Phys. Fluids A</i> 5, 217 (1993).</li>
 <li>H. M. Mott-Smith, The solution of the Boltzmann equation for a shock wave, <i>Phys. Rev.</i> 82 (1951) 885–892.</li>
 </ol></section>
+<section id="notation"><span class="step-no">Notation</span>
+<h2>Symbols used on this page</h2>
+<div class="scroll"><table class="txt">
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>x, v</td><td>position and molecular velocity; <span style="font-family:Georgia,serif">v̂ = v/|v|</span> is the direction of flight</td></tr>
+<tr><td>f(x, v)</td><td>velocity distribution function, the quantity every network outputs</td></tr>
+<tr><td>J(f, f) = J<sub>G</sub> − ν f</td><td>collision operator, split into the gain term J<sub>G</sub> (molecules scattered into v) and the loss term ν f (molecules scattered out of v)</td></tr>
+<tr><td>ν(x, v)</td><td>collision (loss) frequency; for BGK and Shakhov a function of position only, for the Boltzmann equation also of the molecular speed</td></tr>
+<tr><td>s, s<sub>b</sub></td><td>distance along the backward ray x − s v̂; s<sub>b</sub> is where the ray meets the boundary</td></tr>
+<tr><td>x<sub>b</sub> = x − s<sub>b</sub> v̂</td><td>boundary point where the molecule started</td></tr>
+<tr><td>f<sub>b</sub></td><td>distribution of molecules leaving the boundary at x<sub>b</sub>: the free-stream Maxwellian, or the wall Maxwellian of a diffusely reflecting wall (f<sub>w</sub>), with the wall density fixed by zero net mass flux</td></tr>
+<tr><td>E(x, v)</td><td>probability of no collision between x<sub>b</sub> and x: exp(−∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds / |v|)</td></tr>
+<tr><td>c</td><td>in-plane molecular speed (v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)<sup>1/2</sup>, which replaces |v| in plane flows</td></tr>
+<tr><td>τ</td><td>cylinder: optical depth ∫ν ds along the traced ray, so that E = exp(−τ/c)</td></tr>
+<tr><td>K[f]</td><td>the right side of the integral form evaluated with J<sub>G</sub> and ν computed from f; the exact solution satisfies f = K[f]</td></tr>
+<tr><td>F, H</td><td>collided part learned by the network: cavity F = M<sub>0</sub> exp(U N), cylinder H = B exp(N<sub>1</sub>)[1 + N<sub>2</sub>]</td></tr>
+<tr><td>M<sub>0</sub>, U</td><td>cavity: Maxwellian of the gas at rest at the wall temperature, and lid speed</td></tr>
+<tr><td>B, N, N<sub>1</sub>, N<sub>2</sub></td><td>fixed positive envelope; outputs of the networks</td></tr>
+<tr><td>M<sub>1</sub>, M<sub>2</sub>, s(x), g</td><td>shock: upstream and downstream Maxwellians, weight of M<sub>2</sub> (this s is not the ray distance), and the boundary gate 1 − exp(−d/(|v<sub>x</sub>|τ))</td></tr>
+<tr><td>δ, Kn</td><td>rarefaction parameter (cavity) and Knudsen number (cylinder): inverse and direct ratio of the mean free path to the body size; definitions on each page</td></tr>
+<tr><td>q, P, u, ρ, T</td><td>heat flux vector, pressure tensor, flow velocity, density, temperature (moments of f)</td></tr>
+</tbody></table></div>
+</section>
 </main>
-<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Roohi Research Group · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
 </body></html>

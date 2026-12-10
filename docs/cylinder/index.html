@@ -26,15 +26,20 @@ h3.nn{font:500 clamp(1.15rem,1.7vw,1.45rem)/1.2 Georgia,serif;margin:28px 0 10px
 table.notation{width:100%;min-width:640px}table.notation th,table.notation td{text-align:left;vertical-align:top;line-height:1.45}table.notation td:first-child{white-space:nowrap;font-family:Georgia,serif}
 </style>
 <link rel="stylesheet" href="../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.eq').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>Hypersonic rarefied flow past a cylinder</h1>
 <p class="lede">Argon at Mach 10 past a cylinder at Kn = 0.25, wall temperature 2.5 T<sub>∞</sub>. The network outputs the distribution function f(x, v) itself. It is trained in closed loop: it reads no reference solution and enforces only the integral form of the kinetic equation, f = K[f]. The main result is the full Boltzmann equation (VHS argon, fast-spectral collision operator), checked against DSMC and a deterministic Boltzmann solver: the drag, stagnation pressure, stagnation heat flux and total heat load are within 0.2 % of DSMC, and f within 0.5–1.7 % of the deterministic f at seven of eight points. The BGK and Shakhov model equations, solved the same way, are shown after it. December 2026.</p>
-<nav class="toc" aria-label="On this page"><a href="#notation">0 · Notation</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#problem">0 · Problem</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results</a><a href="#notation">Notation</a></nav>
 
-<section id="notation"><span class="step-no">Problem and notation</span>
-<h2>What is solved, and what the symbols mean</h2>
+<section id="problem"><span class="step-no">The problem</span>
+<h2>What is solved</h2>
 <figure class="schem"><svg viewBox="0 40 980 480" role="img" aria-labelledby="schem-t schem-d" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#1d282b">
 <title id="schem-t">Schematic of the cylinder problem and of the backward rays through a point P</title>
 <desc id="schem-d">Argon at Mach 10 flows from the left past a circular cylinder of radius R with a diffuse wall at 2.5 times the free-stream temperature. A bow shock stands ahead of the body and a rectangular box is the computational outer boundary. At a point P in the wake, the backward rays that end on the cylinder fill a wedge bounded by the two tangent lines; molecules with velocity v inside it come from the wall with the wall Maxwellian. A molecule with velocity v prime has a backward ray that starts on the outer boundary and carries the free-stream Maxwellian.</desc>
@@ -119,56 +124,21 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 <text x="690" y="503" fill="#52636a" font-size="11">shock position sketched.</text>
 </svg>
 <figcaption>The problem. Argon enters from the left; the cylinder (radius R, centre O) has a diffuse wall at T<sub>w</sub> = 2.5 T<sub>∞</sub>. The box −6.25 ≤ x/R ≤ 5.23, |y|/R ≤ 4.59 is the computational outer boundary; y = 0 is a symmetry line. For the point P, the backward ray of each molecular velocity is traced to the boundary it came from. The rays in the wine wedge end on the wall, the others on the box.</figcaption></figure>
+<p class="note">Symbols are defined in the <a href="#notation">notation table</a> at the end of the page.</p>
 
 <p><b>What is solved.</b> Steady, plane flow of argon past a circular cylinder of radius R (diameter D = 2R): free-stream Mach number 10, T<sub>∞</sub> = 200 K, U<sub>∞</sub> = 2634.1 m/s, Knudsen number Kn = λ<sub>∞</sub>/D = 0.25. Here λ<sub>∞</sub> is the free-stream mean free path in Bird’s VHS definition (viscosity μ ∝ T<sup>ω</sup>, ω = 0.81), and D is the diameter, not the radius. The wall reflects diffusely at T<sub>w</sub> = 2.5 T<sub>∞</sub>; at each wall point the density of the reflected Maxwellian is set by zero net mass flux. The unknown is f(x, v): two space coordinates, three velocity components.</p>
 <p>The kinetic equation is v · ∇f = ν (S[f] − f), with the BGK model (S the local Maxwellian, Prandtl number Pr = 1) or the Shakhov model (S the Shakhov function, Pr = 2/3), and ν = p/μ. The Boltzmann equation with VHS molecules is treated on the <a href="../boltzmann/#cylinder">Boltzmann page</a>. Integrated along the backward ray from x, in the in-plane direction of −v, back to the boundary point x<sub>b</sub>, the equation becomes exact (Sone 2007, Eqs. A.168–A.169):</p>
-<div class="ansatz"><p class="eq">f = K[f] ≡ f<sub>b</sub> E + ∫<sub>0</sub><sup>s<sub>b</sub></sup> (ν/c) S e<sup>−τ(s)/c</sup> ds,&nbsp;&nbsp; τ(s) = ∫<sub>0</sub><sup>s</sup> ν ds′,&nbsp;&nbsp; E = e<sup>−τ(s<sub>b</sub>)/c</sup></p>
-<p class="eq">f = f<sub>b</sub> E + (1 − E) H,&nbsp;&nbsp; H = B e<sup>N<sub>1</sub></sup> [1 + N<sub>2</sub>]</p></div>
+<div class="ansatz"><p class="eq">\[f=K[f]\equiv f_b\,E+\int_0^{s_b}\frac{\nu}{c}\,S\,e^{-\tau(s)/c}\,ds,\qquad \tau(s)=\int_0^{s}\nu\,ds',\qquad E=e^{-\tau(s_b)/c}\]</p>
+<p class="eq">\[f=f_b\,E+(1-E)\,H,\qquad H=B\,e^{N_1}\,\big[1+N_2\big]\]</p></div>
 <p>In K[f], ν and S are built from the moments (n, u, T and, for Shakhov, q) of f along the ray, so K[f] is a functional of f. The first term, f<sub>b</sub> E, is computed exactly by ray tracing; the network gives N<sub>1</sub> and N<sub>2</sub>, i.e. the collided part (1 − E) H. That collided part is not assumed smooth: it may also jump across the tangent directions, and the network receives E and the body flag χ<sub>b</sub> so that it can represent such a jump. Training is closed-loop: K[f] is computed from the moments of the current f, the network is fitted to it, the moments are updated, and this repeats until f = K[f]. No reference solution is read. Units: length R, velocity (kT<sub>∞</sub>/m)<sup>1/2</sup>, density n<sub>∞</sub>, temperature T<sub>∞</sub>; in these units U<sub>∞</sub> = 12.91 and T<sub>w</sub> = 2.5.</p>
 
-<div class="scroll"><table class="notation">
-<thead><tr><th>Symbol</th><th>Meaning</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td>x = (x, y), r</td><td>Position in the plane of the flow; r = |x|</td><td>Origin O at the cylinder centre, x along the free stream; y = 0 is a symmetry line</td></tr>
-<tr><td>R, D</td><td>Cylinder radius, diameter D = 2R</td><td>R is the unit of length</td></tr>
-<tr><td>v = (v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub>)</td><td>Molecular velocity</td><td>v<sub>z</sub> is normal to the plane of the flow</td></tr>
-<tr><td>c</td><td>In-plane speed (v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)<sup>1/2</sup></td><td>A molecule covers path length s in the plane in time s/c, so E does not depend on v<sub>z</sub></td></tr>
-<tr><td>f(x, v)</td><td>Velocity distribution function, the output of the network</td><td>n = ∫ f dv. The figures show the reduced distribution ∫ f dv<sub>z</sub></td></tr>
-<tr><td>Kn</td><td>Knudsen number λ<sub>∞</sub>/D = 0.25</td><td>Based on the diameter, with Bird’s VHS mean free path λ<sub>∞</sub> (ω = 0.81)</td></tr>
-<tr><td>U<sub>∞</sub>, T<sub>∞</sub>, n<sub>∞</sub>, ρ<sub>∞</sub></td><td>Free-stream speed, temperature, number density, mass density ρ<sub>∞</sub> = m n<sub>∞</sub></td><td>Mach 10: U<sub>∞</sub> = 2634.1 m/s, T<sub>∞</sub> = 200 K; U<sub>∞</sub> = 12.91 (kT<sub>∞</sub>/m)<sup>1/2</sup></td></tr>
-<tr><td>T<sub>w</sub></td><td>Wall temperature</td><td>2.5 T<sub>∞</sub></td></tr>
-<tr><td>n, u, T, q, p</td><td>Number density, flow velocity, temperature, heat flux, pressure p = n k T: moments of f</td><td>q = (m/2) ∫ (v − u) |v − u|<sup>2</sup> f dv. The small moment (field) network carries n, u, T (and q) along the rays</td></tr>
-<tr><td>M(n, u, T)</td><td>Maxwellian with density n, mean velocity u, temperature T</td><td>Free-stream Maxwellian: M(n<sub>∞</sub>, U<sub>∞</sub> e<sub>x</sub>, T<sub>∞</sub>)</td></tr>
-<tr><td>x<sub>b</sub>, s<sub>b</sub></td><td>Start point and length of the backward ray from x in the in-plane direction of −v</td><td>x<sub>b</sub> is on the wall or on the outer boundary (box)</td></tr>
-<tr><td>f<sub>b</sub></td><td>Boundary value of f at x<sub>b</sub></td><td>Free-stream Maxwellian if the ray starts on the box; ρ<sub>w</sub> M(0, T<sub>w</sub>) (diffuse wall) if it starts on the cylinder</td></tr>
-<tr><td>ρ<sub>w</sub></td><td>Number density of the wall Maxwellian at a wall point</td><td>Zero net mass flux: ρ<sub>w</sub> = incident number flux × (2π m/kT<sub>w</sub>)<sup>1/2</sup>; the wall is convex, so the incident flux is known from the gas</td></tr>
-<tr><td>χ<sub>b</sub></td><td>Body flag: 1 if the backward ray ends on the cylinder, 0 if on the box</td><td>An input of the network (“body flag” below)</td></tr>
-<tr><td>ν</td><td>Collision frequency</td><td>BGK and Shakhov: ν = p/μ ∝ n T<sup>1−ω</sup>, a function of position only. VHS Boltzmann: depends on v as well</td></tr>
-<tr><td>S[f]</td><td>Collision source built from the moments of f</td><td>BGK: M(n, u, T). Shakhov: M [1 + (1 − Pr) (v − u)·q / (5 p kT/m) ((v − u)<sup>2</sup> m/kT − 5)]</td></tr>
-<tr><td>Pr, ω</td><td>Prandtl number; viscosity exponent μ ∝ T<sup>ω</sup></td><td>Pr = 1 (BGK), 2/3 (Shakhov); ω = 0.81 (argon)</td></tr>
-<tr><td>τ</td><td>Optical depth: ν integrated over path length along the backward ray</td><td>τ = ∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds; for VHS Boltzmann ν depends on v, so τ does too</td></tr>
-<tr><td>E</td><td>Uncollided fraction exp(−τ/c)</td><td>Probability that a molecule at x with velocity v left x<sub>b</sub> without a collision. E → 1 in free-molecular flow; E → 0 for slow molecules</td></tr>
-<tr><td>f<sub>b</sub> E</td><td>Uncollided part of f</td><td>Exact (ray tracing and quadrature of ν)</td></tr>
-<tr><td>(1 − E) H</td><td>Collided part of f</td><td>Learned. H is a weighted mean of S along the ray for the exact solution; it may be discontinuous across the tangent directions</td></tr>
-<tr><td>B</td><td>Fixed positive envelope of H</td><td>Local Maxwellian + 0.01 × free-stream Maxwellian + 0.01 × M(n, 0, 30 T<sub>∞</sub>)</td></tr>
-<tr><td>N<sub>1</sub></td><td>Network output: ln(H/B) for BGK</td><td>Zero at the start of training</td></tr>
-<tr><td>N<sub>2</sub></td><td>Network output, Shakhov only: ratio of the heat-flux (signed) part of the collided source to its Maxwellian part</td><td>Zero at the start; absent for BGK</td></tr>
-<tr><td>K[f]</td><td>Right-hand side of the integral form, computed from the moments of f</td><td>The equation solved is f = K[f]</td></tr>
-<tr><td>e</td><td>Log error of the collided part, e = N<sub>1</sub> − y<sub>1</sub></td><td>y<sub>1</sub> = ln of the collided part of K[f] (its Maxwellian-source part for Shakhov) divided by (1 − E) B. Loss: exp(e) − 1 − e</td></tr>
-<tr><td>L<sub>1</sub></td><td>Relative L<sub>1</sub> difference of two reduced distributions</td><td>∫|g − g<sub>ref</sub>| / ∫|g<sub>ref</sub>| over the (v<sub>x</sub>, v<sub>y</sub>) plane, g = ∫ f dv<sub>z</sub></td></tr>
-<tr><td>C<sub>d</sub></td><td>Drag coefficient</td><td>Drag per unit length / (½ ρ<sub>∞</sub> U<sub>∞</sub><sup>2</sup> D), pressure plus shear</td></tr>
-<tr><td>p<sub>0</sub>, q<sub>0</sub></td><td>Pressure and heat flux into the wall at the stagnation point</td><td>p<sub>0</sub> in units of n<sub>∞</sub> k T<sub>∞</sub>; q<sub>0</sub> in units of n<sub>∞</sub> k T<sub>∞</sub> (kT<sub>∞</sub>/m)<sup>1/2</sup></td></tr>
-<tr><td>Exact grid solution</td><td>The same integral equation f = K[f] solved without a network</td><td>Fixed-point iteration of the moments on a body-fitted polar grid; f then follows exactly along the rays</td></tr>
-<tr><td>BGK, Shakhov, VHS</td><td>Collision models: relaxation to a Maxwellian; relaxation with the correct Pr; variable hard sphere</td><td>VHS is used with the full Boltzmann collision operator</td></tr>
-<tr><td>PINN, MLP</td><td>Physics-informed neural network; multilayer perceptron</td><td>Here the PINN is fitted to the integral equation, not to data</td></tr>
-<tr><td>DVM, DSMC</td><td>Discrete-velocity method; direct simulation Monte Carlo</td><td>SPARTA is a DSMC code</td></tr>
-</tbody></table></div>
+
 </section>
 
 <section id="formula"><span class="step-no">1 · The formula</span>
 <h2>The boundary part of f is written in exactly</h2>
-<p class="note">Symbols are defined in <a href="#notation">Problem and notation</a>.</p>
-<div class="ansatz"><p class="eq">f(x, v) = f<sub>b</sub>(v) E(x, v) + (1 − E(x, v)) H(x, v),&nbsp;&nbsp; E = exp(−τ / c),&nbsp;&nbsp; H = B exp(N<sub>1</sub>) [1 + N<sub>2</sub>]&nbsp;&nbsp;(N<sub>2</sub> = 0 for Boltzmann and BGK)</p>
+<p class="note">Symbols are defined in the <a href="#notation">notation table</a>.</p>
+<div class="ansatz"><p class="eq">\[\begin{gathered}f(\boldsymbol x,\boldsymbol v)=f_b(\boldsymbol v)\,E(\boldsymbol x,\boldsymbol v)+\big(1-E(\boldsymbol x,\boldsymbol v)\big)\,H(\boldsymbol x,\boldsymbol v),\\[2pt] E=e^{-\tau/c},\qquad H=B\,e^{N_1}\big[1+N_2\big]\quad(N_2=0\ \text{for Boltzmann and BGK})\end{gathered}\]</p>
 <div class="parts"><div class="k"><h3>Known exactly</h3><ul><li>f<sub>b</sub>: the free-stream Maxwellian, or the diffuse-wall Maxwellian at T<sub>w</sub> = 2.5 T<sub>∞</sub>, whichever the backward ray meets (body flag χ<sub>b</sub> = 0 or 1)</li><li>Wall density from zero net mass flux through the wall</li><li>E: probability that the molecule reached x without a collision; τ is the collision frequency ν integrated over path length along the backward ray, and c the in-plane speed (v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)<sup>1/2</sup></li></ul></div>
 <div class="l"><h3>Learned by the network</h3><ul><li>N<sub>1</sub>: the log of the collided part about a fixed envelope B (mostly the local Maxwellian)</li><li>N<sub>2</sub>: the Shakhov heat-flux correction (Shakhov only; the BGK and Boltzmann networks have N<sub>1</sub> alone)</li><li>For Boltzmann, the collision frequency ν(x, v) and the gain G(x, v) of the full VHS collision operator, through a source network</li><li>A small moment network for the density n, velocity u, temperature T (and heat flux q)</li></ul></div></div></div>
 <p class="note">Behind the body the backward rays of some velocities end on the wall and the rest in the free stream, so f has a jump along the tangent directions. The ansatz carries that jump exactly; the network learns the collided part.</p><p class="note">The formula is the integral form of the Boltzmann equation along its characteristics (Sone 2007, Eqs. A.168–A.169). Why it works, and the tests it suggests — jump decay along the tangent lines, the free-molecular limit, energy flux through closed curves — are on the <a href="../theory/">Theory page</a>.</p></section>
@@ -187,7 +157,7 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 <section id="network"><span id="algorithm" class="step-no">3 · The algorithm and the neural network</span>
 <h2>The neural network: what is trained, and how</h2>
 <h3 class="nn">Boltzmann (VHS): four networks in one loop</h3>
-<p class="note">Symbols are defined in <a href="#notation">Problem and notation</a>. Settings are those of the final Boltzmann state bz17p and its parents (code <code>v3/train_b.py</code>, <code>v3/cyl_boltz.py</code>, <code>cyl_fnet.py</code>, <code>cyl_kin.py</code>; job logs).</p>
+<p class="note">Symbols are defined in the <a href="#notation">notation table</a>. Settings are those of the final Boltzmann state bz17p and its parents (code <code>v3/train_b.py</code>, <code>v3/cyl_boltz.py</code>, <code>cyl_fnet.py</code>, <code>cyl_kin.py</code>; job logs).</p>
 <ol class="flow">
 <li><b>Ansatz</b>f = f<sub>b</sub> E + (1 − E) B e<sup>N<sub>1</sub></sup>, one output N<sub>1</sub> (no N<sub>2</sub>). E = e<sup>−τ</sup>, τ = ∫ ν(x′, v) dl / c along the backward ray, with ν the VHS loss frequency from the source network.</li>
 <li><b>Ray integral</b>K[f] = f<sub>b</sub> E + ∫ (G / c) e<sup>−τ</sup> dl back to the boundary, 192 cosine-clustered points per ray, exact exponential weights between points. The wall density n<sub>w</sub> = incident flux × (2π/T<sub>w</sub>)<sup>1/2</sup> is updated every loop.</li>
@@ -215,7 +185,7 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 </ul>
 <figure><img src="fig/training_boltz.png" alt="Training history of the Boltzmann PINN: losses, loop consistency and wall loads against DSMC" loading="lazy"><figcaption>Training history of the Boltzmann PINN, loops 1–2879 (runs bz4 to bz17) and the final state bz17p (2880–3180). (a) Loss of the f-network and the source network, and the rms mismatch between the moments of f and the field network; thin lines every loop, thick lines a 25-loop mean. (b) L<sub>1</sub> of the network’s f against K[f], and of the source network’s gain against the operator, every 10 loops. (c) Stagnation heat flux q<sub>0</sub> and drag C<sub>d</sub> of K[f] against DSMC (dots every 10 loops, lines a running mean), and q<sub>0</sub> of the network’s f in the final state. Before loop 1830 the rays had 48 or 96 points and q<sub>0</sub> was up to 2.5 % low; with 192 points its running mean stays between −1 % and +0.5 %. Shaded: the averaging window (pink) and the final fit (blue).</figcaption></figure>
 <h2 style="margin-top:32px">Model equations: Shakhov and BGK</h2>
-<p class="note">Symbols are defined in <a href="#notation">Problem and notation</a>. All settings and numbers below are those of the final Shakhov run L7Bc and its parents (code <code>shk0/train_f.py</code>, <code>cyl_fnet.py</code>, <code>cyl_kin.py</code>; options from <code>shk0/steps/over_L7B.sh</code>, <code>over_L7Bc.sh</code>; histories <code>runs/L7B</code>, <code>runs/L7Bc</code>).</p>
+<p class="note">Symbols are defined in the <a href="#notation">notation table</a>. All settings and numbers below are those of the final Shakhov run L7Bc and its parents (code <code>shk0/train_f.py</code>, <code>cyl_fnet.py</code>, <code>cyl_kin.py</code>; options from <code>shk0/steps/over_L7B.sh</code>, <code>over_L7Bc.sh</code>; histories <code>runs/L7B</code>, <code>runs/L7Bc</code>).</p>
 <ol class="flow">
 <li><b>Ansatz and boundary</b>f<sub>b</sub> is the free-stream or the diffuse-wall Maxwellian; the wall density follows from zero net mass flux.</li>
 <li><b>Rays</b>Each backward ray is traced in closed form to the wall or the box; τ is integrated along it at 64 cosine-spaced points, giving E.</li>
@@ -338,10 +308,10 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 
 <h3 class="nn">The losses</h3>
 <p>There is no data term and no residual of v · ∇f. The equation enters only through the targets, which are computed exactly from the current field network. Split the collided part of K[f] into its Maxwellian-source part F<sub>M</sub> and, for Shakhov, its heat-flux part F<sub>D</sub>. The targets at a velocity node are</p>
-<div class="ansatz"><p class="eq">y<sub>1</sub> = ln [ F<sub>M</sub> / ((1 − E) B) ],&nbsp;&nbsp; y<sub>2</sub> = asinh (F<sub>D</sub> / F<sub>M</sub>)</p>
-<p class="eq">L<sub>f</sub> = mean<sub>batch</sub> w [ ℓ<sub>1</sub>(N<sub>1</sub> − y<sub>1</sub>) + ℓ<sub>2</sub>(o<sub>2</sub> − y<sub>2</sub>) ]</p>
-<p class="eq">ℓ<sub>1</sub>(e) = e<sup>e</sup> − 1 − e,&nbsp;&nbsp; ℓ<sub>2</sub>(e) = e<sup>2</sup> for |e| &lt; 1, 2|e| − 1 otherwise</p>
-<p class="eq">L<sub>g</sub> = mean<sub>stations</sub> Σ<sub>k</sub> [ s<sub>k</sub> (G<sub>k</sub> − F<sub>k</sub> − ½ (M<sub>f,k</sub> − F<sub>k</sub>)) ]<sup>2</sup></p></div>
+<div class="ansatz"><p class="eq">\[y_1=\ln\frac{F_M}{(1-E)\,B},\qquad y_2=\operatorname{asinh}\frac{F_D}{F_M}\]</p>
+<p class="eq">\[L_f=\operatorname*{mean}_{\text{batch}}\;w\,\big[\ell_1(N_1-y_1)+\ell_2(o_2-y_2)\big]\]</p>
+<p class="eq">\[\ell_1(e)=e^{e}-1-e,\qquad \ell_2(e)=\begin{cases}e^{2}, &amp; |e|&lt;1,\\ 2|e|-1, &amp; \text{otherwise}\end{cases}\]</p>
+<p class="eq">\[L_g=\operatorname*{mean}_{\text{stations}}\;\sum_k\Big[s_k\Big(G_k-F_k-\tfrac12\big(M_{f,k}-F_k\big)\Big)\Big]^2\]</p></div>
 <ul class="nnl">
 <li><b>ℓ<sub>1</sub>, collided part.</b> Its gradient in N<sub>1</sub> is (1 − E) B e<sup>N<sub>1</sub></sup> / F<sub>M</sub> − 1: the fit drives the ratio of the network’s collided part to that of K[f] to 1. At the minimum of the batch loss, the mean of this ratio over the drawn nodes is 1. Above e = 1 it continues linearly.</li>
 <li><b>ℓ<sub>2</sub>, Shakhov heat-flux part.</b> A Huber loss on o<sub>2</sub> = asinh of the signed ratio; asinh keeps large ratios bounded without a clamp.</li>
@@ -449,6 +419,46 @@ table.notation{width:100%;min-width:640px}table.notation th,table.notation td{te
 <p class="muted">C<sub>d</sub>: drag per unit length / (½ ρ<sub>∞</sub> U<sub>∞</sub><sup>2</sup> D). p<sub>0</sub>, q<sub>0</sub>: pressure and heat flux into the wall at the stagnation point, in units of n<sub>∞</sub>kT<sub>∞</sub> and n<sub>∞</sub>kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>.</p>
 <p class="muted">BGK loads agree within 0.5%. The Shakhov PINN (final run L7Bc, closed loop, no reference data) is within 0.06% of the exact solution in all three loads. The deterministic Boltzmann solution and its comparison with DSMC are on the <a href="../boltzmann/#cylinder">Deterministic Boltzmann page</a>.</p>
 </section>
+<section id="notation"><span class="step-no">Notation</span>
+<h2>Symbols used on this page</h2>
+<div class="scroll"><table class="notation">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>x = (x, y), r</td><td>Position in the plane of the flow; r = |x|</td><td>Origin O at the cylinder centre, x along the free stream; y = 0 is a symmetry line</td></tr>
+<tr><td>R, D</td><td>Cylinder radius, diameter D = 2R</td><td>R is the unit of length</td></tr>
+<tr><td>v = (v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub>)</td><td>Molecular velocity</td><td>v<sub>z</sub> is normal to the plane of the flow</td></tr>
+<tr><td>c</td><td>In-plane speed (v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>)<sup>1/2</sup></td><td>A molecule covers path length s in the plane in time s/c, so E does not depend on v<sub>z</sub></td></tr>
+<tr><td>f(x, v)</td><td>Velocity distribution function, the output of the network</td><td>n = ∫ f dv. The figures show the reduced distribution ∫ f dv<sub>z</sub></td></tr>
+<tr><td>Kn</td><td>Knudsen number λ<sub>∞</sub>/D = 0.25</td><td>Based on the diameter, with Bird’s VHS mean free path λ<sub>∞</sub> (ω = 0.81)</td></tr>
+<tr><td>U<sub>∞</sub>, T<sub>∞</sub>, n<sub>∞</sub>, ρ<sub>∞</sub></td><td>Free-stream speed, temperature, number density, mass density ρ<sub>∞</sub> = m n<sub>∞</sub></td><td>Mach 10: U<sub>∞</sub> = 2634.1 m/s, T<sub>∞</sub> = 200 K; U<sub>∞</sub> = 12.91 (kT<sub>∞</sub>/m)<sup>1/2</sup></td></tr>
+<tr><td>T<sub>w</sub></td><td>Wall temperature</td><td>2.5 T<sub>∞</sub></td></tr>
+<tr><td>n, u, T, q, p</td><td>Number density, flow velocity, temperature, heat flux, pressure p = n k T: moments of f</td><td>q = (m/2) ∫ (v − u) |v − u|<sup>2</sup> f dv. The small moment (field) network carries n, u, T (and q) along the rays</td></tr>
+<tr><td>M(n, u, T)</td><td>Maxwellian with density n, mean velocity u, temperature T</td><td>Free-stream Maxwellian: M(n<sub>∞</sub>, U<sub>∞</sub> e<sub>x</sub>, T<sub>∞</sub>)</td></tr>
+<tr><td>x<sub>b</sub>, s<sub>b</sub></td><td>Start point and length of the backward ray from x in the in-plane direction of −v</td><td>x<sub>b</sub> is on the wall or on the outer boundary (box)</td></tr>
+<tr><td>f<sub>b</sub></td><td>Boundary value of f at x<sub>b</sub></td><td>Free-stream Maxwellian if the ray starts on the box; ρ<sub>w</sub> M(0, T<sub>w</sub>) (diffuse wall) if it starts on the cylinder</td></tr>
+<tr><td>ρ<sub>w</sub></td><td>Number density of the wall Maxwellian at a wall point</td><td>Zero net mass flux: ρ<sub>w</sub> = incident number flux × (2π m/kT<sub>w</sub>)<sup>1/2</sup>; the wall is convex, so the incident flux is known from the gas</td></tr>
+<tr><td>χ<sub>b</sub></td><td>Body flag: 1 if the backward ray ends on the cylinder, 0 if on the box</td><td>An input of the network (“body flag” below)</td></tr>
+<tr><td>ν</td><td>Collision frequency</td><td>BGK and Shakhov: ν = p/μ ∝ n T<sup>1−ω</sup>, a function of position only. VHS Boltzmann: depends on v as well</td></tr>
+<tr><td>S[f]</td><td>Collision source built from the moments of f</td><td>BGK: M(n, u, T). Shakhov: M [1 + (1 − Pr) (v − u)·q / (5 p kT/m) ((v − u)<sup>2</sup> m/kT − 5)]</td></tr>
+<tr><td>Pr, ω</td><td>Prandtl number; viscosity exponent μ ∝ T<sup>ω</sup></td><td>Pr = 1 (BGK), 2/3 (Shakhov); ω = 0.81 (argon)</td></tr>
+<tr><td>τ</td><td>Optical depth: ν integrated over path length along the backward ray</td><td>τ = ∫<sub>0</sub><sup>s<sub>b</sub></sup> ν ds; for VHS Boltzmann ν depends on v, so τ does too</td></tr>
+<tr><td>E</td><td>Uncollided fraction exp(−τ/c)</td><td>Probability that a molecule at x with velocity v left x<sub>b</sub> without a collision. E → 1 in free-molecular flow; E → 0 for slow molecules</td></tr>
+<tr><td>f<sub>b</sub> E</td><td>Uncollided part of f</td><td>Exact (ray tracing and quadrature of ν)</td></tr>
+<tr><td>(1 − E) H</td><td>Collided part of f</td><td>Learned. H is a weighted mean of S along the ray for the exact solution; it may be discontinuous across the tangent directions</td></tr>
+<tr><td>B</td><td>Fixed positive envelope of H</td><td>Local Maxwellian + 0.01 × free-stream Maxwellian + 0.01 × M(n, 0, 30 T<sub>∞</sub>)</td></tr>
+<tr><td>N<sub>1</sub></td><td>Network output: ln(H/B) for BGK</td><td>Zero at the start of training</td></tr>
+<tr><td>N<sub>2</sub></td><td>Network output, Shakhov only: ratio of the heat-flux (signed) part of the collided source to its Maxwellian part</td><td>Zero at the start; absent for BGK</td></tr>
+<tr><td>K[f]</td><td>Right-hand side of the integral form, computed from the moments of f</td><td>The equation solved is f = K[f]</td></tr>
+<tr><td>e</td><td>Log error of the collided part, e = N<sub>1</sub> − y<sub>1</sub></td><td>y<sub>1</sub> = ln of the collided part of K[f] (its Maxwellian-source part for Shakhov) divided by (1 − E) B. Loss: exp(e) − 1 − e</td></tr>
+<tr><td>L<sub>1</sub></td><td>Relative L<sub>1</sub> difference of two reduced distributions</td><td>∫|g − g<sub>ref</sub>| / ∫|g<sub>ref</sub>| over the (v<sub>x</sub>, v<sub>y</sub>) plane, g = ∫ f dv<sub>z</sub></td></tr>
+<tr><td>C<sub>d</sub></td><td>Drag coefficient</td><td>Drag per unit length / (½ ρ<sub>∞</sub> U<sub>∞</sub><sup>2</sup> D), pressure plus shear</td></tr>
+<tr><td>p<sub>0</sub>, q<sub>0</sub></td><td>Pressure and heat flux into the wall at the stagnation point</td><td>p<sub>0</sub> in units of n<sub>∞</sub> k T<sub>∞</sub>; q<sub>0</sub> in units of n<sub>∞</sub> k T<sub>∞</sub> (kT<sub>∞</sub>/m)<sup>1/2</sup></td></tr>
+<tr><td>Exact grid solution</td><td>The same integral equation f = K[f] solved without a network</td><td>Fixed-point iteration of the moments on a body-fitted polar grid; f then follows exactly along the rays</td></tr>
+<tr><td>BGK, Shakhov, VHS</td><td>Collision models: relaxation to a Maxwellian; relaxation with the correct Pr; variable hard sphere</td><td>VHS is used with the full Boltzmann collision operator</td></tr>
+<tr><td>PINN, MLP</td><td>Physics-informed neural network; multilayer perceptron</td><td>Here the PINN is fitted to the integral equation, not to data</td></tr>
+<tr><td>DVM, DSMC</td><td>Discrete-velocity method; direct simulation Monte Carlo</td><td>SPARTA is a DSMC code</td></tr>
+</tbody></table></div>
+</section>
 </main>
-<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Roohi Research Group · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
 </body></html>
