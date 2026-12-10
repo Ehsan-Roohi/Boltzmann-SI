@@ -23,7 +23,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
 .defs th,.defs td{text-align:left;vertical-align:top}
 h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
-</style>
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}</style>
 <link rel="stylesheet" href="../assets/method.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -31,7 +31,7 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
 <style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
 </head><body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>Deterministic Boltzmann</h1>
 <p class="lede">Deterministic solvers of the full Boltzmann collision integral, for hard spheres and variable hard spheres (VHS): the fast spectral method on a discrete velocity grid, and the conservative projection method. They have no statistical noise, and their error is measured by grid refinement. Each solution is checked against DSMC. The Boltzmann PINNs are compared with both.</p>
