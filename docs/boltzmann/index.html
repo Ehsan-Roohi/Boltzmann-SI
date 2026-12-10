@@ -25,6 +25,11 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 </style>
 <link rel="stylesheet" href="../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
@@ -68,38 +73,38 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 
 <section id="solvers"><h2>The solvers</h2>
 <div class="scroll"><table class="defs"><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
-<tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi)</td><td>Lid-driven cavity, δ = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
-<tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (ω = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25 (60 × 64 polar cells, 144³ velocity cube); <a href="#cylinder-kn">Kn = 0.1, 0.05, 0.01 and 0.002</a></td></tr>
-<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at δ = 1; <a href="#cylinder-projection">cylinder at Kn 0.25 and 0.1</a> against DSMC</td></tr>
-<tr><td>Conservative projection, Wang Chang&ndash;Uhlenbeck (ours, GPU)</td><td>Nitrogen with 60 discrete rotational levels; trajectory-based collision kernel (two-centre Lennard-Jones N<sub>2</sub>); mass, momentum and total energy conserved point by point</td><td>Normal shock in nitrogen, Mach 7.0, against DSMC with the same kernel and Robben &amp; Talbot (1966)</td></tr>
+<tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi)</td><td>Lid-driven cavity, \(\delta\) = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
+<tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (\(\omega\) = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25 (60 × 64 polar cells, 144³ velocity cube); <a href="#cylinder-kn">Kn = 0.1, 0.05, 0.01 and 0.002</a></td></tr>
+<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at \(\delta\) = 1; <a href="#cylinder-projection">cylinder at Kn 0.25 and 0.1</a> against DSMC</td></tr>
+<tr><td>Conservative projection, Wang Chang&ndash;Uhlenbeck (ours, GPU)</td><td>Nitrogen with 60 discrete rotational levels; trajectory-based collision kernel (two-centre Lennard-Jones \(N_{2}\)); mass, momentum and total energy conserved point by point</td><td>Normal shock in nitrogen, Mach 7.0, against DSMC with the same kernel and Robben &amp; Talbot (1966)</td></tr>
 <tr><td>DSMC (ours)</td><td>Hard spheres and VHS, stochastic</td><td>Normal shock, Mach 2 to 20; cylinder, Mach 10</td></tr>
 </tbody></table></div></section>
 
-<section id="cavity"><h2>Lid-driven cavity, hard spheres, δ = 1</h2>
+<section id="cavity"><h2>Lid-driven cavity, hard spheres, \(\delta\) = 1</h2>
 <p>The discrete-velocity solution on 128² cells and a 48³ velocity cube, against the PINN. Top: PINN; bottom: DVM. Speed with streamlines, temperature, and heat flux with its direction.</p>
 <figure><img src="fig/cavity_fields.png" alt="Cavity flow fields, PINN against the hard-sphere DVM" loading="lazy"><figcaption>|u|/U: speed; (T − 1)/U: temperature rise over the wall temperature, scaled by U; |q|/U: heat-flux magnitude.</figcaption></figure>
-<p>How converged is the reference? Differences between successive spatial grids fall at about first order; the velocity-grid error (about 0.0035 U in ρ and q<sub>x</sub>) is larger than the spatial one (about 0.001 U between 128² and 256²).</p>
+<p>How converged is the reference? Differences between successive spatial grids fall at about first order; the velocity-grid error (about 0.0035 U in \(\rho\) and \(q_{x}\)) is larger than the spatial one (about 0.001 U between 128² and 256²).</p>
 <figure><img src="fig/cavity_dvm_convergence.png" alt="Spatial convergence of the cavity DVM" loading="lazy"><figcaption>RMS (left) and maximum (right) difference between successive spatial grids, in units of U; grey: 32³ against 48³ velocity cube.</figcaption></figure>
-<p class="note">For this case the reference is the deterministic DVM; no DSMC solution of the hard-sphere cavity at δ = 1 is available yet. More cases (δ = 0.1 and 10, fast lid) are on the <a href="../cavity/">cavity page</a>.</p></section>
+<p class="note">For this case the reference is the deterministic DVM; no DSMC solution of the hard-sphere cavity at \(\delta\) = 1 is available yet. More cases (\(\delta\) = 0.1 and 10, fast lid) are on the <a href="../cavity/">cavity page</a>.</p></section>
 
 <section id="shock"><h2>Normal shock, hard spheres</h2>
 <p>Published conservative-projection solutions (Dodulad &amp; Tcheremissine 2013) at Mach 3 and 8, with our DSMC and the Boltzmann PINN. Reduced density n̂, temperature T̂ and longitudinal temperature T̂<sub>xx</sub>; right: difference from the published table.</p>
 <figure><img src="fig/M8_dodulad_tcheremissine_2013.png" alt="Mach 8 shock: PINN and DSMC against Dodulad and Tcheremissine 2013" loading="lazy"><figcaption>Mach 8. PINN and DSMC differ from the table by less than 0.5 % of the jump.</figcaption></figure>
 <figure><img src="fig/M3_dodulad_tcheremissine_2013.png" alt="Mach 3 shock against Dodulad and Tcheremissine 2013" loading="lazy"><figcaption>Mach 3.</figcaption></figure>
-<figure><img src="fig/M10_eight_fields_G10_boltzmann.png" alt="Mach 10: eight moments, PINN against DSMC and Tcheremissine" loading="lazy"><figcaption>Mach 10: eight moments up to fourth order (ρ, u, T, q, σ<sub>xx</sub>, m<sub>xxx</sub>, R<sub>xx</sub>, Δ). Line: Boltzmann PINN; circles: our DSMC; squares: Tcheremissine, private communication (2026).</figcaption></figure>
+<figure><img src="fig/M10_eight_fields_G10_boltzmann.png" alt="Mach 10: eight moments, PINN against DSMC and Tcheremissine" loading="lazy"><figcaption>Mach 10: eight moments up to fourth order (\(\rho\), u, T, q, \(\sigma_{xx}\), \(m_{xxx}\), \(R_{xx}\), \(\Delta\)). Line: Boltzmann PINN; circles: our DSMC; squares: Tcheremissine, private communication (2026).</figcaption></figure>
 <figure><img src="fig/f_M10_hs_tcheremissine.png" alt="Mach 10 distribution function against Tcheremissine" loading="lazy"><figcaption>Mach 10: the distribution function itself at four stations, on three velocity grids of the deterministic solver (49 000 to 300 000 nodes).</figcaption></figure>
 <figure><img src="fig/M20_profiles_DSMC_vs_Dodulad_Tcheremissine_fig13.png" alt="Mach 20 shock profiles, DSMC against Dodulad and Tcheremissine" loading="lazy"><figcaption>Mach 20: our DSMC against the published profiles (Dodulad &amp; Tcheremissine 2013, Fig. 13). The Mach 15 and 20 PINN results are on the <a href="../shocks/#results">shocks page</a>.</figcaption></figure></section>
 
 <section id="n2shock"><h2>Normal shock in nitrogen, Mach 7.0, rotational levels</h2>
-<p>A diatomic shock solved without particles: the Wang Chang&ndash;Uhlenbeck (WCU) kinetic equation for nitrogen with discrete rotational levels, by the conservative projection method of Tcheremissine (2012), on GPUs. The collision probabilities are not modelled: they are the trajectory kernel of our DSMC of the same shock, so the two methods share the collisions. Upstream temperature T<sub>1</sub> = 28.3 K, as in the experiment of Robben &amp; Talbot (1966).</p>
+<p>A diatomic shock solved without particles: the Wang Chang&ndash;Uhlenbeck (WCU) kinetic equation for nitrogen with discrete rotational levels, by the conservative projection method of Tcheremissine (2012), on GPUs. The collision probabilities are not modelled: they are the trajectory kernel of our DSMC of the same shock, so the two methods share the collisions. Upstream temperature \(T_{1}\) = 28.3 K, as in the experiment of Robben &amp; Talbot (1966).</p>
 <h3>Equation</h3>
-<p>Molecules in rotational level <i>i</i> (<i>i</i> = 1, &hellip;, <i>L</i>), of energy <i>e<sub>i</sub></i> and width <i>q<sub>i</sub></i>, have the distribution <i>f<sub>i</sub></i>(<i>x</i>, <b>&xi;</b>, <i>t</i>):</p>
-<p style="text-align:center">&part;<i>f<sub>i</sub></i>/&part;<i>t</i> + <i>&xi;<sub>x</sub></i> &part;<i>f<sub>i</sub></i>/&part;<i>x</i> = <i>J<sub>i</sub></i>(<i>f</i>),&emsp;
-<i>J<sub>i</sub></i> = &sum;<sub><i>j,k,l</i></sub> &int;&int; [ (<i>q<sub>i</sub>q<sub>j</sub></i>/<i>q<sub>k</sub>q<sub>l</sub></i>) <i>f<sub>k</sub></i>(<b>&xi;</b>&prime;) <i>f<sub>l</sub></i>(<b>&xi;</b><sub>1</sub>&prime;) &minus; <i>f<sub>i</sub></i>(<b>&xi;</b>) <i>f<sub>j</sub></i>(<b>&xi;</b><sub>1</sub>) ] <i>g</i> &sigma;<sub><i>ij</i></sub><sup><i>kl</i></sup> d&Omega; d<b>&xi;</b><sub>1</sub>,</p>
-<p>with &frac14;<i>g</i><sup>2</sup> + <i>e<sub>i</sub></i> + <i>e<sub>j</sub></i> = &frac14;<i>g</i>&prime;<sup>2</sup> + <i>e<sub>k</sub></i> + <i>e<sub>l</sub></i>: translational and rotational energy are exchanged in each collision. The weights <i>q<sub>i</sub>q<sub>j</sub></i>/(<i>q<sub>k</sub>q<sub>l</sub></i>) follow from microreversibility of the transition probabilities. Below 200 K the collision is elastic VHS (&omega; = 0.74), as in the DSMC.</p>
+<p>Molecules in rotational level <i>i</i> (<i>i</i> = 1, &hellip;, <i>L</i>), of energy <i>\(e_{i}\)</i> and width <i>\(q_{i}\)</i>, have the distribution <i>\(f_{i}\)</i>(<i>x</i>, <b>&xi;</b>, <i>t</i>):</p>
+<p style="text-align:center">&part;<i>\(f_{i}\)</i>/&part;<i>t</i> + <i>&xi;<sub>x</sub></i> &part;<i>\(f_{i}\)</i>/&part;<i>x</i> = <i>\(J_{i}\)</i>(<i>f</i>),&emsp;
+<i>\(J_{i}\)</i> = &sum;<sub><i>j,k,l</i></sub> &int;&int; [ (<i>\(q_{i}\)\(q_{j}\)</i>/<i>\(q_{k}\)\(q_{l}\)</i>) <i>\(f_{k}\)</i>(<b>&xi;</b>&prime;) <i>\(f_{l}\)</i>(<b>&xi;</b><sub>1</sub>&prime;) &minus; <i>\(f_{i}\)</i>(<b>&xi;</b>) <i>\(f_{j}\)</i>(<b>&xi;</b><sub>1</sub>) ] <i>g</i> &sigma;<sub><i>ij</i></sub><sup><i>kl</i></sup> d&Omega; d<b>&xi;</b><sub>1</sub>,</p>
+<p>with &frac14;<i>g</i><sup>2</sup> + <i>\(e_{i}\)</i> + <i>\(e_{j}\)</i> = &frac14;<i>g</i>&prime;<sup>2</sup> + <i>\(e_{k}\)</i> + <i>\(e_{l}\)</i>: translational and rotational energy are exchanged in each collision. The weights <i>\(q_{i}\)\(q_{j}\)</i>/(<i>\(q_{k}\)\(q_{l}\)</i>) follow from microreversibility of the transition probabilities. Below 200 K the collision is elastic VHS (&omega; = 0.74), as in the DSMC.</p>
 <h3>Algorithm</h3>
 <ol>
-<li><b>Grids.</b> 60 rotational levels (four of width T<sub>1</sub>/4, then geometric, ratio 1.067, to 14 T<sub>2</sub>); a cubic velocity grid of step 0.5 (kT<sub>1</sub>/m)<sup>1/2</sup> inside a sphere of radius 5.7 (kT<sub>2</sub>/m)<sup>1/2</sup>; symmetry in &xi;<sub>y</sub>, &xi;<sub>z</sub> leaves 52 541 nodes, so <i>f</i> has 3.15&times;10<sup>6</sup> entries in each of 400 cells of 0.1 mean free path (&minus;15 to 25 &lambda;<sub>1</sub>).</li>
+<li><b>Grids.</b> 60 rotational levels (four of width \(T_{1}\)/4, then geometric, ratio 1.067, to 14 \(T_{2}\)); a cubic velocity grid of step 0.5 (kT<sub>1</sub>/m)<sup>1/2</sup> inside a sphere of radius 5.7 (kT<sub>2</sub>/m)<sup>1/2</sup>; symmetry in &xi;<sub>y</sub>, &xi;<sub>z</sub> leaves 52 541 nodes, so <i>f</i> has 3.15&times;10<sup>6</sup> entries in each of 400 cells of 0.1 mean free path (&minus;15 to 25 &lambda;<sub>1</sub>).</li>
 <li><b>Cubature.</b> In each collision substep one table of 5.0&times;10<sup>7</sup> points (16 per entry of <i>f</i>) from a scrambled 12-dimensional Sobol sequence: a pair of nodes, two levels, the energies within the levels, the kernel variables and the direction of <b>g</b>&prime;. The same table serves every cell, so kernel sampling and projection are done once per substep.</li>
 <li><b>Conservative projection.</b> The post-collision velocities fall between nodes; each is replaced by two pairs of nodes symmetric about the pair centre (momentum conserved), with weights 1 &minus; <i>r</i> and <i>r</i> that conserve energy exactly. The inverse term uses the power interpolation <i>f</i><sub>&lambda;</sub><sup>1&minus;<i>r</i></sup> <i>f</i><sub>&lambda;+<i>s</i></sub><sup><i>r</i></sup>, so that an equilibrium is a fixed point.</li>
 <li><b>Positivity.</b> A point that would make an entry negative is rejected (0.3 % of the collision amount); a conservative cell-wise scaling is the last resort.</li>
@@ -112,36 +117,36 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <div class="scroll"><table>
 <thead><tr><th>Mach 7.0, same collision kernel</th><th>WCU (deterministic)</th><th>DSMC</th></tr></thead>
 <tbody>
-<tr><td>Largest difference of normalised n, T<sub>tr</sub>, T<sub>rot</sub></td><td colspan="2">0.005, 0.012, 0.006</td></tr>
-<tr><td>Peak of normalised T<sub>tr</sub></td><td>1.099</td><td>1.090</td></tr>
+<tr><td>Largest difference of normalised n, \(T_{tr}\), \(T_{\mathrm{rot}}\)</td><td colspan="2">0.005, 0.012, 0.006</td></tr>
+<tr><td>Peak of normalised \(T_{tr}\)</td><td>1.099</td><td>1.090</td></tr>
 <tr><td>Density thickness (L*)</td><td>5.73</td><td>5.86</td></tr>
-<tr><td>Lead of the T<sub>rot</sub> midpoint over the density midpoint (L*)</td><td>2.76</td><td>2.73</td></tr>
+<tr><td>Lead of the \(T_{\mathrm{rot}}\) midpoint over the density midpoint (L*)</td><td>2.76</td><td>2.73</td></tr>
 </tbody></table></div>
-<figure><img src="fig/n2_M7_wcu_vs_dsmc_rykov_rt.png" alt="Mach 7 nitrogen shock: WCU against DSMC, Rykov model and Robben and Talbot" loading="lazy"><figcaption>Normalised density and translational and rotational temperatures against (x &minus; x<sub>n</sub>)/L*: WCU, DSMC with the same kernel, Rykov model (Z = 3.16), and Robben &amp; Talbot (1966).</figcaption></figure>
-<figure><img src="fig/n2_M7_wcu_station.png" alt="Distribution function inside the Mach 7 nitrogen shock" loading="lazy"><figcaption>Inside the shock, x = &minus;1.0 &lambda;<sub>1</sub>. Left: f(&xi;<sub>x</sub>, &xi;<sub>y</sub>) summed over levels; middle: marginal f(&xi;<sub>x</sub>) with the local Maxwellian and the two Mott-Smith parts; right: level populations against Boltzmann lines at T<sub>rot</sub> and T<sub>tr</sub>.</figcaption></figure>
+<figure><img src="fig/n2_M7_wcu_vs_dsmc_rykov_rt.png" alt="Mach 7 nitrogen shock: WCU against DSMC, Rykov model and Robben and Talbot" loading="lazy"><figcaption>Normalised density and translational and rotational temperatures against (x &minus; \(x_{n}\))/L*: WCU, DSMC with the same kernel, Rykov model (Z = 3.16), and Robben &amp; Talbot (1966).</figcaption></figure>
+<figure><img src="fig/n2_M7_wcu_station.png" alt="Distribution function inside the Mach 7 nitrogen shock" loading="lazy"><figcaption>Inside the shock, x = &minus;1.0 &lambda;<sub>1</sub>. Left: f(&xi;<sub>x</sub>, &xi;<sub>y</sub>) summed over levels; middle: marginal f(&xi;<sub>x</sub>) with the local Maxwellian and the two Mott-Smith parts; right: level populations against Boltzmann lines at \(T_{\mathrm{rot}}\) and \(T_{tr}\).</figcaption></figure>
 <figure><video controls autoplay muted loop playsinline preload="metadata" poster="fig/n2_M7_wcu_movie.jpg" style="width:100%;display:block" src="fig/n2_M7_wcu_movie.mp4"></video><figcaption>Film (2 min 15 s): the equation, the grids, the cubature and projection, and the solution at six stations across the shock.</figcaption></figure>
-<p class="note">The inflow (Boltzmann at T<sub>1</sub>) and the rule for the cold stream differ from the DSMC, so the comparison concerns the normalised macroscopic profiles. It is the check reported in the JFM Rapids submission on rotational spectra in nitrogen shocks (supplementary material B). A Mach 12.9 run is queued.</p></section>
+<p class="note">The inflow (Boltzmann at \(T_{1}\)) and the rule for the cold stream differ from the DSMC, so the comparison concerns the normalised macroscopic profiles. It is the check reported in the JFM Rapids submission on rotational spectra in nitrogen shocks (supplementary material B). A Mach 12.9 run is queued.</p></section>
 
 <section id="cylinder"><h2>Cylinder, Mach 10, Kn = 0.25</h2>
-<p>Argon (VHS, ω = 0.81) at Mach 10 past a cylinder with diffuse wall at T<sub>w</sub> = 2.5 T<sub>∞</sub>. The full Boltzmann collision integral is evaluated by the fast spectral method on 60 × 64 polar cells around the body, with a 144³ velocity cube (nodes kept inside a ball around the flow). The solution is compared here with DSMC (SPARTA). The Boltzmann PINN for this case is on the <a href="../cylinder/">cylinder page</a>.</p>
+<p>Argon (VHS, \(\omega\) = 0.81) at Mach 10 past a cylinder with diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\). The full Boltzmann collision integral is evaluated by the fast spectral method on 60 × 64 polar cells around the body, with a 144³ velocity cube (nodes kept inside a ball around the flow). The solution is compared here with DSMC (SPARTA). The Boltzmann PINN for this case is on the <a href="../cylinder/">cylinder page</a>.</p>
 <div class="scroll"><table>
 <thead><tr><th>Quantity</th><th>Fast spectral</th><th>DSMC</th><th>Fast spectral − DSMC</th></tr></thead>
 <tbody>
-<tr><td>Drag C<sub>d</sub></td><td>1.8087</td><td>1.8081</td><td>+0.03 %</td></tr>
-<tr><td>Wall pressure p<sub>0</sub></td><td>166.46</td><td>166.38</td><td>+0.05 %</td></tr>
-<tr><td>Wall heat flux q<sub>0</sub></td><td>675.26</td><td>674.21</td><td>+0.16 %</td></tr>
+<tr><td>Drag \(C_{d}\)</td><td>1.8087</td><td>1.8081</td><td>+0.03 %</td></tr>
+<tr><td>Wall pressure \(p_{0}\)</td><td>166.46</td><td>166.38</td><td>+0.05 %</td></tr>
+<tr><td>Wall heat flux \(q_{0}\)</td><td>675.26</td><td>674.21</td><td>+0.16 %</td></tr>
 <tr><td>Total heat load Q</td><td>660.84</td><td>659.73</td><td>+0.17 %</td></tr>
 </tbody></table></div>
-<p class="muted">p<sub>0</sub> and q<sub>0</sub> are taken in the first wall cell (φ = 1.4°). An independent conservative-projection solve gives C<sub>d</sub> = 1.8078 and a total heat load within 0.11 % of the fast-spectral value (<a href="#cylinder-projection">below</a>).</p>
+<p class="muted">\(p_{0}\) and \(q_{0}\) are taken in the first wall cell (\(\phi\) = 1.4°). An independent conservative-projection solve gives \(C_{d}\) = 1.8078 and a total heat load within 0.11 % of the fast-spectral value (<a href="#cylinder-projection">below</a>).</p>
 <h3>Stagnation line</h3>
-<p>Along the stagnation line the fast-spectral solution and DSMC agree to plotting accuracy in all six quantities. The peak temperature is 26.25 T<sub>∞</sub> (fast spectral) and 26.23 T<sub>∞</sub> (DSMC); the peak of T<sub>xx</sub> is 51.3 and 51.2 T<sub>∞</sub>.</p>
-<figure><img src="fig/cyl_stagline_fsm_dsmc.png" alt="Stagnation-line profiles of density, velocity, heat flux and three temperatures: fast spectral against DSMC" loading="lazy"><figcaption>Stagnation line, from the free stream (x/R = −6) to the first wall cell. Line: fast spectral; circles: DSMC. Both are cell averages on the same polar cells (ray centre at φ = 1.4°).</figcaption></figure>
+<p>Along the stagnation line the fast-spectral solution and DSMC agree to plotting accuracy in all six quantities. The peak temperature is 26.25 \(T_{\infty}\) (fast spectral) and 26.23 \(T_{\infty}\) (DSMC); the peak of \(T_{xx}\) is 51.3 and 51.2 \(T_{\infty}\).</p>
+<figure><img src="fig/cyl_stagline_fsm_dsmc.png" alt="Stagnation-line profiles of density, velocity, heat flux and three temperatures: fast spectral against DSMC" loading="lazy"><figcaption>Stagnation line, from the free stream (x/R = −6) to the first wall cell. Line: fast spectral; circles: DSMC. Both are cell averages on the same polar cells (ray centre at \(\phi\) = 1.4°).</figcaption></figure>
 <h3>Wall distributions</h3>
-<figure><img src="fig/cyl_surface_fsm_dsmc.png" alt="Wall pressure, shear stress and heat flux against angle: fast spectral against DSMC" loading="lazy"><figcaption>Top: wall pressure p, shear stress τ and heat flux q against φ. Bottom: fast spectral − DSMC in per cent of the maximum of each curve; largest 0.20 % (p), 0.62 % (τ), 0.31 % (q). The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
+<figure><img src="fig/cyl_surface_fsm_dsmc.png" alt="Wall pressure, shear stress and heat flux against angle: fast spectral against DSMC" loading="lazy"><figcaption>Top: wall pressure p, shear stress \(\tau\) and heat flux q against \(\phi\). Bottom: fast spectral − DSMC in per cent of the maximum of each curve; largest 0.20 % (p), 0.62 % (\(\tau\)), 0.31 % (q). The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
 <h3>Flow field</h3>
 <p>Over the 3328 polar cells compared, the volume-weighted mean density difference between the fast-spectral solution and DSMC is 0.34 % (largest 8.9 %, in a single cell). Profiles along the 90° ray and the wake ray:</p>
-<figure><img src="fig/cyl_rays_fsm_dsmc.png" alt="Profiles of density, temperature, T_xx and heat flux along the 90 degree and wake rays: fast spectral against DSMC" loading="lazy"><figcaption>Top: ray at 90° (cell centres at φ = 88.6°). Bottom: wake ray (φ = 178.6°); density on a log scale. Line: fast spectral; circles: DSMC.</figcaption></figure>
-<figure><img src="fig/cyl_contours_fsm_dsmc.png" alt="Density, temperature, speed and heat-flux magnitude around the cylinder: fast-spectral Boltzmann solution in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Mach 10 argon (VHS), Kn = 0.25, T<sub>w</sub> = 2.5 T<sub>∞</sub>. Upper half: deterministic fast-spectral solution of the Boltzmann equation. Lower half: DSMC (SPARTA, 2 mm cells), mirrored about the symmetry line y = 0. Both use the same contour levels: density n/n<sub>∞</sub>, temperature T/T<sub>∞</sub>, speed |u| and heat-flux magnitude |q| in the units of the notation table. The contour lines meet across y = 0 in every panel; the remaining differences are given by the line plots and tables above.</figcaption></figure>
+<figure><img src="fig/cyl_rays_fsm_dsmc.png" alt="Profiles of density, temperature, T_xx and heat flux along the 90 degree and wake rays: fast spectral against DSMC" loading="lazy"><figcaption>Top: ray at 90° (cell centres at \(\phi\) = 88.6°). Bottom: wake ray (\(\phi\) = 178.6°); density on a log scale. Line: fast spectral; circles: DSMC.</figcaption></figure>
+<figure><img src="fig/cyl_contours_fsm_dsmc.png" alt="Density, temperature, speed and heat-flux magnitude around the cylinder: fast-spectral Boltzmann solution in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Mach 10 argon (VHS), Kn = 0.25, \(T_{w}\) = 2.5 \(T_{\infty}\). Upper half: deterministic fast-spectral solution of the Boltzmann equation. Lower half: DSMC (SPARTA, 2 mm cells), mirrored about the symmetry line y = 0. Both use the same contour levels: density n/\(n_{\infty}\), temperature T/\(T_{\infty}\), speed |u| and heat-flux magnitude |q| in the units of the notation table. The contour lines meet across y = 0 in every panel; the remaining differences are given by the line plots and tables above.</figcaption></figure>
 <h3>The flow seen from single molecules</h3>
 <p>Test molecules are followed through the fast-spectral density field, with VHS collisions against partners drawn from the simulated gas. As a check, the number flux and heat flux they deliver to the wall within 20° of the stagnation point are 21.2 and 662, against 21.5 and 657 in the fast-spectral solution. The mean free path is 0.55 R upstream and 0.04 R at the wall. A molecule collides 4 times (median) in the disturbed gas before it first reaches the wall, and 7.7 % arrive with no collision there at all. Molecules with at most two collisions are 34 % of the arrivals but bring 47 % of the energy. Each molecule touches the wall 2.8 times on average.</p>
 <figure><img src="fig/cyl_collisions_summary.png" alt="Free path, number of collisions before reaching the wall, where molecules first collide, and the cumulative share of molecules and energy" loading="lazy"><figcaption>(a) Free path along the stagnation line; (b) collisions in the disturbed gas before the first wall contact; (c) where the first collision happens; (d) cumulative share of arriving molecules and of the energy they bring. <a href="fig/cyl_collisions_movie.mp4">Movie of the molecule paths (MP4, 10 MB)</a>.</figcaption></figure>
@@ -149,9 +154,9 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <p class="note">The PINNs for this cylinder (Boltzmann, BGK and Shakhov) are on the <a href="../cylinder/">cylinder page</a>. The ray form of the Boltzmann equation, including why the collision frequency must depend on the molecular speed, is on the <a href="../theory/#integral">Theory page</a>.</p></section>
 
 <section id="cylinder-kn"><h2>Cylinder, Mach 10: fast spectral from Kn = 0.25 to 0.01</h2>
-<p>The fast-spectral solver of the section above, run for the same cylinder (argon, VHS ω = 0.81, T<sub>w</sub> = 2.5 T<sub>∞</sub>) at five Knudsen numbers, each to a final steady solution, against DSMC (SPARTA) with the same molecular model. Here p<sub>0</sub> and q<sub>0</sub> are the means of the first three wall faces, so they differ slightly from the single-cell values in the Kn = 0.25 table above. Units as in the notation table; Q is the heat load to the half cylinder.</p>
+<p>The fast-spectral solver of the section above, run for the same cylinder (argon, VHS \(\omega\) = 0.81, \(T_{w}\) = 2.5 \(T_{\infty}\)) at five Knudsen numbers, each to a final steady solution, against DSMC (SPARTA) with the same molecular model. Here \(p_{0}\) and \(q_{0}\) are the means of the first three wall faces, so they differ slightly from the single-cell values in the Kn = 0.25 table above. Units as in the notation table; Q is the heat load to the half cylinder.</p>
 <div class="scroll"><table>
-<thead><tr><th>Kn</th><th>C<sub>d</sub> fast spectral / DSMC</th><th>p<sub>0</sub> fast spectral / DSMC</th><th>q<sub>0</sub> fast spectral / DSMC</th><th>Q fast spectral / DSMC</th></tr></thead>
+<thead><tr><th>Kn</th><th>\(C_{d}\) fast spectral / DSMC</th><th>\(p_{0}\) fast spectral / DSMC</th><th>\(q_{0}\) fast spectral / DSMC</th><th>Q fast spectral / DSMC</th></tr></thead>
 <tbody>
 <tr><td>0.25</td><td>1.8086 / 1.8081 (+0.03 %)</td><td>165.56 / 165.51 (+0.02 %)</td><td>672.2 / 671.4 (+0.11 %)</td><td>660.8 / 659.7 (+0.17 %)</td></tr>
 <tr><td>0.1</td><td>1.6528 / 1.6517 (+0.07 %)</td><td>159.66 / 159.50 (+0.10 %)</td><td>506.1 / 504.9 (+0.24 %)</td><td>495.5 / 494.0 (+0.30 %)</td></tr>
@@ -159,26 +164,26 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <tr><td>0.01</td><td>1.3604 / 1.3584 (+0.15 %)</td><td>148.59 / 148.32 (+0.19 %)</td><td>190.3 / 186.8 (+1.9 %)</td><td>188.9 / 185.1 (+2.0 %)</td></tr>
 <tr><td>0.002</td><td colspan="4">Fast-spectral solution done; the DSMC reference is running.</td></tr>
 </tbody></table></div>
-<p>At Kn = 0.25, 0.1 and 0.05 the fields (n, u, T, T<sub>ii</sub>) differ from DSMC by 0.1–0.5 % of their scale on volume average. The heat-flux difference grows as Kn falls, from 0.1 % at Kn = 0.25 to 2 % at Kn = 0.01, while drag and pressure stay within 0.2 %: the shock layer thins and the velocity grid resolves it less well.</p>
+<p>At Kn = 0.25, 0.1 and 0.05 the fields (n, u, T, \(T_{ii}\)) differ from DSMC by 0.1–0.5 % of their scale on volume average. The heat-flux difference grows as Kn falls, from 0.1 % at Kn = 0.25 to 2 % at Kn = 0.01, while drag and pressure stay within 0.2 %: the shock layer thins and the velocity grid resolves it less well.</p>
 <figure><img src="fig/cyl_fsm_kn001_surface.png" alt="Kn 0.01: wall pressure, shear stress and heat flux against angle, fast spectral against DSMC" loading="lazy"><figcaption>Kn = 0.01: wall pressure, shear stress and heat flux against the angle from the stagnation point. Line: fast spectral; dots: DSMC.</figcaption></figure>
-<figure><img src="fig/cyl_fsm_kn001_stagline.png" alt="Kn 0.01: stagnation-line density, temperatures, velocity and heat flux, fast spectral against DSMC" loading="lazy"><figcaption>Kn = 0.01, stagnation line: density (log scale), T, u<sub>x</sub>, T<sub>xx</sub>, T<sub>yy</sub> and q<sub>x</sub>. The shock is now a thin layer well ahead of the body; T<sub>xx</sub> still overshoots inside it.</figcaption></figure>
+<figure><img src="fig/cyl_fsm_kn001_stagline.png" alt="Kn 0.01: stagnation-line density, temperatures, velocity and heat flux, fast spectral against DSMC" loading="lazy"><figcaption>Kn = 0.01, stagnation line: density (log scale), T, \(u_{x}\), \(T_{xx}\), \(T_{yy}\) and \(q_{x}\). The shock is now a thin layer well ahead of the body; \(T_{xx}\) still overshoots inside it.</figcaption></figure>
 <figure><img src="fig/cyl_fsm_kn001_contours.png" alt="Kn 0.01: density and temperature contours, fast spectral in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Kn = 0.01: density (left) and temperature (right). Upper half, red: fast spectral; lower half, black: DSMC, at the same levels.</figcaption></figure></section>
 
 <section id="cylinder-projection"><h2>Cylinder, Mach 10: conservative projection method, Kn = 0.25 and 0.1</h2>
-<p>The same cylinder (argon, VHS ω = 0.81, Mach 10, diffuse wall at T<sub>w</sub> = 2.5 T<sub>∞</sub>) solved by a second, independent deterministic method: the conservative projection method of Tcheremissine for the full Boltzmann collision integral, on one GPU. The velocity grid has step 0.5 and 329 764 nodes; mass, momentum and energy are conserved exactly in every collision and f stays positive. In space: a body-fitted ray grid, second-order limited finite volumes and local time stepping to the steady state. Reference: DSMC (SPARTA) with the same molecular model.</p>
+<p>The same cylinder (argon, VHS \(\omega\) = 0.81, Mach 10, diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\)) solved by a second, independent deterministic method: the conservative projection method of Tcheremissine for the full Boltzmann collision integral, on one GPU. The velocity grid has step 0.5 and 329 764 nodes; mass, momentum and energy are conserved exactly in every collision and f stays positive. In space: a body-fitted ray grid, second-order limited finite volumes and local time stepping to the steady state. Reference: DSMC (SPARTA) with the same molecular model.</p>
 <div class="scroll"><table>
 <thead><tr><th>Quantity</th><th>Projection, Kn 0.25 (64 × 90 cells)</th><th>DSMC</th><th>Projection, Kn 0.1 (96 × 72 cells)</th><th>DSMC</th></tr></thead>
 <tbody>
-<tr><td>Drag C<sub>d</sub></td><td>1.8078</td><td>1.8081</td><td>1.6517</td><td>1.6517</td></tr>
+<tr><td>Drag \(C_{d}\)</td><td>1.8078</td><td>1.8081</td><td>1.6517</td><td>1.6517</td></tr>
 <tr><td>Heat load to the half cylinder</td><td>660.3</td><td>659.7</td><td>494.5</td><td>494.0</td></tr>
 <tr><td>Stagnation pressure</td><td>–</td><td>–</td><td>160.6</td><td>160.5</td></tr>
 <tr><td>Stagnation heat flux</td><td>–</td><td>–</td><td>508.2</td><td>507.8</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Kn 0.25.</b> Root-mean-square differences of wall pressure, shear stress and heat flux: 0.06, 0.19 and 0.09 % of their maxima, the same as the DSMC noise (0.06, 0.15, 0.09 %). Flow fields within 0.01–0.15 % rms. Refining the spatial grid changes C<sub>d</sub> by less than 0.01 % and the heat load by 0.02 %.</li>
-<li><b>Kn 0.1.</b> Windward and side wall values within 0.1–0.2 %; wall rms differences 0.04, 0.14 and 0.07 %, again at the DSMC noise (0.04, 0.14, 0.06 %). Flow fields within 0.1–0.2 % rms. The grid change moves C<sub>d</sub> by less than 0.1 % and the heat load by 0.14 %.</li>
+<li><b>Kn 0.25.</b> Root-mean-square differences of wall pressure, shear stress and heat flux: 0.06, 0.19 and 0.09 % of their maxima, the same as the DSMC noise (0.06, 0.15, 0.09 %). Flow fields within 0.01–0.15 % rms. Refining the spatial grid changes \(C_{d}\) by less than 0.01 % and the heat load by 0.02 %.</li>
+<li><b>Kn 0.1.</b> Windward and side wall values within 0.1–0.2 %; wall rms differences 0.04, 0.14 and 0.07 %, again at the DSMC noise (0.04, 0.14, 0.06 %). Flow fields within 0.1–0.2 % rms. The grid change moves \(C_{d}\) by less than 0.1 % and the heat load by 0.14 %.</li>
 </ul>
-<figure><img src="fig/cyl_proj_kn025_vs_dsmc.png" alt="Kn 0.25: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line density, temperatures, velocity and heat flux: projection method against DSMC" loading="lazy"><figcaption>Kn 0.25. Top: wall pressure, shear stress and heat flux against the angle from the stagnation point (line: DSMC; dots: projection method). Middle: projection / DSMC, with two standard errors of the DSMC in grey. Bottom: stagnation line, density, T, T<sub>xx</sub>, T<sub>yy</sub>, u<sub>x</sub> and q<sub>x</sub>.</figcaption></figure>
+<figure><img src="fig/cyl_proj_kn025_vs_dsmc.png" alt="Kn 0.25: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line density, temperatures, velocity and heat flux: projection method against DSMC" loading="lazy"><figcaption>Kn 0.25. Top: wall pressure, shear stress and heat flux against the angle from the stagnation point (line: DSMC; dots: projection method). Middle: projection / DSMC, with two standard errors of the DSMC in grey. Bottom: stagnation line, density, T, \(T_{xx}\), \(T_{yy}\), \(u_{x}\) and \(q_{x}\).</figcaption></figure>
 <figure><img src="fig/cyl_proj_kn01_vs_dsmc.png" alt="Kn 0.1: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.1, same layout.</figcaption></figure>
 <p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell. Kn 0.05 (solution done, DSMC reference running) and Kn 0.01 (in progress) will be added when compared.</p></section>
 <section id="notation"><span class="step-no">Notation</span>
@@ -186,33 +191,33 @@ h3{font:500 1.25rem/1.2 Georgia,serif;margin:22px 0 8px}
 <div class="scroll"><table class="defs"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
 <tr><td>f(x, v)</td><td>Velocity distribution function: number of molecules per unit volume of physical space x and of velocity space v</td></tr>
 <tr><td>v, c</td><td>Molecular velocity; peculiar velocity c = v − u</td></tr>
-<tr><td>n, ρ</td><td>Number density, mass density ρ = m n (m: molecular mass)</td></tr>
-<tr><td>u = (u<sub>x</sub>, u<sub>y</sub>)</td><td>Flow velocity; |u| is the speed</td></tr>
-<tr><td>T</td><td>Temperature, (T<sub>xx</sub> + T<sub>yy</sub> + T<sub>zz</sub>)/3</td></tr>
-<tr><td>T<sub>xx</sub>, T<sub>yy</sub></td><td>Directional temperatures, k T<sub>xx</sub> = (m/n) ∫ c<sub>x</sub><sup>2</sup> f dv; they differ from T when the gas is out of equilibrium</td></tr>
-<tr><td>p, τ</td><td>Pressure; at the cylinder wall, normal pressure p and shear stress τ</td></tr>
-<tr><td>q = (q<sub>x</sub>, q<sub>y</sub>)</td><td>Heat flux vector, q = (m/2) ∫ c c<sup>2</sup> f dv; at the wall, q is the heat flux into the surface</td></tr>
-<tr><td>σ (σ<sub>xx</sub>)</td><td>Normal viscous stress, σ = p<sub>xx</sub> − p (p<sub>xx</sub>: normal momentum flux)</td></tr>
-<tr><td>m<sub>xxx</sub>, R<sub>xx</sub>, Δ</td><td>Third- and fourth-order moments of the shock; definitions on the <a href="../shocks/">shocks page</a>. All vanish for a Maxwellian</td></tr>
-<tr><td>n̂, T̂, T̂<sub>xx</sub></td><td>Reduced shock profiles, Q̂ = (Q − Q<sub>1</sub>)/(Q<sub>2</sub> − Q<sub>1</sub>); 0 upstream, 1 downstream</td></tr>
+<tr><td>n, \(\rho\)</td><td>Number density, mass density \(\rho\) = m n (m: molecular mass)</td></tr>
+<tr><td>u = (\(u_{x}\), \(u_{y}\))</td><td>Flow velocity; |u| is the speed</td></tr>
+<tr><td>T</td><td>Temperature, (\(T_{xx}\) + \(T_{yy}\) + \(T_{zz}\))/3</td></tr>
+<tr><td>\(T_{xx}\), \(T_{yy}\)</td><td>Directional temperatures, k \(T_{xx}\) = (m/n) ∫ \(c_{x}^{2}\) f dv; they differ from T when the gas is out of equilibrium</td></tr>
+<tr><td>p, \(\tau\)</td><td>Pressure; at the cylinder wall, normal pressure p and shear stress \(\tau\)</td></tr>
+<tr><td>q = (\(q_{x}\), \(q_{y}\))</td><td>Heat flux vector, q = (m/2) ∫ c c<sup>2</sup> f dv; at the wall, q is the heat flux into the surface</td></tr>
+<tr><td>\(\sigma\) (\(\sigma_{xx}\))</td><td>Normal viscous stress, \(\sigma\) = \(p_{xx}\) − p (\(p_{xx}\): normal momentum flux)</td></tr>
+<tr><td>\(m_{xxx}\), \(R_{xx}\), \(\Delta\)</td><td>Third- and fourth-order moments of the shock; definitions on the <a href="../shocks/">shocks page</a>. All vanish for a Maxwellian</td></tr>
+<tr><td>n̂, T̂, T̂<sub>xx</sub></td><td>Reduced shock profiles, Q̂ = (Q − \(Q_{1}\))/(\(Q_{2}\) − \(Q_{1}\)); 0 upstream, 1 downstream</td></tr>
 <tr><td>Subscripts 1, 2</td><td>Upstream and downstream equilibrium states of the shock</td></tr>
-<tr><td>λ, λ<sub>1</sub>, λ<sub>∞</sub></td><td>Mean free path; upstream (shock) and free-stream (cylinder) values</td></tr>
+<tr><td>\(\lambda\), \(\lambda_{1}\), \(\lambda_{\infty}\)</td><td>Mean free path; upstream (shock) and free-stream (cylinder) values</td></tr>
 <tr><td>M</td><td>Mach number of the incoming flow</td></tr>
-<tr><td>Kn</td><td>Knudsen number. Cylinder: Kn = λ<sub>∞</sub>/D (VHS mean free path, D = 2R)</td></tr>
-<tr><td>δ</td><td>Rarefaction parameter of the cavity, δ = p<sub>0</sub>L/(μ<sub>0</sub>v<sub>0</sub>) with v<sub>0</sub> = (2kT<sub>0</sub>/m)<sup>1/2</sup>; Kn = (√π/2)/δ</td></tr>
+<tr><td>Kn</td><td>Knudsen number. Cylinder: Kn = \(\lambda_{\infty}\)/D (VHS mean free path, D = 2R)</td></tr>
+<tr><td>\(\delta\)</td><td>Rarefaction parameter of the cavity, \(\delta\) = \(p_{0}\)L/(\(\mu_{0}\)\(v_{0}\)) with \(v_{0}\) = (2kT<sub>0</sub>/m)<sup>1/2</sup>; Kn = (√\(\pi\)/2)/\(\delta\)</td></tr>
 <tr><td>U, L</td><td>Cavity lid speed and side length</td></tr>
 <tr><td>R, D</td><td>Cylinder radius and diameter</td></tr>
-<tr><td>T<sub>w</sub>, T<sub>∞</sub>, n<sub>∞</sub></td><td>Wall temperature; free-stream temperature and number density</td></tr>
-<tr><td>φ</td><td>Angle along the cylinder wall, measured from the stagnation point (0°) to the rear (180°)</td></tr>
-<tr><td>C<sub>d</sub></td><td>Drag coefficient, drag per unit length over ½ρ<sub>∞</sub>U<sub>∞</sub><sup>2</sup>D (pressure plus shear)</td></tr>
-<tr><td>p<sub>0</sub>, q<sub>0</sub></td><td>Wall pressure and wall heat flux at the stagnation point (first wall cell, φ = 1.4°)</td></tr>
+<tr><td>\(T_{w}\), \(T_{\infty}\), \(n_{\infty}\)</td><td>Wall temperature; free-stream temperature and number density</td></tr>
+<tr><td>\(\phi\)</td><td>Angle along the cylinder wall, measured from the stagnation point (0°) to the rear (180°)</td></tr>
+<tr><td>\(C_{d}\)</td><td>Drag coefficient, drag per unit length over ½\(\rho_{\infty}\)\(U_{\infty}^{2}\)D (pressure plus shear)</td></tr>
+<tr><td>\(p_{0}\), \(q_{0}\)</td><td>Wall pressure and wall heat flux at the stagnation point (first wall cell, \(\phi\) = 1.4°)</td></tr>
 <tr><td>Q</td><td>Total heat load: wall heat flux integrated over the half cylinder</td></tr>
-<tr><td>VHS</td><td>Variable hard spheres: collision cross-section falls with relative speed so that viscosity μ ∝ T<sup>ω</sup>; argon ω = 0.81. Hard spheres: ω = 0.5</td></tr>
+<tr><td>VHS</td><td>Variable hard spheres: collision cross-section falls with relative speed so that viscosity \(\mu\) ∝ T<sup>\(\omega\)</sup>; argon \(\omega\) = 0.81. Hard spheres: \(\omega\) = 0.5</td></tr>
 <tr><td>DVM, FSM</td><td>Discrete-velocity method; fast spectral method for the collision integral</td></tr>
 <tr><td>DSMC</td><td>Direct simulation Monte Carlo, a stochastic particle method</td></tr>
 <tr><td>PINN</td><td>Physics-informed neural network; here the network outputs f(x, v) itself</td></tr>
 </tbody></table></div>
-<p class="note">Cylinder units: length R, velocity (kT<sub>∞</sub>/m)<sup>1/2</sup>, density n<sub>∞</sub>, temperature T<sub>∞</sub>, pressure and stress n<sub>∞</sub>kT<sub>∞</sub>, heat flux n<sub>∞</sub>kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>. Shock units: length λ<sub>1</sub>, density ρ<sub>1</sub>, velocity (RT<sub>1</sub>)<sup>1/2</sup>. Cavity units: length L, velocity and heat flux scaled by U.</p>
+<p class="note">Cylinder units: length R, velocity (kT<sub>∞</sub>/m)<sup>1/2</sup>, density \(n_{\infty}\), temperature \(T_{\infty}\), pressure and stress \(n_{\infty}\)kT<sub>∞</sub>, heat flux \(n_{\infty}\)kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>. Shock units: length \(\lambda_{1}\), density \(\rho_{1}\), velocity (RT<sub>1</sub>)<sup>1/2</sup>. Cavity units: length L, velocity and heat flux scaled by U.</p>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
