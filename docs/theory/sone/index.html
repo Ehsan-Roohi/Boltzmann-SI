@@ -33,7 +33,13 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 .refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
 @media(max-width:780px){.two{grid-template-columns:1fr}}
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
-.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}</style>
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:nowrap;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
 <link rel="stylesheet" href="../../assets/method.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>

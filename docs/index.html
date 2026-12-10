@@ -49,7 +49,13 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 .rung svg{width:150px;height:auto;display:block}.rung figure{margin:0}.rung figure img{width:100%;height:auto;display:block}.rung figcaption{font-size:.8rem;color:var(--muted);line-height:1.4;padding-top:4px}
 .bridge{color:var(--muted);font-size:.88rem;margin:0 0 10px 6px}
 @media(max-width:900px){.rung{grid-template-columns:1fr}.rung svg{width:180px}}
-@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}</style>
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:nowrap;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>

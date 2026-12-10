@@ -23,7 +23,13 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 figure.schematic{padding:12px}figure.schematic svg{min-width:620px}
 .notation{min-width:640px;max-width:1040px}.notation th,.notation td{text-align:left;vertical-align:top;line-height:1.45}.notation td:first-child{font-family:Georgia,serif;white-space:nowrap}.notation td:nth-child(2){min-width:15em}.notation tr.grp td{color:var(--wine);font:600 .75rem/1 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding-top:16px;border-bottom:1px solid var(--line)}
 @media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
-@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}</style>
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:nowrap;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
 <link rel="stylesheet" href="../assets/method.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>

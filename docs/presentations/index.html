@@ -41,6 +41,12 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 .talk .l{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
 .talk .l a{color:var(--wine);font-weight:600;text-decoration:none}.talk .l a:hover{text-decoration:underline}
 @media(max-width:820px){.talks{grid-template-columns:1fr}}
+
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:nowrap;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
 </style>
 <link rel="stylesheet" href="../assets/method.css">
 </head><body>
