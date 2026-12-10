@@ -49,6 +49,53 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 
 <section id="characteristics"><span class="step-no">1 · Characteristics</span>
 <h2>What “along the characteristic” means for the Boltzmann equation</h2>
+<h3>How the characteristics are found: the same recipe as in gas dynamics</h3>
+
+<p>In gas dynamics the method of characteristics asks one question: along which curves in the
+\((x,t)\) plane does a combination of the partial differential equations reduce to an ordinary one?
+For one-dimensional isentropic flow the answer is \(dx/dt=u\pm a\), and along those curves the
+Riemann invariants \(J^\pm=u\pm 2a/(\gamma-1)\) are constant. Asking the same question of the
+Boltzmann equation is shorter, because its left side is already linear and of first order.</p>
+
+<p><b>Step 1: the equation.</b> With no external force,</p>
+<p class="eq">\[\frac{\partial f}{\partial t}+\boldsymbol v\cdot\nabla_{\boldsymbol x} f = J(f,f),\]</p>
+<p>where \(f(\boldsymbol x,\boldsymbol v,t)\) is the distribution function and \(J\) the collision term.</p>
+
+<p><b>Step 2: the rate of change of \(f\) along an arbitrary curve.</b> Follow a curve
+\(\boldsymbol x(t)\), keeping \(\boldsymbol v\) fixed. By the chain rule,</p>
+<p class="eq">\[\frac{df}{dt}=\frac{\partial f}{\partial t}+\frac{d\boldsymbol x}{dt}\cdot\nabla_{\boldsymbol x} f .\]</p>
+
+<p><b>Step 3: choose the curve so that the two agree.</b> The left side of the Boltzmann equation
+equals \(df/dt\) exactly when</p>
+<p class="eq">\[\frac{d\boldsymbol x}{dt}=\boldsymbol v,\qquad \frac{d\boldsymbol v}{dt}=0 .\]</p>
+<p>These are the characteristics: straight lines traced at the molecular velocity, i.e. the paths of
+molecules between collisions. (With a force per unit mass \(\boldsymbol F\) the second condition
+becomes \(d\boldsymbol v/dt=\boldsymbol F\) and the lines bend, like particle orbits.)</p>
+
+<p><b>Step 4: the compatibility relation.</b> Along each characteristic the partial differential
+equation becomes an ordinary one,</p>
+<p class="eq">\[\frac{df}{dt}=J(f,f).\]</p>
+<p>This plays the role of \(dJ^\pm=0\) in gas dynamics; the difference is that \(f\) is not constant
+along the line but changes by collisions.</p>
+
+<p><b>Step 5: steady flow, written along the line.</b> In steady flow, \(\boldsymbol v\cdot\nabla f=
+|\boldsymbol v|\,df/ds\), where \(s\) is the distance along the line. Splitting the collision term into a
+gain \(J_G\) and a loss \(\nu f\), with \(\nu\) the collision frequency,</p>
+<p class="eq">\[\frac{df}{ds}+\frac{\nu}{|\boldsymbol v|}\,f=\frac{J_G}{|\boldsymbol v|}.\]</p>
+<p>This is a linear first-order ordinary differential equation in \(s\) if \(J_G\) and \(\nu\) are
+regarded as given. Multiplying by the integrating factor
+\(\exp\big(\int_0^{s}\nu\,ds'/|\boldsymbol v|\big)\) and integrating from the boundary point to
+\(\boldsymbol x\) gives the integral form of Section 2: the boundary value carried along the line and
+damped by \(E\), plus the gain collected on the way.</p>
+
+<p><b>Why the two pictures differ.</b> The Euler equations have a few characteristic speeds,
+\(u-a,\;u,\;u+a\) in one dimension, and they depend on the solution. The Boltzmann equation has one
+characteristic for every molecular velocity, and its speed \(\boldsymbol v\) is an independent
+variable, not part of the solution. Taking moments of \(f\) over all \(\boldsymbol v\) collapses this
+infinite family into the few speeds of the Euler equations in the limit of frequent collisions; this is
+why a discrete-velocity solver, which keeps a finite set of \(\boldsymbol v\), is a large hyperbolic system,
+linear in its transport part, with one characteristic speed per velocity node.</p>
+<h3 style="margin-top:22px">The steady equation along a characteristic</h3>
 <p>For the steady Boltzmann equation, v · ∇<sub>x</sub> f = J(f, f), the left side, free streaming, is linear. So for every fixed molecular velocity v there is one family of characteristics: straight lines in physical space in the direction of v. They are the paths of the molecules between collisions. Along such a line the partial differential equation becomes an ordinary one:</p>
 <div class="ansatz"><p class="eq">\[\frac{df}{ds}=\frac{J_G-\nu f}{|\boldsymbol v|}\]</p><p class="note" style="margin:0">s is the distance along the line, \(J_{G}\) the gain term of the collision operator and \(\nu\) the loss (collision) frequency. Both are functionals of f, so the equation is still nonlinear, but only through the right side.</p></div>
 <div class="two">
