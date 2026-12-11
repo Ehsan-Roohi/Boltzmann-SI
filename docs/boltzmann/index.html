@@ -41,7 +41,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <main>
 <h1>Deterministic Boltzmann</h1>
 <p class="lede">Deterministic solvers of the full Boltzmann collision integral, for hard spheres and variable hard spheres (VHS): the fast spectral method on a discrete velocity grid, and the conservative projection method. They have no statistical noise, and their error is measured by grid refinement. Each solution is checked against DSMC. The Boltzmann PINNs are compared with both.</p>
-<nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cylinder">Cylinder</a><a href="#notation">Notation</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cylinder-solvers">Cylinder</a><a href="#notation">Notation</a></nav>
 
 <section id="problem"><h2>The three problems</h2>
 <figure style="padding:12px"><svg viewBox="0 0 960 250" width="100%" role="img" aria-label="The three test problems: a normal shock between upstream state 1 and downstream state 2; a square cavity with a lid moving at speed U; a cylinder of radius R in a Mach 10 stream, with a bow shock and the stagnation, 90 degree and wake rays." xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b" style="display:block;min-width:0;height:auto">
@@ -133,6 +133,19 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <figure><video controls autoplay muted loop playsinline preload="metadata" poster="fig/n2_M7_wcu_movie.jpg" style="width:100%;display:block" src="fig/n2_M7_wcu_movie.mp4"></video><figcaption>Film (2 min 15 s): the equation, the grids, the cubature and projection, and the solution at six stations across the shock.</figcaption></figure>
 <p class="note">The inflow (Boltzmann at \(T_{1}\)) and the rule for the cold stream differ from the DSMC, so the comparison concerns the normalised macroscopic profiles. It is the check reported in the JFM Rapids submission on rotational spectra in nitrogen shocks (supplementary material B). A Mach 12.9 run is queued.</p></section>
 
+<section id="cylinder-solvers"><span class="step-no">Cylinder · all deterministic solvers</span><h2>Cylinder, Mach 10: deterministic solvers side by side</h2>
+<p>The same Mach 10 argon cylinder (VHS \(\omega\) = 0.81, \(T_{w}\) = 2.5 \(T_{\infty}\)) solved by independent deterministic methods for the full Boltzmann collision integral, each against the same DSMC. Difference from DSMC in drag \(C_{d}\) and in heat load Q:</p>
+<div class="scroll"><table>
+<thead><tr><th>Kn</th><th>Fast spectral \(C_{d}\)</th><th>Fast spectral Q</th><th>Conservative projection \(C_{d}\)</th><th>Conservative projection Q</th><th>DSMC \(C_{d}\) / Q</th></tr></thead>
+<tbody>
+<tr><td>0.25</td><td>+0.03 %</td><td>+0.17 %</td><td>−0.02 %</td><td>+0.09 %</td><td>1.8081 / 659.7</td></tr>
+<tr><td>0.1</td><td>+0.07 %</td><td>+0.30 %</td><td>0.00 %</td><td>+0.10 %</td><td>1.6517 / 494.0</td></tr>
+<tr><td>0.05</td><td>–</td><td>+1.2 %</td><td>−0.10 %</td><td>−0.21 %</td><td>1.5371 / 375.6–376.0</td></tr>
+<tr><td>0.01</td><td>+0.15 %</td><td>+2.0 %</td><td>in progress</td><td></td><td>1.3584 / 185.1</td></tr>
+<tr><td>0.002</td><td colspan="4">fast spectral done (\(C_{d}\) = 1.2721); DSMC running</td><td>–</td></tr>
+</tbody></table></div>
+<p><a href="#cylinder">Fast spectral at Kn = 0.25</a> · <a href="#cylinder-kn">fast spectral at all Kn, with higher moments</a> · <a href="#cylinder-projection">conservative projection</a> · <a href="../cylinder/">Boltzmann PINN</a></p></section>
+
 <section id="cylinder"><h2>Cylinder, Mach 10, Kn = 0.25</h2>
 <p>Argon (VHS, \(\omega\) = 0.81) at Mach 10 past a cylinder with diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\). The full Boltzmann collision integral is evaluated by the fast spectral method on 60 × 64 polar cells around the body, with a 144³ velocity cube (nodes kept inside a ball around the flow). The solution is compared here with DSMC (SPARTA). The Boltzmann PINN for this case is on the <a href="../cylinder/">cylinder page</a>.</p>
 <div class="scroll"><table>
@@ -159,8 +172,20 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <figure><video autoplay muted loop playsinline preload="metadata" poster="fig/cyl_collisions_movie.jpg" style="width:100%;display:block"><source src="fig/cyl_collisions_movie.mp4" type="video/mp4"></video><figcaption>Molecule paths around the cylinder (Kn 0.25): colour, collisions so far in the disturbed gas; black rings, molecules that have touched the wall; right, the histogram of collisions before the first wall contact builds up. 17.5 s.</figcaption></figure>
 <p class="note">The PINNs for this cylinder (Boltzmann, BGK and Shakhov) are on the <a href="../cylinder/">cylinder page</a>. The ray form of the Boltzmann equation, including why the collision frequency must depend on the molecular speed, is on the <a href="../theory/#integral">Theory page</a>.</p></section>
 
-<section id="cylinder-kn"><h2>Cylinder, Mach 10: fast spectral from Kn = 0.25 to 0.01</h2>
-<p>The fast-spectral solver of the section above, run for the same cylinder (argon, VHS \(\omega\) = 0.81, \(T_{w}\) = 2.5 \(T_{\infty}\)) at five Knudsen numbers, each to a final steady solution, against DSMC (SPARTA) with the same molecular model. Here \(p_{0}\) and \(q_{0}\) are the means of the first three wall faces, so they differ slightly from the single-cell values in the Kn = 0.25 table above. Units as in the notation table; Q is the heat load to the half cylinder.</p>
+<section id="cylinder-kn"><span class="step-no">Fast spectral · all Knudsen numbers</span><h2>Cylinder, Mach 10: fast spectral from Kn = 0.25 to 0.002</h2>
+<p>The fast-spectral solver of the section above, run for the same cylinder (argon, VHS \(\omega\) = 0.81, Mach 10, diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\)) from the transition regime to near-continuum flow. Every Knudsen number is a final steady solution of the full Boltzmann equation, compared with DSMC (SPARTA) that uses the same molecular model. No fitting to DSMC is involved anywhere.</p>
+<div class="ansatz"><div class="parts">
+<div class="k"><h3>Solver</h3><ul>
+<li>Full Boltzmann collision integral, VHS argon, fast spectral method on a discrete velocity grid (velocity nodes kept inside a ball around the flow)</li>
+<li>Mass, momentum and energy conserved on the velocity nodes after every collision evaluation</li>
+<li>Body-fitted polar grid; implicit source-iteration sweeps to the steady state; GPU (H100/H200)</li></ul></div>
+<div class="l"><h3>Reference</h3><ul>
+<li>DSMC (SPARTA), same VHS argon, the same body and free stream</li>
+<li>Both solutions averaged onto the same polar cells before comparison</li>
+<li>Wall values \(p_{0}\), \(q_{0}\): mean of the first three wall faces; Q: heat load to the half cylinder</li></ul></div>
+</div></div>
+
+<h3>Loads against DSMC</h3>
 <div class="scroll"><table>
 <thead><tr><th>Kn</th><th>\(C_{d}\) fast spectral / DSMC</th><th>\(p_{0}\) fast spectral / DSMC</th><th>\(q_{0}\) fast spectral / DSMC</th><th>Q fast spectral / DSMC</th></tr></thead>
 <tbody>
@@ -168,12 +193,36 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <tr><td>0.1</td><td>1.6528 / 1.6517 (+0.07 %)</td><td>159.66 / 159.50 (+0.10 %)</td><td>506.1 / 504.9 (+0.24 %)</td><td>495.5 / 494.0 (+0.30 %)</td></tr>
 <tr><td>0.05</td><td>1.5378 / –</td><td>154.76 / 154.69 (+0.05 %)</td><td>384.6 / 381.3 (+0.85 %)</td><td>380.0 / 375.6 (+1.2 %)</td></tr>
 <tr><td>0.01</td><td>1.3604 / 1.3584 (+0.15 %)</td><td>148.59 / 148.32 (+0.19 %)</td><td>190.3 / 186.8 (+1.9 %)</td><td>188.9 / 185.1 (+2.0 %)</td></tr>
-<tr><td>0.002</td><td colspan="4">Fast-spectral solution done; the DSMC reference is running.</td></tr>
+<tr><td>0.002</td><td>1.2721 / running</td><td colspan="3">Fast-spectral solution done; the DSMC reference (17 million cells, 118 million particles) is in its last sampling stage.</td></tr>
 </tbody></table></div>
-<p>At Kn = 0.25, 0.1 and 0.05 the fields (n, u, T, \(T_{ii}\)) differ from DSMC by 0.1–0.5 % of their scale on volume average. The heat-flux difference grows as Kn falls, from 0.1 % at Kn = 0.25 to 2 % at Kn = 0.01, while drag and pressure stay within 0.2 %: the shock layer thins and the velocity grid resolves it less well.</p>
+<p class="muted">Units as in the notation table. Here \(p_{0}\) and \(q_{0}\) are means of the first three wall faces, so they differ slightly from the single-cell values in the Kn = 0.25 table above.</p>
+<figure><img src="fig/cyl_fsm_allkn_error.png" alt="Difference between fast spectral and DSMC in drag, stagnation pressure, stagnation heat flux and heat load, against Knudsen number" loading="lazy" style="min-width:0;max-width:720px;margin:auto"><figcaption>Fast spectral − DSMC, in per cent, against Kn (log scales; denser gas to the right). Drag and pressure stay within 0.2 % at every Kn. The heat flux and heat load drift from 0.1–0.2 % at Kn = 0.25 to 2 % at Kn = 0.01: as the shock layer thins, the same velocity grid resolves it less well. This is the solver's known limit, not a change of physics.</figcaption></figure>
+
+<h3>Wall distributions</h3>
+<figure><img src="fig/cyl_fsm_allkn_surface.png" alt="Wall pressure, shear stress and heat flux against angle at Kn 0.25, 0.1, 0.05 and 0.01: fast spectral lines against DSMC circles" loading="lazy"><figcaption>Wall pressure, shear stress and heat flux against the angle from the stagnation point, each scaled by its own stagnation value (pressure, heat flux) or maximum (shear). Lines: fast spectral; circles: DSMC (every third face). Pressure and heat flux on log scales, so the lee side, three orders of magnitude below the stagnation point, is visible: the solutions agree there as well. As Kn falls the lee side fills (pressure and heating rise behind 150°) and the shear peak moves aft.</figcaption></figure>
+
+<h3>Stagnation line: from a diffuse shock to a thin one</h3>
+<figure><img src="fig/cyl_fsm_allkn_stagline.png" alt="Stagnation-line density, temperature, Txx, Tyy, velocity and heat flux at four Knudsen numbers: fast spectral against DSMC" loading="lazy"><figcaption>Stagnation line from the free stream to the wall (x/R = −1). Lines: fast spectral; circles: DSMC. At Kn = 0.25 the shock is a broad, merged layer reaching more than two radii upstream; at Kn = 0.01 it is a thin front at x/R ≈ −1.7 followed by a near-equilibrium shock layer. The translational non-equilibrium shows in \(T_{xx}\) (along the flow): it overshoots T by up to a factor of two inside the shock at every Kn, while \(T_{yy}\) lags behind. The heat flux \(q_{x}\) changes sign: negative (upstream) inside the shock, positive (into the wall) in the hot layer.</figcaption></figure>
+
+<h3>Higher moments over the whole field</h3>
+<p>Beyond the loads, the deterministic solution gives every moment of f without noise. The maps show, for each Kn, the temperature, the translational anisotropy \(T_{xx}-T_{yy}\), the shear stress \(\sigma_{xy}\) and the heat-flux magnitude. Upper half of each disc: fast spectral; lower half: DSMC, mirrored about y = 0 (\(\sigma_{xy}\) is odd in y, so its mirror changes sign). The black contour lines run continuously across the symmetry line wherever the two solutions agree.</p>
+<figure><img src="fig/cyl_fsm_allkn_moments.png" alt="Contour maps of temperature, anisotropy Txx minus Tyy, shear stress and heat flux magnitude at Kn 0.25, 0.1, 0.05 and 0.01; fast spectral in the upper half, DSMC in the lower half of each disc" loading="lazy"><figcaption>Rows: Kn = 0.25, 0.1, 0.05 and 0.01; columns: T/\(T_{\infty}\), (\(T_{xx}-T_{yy}\))/\(T_{\infty}\), \(\sigma_{xy}\), |q| (units of the notation table). Each map shares one colour scale between its two halves. Discs of radius 3.45 R, except Kn = 0.01 (2.2 R, the extent of its DSMC box), which is therefore shown magnified. The anisotropy is positive (\(T_{xx}\) > \(T_{yy}\)) through the bow shock and negative in the wake; both regions shrink into thin sheets as Kn falls.</figcaption></figure>
+
+<h3>Kn = 0.01 in detail</h3>
 <figure><img src="fig/cyl_fsm_kn001_surface.png" alt="Kn 0.01: wall pressure, shear stress and heat flux against angle, fast spectral against DSMC" loading="lazy"><figcaption>Kn = 0.01: wall pressure, shear stress and heat flux against the angle from the stagnation point. Line: fast spectral; dots: DSMC.</figcaption></figure>
-<figure><img src="fig/cyl_fsm_kn001_stagline.png" alt="Kn 0.01: stagnation-line density, temperatures, velocity and heat flux, fast spectral against DSMC" loading="lazy"><figcaption>Kn = 0.01, stagnation line: density (log scale), T, \(u_{x}\), \(T_{xx}\), \(T_{yy}\) and \(q_{x}\). The shock is now a thin layer well ahead of the body; \(T_{xx}\) still overshoots inside it.</figcaption></figure>
-<figure><img src="fig/cyl_fsm_kn001_contours.png" alt="Kn 0.01: density and temperature contours, fast spectral in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Kn = 0.01: density (left) and temperature (right). Upper half, red: fast spectral; lower half, black: DSMC, at the same levels.</figcaption></figure></section>
+<figure><img src="fig/cyl_fsm_kn001_stagline.png" alt="Kn 0.01: stagnation-line density, temperatures, velocity and heat flux, fast spectral against DSMC" loading="lazy"><figcaption>Kn = 0.01, stagnation line: density (log scale), T, \(u_{x}\), \(T_{xx}\), \(T_{yy}\) and \(q_{x}\).</figcaption></figure>
+<figure><img src="fig/cyl_fsm_kn001_contours.png" alt="Kn 0.01: density and temperature contours, fast spectral in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Kn = 0.01: density (left) and temperature (right). Upper half, red: fast spectral; lower half, black: DSMC, at the same levels.</figcaption></figure>
+
+<h3>Link to Lofthouse's DSMC (MONACO)</h3>
+<p>The cylinder follows Lofthouse (PhD thesis, University of Michigan, 2008), who used a different argon model (VHS \(\omega\) = 0.734, \(T_{\mathrm{ref}}\) = 1000 K, d = 3.595×10<sup>−10</sup> m) and so a 10 % higher free-stream density at the same nominal Kn. Our runs above use \(\omega\) = 0.81, so their dimensional heating is not his. To connect the two, the Kn = 0.01 case was rerun with SPARTA in exactly his gas model and free stream (U = 2624 m/s, n = 4.247×10<sup>20</sup> m<sup>−3</sup>, \(T_{\infty}\) = 200 K, D = 0.3048 m):</p>
+<div class="scroll"><table>
+<thead><tr><th>Kn = 0.01, Lofthouse gas model</th><th>SPARTA (ours)</th><th>MONACO (Lofthouse 2008)</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>Drag per unit length (N/m)</td><td>39.1</td><td>40.02</td><td>−2.2 %</td></tr>
+<tr><td>Stagnation heat flux (kW/m²)</td><td>37.6</td><td>39.13</td><td>−3.8 %</td></tr>
+<tr><td>Stagnation pressure (Pa)</td><td>173.3</td><td>–</td><td></td></tr>
+</tbody></table></div>
+<p class="note">With the \(\omega\) = 0.81 model and lower density our stagnation heating at "Kn = 0.01" was about 12 % above Lofthouse's; with his gas model it falls to −4 %. The difference was the gas model, not the solvers. An independent run of Bird's DS2V code with the same inputs (in progress) gives a stagnation pressure of 173 Pa and a stagnation heat flux of 37–38 kW/m², in line with SPARTA.</p></section>
 
 <section id="cylinder-projection"><h2>Cylinder, Mach 10: conservative projection method, Kn = 0.25, 0.1 and 0.05</h2>
 <p>The same cylinder (argon, VHS \(\omega\) = 0.81, Mach 10, diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\)) solved by a second, independent deterministic method: the conservative projection method of Tcheremissine for the full Boltzmann collision integral, on one GPU. The velocity grid has step 0.5 and 329 764 nodes; mass, momentum and energy are conserved exactly in every collision and f stays positive. In space: a body-fitted ray grid, second-order limited finite volumes and local time stepping to the steady state. Reference: DSMC (SPARTA) with the same molecular model.</p>
