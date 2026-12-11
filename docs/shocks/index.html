@@ -340,6 +340,8 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <figure><img src="fig/hs_mach3.png" alt="Hard-sphere Boltzmann PINN, Mach 3" loading="lazy"><figcaption>Mach 3.</figcaption></figure>
 <figure><img src="fig/hs_mach5_8.png" alt="Hard-sphere Boltzmann PINN, Mach 5 and 8" loading="lazy"><figcaption>Mach 5 and 8.</figcaption></figure>
 <figure><img src="fig/hs_mach10.png" alt="Hard-sphere Boltzmann PINN, Mach 10" loading="lazy"><figcaption>Mach 10: PINN (line) against our DSMC (circles) and Tcheremissine's solver (squares).</figcaption></figure>
+<p>Mach 10, PINN against our DSMC: relative L2 error over |x| &lt; 9 \(\lambda_{1}\), both profiles centred at the density midpoint. The last row is the standard error of the DSMC profiles in the same norm.</p>
+<div class="scroll"><table><thead><tr><th></th><th>\(\rho\)</th><th>T</th><th>\(q_{x}\)</th><th>\(\sigma_{xx}\)</th></tr></thead><tbody><tr><td>PINN − DSMC</td><td>0.009 %</td><td>0.03 %</td><td>0.16 %</td><td>0.14 %</td></tr><tr><td>DSMC noise</td><td>0.004 %</td><td>0.004 %</td><td>0.02 %</td><td>0.03 %</td></tr></tbody></table></div>
 </section><section>
 <h2>Monatomic shocks: equation-only training to Mach 20</h2>
 <p>BGK and Shakhov both to Mach 20. Shakhov: \(\rho\) 0.03 %, q 0.11 %, \(\Delta\) 5.4 %.</p>
