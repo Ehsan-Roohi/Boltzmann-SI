@@ -271,7 +271,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <p>Three versions are in use. The numbers below are taken from the code and from the run summaries.</p>
 <div class="scroll"><table class="notation"><thead><tr><th></th><th>Single factor</th><th>Two-scale</th><th>Reduced (BGK, Shakhov)</th></tr></thead><tbody>
 <tr><td>Code</td><td><code>boltz_pinn.py</code>, <code>ShockPINN</code></td><td><code>twoscale_pinn.py</code>, <code>ShockPINN2</code></td><td><code>mono_pinn.py</code>, <code>MonoPINN</code></td></tr>
-<tr><td>Used for</td><td>Hard spheres, Mach 2 to 5, and their Shakhov bridges</td><td>Hard spheres, Mach 8, 10, 15, 20 (runs G8 to G20)</td><td>BGK and Shakhov to Mach 20; BGK ladder to Mach 50</td></tr>
+<tr><td>Used for</td><td>Hard spheres, Mach 2 to 5, and their Shakhov bridges</td><td>Hard spheres, Mach 8, 10, 15, 20 (runs G8 to G20) and Mach 30</td><td>BGK and Shakhov to Mach 20; BGK ladder to Mach 50</td></tr>
 <tr><td>Unknown</td><td>f(x, \(v_{x}\), \(v_{r}\))</td><td>f(x, \(v_{x}\), \(v_{r}\)), as a beam part plus a hot part</td><td>Three reduced distributions, the integrals of f, \(v_{r}^{2}\)f and \(v_{r}^{4}\)f over the transverse velocity; functions of (x, \(v_{x}\))</td></tr>
 <tr><td>Inputs</td><td>x, \(v_{x}\), \(v_{r}^{2}\)</td><td>x, \(v_{x}\), \(v_{r}^{2}\) (each network)</td><td>x, \(v_{x}\)</td></tr>
 <tr><td>Features</td><td>7: x/L; tanh(x/2.5), tanh(x/8), tanh(x/25); v̂; tanh((\(v_{x}\) − \(u_{1}\))/2); r̂<sup>2</sup></td><td>6 per network: the four x features, and (\(v_{x}\) − \(u_{1}\))/3, \(v_{r}^{2}\)/9 (beam) or v̂, r̂<sup>2</sup> (hot)</td><td>6: the four x features; v̂; tanh((\(v_{x}\) − \(u_{1}\))/2)</td></tr>
