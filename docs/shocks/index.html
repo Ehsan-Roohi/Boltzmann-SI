@@ -26,7 +26,7 @@ figure.schematic{padding:12px}figure.schematic svg{min-width:620px}
 @media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
 /* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
 header{flex-wrap:wrap;row-gap:6px}
-nav[aria-label="Main"]{flex-wrap:nowrap;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
 nav[aria-label="Main"] a{white-space:nowrap}
 @media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
 </style>
@@ -37,7 +37,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
 <style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
 </head><body>
-<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../">Home</a><a href="../theory/">Theory</a><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
 <main>
 <h1>Kinetic shock waves to Mach 30 and beyond</h1>
 <p class="lede">A normal shock is a change in the velocity distribution, and its tails carry the heat flux and stress. We train physics-informed networks that output the distribution itself, trained on the kinetic equation alone: hard-sphere Boltzmann to Mach 30 against DSMC, BGK and Shakhov to Mach 20 (BGK to Mach 50, blind), and nitrogen with the Rykov model to Mach 30 (Mach 20–30 blind). Every moment up to fourth order is checked against DSMC or discrete-velocity solutions.</p>
