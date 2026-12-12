@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Moment methods in Boltzmann-SI: regularised 13- and 26-moment equations (R13, R26) for the rarefied cavity and strong shock waves, and the nonlinear coupled constitutive relations (NCCR) in rarefied Poiseuille flow.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/moments/">
+<title>Moment Methods | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.pubs{list-style:none;margin:14px 0 0;padding:0;max-width:96ch}
+.pubs li{padding:14px 0 14px 18px;border-bottom:1px solid #e4e9e7;position:relative}
+.pubs li:last-child{border-bottom:0}
+.pubs li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pubs .t{display:block;font-weight:650;line-height:1.4;font-size:1rem;margin-bottom:4px}
+.pubs .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}.pubs .t a:hover{color:var(--wine);text-decoration-color:var(--wine)}
+.pubs .a,.pubs .v{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.pubs .a strong{color:var(--ink);font-weight:650}
+.pubs .v i{color:var(--ink)}
+.pubs .s{color:var(--wine);font-weight:550}
+.chips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{display:inline-block;font:600 .66rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:#eef2f1;color:var(--muted)}
+.chip.ml{background:#f3e6ea;color:var(--wine)}.chip.shock{background:#e7eef7;color:#2b5d94}.chip.cavity{background:#e4efe7;color:#256b3a}.chip.cyl{background:#fbeee2;color:#9a4a12}.chip.kin{background:#efecf5;color:#5a4a86}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}.pubs li{padding-left:14px}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+</head><body>
+<header><span style="display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)"><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst"><img src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst" style="width:auto;height:clamp(38px,4vw,50px)"></a><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a></span><nav aria-label="Main"><a href="../">Home</a><a href="../theory/">Theory</a><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/" aria-current="page">Moment methods</a></span></span><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a href="../support/">Support</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav></header>
+<main>
+<h1>Moment methods</h1>
+<p class="lede">Moment equations replace the distribution function by a finite set of its moments: density, velocity, temperature, stress, heat flux and, in the regularised 13- and 26-moment equations (R13, R26), higher moments closed by gradients. They are fast, but they hold only as far as their closures do. We test the closures against direct simulation Monte Carlo (DSMC) and kinetic solutions, find where they fail, and correct them.</p>
+
+<section id="cavity" aria-labelledby="cav-h"><h2 id="cav-h">R13 and R26 in the rarefied lid-driven cavity</h2>
+<p>We solve the R13 and R26 equations in the lid-driven cavity and compare them with DSMC. Before using R26 we checked that our solver is the published model, correctly applied: it reproduces the exact linear Couette solution of the printed equations, and the R26 Poiseuille velocity profiles of Yang, Tang &amp; Yang (2019) to 0.07&nbsp;% and 0.01&nbsp;% r.m.s. at Kn 0.1 and 0.5.</p>
+<p>With the solver settled, the moment equations can be used to explain the cold-to-hot heat flux in the cavity term by term: the stress drives it and the fourth-order moments oppose it. Near the walls the gradient closures fail within about one mean free path, which is where R26 departs from DSMC.</p>
+<p><a href="https://github.com/Ehsan-Roohi/R13-R26-Cavity" style="color:var(--wine);font-weight:600">R13 and R26 cavity code and data →</a>&ensp;<a href="../cold-to-hot/#cavity" style="color:var(--wine);font-weight:600">Cold-to-hot heat flux in the cavity →</a></p></section>
+
+<section id="shock" aria-labelledby="sh-h"><h2 id="sh-h">R13 and R26 in strong shock waves</h2>
+<p>Regularised moment equations describe weak shocks well but become inaccurate, and their steady solutions hard to obtain, as the Mach number grows. The cause is the returning molecules, those that travel upstream. Where the density has completed 0.1&nbsp;% of its rise only 0.03–0.1&nbsp;% of the molecules are returning, yet at Mach 5 and above they carry 75–90&nbsp;% of the stress and heat flux and almost all higher moments that R13 and R26 must close. A gradient closure cannot represent them.</p>
+<p>We compute this population by integrating the kinetic equation along 8 or 16 negative velocities and use its moments to close the equations ahead of the shock. For the Shakhov model, R13 with this kinetic-precursor closure has grid-converged solutions from Mach 3 to 20 without fitted coefficients, with the upstream temperature rise and heat flux within 4&nbsp;%. For R26, a closure built on a bimodal distribution halves the stress error relative to this R13 model; the weak kink in its density profile sits at an interior singular point of the steady equations that can be located on any kinetic profile before the moment equations are solved.</p>
+<p class="muted">E. Roohi, <i>Regularised moment equations in strong shock waves: a kinetic-precursor closure and the origin of kinks</i>, submitted to the Journal of Fluid Mechanics.</p></section>
+
+<section id="nccr" aria-labelledby="nc-h"><h2 id="nc-h">Nonlinear coupled constitutive relations in rarefied Poiseuille flow</h2>
+<p>With Omid Ejtehadi (Gyeongsang National University). In pressure-driven rarefied Poiseuille flow the pressure varies weakly across the channel, generated by anisotropic molecular stress. The tangent-form nonlinear coupled constitutive relation (NCCR) reproduces this variation, and we asked why. A DSMC campaign analysed with two-dimensional momentum budgets shows that the non-equilibrium wall-normal stress over-supports the pressure defect, while streamwise transport of shear stress supplies an opposing correction.</p>
+<p>The reduced law is accurate through this compensation, not because its stress closure is right: correcting the coefficient alone can worsen the result, whereas restoring the omitted streamwise-momentum terms reduces the error in strongly accelerated cases. Agreement in a weak non-equilibrium quantity does not by itself mean that the closure inside the model is correct.</p>
+<p class="muted">O. Ejtehadi and E. Roohi, <i>Cross-stream pressure support and the limits of scalar relaxation in rarefied Poiseuille flow</i>, Journal of Fluid Mechanics, in revision.</p></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
