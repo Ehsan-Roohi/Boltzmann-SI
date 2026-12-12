@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Research of Boltzmann-SI: kinetic physics-informed neural networks for normal shocks, the rarefied lid-driven cavity, hypersonic cylinder and sphere flow, with the accuracy of each against DSMC and deterministic Boltzmann solvers.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/research/">
+<title>Research | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.pubs{list-style:none;margin:14px 0 0;padding:0;max-width:96ch}
+.pubs li{padding:14px 0 14px 18px;border-bottom:1px solid #e4e9e7;position:relative}
+.pubs li:last-child{border-bottom:0}
+.pubs li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pubs .t{display:block;font-weight:650;line-height:1.4;font-size:1rem;margin-bottom:4px}
+.pubs .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}.pubs .t a:hover{color:var(--wine);text-decoration-color:var(--wine)}
+.pubs .a,.pubs .v{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.pubs .a strong{color:var(--ink);font-weight:650}
+.pubs .v i{color:var(--ink)}
+.pubs .s{color:var(--wine);font-weight:550}
+.chips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{display:inline-block;font:600 .66rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:#eef2f1;color:var(--muted)}
+.chip.ml{background:#f3e6ea;color:var(--wine)}.chip.shock{background:#e7eef7;color:#2b5d94}.chip.cavity{background:#e4efe7;color:#256b3a}.chip.cyl{background:#fbeee2;color:#9a4a12}.chip.kin{background:#efecf5;color:#5a4a86}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}.pubs li{padding-left:14px}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:nowrap;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+.probs{list-style:none;margin:8px 0 0;padding:0;max-width:96ch}.probs li{padding:12px 0;border-bottom:1px solid #e4e9e7;display:grid;grid-template-columns:15em 1fr;gap:16px;line-height:1.55}.probs li:last-child{border-bottom:0}
+.probs a{color:var(--wine);font-weight:650;text-decoration:none}.probs a:hover{text-decoration:underline}.probs span{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;font-size:.92rem;vertical-align:top;line-height:1.45}th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}td a{font-weight:600}
+@media(max-width:680px){.probs li{grid-template-columns:1fr;gap:2px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><nav aria-label="Main"><a href="../research/" aria-current="page">Research</a><a href="../#discoveries">Discoveries</a><a href="../theory/">Theory</a><a href="../publications/">Publications</a><a href="../presentations/">Talks</a></nav></header>
+<main>
+<h1>Research</h1>
+<p class="lede">Physics-informed neural networks whose output is the molecular velocity distribution function, trained on the kinetic equation alone and checked against direct simulation Monte Carlo (DSMC) and deterministic Boltzmann solutions. Each problem has its own page with the method, the network, the results and a table of symbols.</p>
+<section aria-labelledby="problems-h"><h2 id="problems-h">Problems</h2>
+<ul class="probs">
+<li><a href="../shocks/">Normal shock waves</a><span>Hard-sphere Boltzmann to Mach 30, BGK and Shakhov to Mach 20, BGK to Mach 50 and nitrogen (Rykov) to Mach 30, blind; the APS DFD 2026 talk.</span></li>
+<li><a href="../cavity/">Rarefied lid-driven cavity</a><span>BGK and hard-sphere Boltzmann from Kn 0.09 to 8.9 without field data; the jumps of f across the corner characteristics written in exactly.</span></li>
+<li><a href="../cylinder/">Hypersonic cylinder</a><span>Argon at Mach 10, Kn 0.25 and 0.1, full Boltzmann (VHS), BGK and Shakhov; surface loads, higher moments and the distribution function against DSMC and the fast spectral solver.</span></li>
+<li><a href="../sphere/">Sphere</a><span>Axisymmetric Shakhov (S-model) network from Mach 1 to 10 against DSMC and discrete-velocity solutions.</span></li>
+<li><a href="../cold-to-hot/">Cold-to-hot heat transfer</a><span>Where heat flows up the temperature gradient in a cavity, a shock and around a cylinder, and which terms of the heat-flux balance carry it.</span></li>
+<li><a href="../boltzmann/">Deterministic Boltzmann</a><span>The fast spectral and conservative projection solvers of the full collision integral used as references, each checked against DSMC.</span></li>
+</ul></section>
+<section id="accuracy" aria-labelledby="acc-h"><h2 id="acc-h">Where the work stands</h2><p class="muted">December 2026. Errors are against independent DSMC or discrete-velocity references.</p>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Model</th><th>Range</th><th>Accuracy</th></tr></thead><tbody>
+<tr><td><a href="../shocks/">Normal shock</a></td><td>Hard-sphere Boltzmann</td><td>Mach 3 – 30</td><td>Mach 20: ρ, u, T ≤ 0.02&nbsp;%, q, σ ≤ 0.1&nbsp;%, fourth order ≤ 0.25&nbsp;%; Mach 30: ρ, u, T ≤ 0.05&nbsp;%, q, σ ≤ 0.2&nbsp;%, fourth order ≤ 0.35&nbsp;% vs DSMC</td></tr>
+<tr><td><a href="../shocks/">Normal shock</a></td><td>BGK, Shakhov</td><td>to Mach 20 (BGK to 50, blind)</td><td>Shakhov Mach 20: ρ 0.03&nbsp;%, q 0.11&nbsp;%; BGK Mach 50: low moments 0.1&nbsp;%, R and Δ 14–21&nbsp;%</td></tr>
+<tr><td><a href="../shocks/">Normal shock</a></td><td>Nitrogen, Rykov</td><td>to Mach 30 (20–30 blind)</td><td>To Mach 15: ρ, u, T 0.08&nbsp;%; Mach 30: q 1.3&nbsp;%</td></tr>
+<tr><td><a href="../cavity/">Lid-driven cavity</a></td><td>BGK, hard spheres</td><td>Kn 0.09 – 8.9, fast lid</td><td>Fields within about 0.01&nbsp;U; δ&nbsp;=&nbsp;1: 0.002–0.003&nbsp;U rms</td></tr>
+<tr><td><a href="../cylinder/">Cylinder</a></td><td>Boltzmann (VHS), BGK, Shakhov</td><td>Mach 10, Kn 0.25 and 0.1</td><td>Boltzmann: loads within 0.2&nbsp;% of DSMC at Kn 0.25 and within 0.7&nbsp;% at Kn 0.1 (three-window mean q<sub>0</sub> −0.36 ± 0.17&nbsp;%), f within 0.5–1.7&nbsp;%; Shakhov loads within 0.06&nbsp;%, f within 0.6–1.6&nbsp;%; BGK f within 0.6–2.1&nbsp;%</td></tr>
+<tr><td><a href="../sphere/">Sphere</a></td><td>Shakhov (S-model), axisymmetric</td><td>Mach 1–10, &delta; = 1</td><td>C<sub>D</sub>, C<sub>Q</sub> within 0.3–2&nbsp;% of hard-sphere DSMC; within 0.2&nbsp;% of the grid-converged S-model solution at Mach 1</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Cylinder: the distribution function behind the body differs by 11.7&nbsp;% from the deterministic Boltzmann solution, where the reference itself changes by 10.7&nbsp;% between its two velocity resolutions; at the other seven points it is 0.5–1.7&nbsp;%.</p></section>
+<section aria-labelledby="th-h"><h2 id="th-h">Theory</h2><p>Why the formulas work: they are the integral form of the Boltzmann equation along its characteristics, the form that Sone and Aristov use; the shock formula follows the same principle with a Mott-Smith base. <a href="../theory/" style="color:var(--wine);font-weight:600">Theory, step by step →</a></p></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Support: NAIRR Pilot · AICR · Unity</a> · <a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></span></footer>
+</body></html>
