@@ -1,24 +1,22 @@
-# Boltzmann-SI
+# Boltzmann-SI: Boltzmann Super Intelligence
 
 Website: https://ehsan-roohi.github.io/Boltzmann-SI/
 
-Cavity research: https://ehsan-roohi.github.io/Boltzmann-SI/cavity/
+Research led by Ehsan Roohi (University of Massachusetts Amherst) on physics-informed neural networks (PINNs) whose output is the molecular velocity distribution function f itself. The networks are trained on the kinetic equation alone, with the part of f that is known exactly (equilibrium end states, wall Maxwellians, free-stream beams and the jumps between them) written into the formula. Every result is checked against direct simulation Monte Carlo (DSMC) or deterministic Boltzmann solutions.
 
-This is the current research-site repository. The previous Boltzmann-AI site redirects to this site so shared links continue to work. The Python import name remains `boltzmann_ai` for compatibility.
+## Results
 
-**Boltzmann Super Intelligence**
+| Problem | Page | Main result |
+|---|---|---|
+| Normal shock waves | [shocks](https://ehsan-roohi.github.io/Boltzmann-SI/shocks/) | Hard-sphere Boltzmann at Mach 30: all eight reported quantities within 0.34 % of a 48-member DSMC ensemble; BGK to Mach 50 and nitrogen (Rykov) to Mach 30, blind |
+| Rarefied lid-driven cavity | [cavity](https://ehsan-roohi.github.io/Boltzmann-SI/cavity/) | BGK and hard-sphere Boltzmann, Kn 0.09 to 8.9, no field data; f jumps exactly across the corner characteristics |
+| Hypersonic cylinder | [cylinder](https://ehsan-roohi.github.io/Boltzmann-SI/cylinder/) | Mach 10, Kn 0.25, full Boltzmann (VHS): drag, stagnation pressure, heat flux and heat load within 0.2 % of DSMC |
+| Sphere | [sphere](https://ehsan-roohi.github.io/Boltzmann-SI/sphere/) | Shakhov model, axisymmetric, Mach 1 to 10 against DSMC |
+| Cold-to-hot heat transfer | [cold-to-hot](https://ehsan-roohi.github.io/Boltzmann-SI/cold-to-hot/) | Which terms of the heat-flux balance carry heat up the temperature gradient in a cavity, a shock and around a cylinder |
 
-Boltzmann-SI is Ehsan Roohi's research collection for rarefied gas dynamics. It brings together work on kinetic equations and learned models. Course materials are maintained in [FlowMLLab](https://github.com/Ehsan-Roohi/FlowMLLab).
+The site is the static folder `docs/` (GitHub Pages). The earlier Boltzmann-AI site redirects here. Course materials are in [FlowMLLab](https://github.com/Ehsan-Roohi/FlowMLLab).
 
-The first version includes an equilibrium benchmark, an ideal-gas normal shock relation from FlowMLLab and a catalog of two studies. Each study links to its original publication.
-
-## Research film
-
-[![Gas temperature and streamlines in a lid-driven cavity](docs/assets/hero.jpg)](https://github.com/Ehsan-Roohi/Boltzmann-SI/raw/refs/heads/main/docs/assets/hero.mp4)
-
-[Watch or download the film (MP4, 21 seconds)](https://github.com/Ehsan-Roohi/Boltzmann-SI/raw/refs/heads/main/docs/assets/hero.mp4). To view the research page offline, open [docs/index.html](docs/index.html) after downloading the repository.
-
-The opening shot scans a steady lid-driven cavity field averaged over 48 independent DSMC runs. Surface height and color show the same normalized gas temperature. Streamlines trace the mean velocity. The second shot shows translational temperature in the computed upper half of a Mach 5 argon flow past a circular cylinder. The third shows a rotating atmospheric entry capsule concept. The cavity field comes from Ehsan Roohi’s 48-run lid-driven DSMC benchmark in the author’s archive. [Cylinder study](https://doi.org/10.1063/5.0334590)
+The small Python package below keeps its import name `boltzmann_ai` for compatibility.
 
 ## Install and run
 
