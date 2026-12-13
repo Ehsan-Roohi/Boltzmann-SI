@@ -1,557 +1,625 @@
 WEBVTT
 
 1
-00:00:00.300 --> 00:00:00.784
+00:00:00.300 --> 00:00:00.735
 Welcome.
 
 2
-00:00:00.834 --> 00:00:10.653
+00:00:00.785 --> 00:00:09.712
 In this film we follow one idea, the method of characteristics, from classical gas dynamics all the way to the Boltzmann equation of rarefied gases.
 
 3
-00:00:10.703 --> 00:00:18.456
+00:00:09.762 --> 00:00:16.808
 At the end we will see why this idea is the foundation of the neural networks we use to solve the Boltzmann equation.
 
 4
-00:00:18.506 --> 00:00:20.685
+00:00:16.858 --> 00:00:19.041
 We start with the familiar case.
 
 5
-00:00:20.735 --> 00:00:29.044
+00:00:19.091 --> 00:00:27.413
 The upper panel shows the velocity profile u of x of a one-dimensional gas: fast gas on the left, slow gas on the right.
 
 6
-00:00:29.094 --> 00:00:32.736
+00:00:27.463 --> 00:00:31.110
 The lower panel is the x t plane, with time going up.
 
 7
-00:00:32.786 --> 00:00:37.334
+00:00:31.160 --> 00:00:35.715
 In gas dynamics, a disturbance does not spread everywhere at once.
 
 8
-00:00:37.384 --> 00:00:40.538
+00:00:35.765 --> 00:00:38.924
 It travels along special curves in this plane.
 
 9
-00:00:40.588 --> 00:00:42.971
+00:00:38.974 --> 00:00:41.679
 These curves are called the characteristics.
 
 10
-00:00:43.021 --> 00:00:46.179
+00:00:41.729 --> 00:00:45.310
 For the isentropic Euler equations there are two families.
 
 11
-00:00:46.229 --> 00:00:52.206
+00:00:45.360 --> 00:00:52.135
 A C plus characteristic moves to the right with the speed u plus a, the gas velocity plus the speed of sound.
 
 12
-00:00:52.256 --> 00:00:58.289
+00:00:52.185 --> 00:00:59.022
 The grey lines are many of these C plus curves, and the wine-coloured line is one of them that we will follow.
 
 13
-00:00:58.339 --> 00:01:04.578
+00:00:59.072 --> 00:01:05.090
 Along each C plus curve, one combination of the flow variables stays exactly constant.
 
 14
-00:01:04.628 --> 00:01:12.548
+00:01:05.140 --> 00:01:12.781
 It is the Riemann invariant J plus, equal to u plus two a over gamma minus one, written in wine on the right.
 
 15
-00:01:12.598 --> 00:01:19.129
+00:01:12.831 --> 00:01:19.131
 So the partial differential equations become simple ordinary equations along these curves.
 
 16
-00:01:19.179 --> 00:01:21.574
-This gives a recipe for solving the flow.
+00:01:19.181 --> 00:01:21.741
+Where does this invariant come from?
 
 17
-00:01:21.624 --> 00:01:23.363
-Take any point, the black dot.
+00:01:21.791 --> 00:01:22.973
+Let us derive it.
 
 18
-00:01:23.413 --> 00:01:29.744
-Follow its characteristic back, along the dashed line, to the time t equals zero, where the data are known.
+00:01:23.023 --> 00:01:30.485
+The isentropic Euler equations in one dimension are the continuity equation and the momentum equation.
 
 19
-00:01:29.794 --> 00:01:33.501
-The value of the invariant there is the value at the black dot.
+00:01:30.535 --> 00:01:38.002
+Multiply the continuity equation by plus or minus a over rho, and add it to the momentum equation.
 
 20
-00:01:33.551 --> 00:01:35.576
-Now look closely at the grey lines.
+00:01:38.052 --> 00:01:45.903
+Now both u and rho are differentiated in the same direction, along d x by d t equals u plus or minus a.
 
 21
-00:01:35.626 --> 00:01:43.284
-The gas behind is faster than the gas ahead, so the curves on the left are steeper in x and catch up with the curves on the right.
+00:01:45.953 --> 00:01:57.885
+So along a C plus or a C minus curve, the partial differential equations reduce to an ordinary one: d u, plus or minus a over rho d rho, equals zero.
 
 22
-00:01:43.334 --> 00:01:48.443
-They converge, and in the upper panel the velocity profile becomes steeper and steeper.
+00:01:57.935 --> 00:02:04.702
+For an isentropic perfect gas, the integral of a over rho d rho is two a over gamma minus one.
 
 23
-00:01:48.493 --> 00:01:53.127
-Eventually, curves of the same family cross, marked by the circle.
+00:02:04.752 --> 00:02:12.316
+So J plus or minus, equal to u plus or minus two a over gamma minus one, stays constant along each curve.
 
 24
-00:01:53.177 --> 00:02:02.992
-At that point one location would receive two different values of the invariant, so the smooth solution breaks down, and a shock wave forms.
+00:02:12.366 --> 00:02:15.150
+This gives a recipe for solving the flow.
 
 25
-00:02:03.042 --> 00:02:11.722
-That is the whole recipe of the method: find the curves, write the ordinary equation along them, and march from known data.
+00:02:15.200 --> 00:02:17.224
+Take any point, the black dot.
 
 26
-00:02:11.772 --> 00:02:16.169
-Now we move to a rarefied gas, where the mean free path is not small.
+00:02:17.274 --> 00:02:24.621
+Follow its characteristic back, along the dashed line, to the time t equals zero, where the data are known.
 
 27
-00:02:16.219 --> 00:02:18.682
-Here we take a different point of view.
+00:02:24.671 --> 00:02:28.976
+The value of the invariant there is the value at the black dot.
 
 28
-00:02:18.732 --> 00:02:22.743
-Instead of following waves, we follow the molecules themselves.
+00:02:29.026 --> 00:02:31.008
+Now look closely at the grey lines.
 
 29
-00:02:22.793 --> 00:02:24.934
-Each dot in the box is a molecule.
+00:02:31.058 --> 00:02:38.555
+The gas behind is faster than the gas ahead, so the curves on the left are steeper in x and catch up with the curves on the right.
 
 30
-00:02:24.984 --> 00:02:30.814
-Between two collisions, a molecule flies in a straight line at a constant velocity ξ.
+00:02:38.605 --> 00:02:43.605
+They converge, and in the upper panel the velocity profile becomes steeper and steeper.
 
 31
-00:02:30.864 --> 00:02:40.154
-The wine path shows one molecule: it flies straight, hits a wall or another molecule, and then flies straight again in a new direction.
+00:02:43.655 --> 00:02:47.910
+Eventually, curves of the same family cross, marked by the circle.
 
 32
-00:02:40.204 --> 00:02:48.317
-The equations on the right say exactly this: d x by d t equals ξ, and the velocity does not change between collisions.
+00:02:47.960 --> 00:02:56.978
+At that point one location would receive two different values of the invariant, so the smooth solution breaks down, and a shock wave forms.
 
 33
-00:02:48.367 --> 00:02:52.863
-Because there are so many molecules, we describe them statistically.
+00:02:57.028 --> 00:03:05.002
+That is the whole recipe of the method: find the curves, write the ordinary equation along them, and march from known data.
 
 34
-00:02:52.913 --> 00:03:00.418
-The distribution function, f of x and ξ, tells us how many molecules are near the point x with a velocity near ξ.
+00:03:05.052 --> 00:03:09.840
+Now we move to a rarefied gas, where the mean free path is not small.
 
 35
-00:03:00.468 --> 00:03:09.912
-It is the central unknown of kinetic theory: density, velocity, temperature and heat flux are all averages of f over the molecular velocities.
+00:03:09.890 --> 00:03:12.575
+Here we take a different point of view.
 
 36
-00:03:09.962 --> 00:03:13.411
-The Boltzmann equation is written on the right.
+00:03:12.625 --> 00:03:16.992
+Instead of following waves, we follow the molecules themselves.
 
 37
-00:03:13.461 --> 00:03:17.430
-On the left side is the change of f as molecules move.
+00:03:17.042 --> 00:03:19.376
+Each dot in the box is a molecule.
 
 38
-00:03:17.480 --> 00:03:22.716
-On the right side is the collision term, which we split into two parts.
+00:03:19.426 --> 00:03:24.707
+Between two collisions, a molecule flies in a straight line at a constant velocity ξ.
 
 39
-00:03:22.766 --> 00:03:27.182
-G, the gain, counts molecules scattered into the velocity ξ.
+00:03:24.757 --> 00:03:33.175
+The wine path shows one molecule: it flies straight, hits a wall or another molecule, and then flies straight again in a new direction.
 
 40
-00:03:27.232 --> 00:03:31.425
-And nu f, the loss, counts molecules scattered out of it.
+00:03:33.225 --> 00:03:40.576
+The equations on the right say exactly this: d x by d t equals ξ, and the velocity does not change between collisions.
 
 41
-00:03:31.475 --> 00:03:35.529
-Why does the equation become so simple along a flight path?
+00:03:40.626 --> 00:03:45.139
+Because there are so many molecules, we describe them statistically.
 
 42
-00:03:35.579 --> 00:03:40.954
-Follow one molecule, whose position x of t changes with d x by d t equal to ξ.
+00:03:45.189 --> 00:03:52.723
+The distribution function, f of x and ξ, tells us how many molecules are near the point x with a velocity near ξ.
 
 43
-00:03:41.004 --> 00:03:52.291
-By the chain rule, the rate of change of f seen by this moving molecule is d f by d t equals partial f by partial t, plus d x by d t dotted with the gradient of f.
+00:03:52.773 --> 00:04:02.252
+It is the central unknown of kinetic theory: density, velocity, temperature and heat flux are all averages of f over the molecular velocities.
 
 44
-00:03:52.341 --> 00:04:01.333
-Since d x by d t is ξ, this is partial f by partial t plus ξ dot grad f, which is exactly the left side of the Boltzmann equation.
+00:04:02.302 --> 00:04:05.826
+The Boltzmann equation is written on the right.
 
 45
-00:04:01.383 --> 00:04:10.792
-So along the flight path the whole left side collapses into one total derivative, and the equation reads d f by d t equals G minus nu f.
+00:04:05.876 --> 00:04:09.933
+On the left side is the change of f as molecules move.
 
 46
-00:04:10.842 --> 00:04:22.060
-In particular, if there were no collisions, G and nu would vanish, and f would stay constant along each path: in a steady flow, ξ dot grad f would simply be zero.
+00:04:09.983 --> 00:04:15.332
+On the right side is the collision term, which we split into two parts.
 
 47
-00:04:22.110 --> 00:04:24.703
-Only collisions change f along a path.
+00:04:15.382 --> 00:04:19.894
+G, the gain, counts molecules scattered into the velocity ξ.
 
 48
-00:04:24.753 --> 00:04:32.354
-This is why the straight flight paths, d x by d t equals ξ, are the characteristics of the Boltzmann equation.
+00:04:19.944 --> 00:04:24.229
+And nu f, the loss, counts molecules scattered out of it.
 
 49
-00:04:32.404 --> 00:04:35.967
-This panel shows these characteristics in the x t plane.
+00:04:24.279 --> 00:04:34.655
+Read along a flight path, the Boltzmann equation becomes very simple: d f by d t equals G minus nu f, as written at the bottom right.
 
 50
-00:04:36.017 --> 00:04:42.160
-The blue lines are the paths of molecules with one velocity, ξ x equal to minus zero point nine.
+00:04:34.705 --> 00:04:37.104
+Let us derive this step by step.
 
 51
-00:04:42.210 --> 00:04:46.611
-There is one whole family of such lines for every molecular velocity.
+00:04:37.154 --> 00:04:43.838
+Follow one molecule along its path, so that its position changes as d x by d t equals ξ.
 
 52
-00:04:46.661 --> 00:04:55.340
-Now we add two more families, green for ξ x equal to zero point three five, and orange for ξ x equal to one point four.
+00:04:43.888 --> 00:04:51.706
+By the chain rule, the change of f seen by this molecule is partial f by partial t, plus d x by d t dot grad f.
 
 53
-00:04:55.390 --> 00:04:59.301
-Lines of the same family are parallel and never cross.
+00:04:51.756 --> 00:04:55.250
+That is, partial f by partial t plus ξ dot grad f.
 
 54
-00:04:59.351 --> 00:05:12.872
-This is a key difference from gas dynamics: kinetic characteristics never pile up, so in the Boltzmann description a shock is not a jump but a smooth layer, a few mean free paths thick.
+00:04:55.300 --> 00:04:59.483
+But this is exactly the left side of the Boltzmann equation.
 
 55
-00:05:12.922 --> 00:05:18.248
-Lines of different families, however, do cross, and the black dots mark the crossings.
+00:04:59.533 --> 00:05:04.492
+So along the path, the equation becomes d f by d t equals G minus nu f.
 
 56
-00:05:18.298 --> 00:05:22.311
-That is where molecules of different velocities meet and collide.
+00:05:04.542 --> 00:05:12.387
+Without collisions, G and nu are zero, so d f by d t is zero, and in a steady flow, ξ dot grad f equals zero.
 
 57
-00:05:22.361 --> 00:05:30.688
-And because the gain G and the loss nu at a point depend on f at all velocities, the collisions couple every line to every other line.
+00:05:12.437 --> 00:05:17.906
+In words: a free molecule carries f unchanged along its straight path, and only collisions can change it.
 
 58
-00:05:30.738 --> 00:05:34.189
-This coupling is what makes the Boltzmann equation hard.
+00:05:17.956 --> 00:05:22.058
+This is why the flight paths are the characteristics of the Boltzmann equation.
 
 59
-00:05:34.239 --> 00:05:38.114
-Let us now take just one line and look at it in detail.
+00:05:22.108 --> 00:05:26.032
+This panel shows these characteristics in the x t plane.
 
 60
-00:05:38.164 --> 00:05:48.175
-We sit at a point P, the black dot on the right, and look backwards along minus ξ, along the grey strip, until we reach the wall on the left.
+00:05:26.082 --> 00:05:32.845
+The blue lines are the paths of molecules with one velocity, ξ x equal to minus zero point nine.
 
 61
-00:05:48.225 --> 00:05:54.169
-Every molecule that arrives at P with the velocity ξ has travelled along this strip.
+00:05:32.895 --> 00:05:37.742
+There is one whole family of such lines for every molecular velocity.
 
 62
-00:05:54.219 --> 00:05:58.321
-The blue dots are molecules that leave the wall and fly towards P.
+00:05:37.792 --> 00:05:47.193
+Now we add two more families, green for ξ x equal to zero point three five, and orange for ξ x equal to one point four.
 
 63
-00:05:58.371 --> 00:06:06.941
-For a diffusely reflecting wall, they leave with the wall Maxwellian, the distribution set by the wall temperature and the wall velocity.
+00:05:47.243 --> 00:05:51.482
+Lines of the same family are parallel and never cross.
 
 64
-00:06:06.991 --> 00:06:13.034
-On the way, some of these molecules collide with the surrounding gas and are knocked off the line.
+00:05:51.532 --> 00:06:06.175
+This is a key difference from gas dynamics: kinetic characteristics never pile up, so in the Boltzmann description a shock is not a jump but a smooth layer, a few mean free paths thick.
 
 65
-00:06:13.084 --> 00:06:14.961
-They are shown as grey crosses.
+00:06:06.225 --> 00:06:11.870
+Lines of different families, however, do cross, and the black dots mark the crossings.
 
 66
-00:06:15.011 --> 00:06:17.075
-This is the loss term, nu times f.
+00:06:11.920 --> 00:06:16.174
+That is where molecules of different velocities meet and collide.
 
 67
-00:06:17.125 --> 00:06:20.246
-The further the strip, the more molecules are lost.
+00:06:16.224 --> 00:06:25.048
+And because the gain G and the loss nu at a point depend on f at all velocities, the collisions couple every line to every other line.
 
 68
-00:06:20.296 --> 00:06:27.955
-At the same time, collisions along the strip also create new molecules that happen to have exactly the velocity ξ.
+00:06:25.098 --> 00:06:28.756
+This coupling is what makes the Boltzmann equation hard.
 
 69
-00:06:28.005 --> 00:06:29.646
-They are shown in orange.
+00:06:28.806 --> 00:06:32.220
+Let us now take just one line and look at it in detail.
 
 70
-00:06:29.696 --> 00:06:31.336
-This is the gain term, G.
+00:06:32.270 --> 00:06:41.101
+We sit at a point P, the black dot on the right, and look backwards along minus ξ, along the grey strip, until we reach the wall on the left.
 
 71
-00:06:31.386 --> 00:06:38.775
-So the molecules that reach P are a mixture of blue survivors from the wall and orange products of collisions.
+00:06:41.151 --> 00:06:46.392
+Every molecule that arrives at P with the velocity ξ has travelled along this strip.
 
 72
-00:06:38.825 --> 00:06:41.022
-How many wall molecules survive?
+00:06:46.442 --> 00:06:50.400
+The blue dots are molecules that leave the wall and fly towards P.
 
 73
-00:06:41.072 --> 00:06:49.587
-The lower left graph shows the survival probability, e to the minus tau, where tau is the number of mean free paths flown.
+00:06:50.450 --> 00:06:58.721
+For a diffusely reflecting wall, they leave with the wall Maxwellian, the distribution set by the wall temperature and the wall velocity.
 
 74
-00:06:49.637 --> 00:06:56.257
-After one mean free path about thirty seven percent survive, and after three only five percent.
+00:06:58.771 --> 00:07:05.208
+On the way, some of these molecules collide with the surrounding gas and are knocked off the line.
 
 75
-00:06:56.307 --> 00:07:05.104
-The bar on the right counts the arrivals at P: here about one fifth come from the wall and four fifths are collision products.
+00:07:05.258 --> 00:07:07.260
+They are shown as grey crosses.
 
 76
-00:07:05.154 --> 00:07:06.860
-How do we integrate it?
+00:07:07.310 --> 00:07:09.510
+This is the loss term, nu times f.
 
 77
-00:07:06.910 --> 00:07:11.443
-In a steady flow we measure the distance s backwards from P.
+00:07:09.560 --> 00:07:12.886
+The further the strip, the more molecules are lost.
 
 78
-00:07:11.493 --> 00:07:19.691
-Along this line the equation reads d f by d s minus nu over the speed times f equals minus G over the speed.
+00:07:12.936 --> 00:07:21.822
+At the same time, collisions along the strip also create new molecules that happen to have exactly the velocity ξ.
 
 79
-00:07:19.741 --> 00:07:33.132
-Multiplying by the integrating factor e to the minus tau, where tau is the number of mean free paths from P, and integrating from P to the wall, gives the formula on the right.
+00:07:21.872 --> 00:07:23.782
+They are shown in orange.
 
 80
-00:07:33.182 --> 00:07:36.875
-f at P equals f_b E plus one minus E times F bar.
+00:07:23.832 --> 00:07:25.741
+This is the gain term, G.
 
 81
-00:07:36.925 --> 00:07:42.068
-The first term, f_b E, is the wall molecules that survived, in blue.
+00:07:25.791 --> 00:07:34.364
+So the molecules that reach P are a mixture of blue survivors from the wall and orange products of collisions.
 
 82
-00:07:42.118 --> 00:07:50.011
-The second term is the collision products, in orange, with F bar an average of G over nu along the line.
+00:07:34.414 --> 00:07:36.558
+How many wall molecules survive?
 
 83
-00:07:50.061 --> 00:07:56.625
-This is Sone's integral form of the Boltzmann equation, given in his book Molecular Gas Dynamics.
+00:07:36.608 --> 00:07:44.925
+The lower left graph shows the survival probability, e to the minus tau, where tau is the number of mean free paths flown.
 
 84
-00:07:56.675 --> 00:07:58.466
-It is not an approximation.
+00:07:44.975 --> 00:07:51.439
+After one mean free path about thirty seven percent survive, and after three only five percent.
 
 85
-00:07:58.516 --> 00:08:03.716
-Nothing has been neglected: we have only integrated along the characteristic.
+00:07:51.489 --> 00:08:00.080
+The bar on the right counts the arrivals at P: here about one fifth come from the wall and four fifths are collision products.
 
 86
-00:08:03.766 --> 00:08:10.399
-In this example the wall is one and a half mean free paths away, so E is about zero point two two.
+00:08:00.130 --> 00:08:03.982
+Now let us integrate the equation along this line exactly.
 
 87
-00:08:10.449 --> 00:08:14.000
-Now let us move the point P and watch how the mixture changes.
+00:08:04.032 --> 00:08:06.874
+We measure the distance s backwards from P.
 
 88
-00:08:14.050 --> 00:08:18.705
-Here P is very close to the wall, only a small fraction of a mean free path away.
+00:08:06.924 --> 00:08:14.409
+Along the line, the equation becomes d f by d s, minus nu over the speed times f, equals minus G over the speed.
 
 89
-00:08:18.755 --> 00:08:27.709
-The survival probability is high, E is zero point eight four, and the bar shows that eighty four percent of the molecules at P came straight from the wall.
+00:08:14.459 --> 00:08:19.387
+And we define the optical distance tau, the integral of nu over the speed.
 
 90
-00:08:27.759 --> 00:08:32.345
-As we move P away from the wall, E falls along the survival curve.
+00:08:19.437 --> 00:08:33.389
+Multiplying by the integrating factor e to the minus tau turns the left side into a single derivative: d by d s of f times e to the minus tau, equals minus G over the speed, times e to the minus tau.
 
 91
-00:08:32.395 --> 00:08:41.618
-At about one point eight mean free paths, E is only zero point one seven, and most of the molecules at P are now collision products.
+00:08:33.439 --> 00:08:39.821
+We integrate from P, where s is zero, to the wall, where f equals the wall distribution f b.
 
 92
-00:08:41.668 --> 00:08:48.362
-So close to the wall f is mostly wall molecules, and far from it f is mostly collision products.
+00:08:39.871 --> 00:08:50.630
+This gives f at P equals f_b E, plus the integral of G over the speed times e to the minus tau, where E is e to the minus tau at the wall.
 
 93
-00:08:48.412 --> 00:08:51.358
-Further away still, E drops to five percent.
+00:08:50.680 --> 00:08:56.789
+Finally, the weight nu over the speed times e to the minus tau integrates to one minus E.
 
 94
-00:08:51.408 --> 00:08:54.355
-This gives the two limits of kinetic theory.
+00:08:56.839 --> 00:09:02.532
+So the integral is one minus E times F bar, an average of G over nu along the line.
 
 95
-00:08:54.405 --> 00:09:03.481
-In a very rarefied gas, the Knudsen number is large, E tends to one, and f becomes the wall distribution: this is free molecular flow.
+00:09:02.582 --> 00:09:04.608
+Nothing has been approximated.
 
 96
-00:09:03.531 --> 00:09:09.338
-In a dense gas, E tends to zero, and f becomes the local Maxwellian of continuum flow.
+00:09:04.658 --> 00:09:10.500
+Integrating the equation exactly along the line gives the formula on the right.
 
 97
-00:09:09.388 --> 00:09:14.310
-Our cavity and cylinder problems lie in between, where both terms matter.
+00:09:10.550 --> 00:09:14.154
+f at P equals f_b E plus one minus E times F bar.
 
 98
-00:09:14.360 --> 00:09:17.139
-Now we go from one line to all directions.
+00:09:14.204 --> 00:09:19.225
+The first term, f_b E, is the wall molecules that survived, in blue.
 
 99
-00:09:17.189 --> 00:09:27.110
-We stand at a point X near a circular cylinder, the grey disc, and turn the backward ray all the way round, through three hundred and sixty degrees.
+00:09:19.275 --> 00:09:26.981
+The second term is the collision products, in orange, with F bar an average of G over nu along the line.
 
 100
-00:09:27.160 --> 00:09:34.117
-The graph on the right plots f at X, for one molecular speed, against the direction of the backward ray.
+00:09:27.031 --> 00:09:33.569
+This is Sone's integral form of the Boltzmann equation, given in his book Molecular Gas Dynamics.
 
 101
-00:09:34.167 --> 00:09:41.184
-While the ray points away from the body, it goes out to the free stream, and the curve is drawn in blue.
+00:09:33.619 --> 00:09:35.402
+It is not an approximation.
 
 102
-00:09:41.234 --> 00:09:46.485
-Those molecules came from far upstream, carrying the free stream distribution.
+00:09:35.452 --> 00:09:40.632
+Nothing has been neglected: we have only integrated along the characteristic.
 
 103
-00:09:46.535 --> 00:09:49.883
-The curve changes smoothly as the direction turns.
+00:09:40.682 --> 00:09:47.287
+In this example the wall is one and a half mean free paths away, so E is about zero point two two.
 
 104
-00:09:49.933 --> 00:09:54.227
-When the ray turns towards the body, it ends on the cylinder surface.
+00:09:47.337 --> 00:09:51.253
+Now let us move the point P and watch how the mixture changes.
 
 105
-00:09:54.277 --> 00:09:59.201
-Those directions are inside the shaded wedge, and the curve is drawn in orange.
+00:09:51.303 --> 00:09:56.435
+Here P is very close to the wall, only a small fraction of a mean free path away.
 
 106
-00:09:59.251 --> 00:10:05.057
-Those molecules came from the hot wall of the body, with a completely different distribution.
+00:09:56.485 --> 00:10:06.351
+The survival probability is high, E is zero point eight four, and the bar shows that eighty four percent of the molecules at P came straight from the wall.
 
 107
-00:10:05.107 --> 00:10:07.536
-Look at the two dashed lines labelled grazing.
+00:10:06.401 --> 00:10:11.228
+As we move P away from the wall, E falls along the survival curve.
 
 108
-00:10:07.586 --> 00:10:11.362
-They are the two directions in which the ray just touches the cylinder.
+00:10:11.278 --> 00:10:20.981
+At about one point eight mean free paths, E is only zero point one seven, and most of the molecules at P are now collision products.
 
 109
-00:10:11.412 --> 00:10:20.685
-Exactly there, the source of the molecules switches suddenly from free stream to wall, and so the distribution function jumps: the orange curve sits well above the blue one.
+00:10:21.031 --> 00:10:28.074
+So close to the wall f is mostly wall molecules, and far from it f is mostly collision products.
 
 110
-00:10:20.735 --> 00:10:21.893
-Two facts follow.
+00:10:28.124 --> 00:10:31.312
+Further away still, E drops to five percent.
 
 111
-00:10:21.943 --> 00:10:29.428
-First, where the jump sits depends only on the geometry, on where the ray grazes the body, not on the gas.
+00:10:31.362 --> 00:10:34.550
+This gives the two limits of kinetic theory.
 
 112
-00:10:29.478 --> 00:10:31.702
-Second, its size shrinks like E.
+00:10:34.600 --> 00:10:44.411
+In a very rarefied gas, the Knudsen number is large, E tends to one, and f becomes the wall distribution: this is free molecular flow.
 
 113
-00:10:31.752 --> 00:10:41.014
-Watch the mean free path, written in red, become shorter: the gas becomes denser, fewer wall molecules survive, and the jump fades.
+00:10:44.461 --> 00:10:50.740
+In a dense gas, E tends to zero, and f becomes the local Maxwellian of continuum flow.
 
 114
-00:10:41.064 --> 00:10:47.728
-This discontinuity of the distribution function near a convex body was shown by Sone and Takata in 1992.
+00:10:50.790 --> 00:10:56.111
+Our cavity and cylinder problems lie in between, where both terms matter.
 
 115
-00:10:47.778 --> 00:10:51.731
-It is a property of the exact solution, not a numerical error.
+00:10:56.161 --> 00:10:58.684
+Now we go from one line to all directions.
 
 116
-00:10:51.781 --> 00:10:57.930
-And it matters for us, because a smooth neural network cannot place such a sharp jump by itself.
+00:10:58.734 --> 00:11:07.749
+We stand at a point X near a circular cylinder, the grey disc, and turn the backward ray all the way round, through three hundred and sixty degrees.
 
 117
-00:10:57.980 --> 00:10:59.009
-Now the cavity.
+00:11:07.799 --> 00:11:14.119
+The graph on the right plots f at X, for one molecular speed, against the direction of the backward ray.
 
 118
-00:10:59.059 --> 00:11:06.635
-The black dot is the point P inside a square box, and the arrow shows that the top lid moves to the right.
+00:11:14.169 --> 00:11:20.885
+While the ray points away from the body, it goes out to the free stream, and the curve is drawn in blue.
 
 119
-00:11:06.685 --> 00:11:14.694
-The walls of a cavity are concave, so a ray from P can never just graze a wall: it always hits one wall cleanly.
+00:11:20.935 --> 00:11:25.959
+Those molecules came from far upstream, carrying the free stream distribution.
 
 120
-00:11:14.744 --> 00:11:19.155
-Here f jumps only where the backward ray passes a corner of the box.
+00:11:26.009 --> 00:11:29.211
+The curve changes smoothly as the direction turns.
 
 121
-00:11:19.205 --> 00:11:27.815
-In the graph, the wine curve is for rays that end on the moving lid, and the blue curves are for rays that end on the walls at rest.
+00:11:29.261 --> 00:11:33.290
+When the ray turns towards the body, it ends on the cylinder surface.
 
 122
-00:11:27.865 --> 00:11:34.506
-At the two upper corners the ray switches from a side wall to the moving lid, and f jumps up and down.
+00:11:33.340 --> 00:11:37.960
+Those directions are inside the shaded wedge, and the curve is drawn in orange.
 
 123
-00:11:34.556 --> 00:11:40.411
-At the two lower corners the ray switches between two resting walls, so f only has a kink.
+00:11:38.010 --> 00:11:43.457
+Those molecules came from the hot wall of the body, with a completely different distribution.
 
 124
-00:11:40.461 --> 00:11:49.606
-The important point is that these corner directions, the dashed lines, are known in advance from the geometry alone, before we solve anything.
+00:11:43.507 --> 00:11:46.270
+Look at the two dashed lines labelled grazing.
 
 125
-00:11:49.656 --> 00:11:54.657
-So we know exactly where in velocity space the distribution function may jump.
+00:11:46.320 --> 00:11:50.610
+They are the two directions in which the ray just touches the cylinder.
 
 126
-00:11:54.707 --> 00:11:59.259
-Our neural networks are built on exactly this structure.
+00:11:50.660 --> 00:12:01.185
+Exactly there, the source of the molecules switches suddenly from free stream to wall, and so the distribution function jumps: the orange curve sits well above the blue one.
 
 127
-00:11:59.309 --> 00:12:06.244
-We write f as the integral form, f equals f_b E plus one minus E times B, e to the N.
+00:12:01.235 --> 00:12:02.291
+Two facts follow.
 
 128
-00:12:06.294 --> 00:12:13.121
-The first part, f_b E, shown in orange, is computed exactly by tracing rays through the geometry.
+00:12:02.341 --> 00:12:09.184
+First, where the jump sits depends only on the geometry, on where the ray grazes the body, not on the gas.
 
 129
-00:12:13.171 --> 00:12:22.126
-It contains the wall distributions and the survival factor, and it carries every jump, here the step at the grazing directions.
+00:12:09.234 --> 00:12:11.265
+Second, its size shrinks like E.
 
 130
-00:12:22.176 --> 00:12:26.630
-The second part, shown in blue, is what the network learns.
+00:12:11.315 --> 00:12:19.784
+Watch the mean free path, written in red, become shorter: the gas becomes denser, fewer wall molecules survive, and the jump fades.
 
 131
-00:12:26.680 --> 00:12:34.645
-It is the smooth part made by collisions: one minus E times B, e to the N, where N is the neural network.
+00:12:19.834 --> 00:12:27.670
+This discontinuity of the distribution function near a convex body was shown by Sone and Takata in 1992.
 
 132
-00:12:34.695 --> 00:12:41.898
-The exponential keeps it positive, and because it is smooth, a network can represent it easily.
+00:12:27.720 --> 00:12:32.371
+It is a property of the exact solution, not a numerical error.
 
 133
-00:12:41.948 --> 00:12:51.032
-Adding the two parts gives the full distribution function, the wine curve at the bottom, with its jump in exactly the right place.
+00:12:32.421 --> 00:12:39.649
+And it matters for us, because a smooth neural network cannot place such a sharp jump by itself.
 
 134
-00:12:51.082 --> 00:12:55.529
-So the jumps are never learned: they are built into the formula.
+00:12:39.699 --> 00:12:40.689
+Now the cavity.
 
 135
-00:12:55.579 --> 00:13:04.874
-By construction, the wall condition, the cold free-stream beam, every jump and its decay, and the free molecular limit are all exact.
+00:12:40.739 --> 00:12:48.036
+The black dot is the point P inside a square box, and the arrow shows that the top lid moves to the right.
 
 136
-00:13:04.924 --> 00:13:05.979
-Boltzmann S I.
+00:12:48.086 --> 00:12:55.799
+The walls of a cavity are concave, so a ray from P can never just graze a wall: it always hits one wall cleanly.
 
 137
-00:13:06.029 --> 00:13:07.637
-Theory, step by step.
+00:12:55.849 --> 00:13:00.214
+Here f jumps only where the backward ray passes a corner of the box.
 
 138
-00:13:07.687 --> 00:13:14.032
-The theory is from Sone's Molecular Gas Dynamics, and from Sone and Takata, 1992.
+00:13:00.264 --> 00:13:08.784
+In the graph, the wine curve is for rays that end on the moving lid, and the blue curves are for rays that end on the walls at rest.
 
 139
-00:13:14.082 --> 00:13:15.847
+00:13:08.834 --> 00:13:15.406
+At the two upper corners the ray switches from a side wall to the moving lid, and f jumps up and down.
+
+140
+00:13:15.456 --> 00:13:21.248
+At the two lower corners the ray switches between two resting walls, so f only has a kink.
+
+141
+00:13:21.298 --> 00:13:29.799
+The important point is that these corner directions, the dashed lines, are known in advance from the geometry alone, before we solve anything.
+
+142
+00:13:29.849 --> 00:13:34.495
+So we know exactly where in velocity space the distribution function may jump.
+
+143
+00:13:34.545 --> 00:13:39.120
+Our neural networks are built on exactly this structure.
+
+144
+00:13:39.170 --> 00:13:46.140
+We write f as the integral form, f equals f_b E plus one minus E times B, e to the N.
+
+145
+00:13:46.190 --> 00:13:52.093
+The first part, f_b E, shown in orange, is computed exactly by tracing rays through the geometry.
+
+146
+00:13:52.143 --> 00:13:59.885
+It contains the wall distributions and the survival factor, and it carries every jump, here the step at the grazing directions.
+
+147
+00:13:59.935 --> 00:14:03.731
+The second part, shown in blue, is what the network learns.
+
+148
+00:14:03.781 --> 00:14:10.575
+It is the smooth part made by collisions: one minus E times B, e to the N, where N is the neural network.
+
+149
+00:14:10.625 --> 00:14:16.767
+The exponential keeps it positive, and because it is smooth, a network can represent it easily.
+
+150
+00:14:16.817 --> 00:14:25.583
+Adding the two parts gives the full distribution function, the wine curve at the bottom, with its jump in exactly the right place.
+
+151
+00:14:25.633 --> 00:14:29.923
+So the jumps are never learned: they are built into the formula.
+
+152
+00:14:29.973 --> 00:14:38.942
+By construction, the wall condition, the cold free-stream beam, every jump and its decay, and the free molecular limit are all exact.
+
+153
+00:14:38.992 --> 00:14:40.096
+Boltzmann S I.
+
+154
+00:14:40.146 --> 00:14:41.825
+Theory, step by step.
+
+155
+00:14:41.875 --> 00:14:48.497
+The theory is from Sone's Molecular Gas Dynamics, and from Sone and Takata, 1992.
+
+156
+00:14:48.547 --> 00:14:50.392
 Thank you for watching.
