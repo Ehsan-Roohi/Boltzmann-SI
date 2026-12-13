@@ -323,7 +323,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <ul class="note">
 <li><b>BGK and Shakhov, one CPU core:</b> about 1 h per Mach number (slide 27); the BGK chain to Mach 20 took 9 h (slide 28); the BGK ladder Mach 20 → 50 took 5 h (slide 18). From the logs of panel (a): Adam 39 min, Broyden 71 min, final stage 15 min. Panel (b): 56 min and 22 min.</li>
 <li><b>Nitrogen (Rykov), one CPU core:</b> 1 to 3 h per Mach number (slide 28).</li>
-<li><b>Hard-sphere Boltzmann, one GPU:</b> 2 h at Mach 2 and 9 h at Mach 3, against 62 and 47 core-hours of DSMC (slides 27–28). Mach 8: 800 Broyden iterations took 21.9 h on one A100 80 GB (run G8_boltzmann). The GPU time of the Mach 15 and 20 runs is not stated in the README.</li>
+<li><b>Hard-sphere Boltzmann, one GPU:</b> 2 h at Mach 2 and 9 h at Mach 3, against 62 and 47 core-hours of DSMC (slides 27–28). Mach 8: 800 Broyden iterations took 21.9 h on one A100 80 GB (run G8_boltzmann).</li>
 <li><b>For comparison:</b> the DVM takes 1 to 10 min per case on one CPU core (slide 27). For these forward problems the DVM is faster. The PINN gives f(x, <b>v</b>) as one differentiable function, trained on the equation alone.</li>
 </ul>
 </section><section id="results"><span class="step-no">5 · Physical results</span><h2>High Mach numbers first: hard-sphere Boltzmann to Mach 30</h2><p>Every comparison below was made once, after the network had passed the reference-free tests.</p></section><section>
@@ -380,7 +380,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <h2>Nitrogen (Rykov) to Mach 30, with blind tests</h2>
 <p>To Mach 15: \(\rho\), u, T 0.08 %, fourth order 2.7 %. Mach 20, 25 and 30 are blind (prediction hashed before the DVM was opened); Mach 30: \(\rho\) 0.06 %, q 1.3 %, R and \(\Delta\) 9 and 14 %.</p>
 <figure><img src="fig/n2_mach30.png" alt="Nitrogen shock, Rykov model" loading="lazy"><figcaption>Mach 15, blind.</figcaption></figure>
-<figure><img src="fig/n2_blind.png" alt="Nitrogen blind tests to Mach 30" loading="lazy"></figure>
+<figure><img src="fig/n2_blind.png" alt="Nitrogen (Rykov) shocks to Mach 15, with blind tests" loading="lazy"></figure>
 </section><section>
 <h2>Mach 5, three collision models: molecules running upstream</h2>
 <figure><img src="fig/mach5_three_models.png" alt="Mach 5 shock, three collision models" loading="lazy"></figure>
