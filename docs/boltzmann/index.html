@@ -46,7 +46,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <main>
 <h1>Deterministic Boltzmann</h1>
 <p class="lede">Deterministic solvers of the full Boltzmann collision integral, for hard spheres and variable hard spheres (VHS): the fast spectral method on a discrete velocity grid, and the conservative projection method. They have no statistical noise, and their error is measured by grid refinement. Each solution is checked against DSMC. The Boltzmann PINNs are compared with both.</p>
-<nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#solvers">Solvers</a><a href="#cavity">Cavity</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cylinder-solvers">Cylinder</a><a href="#notation">Notation</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#solvers">Solvers</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cavity">Cavity</a><a href="#cylinder-solvers">Cylinder</a><a href="#notation">Notation</a></nav>
 
 <section id="problem"><h2>The three problems</h2>
 <figure style="padding:12px"><svg viewBox="0 0 960 250" width="100%" role="img" aria-label="The three test problems: a normal shock between upstream state 1 and downstream state 2; a square cavity with a lid moving at speed U; a cylinder of radius R in a Mach 10 stream, with a bow shock and the stagnation, 90 degree and wake rays." xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b" style="display:block;min-width:0;height:auto">
@@ -84,19 +84,14 @@ nav[aria-label="Main"] a{white-space:nowrap}
 
 <section id="solvers"><h2>The solvers</h2>
 <div class="scroll"><table class="defs"><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
-<tr><td>Discrete-velocity method (ours)</td><td>Hard spheres, fast spectral method (Mouhot–Pareschi)</td><td>Lid-driven cavity, \(\delta\) = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
-<tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (\(\omega\) = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25 (60 × 64 polar cells, 144³ velocity cube); <a href="#cylinder-kn">Kn = 0.1, 0.05, 0.01 and 0.002</a></td></tr>
 <tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013; Tcheremissine, private communication 2026); cavity check at \(\delta\) = 1; <a href="#cylinder-projection">cylinder at Kn 0.25, 0.1 and 0.05</a> against DSMC</td></tr>
 <tr><td>Conservative projection, Wang Chang&ndash;Uhlenbeck (ours, GPU)</td><td>Nitrogen with 60 discrete rotational levels; trajectory-based collision kernel (two-centre Lennard-Jones \(N_{2}\)); mass, momentum and total energy conserved point by point</td><td>Normal shock in nitrogen, Mach 7.0, against DSMC with the same kernel and Robben &amp; Talbot (1966)</td></tr>
+<tr><td>Finite volumes on a discrete velocity cube, fast spectral collision operator (ours)</td><td>Full Boltzmann integral for hard spheres, fast spectral method (Mouhot–Pareschi); transport by first-order upwind finite volumes</td><td>Lid-driven cavity, \(\delta\) = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
+<tr><td>Fast spectral, polar grid (ours)</td><td>VHS argon (\(\omega\) = 0.81), fast spectral method; mass, momentum and energy conserved on the velocity nodes</td><td>Cylinder, Mach 10, Kn = 0.25 (60 × 64 polar cells, 144³ velocity cube); <a href="#cylinder-kn">Kn = 0.1, 0.05, 0.01 and 0.002</a></td></tr>
 <tr><td>DSMC (ours)</td><td>Hard spheres and VHS, stochastic</td><td>Normal shock, Mach 2 to 30; cylinder, Mach 10</td></tr>
 </tbody></table></div></section>
 
-<section id="cavity"><h2>Lid-driven cavity, hard spheres, \(\delta\) = 1</h2>
-<p>The discrete-velocity solution on 128² cells and a 48³ velocity cube, against the PINN. Top: PINN; bottom: DVM. Speed with streamlines, temperature, and heat flux with its direction.</p>
-<figure><img src="fig/cavity_fields.png" alt="Cavity flow fields, PINN against the hard-sphere DVM" loading="lazy"><figcaption>|u|/U: speed; (T − 1)/U: temperature rise over the wall temperature, scaled by U; |q|/U: heat-flux magnitude.</figcaption></figure>
-<p>How converged is the reference? Differences between successive spatial grids fall at about first order; the velocity-grid error (about 0.0035 U in \(\rho\) and \(q_{x}\)) is larger than the spatial one (about 0.001 U between 128² and 256²).</p>
-<figure><img src="fig/cavity_dvm_convergence.png" alt="Spatial convergence of the cavity DVM" loading="lazy"><figcaption>RMS (left) and maximum (right) difference between successive spatial grids, in units of U; grey: 32³ against 48³ velocity cube.</figcaption></figure>
-<p class="note">For this case the reference is the deterministic DVM; no DSMC solution of the hard-sphere cavity at \(\delta\) = 1 is available yet. More cases (\(\delta\) = 0.1 and 10, fast lid) are on the <a href="../cavity/">cavity page</a>.</p></section>
+
 
 <section id="shock"><h2>Normal shock, hard spheres</h2>
 <p>Published conservative-projection solutions (Dodulad &amp; Tcheremissine 2013) at Mach 3 and 8, with our DSMC and the Boltzmann PINN. Reduced density n̂, temperature T̂ and longitudinal temperature T̂<sub>xx</sub>; right: difference from the published table.</p>
@@ -137,6 +132,15 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <figure><img src="fig/n2_M7_wcu_station.png" alt="Distribution function inside the Mach 7 nitrogen shock" loading="lazy"><figcaption>Inside the shock, x = &minus;1.0 &lambda;<sub>1</sub>. Left: f(&xi;<sub>x</sub>, &xi;<sub>y</sub>) summed over levels; middle: marginal f(&xi;<sub>x</sub>) with the local Maxwellian and the two Mott-Smith parts; right: level populations against Boltzmann lines at \(T_{\mathrm{rot}}\) and \(T_{tr}\).</figcaption></figure>
 <figure><video controls autoplay muted loop playsinline preload="metadata" poster="fig/n2_M7_wcu_movie.jpg" style="width:100%;display:block" src="fig/n2_M7_wcu_movie.mp4"></video><figcaption>Film (2 min 15 s): the equation, the grids, the cubature and projection, and the solution at six stations across the shock.</figcaption></figure>
 <p class="note">The inflow (Boltzmann at \(T_{1}\)) and the rule for the cold stream differ from the DSMC, so the comparison concerns the normalised macroscopic profiles. It is the check reported in the JFM Rapids submission on rotational spectra in nitrogen shocks (supplementary material B). A Mach 12.9 run is queued.</p></section>
+
+<section id="cavity"><h2>Lid-driven cavity, hard spheres, \(\delta\) = 1</h2>
+<p>The reference here is a deterministic solver of the full Boltzmann equation for hard spheres. Transport is discretised by finite volumes in space (first-order upwind) on a uniform cube of discrete velocities; the collision integral is evaluated with the fast spectral method (Mouhot&ndash;Pareschi), the same operator the PINN uses. It is not a BGK or other model-equation solver; the BGK cavity results are on the <a href="../cavity/">cavity page</a> and are labelled as BGK there.</p>
+<p>Case: \(\delta\) = 1, lid speed U sin²(\(\pi\)x) with U = 0.05√2, diffuse walls at the temperature \(T_{0}\) = 1. The solution shown is on 192² cells and a 48³ velocity cube.</p>
+<figure><img src="fig/cavity_fields.png" alt="Cavity flow fields at delta = 1: deterministic Boltzmann solver (top row) and Boltzmann PINN (bottom row); speed with streamlines, temperature and heat-flux magnitude" loading="lazy"><figcaption>Top row: deterministic Boltzmann solver (finite volumes, fast spectral hard-sphere collision operator). Bottom row: Boltzmann PINN. Left: speed |u|/U with streamlines. Middle: temperature rise over the wall temperature, (T − 1)/U. Right: heat-flux magnitude |q|/U; arrows give its direction only. The two rows of each column share one colour scale. The two solutions differ most in a thin layer under the lid, seen in |q|.</figcaption></figure>
+<p>How converged is the reference? On a 32³ velocity cube, the differences between successive spatial grids (64², 128², 256²) fall with an observed order between about 0.5 and 0.9 in the RMS norm, consistent with the first-order scheme. The velocity-grid error (about 0.0035 U in \(
+ho\) and \(q_{x}\), 32³ against 48³) is larger than the spatial one (about 0.001 U between 128² and 256²).</p>
+<figure><img src="fig/cavity_dvm_convergence.png" alt="Spatial convergence of the deterministic Boltzmann solver for the cavity" loading="lazy"><figcaption>RMS (left) and maximum (right) difference between successive spatial grids, in units of U, on a 32³ velocity cube; p: observed order. Grey open symbols: 32³ against 48³ velocity cube at 128² cells.</figcaption></figure>
+<p class="note">For this case the reference is the deterministic Boltzmann solver alone; no DSMC solution of the hard-sphere cavity at \(\delta\) = 1 is available yet. More cases (\(\delta\) = 0.1 and 10, fast lid) are on the <a href="../cavity/">cavity page</a>.</p></section>
 
 <section id="cylinder-solvers"><span class="step-no">Cylinder · all deterministic solvers</span><h2>Cylinder, Mach 10: deterministic solvers side by side</h2>
 <p>The same Mach 10 argon cylinder (VHS \(\omega\) = 0.81, \(T_{w}\) = 2.5 \(T_{\infty}\)) solved by independent deterministic methods for the full Boltzmann collision integral, each against the same DSMC. Difference from DSMC in drag \(C_{d}\) and in heat load Q:</p>
@@ -275,7 +279,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <tr><td>\(p_{0}\), \(q_{0}\)</td><td>Wall pressure and wall heat flux at the stagnation point (first wall cell, \(\phi\) = 1.4°)</td></tr>
 <tr><td>Q</td><td>Total heat load: wall heat flux integrated over the half cylinder</td></tr>
 <tr><td>VHS</td><td>Variable hard spheres: collision cross-section falls with relative speed so that viscosity \(\mu\) ∝ T<sup>\(\omega\)</sup>; argon \(\omega\) = 0.81. Hard spheres: \(\omega\) = 0.5</td></tr>
-<tr><td>DVM, FSM</td><td>Discrete-velocity method; fast spectral method for the collision integral</td></tr>
+<tr><td>FSM</td><td>Fast spectral method for the Boltzmann collision integral, evaluated on a grid of discrete velocities</td></tr>
 <tr><td>DSMC</td><td>Direct simulation Monte Carlo, a stochastic particle method</td></tr>
 <tr><td>PINN</td><td>Physics-informed neural network; here the network outputs f(x, v) itself</td></tr>
 </tbody></table></div>
