@@ -1,0 +1,1063 @@
+WEBVTT
+
+00:00.430 --> 00:01.920
+Look at these two rays.
+
+00:01.920 --> 00:04.990
+They reach the same point,
+at almost the same angle.
+
+00:05.070 --> 00:08.940
+One just misses the cylinder.
+The other comes from its surface.
+
+00:09.020 --> 00:11.510
+How can such a small change in direction
+
+00:11.510 --> 00:14.210
+make a finite difference
+to the gas we observe?
+
+00:14.420 --> 00:17.300
+To answer that,
+we'll follow a characteristic.
+
+00:17.960 --> 00:22.610
+Let's start with a smooth,
+one-dimensional flow of an isentropic gas.
+
+00:22.690 --> 00:24.405
+Time runs upward.
+
+00:24.405 --> 00:28.700
+An acoustic signal travels
+at the speed of sound relative to the gas.
+
+00:28.780 --> 00:31.645
+In the laboratory, that gives two speeds.
+
+00:31.645 --> 00:36.210
+The gas velocity plus the sound speed,
+and the gas velocity minus it.
+
+00:36.290 --> 00:40.920
+Here the flow is subsonic, so the signals
+travel in opposite directions.
+
+00:41.460 --> 00:44.350
+What stays constant
+along one of these curves?
+
+00:44.350 --> 00:47.290
+Start with conservation
+of mass and momentum.
+
+00:47.370 --> 00:52.000
+Multiply the mass equation
+by the sound speed divided by density.
+
+00:52.080 --> 00:55.320
+Add it to the momentum equation
+for the plus family.
+
+00:55.320 --> 00:57.470
+Subtract it for the minus family.
+
+00:57.550 --> 01:01.810
+Look at the two derivatives. They now
+point in exactly the same direction.
+
+01:02.460 --> 01:05.075
+Along that direction,
+the partial derivatives
+
+01:05.075 --> 01:07.660
+combine into ordinary differentials.
+
+01:07.740 --> 01:10.980
+For a perfect gas
+with constant heat capacities,
+
+01:10.980 --> 01:14.390
+the pressure follows this power law
+along an isentrope.
+
+01:14.470 --> 01:16.635
+Differentiate the sound speed.
+
+01:16.635 --> 01:20.260
+The density term becomes
+twice the change in sound speed,
+
+01:20.260 --> 01:22.310
+divided by gamma minus one.
+
+01:22.390 --> 01:24.780
+That gives us two Riemann invariants.
+
+01:24.780 --> 01:27.330
+Each is constant along its own family.
+
+01:27.960 --> 01:30.075
+Now choose a point in the flow.
+
+01:30.075 --> 01:33.160
+Trace the plus characteristic
+back to the initial line.
+
+01:33.240 --> 01:35.355
+That gives us one invariant.
+
+01:35.355 --> 01:39.850
+To recover both velocity and sound speed,
+we also need the other one.
+
+01:39.930 --> 01:43.870
+Follow the minus characteristic back
+to a different starting point.
+
+01:43.950 --> 01:47.800
+Add the two values and divide by two.
+There's the velocity.
+
+01:48.460 --> 01:52.570
+Watch a compression wave
+in which the minus invariant is uniform.
+
+01:52.650 --> 01:57.200
+Each plus characteristic is straight,
+but the ones behind travel faster.
+
+01:57.280 --> 02:01.520
+See how the velocity profile steepens
+as the lines crowd together.
+
+02:01.600 --> 02:05.540
+At the first instant of breaking,
+the slope becomes infinite.
+
+02:05.540 --> 02:08.560
+Continuing the curves
+would give multiple values.
+
+02:08.640 --> 02:11.090
+The physical solution develops a shock.
+
+02:11.710 --> 02:13.475
+Now change the scale.
+
+02:13.475 --> 02:15.375
+Imagine a gas so rarefied
+
+02:15.375 --> 02:18.770
+that a molecule can cross
+much of the box between collisions.
+
+02:18.850 --> 02:21.890
+Without an external force,
+each free flight is straight.
+
+02:21.890 --> 02:24.350
+Its velocity, xi, is constant.
+
+02:24.430 --> 02:26.870
+A collision can redirect a molecule.
+
+02:26.870 --> 02:29.140
+The next flight follows a different line.
+
+02:29.710 --> 02:34.200
+Instead of tracking every molecule,
+look inside a small region of space.
+
+02:34.280 --> 02:36.820
+Sort the molecules by velocity.
+
+02:36.820 --> 02:38.770
+The distribution function tells us
+
+02:38.770 --> 02:43.160
+the expected number
+in a small cell of position and velocity.
+
+02:43.240 --> 02:46.830
+Integrate over velocity
+to find the number density.
+
+02:46.830 --> 02:49.890
+Take a weighted average
+to find the bulk velocity.
+
+02:49.970 --> 02:54.530
+The spread about that mean determines
+the temperature of a monatomic gas.
+
+02:55.210 --> 02:58.000
+Now hold the molecular velocity fixed,
+
+02:58.000 --> 03:00.850
+and move the observation point
+with that velocity.
+
+03:00.930 --> 03:04.120
+The distribution can change
+because time passes,
+
+03:04.120 --> 03:06.450
+and because we move
+to a different position.
+
+03:06.530 --> 03:10.630
+Add those changes. That's the streaming
+side of the Boltzmann equation.
+
+03:10.710 --> 03:14.580
+The collision operator gives
+the rate of change along this line.
+
+03:15.210 --> 03:17.625
+Focus on a small velocity cell.
+
+03:17.625 --> 03:21.330
+A collision can scatter molecules
+out of it. That's loss.
+
+03:21.410 --> 03:25.310
+Other collisions scatter molecules
+into the cell. That's gain.
+
+03:25.390 --> 03:28.680
+The difference gives
+an ordinary differential equation
+
+03:28.680 --> 03:30.350
+along a characteristic.
+
+03:30.430 --> 03:31.995
+If there are no collisions,
+
+03:31.995 --> 03:36.490
+the distribution stays constant
+along the flight, up to the next boundary.
+
+03:36.960 --> 03:41.720
+For each fixed molecular velocity,
+the lines in this diagram are parallel.
+
+03:41.800 --> 03:43.865
+Now add two more velocities.
+
+03:43.865 --> 03:46.670
+Their lines can cross
+without any contradiction.
+
+03:46.750 --> 03:48.615
+At the same place and time,
+
+03:48.615 --> 03:51.380
+we're looking at different entries
+of the distribution.
+
+03:51.460 --> 03:54.500
+A crossing alone
+doesn't imply a collision.
+
+03:54.500 --> 03:57.920
+The collision operator couples
+these velocities locally.
+
+03:58.460 --> 04:03.870
+Let's look at steady flow. Fix a point P
+and a nonzero molecular velocity.
+
+04:03.950 --> 04:07.700
+Trace backwards, against that velocity,
+to the first boundary.
+
+04:07.780 --> 04:10.995
+At a fully diffuse wall,
+outgoing molecules have
+
+04:10.995 --> 04:15.470
+a Maxwellian distribution set
+by the wall speed and temperature.
+
+04:15.550 --> 04:18.740
+Its density must balance
+the incoming mass flux.
+
+04:19.210 --> 04:23.260
+Some molecules travel all the way
+from the wall without a collision.
+
+04:23.340 --> 04:26.150
+Others leave our velocity cell
+along the way.
+
+04:26.230 --> 04:30.600
+And a collision anywhere on the ray
+can scatter a molecule into that cell.
+
+04:30.680 --> 04:34.845
+To contribute at P,
+it must then survive the remaining flight.
+
+04:34.845 --> 04:37.610
+How do we add up all those contributions?
+
+04:38.210 --> 04:43.040
+Let s measure distance backwards from P.
+Write c for the molecular speed.
+
+04:43.120 --> 04:47.200
+Moving backwards reverses the sign
+of the streaming derivative.
+
+04:47.280 --> 04:49.045
+Define the optical depth
+
+04:49.045 --> 04:53.670
+by accumulating collision frequency
+divided by speed along the ray.
+
+04:53.750 --> 04:58.190
+It's dimensionless. It accounts
+for changes in the gas along the path.
+
+04:58.710 --> 05:03.560
+Multiply both sides by the exponential
+of minus the optical depth.
+
+05:03.640 --> 05:06.840
+The two terms on the left
+become a single derivative.
+
+05:06.920 --> 05:10.710
+Integrate from zero at P
+to the boundary distance.
+
+05:10.710 --> 05:13.300
+Notice the order of the endpoint values.
+
+05:13.380 --> 05:15.845
+Move the term at P to the other side.
+
+05:15.845 --> 05:18.920
+Now both contributions
+are positive or zero.
+
+05:19.460 --> 05:21.825
+Here is Sone's integral form.
+
+05:21.825 --> 05:26.520
+Blue represents the boundary value,
+attenuated over the entire path.
+
+05:26.600 --> 05:28.790
+In orange, each element of gain
+
+05:28.790 --> 05:32.570
+is attenuated only
+over the distance it still has to travel.
+
+05:32.650 --> 05:36.065
+This step is exact. It's also implicit.
+
+05:36.065 --> 05:38.040
+The gain and collision frequency
+
+05:38.040 --> 05:40.910
+depend on the very distribution
+we're seeking.
+
+05:41.460 --> 05:44.700
+Take the negative derivative
+of the survival factor.
+
+05:44.700 --> 05:46.830
+That gives the weight in orange.
+
+05:46.910 --> 05:51.140
+Its integral is one minus the survival
+probability from the boundary.
+
+05:51.220 --> 05:53.785
+So we can write the collision contribution
+
+05:53.785 --> 05:59.140
+as that weight times a weighted average
+of gain divided by collision frequency.
+
+05:59.220 --> 06:00.920
+Call this average F bar.
+
+06:01.460 --> 06:03.975
+At an optical depth of one and a half,
+
+06:03.975 --> 06:08.260
+about twenty-two percent
+of the original wall population survives.
+
+06:08.340 --> 06:10.005
+Does that mean twenty-two percent
+
+06:10.005 --> 06:13.040
+of the distribution here
+came straight from the wall?
+
+06:13.250 --> 06:17.520
+Suppose the boundary value is two,
+and the collision average is one.
+
+06:17.600 --> 06:20.190
+Divide the blue contribution by the total.
+
+06:20.190 --> 06:22.900
+The answer is about thirty-six percent.
+
+06:23.460 --> 06:25.375
+Move closer to the wall.
+
+06:25.375 --> 06:30.400
+As the optical depth approaches zero,
+we recover the outgoing boundary value.
+
+06:30.480 --> 06:33.595
+Farther away,
+the direct contribution fades.
+
+06:33.595 --> 06:37.200
+At three optical depths,
+only five percent survives.
+
+06:37.280 --> 06:40.320
+That alone
+doesn't prove local equilibrium.
+
+06:40.320 --> 06:45.510
+A Maxwellian emerges in a suitable
+continuum limit, away from sharp layers.
+
+06:45.960 --> 06:47.900
+Back to our opening question.
+
+06:47.900 --> 06:51.820
+Fix the molecular speed at X,
+and rotate the backward ray.
+
+06:51.900 --> 06:54.090
+The two tangents mark the directions
+
+06:54.090 --> 06:57.800
+where the ray switches between
+the body and the surrounding gas.
+
+06:57.880 --> 07:01.120
+In this simple example,
+watch the distribution jump
+
+07:01.120 --> 07:05.520
+as the ray enters the shaded sector,
+then jump back as it leaves.
+
+07:06.210 --> 07:09.350
+Compare the two limiting rays
+at the tangent point.
+
+07:09.350 --> 07:11.820
+One carries the outgoing wall value.
+
+07:11.900 --> 07:14.990
+The other carries
+the incident gas distribution,
+
+07:14.990 --> 07:18.230
+including collisions before
+it reached the tangent point.
+
+07:18.310 --> 07:21.740
+That's why we can't simply substitute
+the distant free stream.
+
+07:21.820 --> 07:26.110
+From the tangent point to X,
+both limiting rays share the same path.
+
+07:26.710 --> 07:31.400
+If gain and collision frequency
+have common limits on that last segment,
+
+07:31.400 --> 07:34.420
+the gain contributions cancel
+in the difference.
+
+07:34.500 --> 07:37.315
+What remains is
+the difference at tangency,
+
+07:37.315 --> 07:41.210
+multiplied by the survival factor
+along the shared segment.
+
+07:41.290 --> 07:44.230
+Watch the jump shrink
+as we increase attenuation,
+
+07:44.230 --> 07:46.220
+keeping the two traces fixed.
+
+07:46.300 --> 07:50.600
+This is the grazing discontinuity
+studied by Sone and Takata.
+
+07:51.210 --> 07:54.200
+Inside a square cavity,
+the switching directions
+
+07:54.200 --> 07:56.470
+run from our point to the four corners.
+
+07:56.550 --> 08:00.315
+Start with an idealized lid
+moving at constant speed.
+
+08:00.315 --> 08:03.860
+Its Maxwellian shifts
+to the right in velocity space.
+
+08:03.940 --> 08:06.230
+At an upper corner, the ray switches
+
+08:06.230 --> 08:09.180
+between that moving lid
+and a stationary wall.
+
+08:09.260 --> 08:13.630
+The two limiting values can differ,
+and the sign depends on velocity.
+
+08:14.210 --> 08:18.150
+At a lower corner,
+matching wall distributions give no jump.
+
+08:18.150 --> 08:20.180
+A change of slope can remain.
+
+08:20.260 --> 08:23.525
+Equal wall temperatures
+and speeds alone aren't enough.
+
+08:23.525 --> 08:25.780
+The two wall densities matter, too.
+
+08:25.860 --> 08:30.570
+In our calculation, the lid speed
+tapers smoothly to zero at both ends.
+
+08:30.650 --> 08:35.550
+So even at an upper corner, we must
+compare the actual limiting values.
+
+08:36.210 --> 08:39.200
+Suppose we're computing a velocity moment.
+
+08:39.200 --> 08:43.430
+A rectangular grid can put both sides
+of a jump in the same cell.
+
+08:43.510 --> 08:47.560
+Instead, split the angular integral
+at the four corner directions.
+
+08:47.640 --> 08:50.830
+Place quadrature points
+separately in each sector.
+
+08:50.830 --> 08:54.330
+As the observation point moves,
+the sectors move with it.
+
+08:54.960 --> 08:58.400
+Now we can build
+a physics-informed neural network.
+
+08:58.400 --> 09:01.620
+Trace the ray to find the wall
+and the flight distance.
+
+09:01.700 --> 09:04.815
+A small network estimates
+the wall density.
+
+09:04.815 --> 09:08.400
+We use a reference collision rate
+to set the attenuation.
+
+09:08.480 --> 09:11.545
+A second network corrects
+a reference Maxwellian.
+
+09:11.545 --> 09:14.360
+The exponential keeps this term positive.
+
+09:14.440 --> 09:17.180
+At the emitting wall,
+the correction drops out,
+
+09:17.180 --> 09:19.230
+leaving the diffuse wall value.
+
+09:19.710 --> 09:23.250
+Follow one position
+and one molecular velocity.
+
+09:23.250 --> 09:27.270
+We encode the position,
+the velocity and the ray geometry.
+
+09:27.350 --> 09:31.465
+The main network passes these numbers
+through four hidden layers.
+
+09:31.465 --> 09:33.930
+Its weights and biases are adjustable.
+
+09:34.010 --> 09:39.100
+Four outputs combine to give one scalar
+correction, N, at this velocity.
+
+09:39.180 --> 09:42.520
+A smaller network estimates
+the density at the wall.
+
+09:42.520 --> 09:46.940
+Both start with zero output,
+so the initial correction factor is one.
+
+09:47.460 --> 09:49.100
+Let's try some numbers.
+
+09:49.100 --> 09:52.100
+Divide everything
+by the reference Maxwellian.
+
+09:52.100 --> 09:56.660
+Take a boundary weight of one quarter,
+and a wall value of one point two.
+
+09:56.740 --> 09:58.805
+The direct term is point three.
+
+09:58.805 --> 10:01.730
+Initially, the other term
+is point seven five.
+
+10:01.730 --> 10:04.310
+Together they give one point zero five.
+
+10:04.390 --> 10:08.955
+Suppose the network changes the
+exponential factor from one to point nine.
+
+10:08.955 --> 10:10.740
+Hold the wall term fixed.
+
+10:10.820 --> 10:13.860
+Now the total is point nine seven five.
+
+10:13.860 --> 10:16.760
+The network can change
+the shape of the distribution
+
+10:16.760 --> 10:19.510
+because this correction
+varies with velocity.
+
+10:19.960 --> 10:22.750
+At each sampled position and velocity,
+
+10:22.750 --> 10:26.090
+we subtract the collision term
+from the streaming derivative.
+
+10:26.170 --> 10:29.800
+A weighted sum of squared residuals
+measures the mismatch.
+
+10:29.880 --> 10:31.970
+We also check conservation,
+
+10:31.970 --> 10:36.700
+zero net mass flow through walls
+and cross sections, and the total mass.
+
+10:36.780 --> 10:38.845
+These terms guide training.
+
+10:38.845 --> 10:43.150
+An independent kinetic solver
+tells us how accurate the result is.
+
+10:43.710 --> 10:45.675
+There are three kinds of weights here.
+
+10:45.675 --> 10:48.160
+The network weights are
+the numbers we train.
+
+10:48.240 --> 10:53.255
+Quadrature weights tell us how much
+velocity space each sample represents.
+
+10:53.255 --> 10:56.130
+A separate factor scales
+the squared residual.
+
+10:56.210 --> 11:00.075
+Then we choose how strongly
+each physical constraint counts.
+
+11:00.075 --> 11:02.050
+In this cavity calculation,
+
+11:02.050 --> 11:05.890
+the kinetic and conservation terms
+each have coefficient one.
+
+11:05.970 --> 11:11.035
+Wall flux, cross-section flux
+and total mass each have coefficient ten.
+
+11:11.035 --> 11:13.510
+Those coefficients
+are fixed during training.
+
+11:13.960 --> 11:16.425
+How does a mismatch change the answer?
+
+11:16.425 --> 11:18.050
+We differentiate the whole loss
+
+11:18.050 --> 11:21.130
+with respect to
+every trainable weight and bias.
+
+11:21.210 --> 11:25.480
+The gradient tells us how sensitive
+the loss is to each parameter.
+
+11:25.560 --> 11:30.525
+After an initial training stage,
+a quasi-Newton method chooses a direction.
+
+11:30.525 --> 11:32.900
+A line search selects the step length.
+
+11:32.980 --> 11:36.570
+With the updated parameters,
+we recompute the distribution,
+
+11:36.570 --> 11:40.740
+its streaming derivative,
+and the collision term. Then we repeat.
+
+11:41.210 --> 11:44.700
+These are training records
+from our cavity calculations.
+
+11:44.700 --> 11:46.870
+Follow the dark curve on the left.
+
+11:46.950 --> 11:48.990
+For the simplified collision model,
+
+11:48.990 --> 11:51.490
+the objective falls from point eight five
+
+11:51.490 --> 11:54.650
+to four point nine times ten
+to the minus five.
+
+11:54.730 --> 11:58.720
+The small upward steps occur
+when we draw new sampling points.
+
+11:58.720 --> 12:02.400
+The hard-sphere run on the right
+starts from a previous solution.
+
+12:02.480 --> 12:06.350
+A lower training loss is useful.
+But how do we check the physics?
+
+12:06.960 --> 12:11.925
+Integrate the learned distribution
+to recover density and temperature.
+
+12:11.925 --> 12:14.990
+Here we follow the vertical
+centerline of the cavity.
+
+12:15.070 --> 12:17.585
+Now compare the velocity components.
+
+12:17.585 --> 12:21.285
+Within each color, look
+for agreement between the network circles
+
+12:21.285 --> 12:23.360
+and the discrete-velocity lines.
+
+12:23.440 --> 12:26.755
+The gaps quoted below
+measure horizontal velocity
+
+12:26.755 --> 12:28.805
+over the entire cavity.
+
+12:28.805 --> 12:32.490
+They tell us nothing directly
+about the stress or heat flux.
+
+12:32.570 --> 12:34.935
+So check both heat flux components,
+
+12:34.935 --> 12:36.835
+especially near the lid.
+
+12:36.835 --> 12:40.035
+Even a close match in these
+moments can hide differences
+
+12:40.035 --> 12:41.900
+at individual velocities.
+
+12:42.460 --> 12:46.625
+For the cylinder, tracing a ray
+tells us which boundary it hits.
+
+12:46.625 --> 12:48.960
+It doesn't tell us
+the collision frequency.
+
+12:49.040 --> 12:51.330
+We start with a trial distribution,
+
+12:51.330 --> 12:55.830
+update gain and collision frequency,
+and integrate along each ray.
+
+12:55.910 --> 12:59.025
+We refit the network
+to that result and repeat.
+
+12:59.025 --> 13:02.550
+At a fixed point,
+the distribution reproduces itself.
+
+13:02.630 --> 13:07.450
+Here even the collision contribution
+can change abruptly across a tangent.
+
+13:07.530 --> 13:09.945
+What does the distribution network fit?
+
+13:09.945 --> 13:13.780
+Subtract the surviving boundary term
+from the ray integral.
+
+13:13.860 --> 13:18.400
+Divide the remainder by its reference
+scale, then take the logarithm.
+
+13:18.400 --> 13:20.850
+This is the target for the network output.
+
+13:20.930 --> 13:25.120
+The fitting loss is smallest
+when the prediction equals this target.
+
+13:25.120 --> 13:27.595
+Separate networks supply
+the collision rates,
+
+13:27.595 --> 13:31.120
+enforce conservation,
+and estimate the local fields.
+
+13:31.710 --> 13:35.975
+For the Mach ten cylinder, follow
+the horizontal velocity distribution
+
+13:35.975 --> 13:38.200
+from the free stream into the shock.
+
+13:38.200 --> 13:39.900
+A second peak appears.
+
+13:39.980 --> 13:42.445
+Behind the shock, the black network curve
+
+13:42.445 --> 13:45.170
+nearly covers the red spectral curve.
+
+13:45.170 --> 13:47.950
+The blue curve uses
+a simpler collision model.
+
+13:48.030 --> 13:52.820
+To measure the error, we use
+the full two-dimensional velocity plane.
+
+13:52.820 --> 13:55.745
+At seven of the eight sites,
+the relative error is
+
+13:55.745 --> 13:59.000
+between half a percent
+and one point two percent.
+
+13:59.080 --> 14:01.920
+In the near wake, on the left,
+the difference reaches
+
+14:01.920 --> 14:04.270
+eleven point seven percent.
+
+14:04.270 --> 14:08.380
+The reference solution itself changes
+with velocity resolution.
+
+14:08.960 --> 14:11.375
+A plane shock has no solid wall.
+
+14:11.375 --> 14:15.620
+Instead, we know the equilibrium states
+far upstream and downstream.
+
+14:15.700 --> 14:18.190
+Following Mott-Smith,
+start with a mixture of
+
+14:18.190 --> 14:21.620
+a narrow, cold distribution
+and a broader, hot one.
+
+14:21.700 --> 14:24.415
+The network corrects both populations.
+
+14:24.415 --> 14:28.950
+The Boltzmann residual and the constancy
+of fluxes constrain the result.
+
+14:29.030 --> 14:33.995
+For hard spheres, the shock loss uses
+three measures of the kinetic residual.
+
+14:33.995 --> 14:36.850
+One emphasizes the high velocity tail.
+
+14:36.930 --> 14:41.945
+The flux term keeps the mass,
+momentum and energy fluxes constant.
+
+14:41.945 --> 14:44.780
+A separate term fixes
+the position of the shock.
+
+14:44.860 --> 14:48.325
+These coefficients belong
+to this shock calculation.
+
+14:48.325 --> 14:51.870
+Each physical problem has
+its own training objective.
+
+14:52.460 --> 14:55.650
+Here are four slices
+through a Mach ten shock.
+
+14:55.650 --> 14:59.890
+Compare the incoming distribution
+with the one at the density midpoint.
+
+14:59.970 --> 15:02.360
+The blue line is the network.
+
+15:02.360 --> 15:06.285
+The symbols come from an independent
+conservative projection method
+
+15:06.285 --> 15:08.300
+on three velocity grids.
+
+15:08.380 --> 15:10.020
+Now move downstream.
+
+15:10.020 --> 15:14.195
+The broad population grows as
+the narrow incoming peak shrinks.
+
+15:14.195 --> 15:16.640
+Notice the change of vertical scale.
+
+15:16.720 --> 15:19.735
+On the right, a small second peak remains.
+
+15:19.735 --> 15:23.660
+This is a feature we could easily
+miss by checking density alone.
+
+15:24.210 --> 15:28.780
+Now measure molecular velocity
+in units of the upstream flow speed.
+
+15:28.860 --> 15:32.275
+As the Mach number increases,
+the incoming peak narrows.
+
+15:32.275 --> 15:34.040
+Its area stays fixed.
+
+15:34.120 --> 15:37.460
+In the infinite Mach limit,
+the incoming Maxwellian
+
+15:37.460 --> 15:39.970
+becomes a Dirac mass in these units.
+
+15:40.050 --> 15:41.640
+That's a singular limit,
+
+15:41.640 --> 15:45.260
+distinct from training a network
+at any finite Mach number.
+
+15:45.710 --> 15:49.990
+So why did those two nearby directions
+give different answers?
+
+15:50.200 --> 15:52.240
+One ray starts at the wall.
+
+15:52.240 --> 15:55.580
+The other brings in the history
+of the gas beyond it.
+
+15:55.660 --> 15:58.875
+The geometry tells us
+where to look for a jump.
+
+15:58.875 --> 16:03.120
+Collisions and boundary values
+tell us how large it is.
+
+16:03.200 --> 16:04.790
+That's the part of the physics
+
+16:04.790 --> 16:08.120
+we can put into the network
+before training begins.
+
+16:08.710 --> 16:10.220
+Thank you for watching.

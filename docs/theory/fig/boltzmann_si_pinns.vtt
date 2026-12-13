@@ -1,0 +1,505 @@
+WEBVTT
+
+00:00.210 --> 00:03.200
+Suppose we're computing a velocity moment.
+
+00:03.200 --> 00:07.430
+A rectangular grid can put both sides
+of a jump in the same cell.
+
+00:07.510 --> 00:11.560
+Instead, split the angular integral
+at the four corner directions.
+
+00:11.640 --> 00:14.830
+Place quadrature points
+separately in each sector.
+
+00:14.830 --> 00:18.330
+As the observation point moves,
+the sectors move with it.
+
+00:18.960 --> 00:22.400
+Now we can build
+a physics-informed neural network.
+
+00:22.400 --> 00:25.620
+Trace the ray to find the wall
+and the flight distance.
+
+00:25.700 --> 00:28.815
+A small network estimates
+the wall density.
+
+00:28.815 --> 00:32.400
+We use a reference collision rate
+to set the attenuation.
+
+00:32.480 --> 00:35.545
+A second network corrects
+a reference Maxwellian.
+
+00:35.545 --> 00:38.360
+The exponential keeps this term positive.
+
+00:38.440 --> 00:41.180
+At the emitting wall,
+the correction drops out,
+
+00:41.180 --> 00:43.230
+leaving the diffuse wall value.
+
+00:43.710 --> 00:47.250
+Follow one position
+and one molecular velocity.
+
+00:47.250 --> 00:51.270
+We encode the position,
+the velocity and the ray geometry.
+
+00:51.350 --> 00:55.465
+The main network passes these numbers
+through four hidden layers.
+
+00:55.465 --> 00:57.930
+Its weights and biases are adjustable.
+
+00:58.010 --> 01:03.100
+Four outputs combine to give one scalar
+correction, N, at this velocity.
+
+01:03.180 --> 01:06.520
+A smaller network estimates
+the density at the wall.
+
+01:06.520 --> 01:10.940
+Both start with zero output,
+so the initial correction factor is one.
+
+01:11.460 --> 01:13.100
+Let's try some numbers.
+
+01:13.100 --> 01:16.100
+Divide everything
+by the reference Maxwellian.
+
+01:16.100 --> 01:20.660
+Take a boundary weight of one quarter,
+and a wall value of one point two.
+
+01:20.740 --> 01:22.805
+The direct term is point three.
+
+01:22.805 --> 01:25.730
+Initially, the other term
+is point seven five.
+
+01:25.730 --> 01:28.310
+Together they give one point zero five.
+
+01:28.390 --> 01:32.955
+Suppose the network changes the
+exponential factor from one to point nine.
+
+01:32.955 --> 01:34.740
+Hold the wall term fixed.
+
+01:34.820 --> 01:37.860
+Now the total is point nine seven five.
+
+01:37.860 --> 01:40.760
+The network can change
+the shape of the distribution
+
+01:40.760 --> 01:43.510
+because this correction
+varies with velocity.
+
+01:43.960 --> 01:46.750
+At each sampled position and velocity,
+
+01:46.750 --> 01:50.090
+we subtract the collision term
+from the streaming derivative.
+
+01:50.170 --> 01:53.800
+A weighted sum of squared residuals
+measures the mismatch.
+
+01:53.880 --> 01:55.970
+We also check conservation,
+
+01:55.970 --> 02:00.700
+zero net mass flow through walls
+and cross sections, and the total mass.
+
+02:00.780 --> 02:02.845
+These terms guide training.
+
+02:02.845 --> 02:07.150
+An independent kinetic solver
+tells us how accurate the result is.
+
+02:07.710 --> 02:09.675
+There are three kinds of weights here.
+
+02:09.675 --> 02:12.160
+The network weights are
+the numbers we train.
+
+02:12.240 --> 02:17.255
+Quadrature weights tell us how much
+velocity space each sample represents.
+
+02:17.255 --> 02:20.130
+A separate factor scales
+the squared residual.
+
+02:20.210 --> 02:24.075
+Then we choose how strongly
+each physical constraint counts.
+
+02:24.075 --> 02:26.050
+In this cavity calculation,
+
+02:26.050 --> 02:29.890
+the kinetic and conservation terms
+each have coefficient one.
+
+02:29.970 --> 02:35.035
+Wall flux, cross-section flux
+and total mass each have coefficient ten.
+
+02:35.035 --> 02:37.510
+Those coefficients
+are fixed during training.
+
+02:37.960 --> 02:40.425
+How does a mismatch change the answer?
+
+02:40.425 --> 02:42.050
+We differentiate the whole loss
+
+02:42.050 --> 02:45.130
+with respect to
+every trainable weight and bias.
+
+02:45.210 --> 02:49.480
+The gradient tells us how sensitive
+the loss is to each parameter.
+
+02:49.560 --> 02:54.525
+After an initial training stage,
+a quasi-Newton method chooses a direction.
+
+02:54.525 --> 02:56.900
+A line search selects the step length.
+
+02:56.980 --> 03:00.570
+With the updated parameters,
+we recompute the distribution,
+
+03:00.570 --> 03:04.740
+its streaming derivative,
+and the collision term. Then we repeat.
+
+03:05.210 --> 03:08.700
+These are training records
+from our cavity calculations.
+
+03:08.700 --> 03:10.870
+Follow the dark curve on the left.
+
+03:10.950 --> 03:12.990
+For the simplified collision model,
+
+03:12.990 --> 03:15.490
+the objective falls from point eight five
+
+03:15.490 --> 03:18.650
+to four point nine times ten
+to the minus five.
+
+03:18.730 --> 03:22.720
+The small upward steps occur
+when we draw new sampling points.
+
+03:22.720 --> 03:26.400
+The hard-sphere run on the right
+starts from a previous solution.
+
+03:26.480 --> 03:30.350
+A lower training loss is useful.
+But how do we check the physics?
+
+03:30.960 --> 03:35.925
+Integrate the learned distribution
+to recover density and temperature.
+
+03:35.925 --> 03:38.990
+Here we follow the vertical
+centerline of the cavity.
+
+03:39.070 --> 03:41.585
+Now compare the velocity components.
+
+03:41.585 --> 03:45.285
+Within each color, look
+for agreement between the network circles
+
+03:45.285 --> 03:47.360
+and the discrete-velocity lines.
+
+03:47.440 --> 03:50.755
+The gaps quoted below
+measure horizontal velocity
+
+03:50.755 --> 03:52.805
+over the entire cavity.
+
+03:52.805 --> 03:56.490
+They tell us nothing directly
+about the stress or heat flux.
+
+03:56.570 --> 03:58.935
+So check both heat flux components,
+
+03:58.935 --> 04:00.835
+especially near the lid.
+
+04:00.835 --> 04:04.035
+Even a close match in these
+moments can hide differences
+
+04:04.035 --> 04:05.900
+at individual velocities.
+
+04:06.460 --> 04:10.625
+For the cylinder, tracing a ray
+tells us which boundary it hits.
+
+04:10.625 --> 04:12.960
+It doesn't tell us
+the collision frequency.
+
+04:13.040 --> 04:15.330
+We start with a trial distribution,
+
+04:15.330 --> 04:19.830
+update gain and collision frequency,
+and integrate along each ray.
+
+04:19.910 --> 04:23.025
+We refit the network
+to that result and repeat.
+
+04:23.025 --> 04:26.550
+At a fixed point,
+the distribution reproduces itself.
+
+04:26.630 --> 04:31.450
+Here even the collision contribution
+can change abruptly across a tangent.
+
+04:31.530 --> 04:33.945
+What does the distribution network fit?
+
+04:33.945 --> 04:37.780
+Subtract the surviving boundary term
+from the ray integral.
+
+04:37.860 --> 04:42.400
+Divide the remainder by its reference
+scale, then take the logarithm.
+
+04:42.400 --> 04:44.850
+This is the target for the network output.
+
+04:44.930 --> 04:49.120
+The fitting loss is smallest
+when the prediction equals this target.
+
+04:49.120 --> 04:51.595
+Separate networks supply
+the collision rates,
+
+04:51.595 --> 04:55.120
+enforce conservation,
+and estimate the local fields.
+
+04:55.710 --> 04:59.975
+For the Mach ten cylinder, follow
+the horizontal velocity distribution
+
+04:59.975 --> 05:02.200
+from the free stream into the shock.
+
+05:02.200 --> 05:03.900
+A second peak appears.
+
+05:03.980 --> 05:06.445
+Behind the shock, the black network curve
+
+05:06.445 --> 05:09.170
+nearly covers the red spectral curve.
+
+05:09.170 --> 05:11.950
+The blue curve uses
+a simpler collision model.
+
+05:12.030 --> 05:16.820
+To measure the error, we use
+the full two-dimensional velocity plane.
+
+05:16.820 --> 05:19.745
+At seven of the eight sites,
+the relative error is
+
+05:19.745 --> 05:23.000
+between half a percent
+and one point two percent.
+
+05:23.080 --> 05:25.920
+In the near wake, on the left,
+the difference reaches
+
+05:25.920 --> 05:28.270
+eleven point seven percent.
+
+05:28.270 --> 05:32.380
+The reference solution itself changes
+with velocity resolution.
+
+05:32.960 --> 05:35.375
+A plane shock has no solid wall.
+
+05:35.375 --> 05:39.620
+Instead, we know the equilibrium states
+far upstream and downstream.
+
+05:39.700 --> 05:42.190
+Following Mott-Smith,
+start with a mixture of
+
+05:42.190 --> 05:45.620
+a narrow, cold distribution
+and a broader, hot one.
+
+05:45.700 --> 05:48.415
+The network corrects both populations.
+
+05:48.415 --> 05:52.950
+The Boltzmann residual and the constancy
+of fluxes constrain the result.
+
+05:53.030 --> 05:57.995
+For hard spheres, the shock loss uses
+three measures of the kinetic residual.
+
+05:57.995 --> 06:00.850
+One emphasizes the high velocity tail.
+
+06:00.930 --> 06:05.945
+The flux term keeps the mass,
+momentum and energy fluxes constant.
+
+06:05.945 --> 06:08.780
+A separate term fixes
+the position of the shock.
+
+06:08.860 --> 06:12.325
+These coefficients belong
+to this shock calculation.
+
+06:12.325 --> 06:15.870
+Each physical problem has
+its own training objective.
+
+06:16.460 --> 06:19.650
+Here are four slices
+through a Mach ten shock.
+
+06:19.650 --> 06:23.890
+Compare the incoming distribution
+with the one at the density midpoint.
+
+06:23.970 --> 06:26.360
+The blue line is the network.
+
+06:26.360 --> 06:30.285
+The symbols come from an independent
+conservative projection method
+
+06:30.285 --> 06:32.300
+on three velocity grids.
+
+06:32.380 --> 06:34.020
+Now move downstream.
+
+06:34.020 --> 06:38.195
+The broad population grows as
+the narrow incoming peak shrinks.
+
+06:38.195 --> 06:40.640
+Notice the change of vertical scale.
+
+06:40.720 --> 06:43.735
+On the right, a small second peak remains.
+
+06:43.735 --> 06:47.660
+This is a feature we could easily
+miss by checking density alone.
+
+06:48.210 --> 06:52.780
+Now measure molecular velocity
+in units of the upstream flow speed.
+
+06:52.860 --> 06:56.275
+As the Mach number increases,
+the incoming peak narrows.
+
+06:56.275 --> 06:58.040
+Its area stays fixed.
+
+06:58.120 --> 07:01.460
+In the infinite Mach limit,
+the incoming Maxwellian
+
+07:01.460 --> 07:03.970
+becomes a Dirac mass in these units.
+
+07:04.050 --> 07:05.640
+That's a singular limit,
+
+07:05.640 --> 07:09.260
+distinct from training a network
+at any finite Mach number.
+
+07:09.710 --> 07:13.990
+So why did those two nearby directions
+give different answers?
+
+07:14.200 --> 07:16.240
+One ray starts at the wall.
+
+07:16.240 --> 07:19.580
+The other brings in the history
+of the gas beyond it.
+
+07:19.660 --> 07:22.875
+The geometry tells us
+where to look for a jump.
+
+07:22.875 --> 07:27.120
+Collisions and boundary values
+tell us how large it is.
+
+07:27.200 --> 07:28.790
+That's the part of the physics
+
+07:28.790 --> 07:32.120
+we can put into the network
+before training begins.
+
+07:32.710 --> 07:34.220
+Thank you for watching.
