@@ -1,158 +1,157 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:08.450
-How the method of characteristics works: from gas dynamics to the Boltzmann equation
+00:00:00.300 --> 00:00:11.096
+In this short film we will see how the method of characteristics works, starting from gas dynamics and ending with the Boltzmann equation.
 
 2
-00:00:09.500 --> 00:00:15.950
-In gas dynamics a disturbance does not spread everywhere at once: it travels along special curves in the x–t plane.
+00:00:11.146 --> 00:00:20.244
+In gas dynamics, a small disturbance does not spread everywhere at once. It travels along special curves in the x t plane.
 
 3
-00:00:16.000 --> 00:00:22.950
-These curves are the characteristics. A C⁺ characteristic moves at the speed u + a.
+00:00:20.294 --> 00:00:27.268
+These curves are called the characteristics. A C plus characteristic moves to the right with the speed u plus a.
 
 4
-00:00:23.000 --> 00:00:30.950
-Along each C⁺ curve one quantity, the Riemann invariant J⁺, stays constant.
+00:00:27.318 --> 00:00:34.919
+Along each C plus curve, one quantity, the Riemann invariant J plus, stays exactly constant.
 
 5
-00:00:31.000 --> 00:00:38.950
-So the flow at any point is found by following its curve back to where the data are known.
+00:00:34.969 --> 00:00:43.522
+So, to find the flow at any point, we simply follow its characteristic back to where the data are already known.
 
 6
-00:00:39.000 --> 00:00:46.950
-Here the gas behind is faster, so the curves converge and the profile steepens.
+00:00:43.572 --> 00:00:54.017
+Here, the gas behind is moving faster than the gas ahead, so the curves converge, and the profile becomes steeper and steeper.
 
 7
-00:00:47.000 --> 00:00:54.950
-Where curves of the same family cross, the solution breaks: a shock forms.
+00:00:54.067 --> 00:01:03.085
+And where curves of the same family finally cross, the smooth solution breaks down, and a shock wave forms.
 
 8
-00:00:55.500 --> 00:01:01.950
-In a rarefied gas we follow the molecules themselves.
+00:01:03.135 --> 00:01:10.921
+In a rarefied gas, we take a different view: we follow the molecules themselves.
 
 9
-00:01:02.000 --> 00:01:08.950
-Between two collisions a molecule flies in a straight line at constant velocity ξ.
+00:01:10.971 --> 00:01:16.703
+Between two collisions, a molecule flies in a straight line, at a constant velocity ξ.
 
 10
-00:01:09.000 --> 00:01:16.950
-The distribution function f(x, ξ) counts how many molecules are at x with velocity ξ.
+00:01:16.753 --> 00:01:26.026
+The distribution function, f of x and ξ, tells us how many molecules are at the point x with the velocity ξ.
 
 11
-00:01:17.000 --> 00:01:25.950
-The Boltzmann equation says: along a flight path, f changes only because of collisions.
+00:01:26.076 --> 00:01:34.049
+The Boltzmann equation then says something very simple: along a flight path, f changes only because of collisions.
 
 12
-00:01:26.000 --> 00:01:34.950
-So the characteristics of the Boltzmann equation are the straight flight paths: dx/dt = ξ.
+00:01:34.099 --> 00:01:42.257
+So the characteristics of the Boltzmann equation are just these straight flight paths, d x by d t equals ξ.
 
 13
-00:01:35.500 --> 00:01:41.950
-There is one family of lines for every molecular velocity.
+00:01:42.307 --> 00:01:47.052
+There is one whole family of such lines for every molecular velocity.
 
 14
-00:01:42.000 --> 00:01:48.950
-Lines of one family are parallel and never cross, so a shock is a smooth layer a few mean free paths thick.
+00:01:47.102 --> 00:01:57.350
+Lines of one family are parallel and never cross. That is why a kinetic shock is a smooth layer, a few mean free paths thick.
 
 15
-00:01:49.000 --> 00:01:57.950
-Lines of different families cross: there molecules collide, and collisions couple all the lines.
+00:01:57.400 --> 00:02:05.151
+Lines of different families do cross. That is where molecules collide, and the collisions couple all the lines together.
 
 16
-00:01:58.500 --> 00:02:04.950
-Take one line: from a point P, look back along −ξ until you reach the wall.
+00:02:05.201 --> 00:02:12.674
+Now take one line. From a point P, we look backwards, along minus ξ, until we reach the wall.
 
 17
-00:02:05.000 --> 00:02:11.950
-Molecules leave the wall (blue) and fly towards P.
+00:02:12.724 --> 00:02:17.202
+Molecules leave the wall, shown in blue, and fly towards P.
 
 18
-00:02:12.000 --> 00:02:19.950
-On the way some of them collide and leave the line: this is the loss term, ν f.
+00:02:17.252 --> 00:02:22.671
+On the way, some of them collide and are knocked off the line. This is the loss term, nu times f.
 
 19
-00:02:20.000 --> 00:02:27.950
-Collisions on the line also create new molecules with velocity ξ (orange): the gain term, G.
+00:02:22.721 --> 00:02:34.153
+At the same time, collisions on the line create new molecules with velocity ξ, shown in orange. This is the gain term, G.
 
 20
-00:02:28.000 --> 00:02:35.950
-A molecule survives τ mean free paths with probability exp(−τ): 37 % after one, 5 % after three.
+00:02:34.203 --> 00:02:44.370
+A molecule survives tau mean free paths with probability e to the minus tau: about thirty seven percent after one, and five percent after three.
 
 21
-00:02:36.000 --> 00:02:42.950
-So what reaches P is a mixture: wall molecules with weight E, collision products with weight 1 − E.
+00:02:44.420 --> 00:02:55.318
+So what finally reaches P is a mixture: wall molecules with weight E, and collision products with weight one minus E.
 
 22
-00:02:43.000 --> 00:02:49.950
+00:02:55.368 --> 00:03:00.577
 This is Sone's integral form of the Boltzmann equation, and it is exact.
 
 23
-00:02:50.500 --> 00:02:57.950
-Move P away from the wall and the mixture changes.
+00:03:00.627 --> 00:03:06.649
+Now let us move the point P away from the wall, and watch how the mixture changes.
 
 24
-00:02:58.000 --> 00:03:05.950
-Close to the wall f is mostly wall molecules; far from it, mostly collision products.
+00:03:06.699 --> 00:03:14.219
+Close to the wall, f is made mostly of wall molecules. Far from it, f is made mostly of collision products.
 
 25
-00:03:06.000 --> 00:03:14.950
-Very rarefied gas: E → 1, free-molecular flow. Dense gas: E → 0, and f becomes the local Maxwellian.
+00:03:14.269 --> 00:03:25.353
+In a very rarefied gas, E tends to one, and we have free molecular flow. In a dense gas, E tends to zero, and f becomes the local Maxwellian.
 
 26
-00:03:15.500 --> 00:03:22.950
-Now stand at a point X near a cylinder and turn the backward ray all the way round.
+00:03:25.403 --> 00:03:32.319
+Now let us stand at a point X near a cylinder, and turn the backward ray all the way round.
 
 27
-00:03:23.000 --> 00:03:30.950
-Some rays end on the body (orange): those molecules came from the wall.
+00:03:32.369 --> 00:03:37.601
+Some rays end on the body, shown in orange. Those molecules came from the wall.
 
 28
-00:03:31.000 --> 00:03:38.950
-The others go to the free stream (blue): those molecules came from far upstream.
+00:03:37.651 --> 00:03:44.033
+The others go out to the free stream, shown in blue. Those molecules came from far upstream.
 
 29
-00:03:39.000 --> 00:03:47.950
-At the two grazing directions the source switches suddenly, so f jumps.
+00:03:44.083 --> 00:03:51.754
+At the two grazing directions, the source switches suddenly, from wall to free stream, and so the distribution function jumps.
 
 30
-00:03:48.000 --> 00:03:55.950
-Where the jump sits depends only on geometry. Its size shrinks like E: in a denser gas it fades.
+00:03:51.804 --> 00:04:00.462
+Where the jump sits depends only on the geometry. Its size shrinks like E, so in a denser gas it fades away.
 
 31
-00:03:56.000 --> 00:04:04.950
-This discontinuity was shown by Sone and Takata (1992). A smooth network cannot place it by itself.
+00:04:00.512 --> 00:04:08.960
+This discontinuity was shown by Sone and Takata in 1992. A smooth neural network cannot place it by itself.
 
 32
-00:04:05.500 --> 00:04:12.950
-In a cavity the walls are concave: no ray grazes a wall.
+00:04:09.010 --> 00:04:14.069
+In a cavity, the walls are concave, so no ray ever grazes a wall.
 
 33
-00:04:13.000 --> 00:04:20.950
-f jumps only where the ray passes a corner and switches from the moving lid to a side wall.
+00:04:14.119 --> 00:04:21.430
+Here f jumps only where the ray passes a corner, and switches from the moving lid to a side wall.
 
 34
-00:04:21.000 --> 00:04:29.950
-These corner directions are known in advance, from the geometry alone.
+00:04:21.480 --> 00:04:27.409
+These corner directions are known in advance, from the geometry alone, before we solve anything.
 
 35
-00:04:30.500 --> 00:04:37.950
-Our networks are built on exactly this structure.
+00:04:27.459 --> 00:04:31.472
+Our neural networks are built on exactly this structure.
 
 36
-00:04:38.000 --> 00:04:45.950
+00:04:31.522 --> 00:04:38.090
 The wall part, f_b E, is computed exactly by tracing rays, and it carries every jump.
 
 37
-00:04:46.000 --> 00:04:52.950
-The network learns only the smooth part made by collisions, (1 − E) B e^N.
+00:04:38.140 --> 00:04:47.958
+The network learns only the smooth part that is made by collisions: one minus E, times B, e to the N.
 
 38
-00:04:53.000 --> 00:04:59.950
-The jumps are never learned: they are built into the formula.
+00:04:48.008 --> 00:04:55.377
+So the jumps are never learned. They are built directly into the formula.
 
 39
-00:05:00.500 --> 00:05:05.450
-Boltzmann-SI · Theory, step by step
-
+00:04:55.427 --> 00:05:00.451
+Boltzmann S I. Theory, step by step.
