@@ -113,11 +113,11 @@ The value of the invariant there is the value at the black dot.
 Now look closely at the grey lines.
 
 29
-00:02:31.058 --> 00:02:38.555
+00:02:31.058 --> 00:02:38.554
 The gas behind is faster than the gas ahead, so the curves on the left are steeper in x and catch up with the curves on the right.
 
 30
-00:02:38.605 --> 00:02:43.605
+00:02:38.604 --> 00:02:43.605
 They converge, and in the upper panel the velocity profile becomes steeper and steeper.
 
 31
@@ -469,157 +469,321 @@ We stand at a point X near a circular cylinder, the grey disc, and turn the back
 The graph on the right plots f at X, for one molecular speed, against the direction of the backward ray.
 
 118
-00:11:14.169 --> 00:11:20.885
+00:11:14.169 --> 00:11:20.765
 While the ray points away from the body, it goes out to the free stream, and the curve is drawn in blue.
 
 119
-00:11:20.935 --> 00:11:25.959
-Those molecules came from far upstream, carrying the free stream distribution.
+00:11:20.815 --> 00:11:29.008
+The molecules arriving from these directions started far upstream, in the cold free stream, and on the way some of them collided.
 
 120
-00:11:26.009 --> 00:11:29.211
-The curve changes smoothly as the direction turns.
+00:11:29.058 --> 00:11:37.378
+So the blue value is a mixture of free-stream molecules and collision products, and as we turn the ray, the mixture changes slowly.
 
 121
-00:11:29.261 --> 00:11:33.290
-When the ray turns towards the body, it ends on the cylinder surface.
+00:11:37.428 --> 00:11:39.742
+That is why the blue curve is smooth.
 
 122
-00:11:33.340 --> 00:11:37.960
-Those directions are inside the shaded wedge, and the curve is drawn in orange.
+00:11:39.792 --> 00:11:44.434
+When the ray turns towards the body, it ends on the cylinder surface.
 
 123
-00:11:38.010 --> 00:11:43.457
-Those molecules came from the hot wall of the body, with a completely different distribution.
+00:11:44.484 --> 00:11:49.398
+These directions form the shaded wedge, and the curve is drawn in orange.
 
 124
-00:11:43.507 --> 00:11:46.270
-Look at the two dashed lines labelled grazing.
+00:11:49.448 --> 00:11:53.614
+Molecules from these directions left the wall of the cylinder.
 
 125
-00:11:46.320 --> 00:11:50.610
-They are the two directions in which the ray just touches the cylinder.
+00:11:53.664 --> 00:12:01.774
+The wall emits its own Maxwellian, set by the wall temperature, which is very different from the cold, fast free stream.
 
 126
-00:11:50.660 --> 00:12:01.185
-Exactly there, the source of the molecules switches suddenly from free stream to wall, and so the distribution function jumps: the orange curve sits well above the blue one.
+00:12:01.824 --> 00:12:11.565
+The orange curve is highest in the middle of the wedge, where the ray to the wall is shortest, so the fewest wall molecules are lost on the way.
 
 127
-00:12:01.235 --> 00:12:02.291
-Two facts follow.
+00:12:11.615 --> 00:12:14.706
+Now look at the two dashed lines labelled grazing.
 
 128
-00:12:02.341 --> 00:12:09.184
-First, where the jump sits depends only on the geometry, on where the ray grazes the body, not on the gas.
+00:12:14.756 --> 00:12:19.165
+They are the two directions in which the ray just touches the cylinder.
 
 129
-00:12:09.234 --> 00:12:11.265
-Second, its size shrinks like E.
+00:12:19.215 --> 00:12:22.682
+On one side of a grazing line, the ray ends on the wall.
 
 130
-00:12:11.315 --> 00:12:19.784
-Watch the mean free path, written in red, become shorter: the gas becomes denser, fewer wall molecules survive, and the jump fades.
+00:12:22.732 --> 00:12:27.079
+On the other side, it slips past the body and goes to the free stream.
 
 131
-00:12:19.834 --> 00:12:27.670
-This discontinuity of the distribution function near a convex body was shown by Sone and Takata in 1992.
+00:12:27.129 --> 00:12:35.998
+Between two neighbouring directions, the source of the molecules changes completely, from the wall Maxwellian to the free-stream distribution.
 
 132
-00:12:27.720 --> 00:12:32.371
-It is a property of the exact solution, not a numerical error.
+00:12:36.048 --> 00:12:41.713
+The collision part, on the other hand, changes only a little between two neighbouring rays.
 
 133
-00:12:32.421 --> 00:12:39.649
-And it matters for us, because a smooth neural network cannot place such a sharp jump by itself.
+00:12:41.763 --> 00:12:47.114
+So the distribution function jumps, and the orange curve sits well above the blue one.
 
 134
-00:12:39.699 --> 00:12:40.689
-Now the cavity.
+00:12:47.164 --> 00:12:48.230
+Two facts follow.
 
 135
-00:12:40.739 --> 00:12:48.036
-The black dot is the point P inside a square box, and the arrow shows that the top lid moves to the right.
+00:12:48.280 --> 00:12:55.185
+First, where the jump sits depends only on the geometry, on where the ray grazes the body, not on the gas.
 
 136
-00:12:48.086 --> 00:12:55.799
-The walls of a cavity are concave, so a ray from P can never just graze a wall: it always hits one wall cleanly.
+00:12:55.235 --> 00:12:58.400
+Second, its size is set by the survival factor E.
 
 137
-00:12:55.849 --> 00:13:00.214
-Here f jumps only where the backward ray passes a corner of the box.
+00:12:58.450 --> 00:13:07.651
+Watch the mean free path, written in red, become shorter: the gas becomes denser, fewer wall molecules reach the point X, and the jump fades.
 
 138
-00:13:00.264 --> 00:13:08.784
-In the graph, the wine curve is for rays that end on the moving lid, and the blue curves are for rays that end on the walls at rest.
+00:13:07.701 --> 00:13:14.532
+This discontinuity of the distribution function near a convex body was shown by Sone and Takata in 1992.
 
 139
-00:13:08.834 --> 00:13:15.406
-At the two upper corners the ray switches from a side wall to the moving lid, and f jumps up and down.
+00:13:14.582 --> 00:13:18.635
+It is a property of the exact solution, not a numerical error.
 
 140
-00:13:15.456 --> 00:13:21.248
-At the two lower corners the ray switches between two resting walls, so f only has a kink.
+00:13:18.685 --> 00:13:24.986
+And it matters for us, because a smooth neural network cannot place such a sharp jump by itself.
 
 141
-00:13:21.298 --> 00:13:29.799
-The important point is that these corner directions, the dashed lines, are known in advance from the geometry alone, before we solve anything.
+00:13:25.036 --> 00:13:28.294
+Let us now write down exactly how big the jump is.
 
 142
-00:13:29.849 --> 00:13:34.495
-So we know exactly where in velocity space the distribution function may jump.
+00:13:28.344 --> 00:13:33.362
+Here is the size of the jump, from the same integral form.
 
 143
-00:13:34.545 --> 00:13:39.120
-Our neural networks are built on exactly this structure.
+00:13:33.412 --> 00:13:38.778
+Along every ray, f equals f_b E, plus one minus E times F bar.
 
 144
-00:13:39.170 --> 00:13:46.140
-We write f as the integral form, f equals f_b E plus one minus E times B, e to the N.
+00:13:38.828 --> 00:13:48.829
+When the ray crosses a grazing direction, the length of the ray and the collisions along it change only a little, so E and F bar are continuous.
 
 145
-00:13:46.190 --> 00:13:52.093
-The first part, f_b E, shown in orange, is computed exactly by tracing rays through the geometry.
+00:13:48.879 --> 00:13:51.201
+Only the boundary data f b switch.
 
 146
-00:13:52.143 --> 00:13:59.885
-It contains the wall distributions and the survival factor, and it carries every jump, here the step at the grazing directions.
+00:13:51.251 --> 00:13:54.039
+Just on the body, f b is the wall Maxwellian.
 
 147
-00:13:59.935 --> 00:14:03.731
-The second part, shown in blue, is what the network learns.
+00:13:54.089 --> 00:13:57.192
+Just past it, f b is the free-stream distribution.
 
 148
-00:14:03.781 --> 00:14:10.575
-It is the smooth part made by collisions: one minus E times B, e to the N, where N is the neural network.
+00:13:57.242 --> 00:14:04.263
+So the jump in f is simply E times the difference between the wall Maxwellian and the free-stream distribution.
 
 149
-00:14:10.625 --> 00:14:16.767
-The exponential keeps it positive, and because it is smooth, a network can represent it easily.
+00:14:04.313 --> 00:14:09.476
+Its position is fixed by the geometry, and its size is proportional to E.
 
 150
-00:14:16.817 --> 00:14:25.583
-Adding the two parts gives the full distribution function, the wine curve at the bottom, with its jump in exactly the right place.
+00:14:09.526 --> 00:14:13.260
+In a denser gas, E is small, and the jump fades away.
 
 151
-00:14:25.633 --> 00:14:29.923
-So the jumps are never learned: they are built into the formula.
+00:14:13.310 --> 00:14:14.259
+Now the cavity.
 
 152
-00:14:29.973 --> 00:14:38.942
-By construction, the wall condition, the cold free-stream beam, every jump and its decay, and the free molecular limit are all exact.
+00:14:14.309 --> 00:14:17.520
+The black dot is the point P inside a square box.
 
 153
-00:14:38.992 --> 00:14:40.096
-Boltzmann S I.
+00:14:17.570 --> 00:14:24.241
+The top wall, the lid, moves to the right, shown by the arrow, and the other three walls are at rest.
 
 154
-00:14:40.146 --> 00:14:41.825
-Theory, step by step.
+00:14:24.291 --> 00:14:31.894
+The walls of a cavity are concave, so a ray from P can never just graze a wall: it always ends cleanly on one wall.
 
 155
-00:14:41.875 --> 00:14:48.497
-The theory is from Sone's Molecular Gas Dynamics, and from Sone and Takata, 1992.
+00:14:31.944 --> 00:14:41.590
+In the graph, the wine curve is for backward rays that end on the moving lid, and the blue curves are for rays that end on the three walls at rest.
 
 156
-00:14:48.547 --> 00:14:50.392
+00:14:41.640 --> 00:14:48.450
+A molecule that leaves the lid is emitted with the lid Maxwellian, which is shifted by the lid velocity.
+
+157
+00:14:48.500 --> 00:14:54.518
+A molecule that leaves a wall at rest is emitted with a Maxwellian centred at zero velocity.
+
+158
+00:14:54.568 --> 00:15:02.894
+For the molecular speed shown here, the shifted lid Maxwellian is much larger, so the wine curve lies well above the blue ones.
+
+159
+00:15:02.944 --> 00:15:09.160
+At the two upper corners, the backward ray switches from a side wall at rest to the moving lid.
+
+160
+00:15:09.210 --> 00:15:14.700
+The source changes suddenly, so f jumps up, and then down again at the other corner.
+
+161
+00:15:14.750 --> 00:15:20.807
+At the two lower corners, the ray switches from one wall at rest to another wall at rest.
+
+162
+00:15:20.857 --> 00:15:25.060
+Both walls emit the same Maxwellian, so f does not jump there.
+
+163
+00:15:25.110 --> 00:15:31.921
+Only the distance to the wall changes its trend, and the curve has a kink, a sudden change of slope.
+
+164
+00:15:31.971 --> 00:15:41.937
+The important point is that all these corner directions, the dashed lines, are known in advance from the geometry alone, before we solve anything.
+
+165
+00:15:41.987 --> 00:15:43.969
+Let us write this for the cavity.
+
+166
+00:15:44.019 --> 00:15:47.910
+The moving lid emits a Maxwellian shifted by the lid velocity U.
+
+167
+00:15:47.960 --> 00:15:51.666
+The walls at rest emit a Maxwellian centred at zero velocity.
+
+168
+00:15:51.716 --> 00:16:02.900
+At an upper corner, the ray switches between a side wall and the lid, so the jump is E times the difference between the lid Maxwellian and the rest Maxwellian.
+
+169
+00:16:02.950 --> 00:16:04.948
+This is not zero, so f jumps.
+
+170
+00:16:04.998 --> 00:16:11.548
+At a lower corner, the ray switches between two walls at rest with the same Maxwellian, so the difference is zero.
+
+171
+00:16:11.598 --> 00:16:13.284
+There is no jump, only a kink.
+
+172
+00:16:13.334 --> 00:16:18.536
+And all these corner directions are known before we solve anything.
+
+173
+00:16:18.586 --> 00:16:23.395
+So we can tell the network exactly where f is allowed to jump.
+
+174
+00:16:23.445 --> 00:16:28.020
+Our neural networks are built on exactly this structure.
+
+175
+00:16:28.070 --> 00:16:35.040
+We write f as the integral form, f equals f_b E plus one minus E times B, e to the N.
+
+176
+00:16:35.090 --> 00:16:40.992
+The first part, f_b E, shown in orange, is computed exactly by tracing rays through the geometry.
+
+177
+00:16:41.042 --> 00:16:48.785
+It contains the wall distributions and the survival factor, and it carries every jump, here the step at the grazing directions.
+
+178
+00:16:48.835 --> 00:16:52.631
+The second part, shown in blue, is what the network learns.
+
+179
+00:16:52.681 --> 00:16:59.475
+It is the smooth part made by collisions: one minus E times B, e to the N, where N is the neural network.
+
+180
+00:16:59.525 --> 00:17:05.667
+The exponential keeps it positive, and because it is smooth, a network can represent it easily.
+
+181
+00:17:05.717 --> 00:17:14.483
+Adding the two parts gives the full distribution function, the wine curve at the bottom, with its jump in exactly the right place.
+
+182
+00:17:14.533 --> 00:17:18.823
+So the jumps are never learned: they are built into the formula.
+
+183
+00:17:18.873 --> 00:17:27.842
+By construction, the wall condition, the cold free-stream beam, every jump and its decay, and the free molecular limit are all exact.
+
+184
+00:17:27.892 --> 00:17:31.871
+Finally, let us see how this idea is used in our three problems.
+
+185
+00:17:31.921 --> 00:17:37.732
+For the normal shock, there are no walls and no jumps, because the shock is a smooth layer.
+
+186
+00:17:37.782 --> 00:17:47.263
+The network starts from Mott-Smith's picture: a mixture of the upstream and downstream Maxwellians, with a weight s of x that goes from zero to one.
+
+187
+00:17:47.313 --> 00:17:52.351
+A network multiplies each Maxwellian by a correction factor, one plus g sinh N.
+
+188
+00:17:52.401 --> 00:17:59.444
+It is trained by the residual of the full Boltzmann equation, with no solution data, from Mach two up to Mach thirty.
+
+189
+00:17:59.494 --> 00:18:09.661
+For the lid-driven cavity, the formula is the integral form: the wall part, f_w E, plus one minus E times a rest Maxwellian times e to the N.
+
+190
+00:18:09.711 --> 00:18:21.840
+The corners split the velocity space into four sectors, so every jump is in the right place, and the network is trained by the residual of the hard-sphere Boltzmann equation.
+
+191
+00:18:21.890 --> 00:18:31.685
+For the Mach-ten cylinder, the same integral form is used, but the rays are traced through the bow shock, with the optical depth computed along each ray.
+
+192
+00:18:31.735 --> 00:18:42.180
+Here the integral form is solved as an iteration: compute the collisions, evaluate the formula along the rays, and refit the network, until it no longer changes.
+
+193
+00:18:42.230 --> 00:18:51.698
+In every case, the network outputs the distribution function itself, and the results are checked against DSMC and deterministic Boltzmann solvers.
+
+194
+00:18:51.748 --> 00:18:52.851
+Boltzmann S I.
+
+195
+00:18:52.901 --> 00:18:54.581
+Theory, step by step.
+
+196
+00:18:54.631 --> 00:19:01.253
+The theory is from Sone's Molecular Gas Dynamics, and from Sone and Takata, 1992.
+
+197
+00:19:01.303 --> 00:19:03.147
 Thank you for watching.
