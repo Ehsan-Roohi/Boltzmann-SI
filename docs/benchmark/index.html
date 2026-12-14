@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive comparison of kinetic PINN solutions with DSMC and deterministic Boltzmann, BGK solutions: lid-driven cavity and Mach 10 cylinder, from stored results.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/benchmark/">
+<title>Interactive Benchmark | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.pubs{list-style:none;margin:14px 0 0;padding:0;max-width:96ch}
+.pubs li{padding:14px 0 14px 18px;border-bottom:1px solid #e4e9e7;position:relative}
+.pubs li:last-child{border-bottom:0}
+.pubs li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pubs .t{display:block;font-weight:650;line-height:1.4;font-size:1rem;margin-bottom:4px}
+.pubs .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}.pubs .t a:hover{color:var(--wine);text-decoration-color:var(--wine)}
+.pubs .a,.pubs .v{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.pubs .a strong{color:var(--ink);font-weight:650}
+.pubs .v i{color:var(--ink)}
+.pubs .s{color:var(--wine);font-weight:550}
+.chips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{display:inline-block;font:600 .66rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:#eef2f1;color:var(--muted)}
+.chip.ml{background:#f3e6ea;color:var(--wine)}.chip.shock{background:#e7eef7;color:#2b5d94}.chip.cavity{background:#e4efe7;color:#256b3a}.chip.cyl{background:#fbeee2;color:#9a4a12}.chip.kin{background:#efecf5;color:#5a4a86}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}.pubs li{padding-left:14px}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" crossorigin="anonymous"></script>
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><a href="../theory/">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></span></span><a href="../benchmark/" aria-current="page">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a><a href="../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<h1>Interactive Benchmark</h1>
+<p class="lede">Compare the kinetic PINN with DSMC and with deterministic solutions of the Boltzmann and BGK equations. The plots are drawn from stored solver and network output; nothing is computed in the browser. Only combinations with stored data are offered.</p>
+<style>
+.bm-sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:0 0 14px;max-width:1060px}
+.bm-sel label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.bm-sel select{font:inherit;font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;width:100%}
+.bm-sel select:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+#bm-what{max-width:100ch;margin:0 0 6px}#bm-a,#bm-b{width:100%}#bm-msg{color:var(--wine);font-weight:600}
+@media(max-width:760px){.bm-sel{grid-template-columns:1fr 1fr}}@media(max-width:460px){.bm-sel{grid-template-columns:1fr}}
+</style>
+<div class="bm-sel">
+<label>Geometry<select id="s-geo"></select></label>
+<label>Mach number<select id="s-mach"></select></label>
+<label>Knudsen number<select id="s-kn"></select></label>
+<label>Collision operator<select id="s-op"></select></label>
+<label>Physical quantity<select id="s-q"></select></label>
+<label>Reference solver<select id="s-ref"></select></label>
+</div>
+<p id="bm-what" class="note"></p>
+<p id="bm-msg" role="status"></p>
+<div id="bm-a"></div>
+<div id="bm-b"></div>
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">What is stored</h2>
+<ul style="padding-left:1.2em;line-height:1.6;max-width:92ch">
+<li><strong>Lid-driven cavity</strong>, δ = 1 (Kn ≈ 0.89), lid speed U sin²(πx), U = 0.05√2. Hard spheres: the Boltzmann PINN and the deterministic solution of the full Boltzmann equation (finite volumes, first-order upwind, fast spectral collision operator; 192² cells, 48³ velocities). BGK: the BGK PINN and a discrete-velocity solution of the BGK equation on 128² cells. All fields are shown in units of U on an 80 × 80 plotting grid. There is no DSMC solution for this case. The accuracy table on the <a href="../boltzmann/#cavity" style="color:var(--wine);font-weight:600">Deterministic Boltzmann</a> page uses a finer reference (128² cells, 80³ velocities) than the hard-sphere fields here, so the differences shown on this page are not the same numbers as in that table.</li>
+<li><strong>Cylinder</strong>, argon, Mach 10, Kn 0.25, wall at 2.5 T∞. The Boltzmann (VHS) PINN at its final training state, DSMC, the deterministic fast spectral solution of the Boltzmann (VHS) equation, and the same deterministic solver with the BGK model. Wall loads in units of n∞kT∞ and n∞kT∞(kT∞/m)<sup>1/2</sup>; DSMC wall values are averaged over 3° bins. The distribution function is stored at eight points, as the reduced distribution ∫f dv<sub>z</sub> on the velocity nodes of the deterministic solver; it is not stored for DSMC.</li>
+</ul>
+<p class="note">The PINN is not a deterministic solver: it is a neural network trained on the kinetic equation, and the deterministic and DSMC solutions are used only to check it. Results and methods are on the <a href="../cavity/">Cavity</a>, <a href="../cylinder/">Cylinder</a> and <a href="../boltzmann/">Deterministic Boltzmann</a> pages.</p>
+</section>
+<script>
+(function(){
+var REF_HS='Deterministic Boltzmann: finite volumes, fast spectral operator (192² cells, 48³ velocities)';
+var REF_BGK='Discrete-velocity solution of the BGK equation (128² cells)';
+var CASES=[
+ {geo:'Lid-driven cavity',mach:'0.055 (lid speed U = 0.05√2)',kn:'0.89 (δ = 1)',op:'Hard-sphere Boltzmann',type:'cav',file:'cavity_hs.json',refs:[REF_HS],pinn:'Boltzmann PINN',refshort:'Deterministic Boltzmann'},
+ {geo:'Lid-driven cavity',mach:'0.055 (lid speed U = 0.05√2)',kn:'0.89 (δ = 1)',op:'BGK',type:'cav',file:'cavity_bgk.json',refs:[REF_BGK],pinn:'BGK PINN',refshort:'BGK discrete-velocity solution'},
+ {geo:'Cylinder',mach:'10',kn:'0.25',op:'Boltzmann (VHS, argon)',type:'cyl',file:'cylinder.json',refs:['All references','DSMC','Deterministic Boltzmann (fast spectral)','BGK, same deterministic solver']}
+];
+var QCAV=[['rho','Density, (ρ − 1)/U'],['ux','Velocity u_x/U'],['uy','Velocity u_y/U'],['T','Temperature, (T − 1)/U'],['sxy','Shear stress σ_xy/U'],['qx','Heat flux q_x/U'],['qy','Heat flux q_y/U']];
+var QCYL=[['s:p','Wall pressure','p / (n∞ kT∞)'],['s:tau','Wall shear stress','τ / (n∞ kT∞)'],['s:q','Wall heat flux','q / (n∞ kT∞ (kT∞/m)^½)'],
+ ['l:rho','Stagnation line: density','n / n∞'],['l:T','Stagnation line: temperature','T / T∞'],['l:ux','Stagnation line: velocity','u_x / (kT∞/m)^½'],['f','Distribution function at a point','']];
+var PTS=['upstream, ahead of the shock','shock, stagnation line','behind the shock, stagnation line','next to the stagnation point','near the wall, 32°','shoulder, 0.5 R off the wall','wake, behind the body','wake, outer'];
+var C={pinn:'#841737',fsm:'#8a979b',dsmc:'#1d282b',bgk:'#2b6cb0'};
+var FONT={family:'Inter,"Segoe UI",Arial,sans-serif',size:12,color:'#1d282b'};
+var CFG={responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']};
+var el=function(i){return document.getElementById(i)},sel={geo:el('s-geo'),mach:el('s-mach'),kn:el('s-kn'),op:el('s-op'),q:el('s-q'),ref:el('s-ref')};
+var cache={},state={pt:[0.5,0.5],k:1};
+function fill(s,opts){var cur=s.value;s.innerHTML='';opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];s.appendChild(e)});
+ if(opts.some(function(o){return o[0]===cur}))s.value=cur;s.disabled=opts.length<2}
+function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
+function pick(){var c=CASES;['geo','mach','kn','op'].forEach(function(k){fill(sel[k],uniq(c.map(function(x){return x[k]})).map(function(v){return[v,v]}));c=c.filter(function(x){return x[k]===sel[k].value})});
+ var cs=c[0];fill(sel.q,(cs.type==='cav'?QCAV:QCYL).map(function(q){return[q[0],q[1]]}));fill(sel.ref,cs.refs.map(function(r){return[r,r]}));return cs}
+function load(f){if(!cache[f])cache[f]=fetch('data/'+f).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});return cache[f]}
+function draw(){var cs=pick();el('bm-msg').textContent='Loading…';
+ load(cs.file).then(function(D){el('bm-msg').textContent='';(cs.type==='cav'?cavity:cylinder)(cs,D)}).catch(function(){el('bm-msg').textContent='The stored data could not be loaded.'})}
+function near(a,v){var b=0;for(var i=1;i<a.length;i++)if(Math.abs(a[i]-v)<Math.abs(a[b]-v))b=i;return b}
+function ext(zs){var lo=Infinity,hi=-Infinity;zs.forEach(function(z){z.forEach(function(r){r.forEach(function(v){if(v!==null){if(v<lo)lo=v;if(v>hi)hi=v}})})});return[lo,hi]}
+
+function cavity(cs,D){
+ var q=sel.q.value,lab=QCAV.filter(function(x){return x[0]===q})[0][1],g=D.g,R=D.ref[q],P=D.pinn[q];
+ var dif=P.map(function(r,j){return r.map(function(v,i){return +(v-R[j][i]).toPrecision(4)})});
+ var e=ext([R,P]),d=ext([dif]),dm=Math.max(Math.abs(d[0]),Math.abs(d[1]));
+ el('bm-what').textContent=cs.geo+', δ = 1, '+cs.op+'. Left: '+cs.refshort+'. Middle: '+cs.pinn+'. Right: PINN minus reference. Click a point in any map to draw the profiles through it.';
+ var hm=function(z,ax,ca,nm){return{type:'heatmap',x:g,y:g,z:z,xaxis:'x'+ax,yaxis:'y'+ax,coloraxis:ca,name:nm,hovertemplate:'x %{x:.3f}, y %{y:.3f}<br>%{z:.4g}<extra>'+nm+'</extra>'}};
+ var ax=function(dom,a){return{domain:dom,range:[0,1],constrain:'domain',title:{text:'x / L'},anchor:a}},ay=function(a,s){return{range:[0,1],scaleanchor:s,constrain:'domain',title:{text:a==='x'?'y / L':''},anchor:a}};
+ var sh=[];['','2','3'].forEach(function(a){sh.push({type:'line',xref:'x'+a,yref:'y'+a,x0:state.pt[0],x1:state.pt[0],y0:0,y1:1,line:{color:'#fff',width:1,dash:'dot'}},{type:'line',xref:'x'+a,yref:'y'+a,x0:0,x1:1,y0:state.pt[1],y1:state.pt[1],line:{color:'#fff',width:1,dash:'dot'}})});
+ var ann=[[cs.refshort,0.14],[cs.pinn,0.5],['PINN − reference',0.86]].map(function(t){return{text:t[0],x:t[1],y:1.09,xref:'paper',yref:'paper',showarrow:false,font:{size:13}}});
+ Plotly.react('bm-a',[hm(R,'','coloraxis','reference'),hm(P,'2','coloraxis','PINN'),hm(dif,'3','coloraxis2','difference')],
+  {font:FONT,height:430,margin:{l:55,r:20,t:50,b:105},shapes:sh,annotations:ann,
+   xaxis:ax([0,0.28],'y'),yaxis:ay('x','x'),xaxis2:ax([0.36,0.64],'y2'),yaxis2:ay('x2','x2'),xaxis3:ax([0.72,1],'y3'),yaxis3:ay('x3','x3'),
+   coloraxis:{colorscale:'Viridis',cmin:e[0],cmax:e[1],colorbar:{orientation:'h',x:0.32,xanchor:'center',y:-0.2,yanchor:'top',len:0.6,thickness:12,title:{text:lab,side:'bottom'}}},
+   coloraxis2:{colorscale:'RdBu',reversescale:true,cmin:-dm,cmax:dm,colorbar:{orientation:'h',x:0.86,xanchor:'center',y:-0.2,yanchor:'top',len:0.28,thickness:12,title:{text:'difference',side:'bottom'}}}},CFG);
+ var i=near(g,state.pt[0]),j=near(g,state.pt[1]),col=function(z){return z.map(function(r){return r[i]})};
+ var ln=function(x,y,nm,k,ax2,show){return{x:x,y:y,name:nm,mode:'lines',xaxis:'x'+ax2,yaxis:'y'+ax2,legendgroup:k,showlegend:show,line:k==='pinn'?{color:C.pinn,width:2,dash:'dash'}:{color:C.fsm,width:4}}};
+ Plotly.react('bm-b',[ln(g,col(R),cs.refshort,'ref','',true),ln(g,col(P),cs.pinn,'pinn','',true),ln(g,R[j],cs.refshort,'ref','2',false),ln(g,P[j],cs.pinn,'pinn','2',false)],
+  {font:FONT,height:340,margin:{l:60,r:20,t:60,b:50},legend:{orientation:'h',y:1.22,x:0},
+   xaxis:{domain:[0,0.46],title:{text:'y / L, at x / L = '+g[i].toFixed(3)}},yaxis:{title:{text:lab},anchor:'x'},
+   xaxis2:{domain:[0.54,1],title:{text:'x / L, at y / L = '+g[j].toFixed(3)}},yaxis2:{anchor:'x2'}},CFG);
+ hook('bm-a',function(p){state.pt=[p.x,p.y];cavity(cs,D)});
+}
+
+function shown(k){var r=sel.ref.value;return r==='All references'||(k==='dsmc'&&r==='DSMC')||(k==='fsm'&&r.indexOf('fast spectral')>0)||(k==='bgk'&&r.indexOf('BGK')===0)}
+var NAME={pinn:'Boltzmann (VHS) PINN',fsm:'Deterministic Boltzmann (fast spectral, VHS)',dsmc:'DSMC',bgk:'BGK, same deterministic solver'};
+function tr(k,xy,extra){var t={x:xy[0],y:xy[1],name:NAME[k]};
+ if(k==='dsmc'){t.mode='markers';t.marker={symbol:'circle-open',size:6,color:C.dsmc}}else{t.mode='lines';t.line=k==='pinn'?{color:C.pinn,width:2.2,dash:'dash'}:k==='fsm'?{color:C.fsm,width:4.5}:{color:C.bgk,width:1.5}}
+ if(extra)for(var a in extra)t[a]=extra[a];return t}
+function cylinder(cs,D){
+ var q=sel.q.value,Q=QCYL.filter(function(x){return x[0]===q})[0];
+ if(q==='f')return fview(cs,D);
+ Plotly.purge('bm-b');el('bm-b').innerHTML='';
+ var surf=q[0]==='s',S=(surf?D.surface:D.line)[q.slice(2)];
+ el('bm-what').textContent='Cylinder, argon, Mach 10, Kn 0.25. '+Q[1]+' from the moments of the PINN distribution function, against the selected references. Click a legend entry to hide or show a curve.';
+ var t=['fsm','dsmc','bgk'].filter(shown).map(function(k){return tr(k,S[k])});t.push(tr('pinn',S.pinn));
+ Plotly.react('bm-a',t,{font:FONT,height:480,margin:{l:70,r:20,t:60,b:55},legend:{orientation:'h',y:1.16,x:0},
+  xaxis:surf?{title:{text:'angle from the stagnation point, degrees'},range:[0,180],dtick:30}:{title:{text:'x / R (cylinder surface at −1)'},range:[-6.25,-1]},
+  yaxis:{title:{text:Q[2]},type:q==='l:rho'?'log':'linear',rangemode:surf&&q!=='s:tau'?'tozero':'normal'}},CFG);
+ hook('bm-a',null);
+}
+function fview(cs,D){
+ var F=D.f,k=state.k,M=D.map,vx=F.vx,vy=F.vy;
+ var r=sel.ref.value,note=r==='DSMC'?' The distribution function is not stored for DSMC; the deterministic solution is shown instead.':'';
+ el('bm-what').textContent='Cylinder, argon, Mach 10, Kn 0.25. Click one of the eight numbered points in the temperature map to see the distribution function there (reduced distribution ∫f dv_z). Point '+(k+1)+': '+PTS[k]+', (x, y) = ('+F.P[k][0].toFixed(2)+', '+F.P[k][1].toFixed(2)+') R.'+note;
+ var th=[],cxs=[],cys=[];for(var a=0;a<=180;a+=4){cxs.push(Math.cos(a*Math.PI/180));cys.push(Math.sin(a*Math.PI/180))}
+ var lg=function(z){var m=-Infinity;z.forEach(function(row){row.forEach(function(v){if(v!==null&&v>m)m=v})});return z.map(function(row){return row.map(function(v){return v===null||v<=m*1e-6?null:+Math.log10(v).toFixed(3)})})};
+ var zp=lg(F.pinn[k]),zf=lg(F.fsm[k]),e=ext([zp,zf]);
+ var jy=near(vy,F.mom[k][2]),ix=near(vx,F.mom[k][1]),row=function(z){return z[jy]},colm=function(z){return z.map(function(rw){return rw[ix]})};
+ var ks=['fsm'].concat(shown('bgk')?['bgk']:[]).concat(['pinn']);
+ Plotly.react('bm-a',[{type:'heatmap',x:M.x,y:M.y,z:M.T,colorscale:'YlOrRd',reversescale:true,colorbar:{title:{text:'T / T∞ (PINN)',side:'right'},thickness:12},hovertemplate:'x %{x:.2f}, y %{y:.2f}<br>T/T∞ %{z:.3g}<extra></extra>'},
+   {x:cxs,y:cys,mode:'lines',fill:'toself',fillcolor:'#e9edeb',line:{color:'#52636a',width:1},hoverinfo:'skip',showlegend:false},
+   {x:F.P.map(function(p){return p[0]}),y:F.P.map(function(p){return p[1]}),text:F.P.map(function(p,i){return String(i+1)}),customdata:F.P.map(function(p,i){return i}),mode:'markers+text',textposition:'top center',textfont:{color:'#fff',size:13},
+    marker:{size:F.P.map(function(p,i){return i===k?17:12}),color:F.P.map(function(p,i){return i===k?'#fff':'rgba(255,255,255,.25)'}),line:{color:'#fff',width:2}},hovertemplate:'point %{text}<extra></extra>',showlegend:false}],
+  {font:FONT,height:330,margin:{l:55,r:20,t:20,b:45},xaxis:{title:{text:'x / R'},range:[-6.2,5.2],constrain:'domain'},yaxis:{title:{text:'y / R'},range:[0,4.55],scaleanchor:'x',constrain:'domain'}},CFG);
+ var hm=function(z,a,nm){return{type:'heatmap',x:vx,y:vy,z:z,xaxis:'x'+a,yaxis:'y'+a,coloraxis:'coloraxis',name:nm,hovertemplate:'v_x %{x:.2f}, v_y %{y:.2f}<br>log10 %{z:.2f}<extra>'+nm+'</extra>'}};
+ var t=[hm(zf,'','deterministic'),hm(zp,'2','PINN')];
+ ks.forEach(function(kk){t.push(tr(kk,[vx,row(F[kk][k])],{xaxis:'x3',yaxis:'y3',legendgroup:kk}));t.push(tr(kk,[vy,colm(F[kk][k])],{xaxis:'x4',yaxis:'y4',legendgroup:kk,showlegend:false}))});
+ var ann=[['Deterministic Boltzmann (fast spectral)',0.11],['Boltzmann (VHS) PINN',0.39]].map(function(a){return{text:a[0],x:a[1],y:1.07,xref:'paper',yref:'paper',showarrow:false,font:{size:12}}});
+ Plotly.react('bm-b',t,{font:FONT,height:540,margin:{l:55,r:20,t:130,b:105},annotations:ann,legend:{orientation:'h',y:1.16,yanchor:'bottom',x:0},
+  xaxis:{domain:[0,0.22],title:{text:'v_x'}},yaxis:{title:{text:'v_y'},anchor:'x'},xaxis2:{domain:[0.28,0.5],title:{text:'v_x'},anchor:'y2'},yaxis2:{anchor:'x2',showticklabels:false},
+  xaxis3:{domain:[0.58,1],anchor:'y3',title:{text:'v_x, cut at v_y = '+vy[jy].toFixed(2)}},yaxis3:{domain:[0.58,1],anchor:'x3',title:{text:'∫f dv_z'},rangemode:'tozero'},
+  xaxis4:{domain:[0.58,1],anchor:'y4',title:{text:'v_y, cut at v_x = '+vx[ix].toFixed(2)}},yaxis4:{domain:[0,0.42],anchor:'x4',title:{text:'∫f dv_z'},rangemode:'tozero'},
+  coloraxis:{colorscale:'Viridis',cmin:e[1]-6,cmax:e[1],colorbar:{orientation:'h',x:0.25,xanchor:'center',y:-0.16,yanchor:'top',len:0.5,thickness:12,title:{text:'log10 ∫f dv_z; velocities in units of (kT∞/m)^½',side:'bottom'}}}},CFG);
+ hook('bm-a',function(p){if(p.customdata!==undefined){state.k=p.customdata;fview(cs,D)}});
+}
+function hook(id,fn){var d=el(id);if(d.removeAllListeners)d.removeAllListeners('plotly_click');if(fn)d.on('plotly_click',function(ev){if(ev.points&&ev.points.length)fn(ev.points[ev.points.length-1])})}
+Object.keys(sel).forEach(function(k){sel[k].addEventListener('change',draw)});
+if(window.Plotly)draw();else el('bm-msg').textContent='The plotting library could not be loaded.';
+})();
+</script>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing resources: NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
