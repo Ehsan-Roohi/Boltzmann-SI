@@ -1,0 +1,681 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:02.225
+What stays the same as the dot moves
+
+2
+00:00:02.225 --> 00:00:05.410
+along this straight path
+past the grey cylinder?
+
+3
+00:00:06.140 --> 00:00:09.780
+The line from the axis
+to the dot is the radius vector.
+
+4
+00:00:09.780 --> 00:00:12.110
+Its length, r, changes.
+
+5
+00:00:12.510 --> 00:00:16.025
+So does theta,
+the angle from that outward radius
+
+6
+00:00:16.025 --> 00:00:18.760
+to the velocity arrow
+in this cross-section.
+
+7
+00:00:19.160 --> 00:00:24.650
+Drop a perpendicular from the axis
+to the path. Its length, b, stays fixed.
+
+8
+00:00:25.050 --> 00:00:28.440
+In the right triangle,
+b is the side opposite theta,
+
+9
+00:00:28.440 --> 00:00:30.400
+and r is the hypotenuse.
+
+10
+00:00:30.800 --> 00:00:33.890
+So the product
+on the right stays constant.
+
+11
+00:00:33.890 --> 00:00:36.340
+Multiply by the in-plane speed
+
+12
+00:00:36.340 --> 00:00:41.500
+and you get angular momentum per unit
+mass about the axis, in magnitude.
+
+13
+00:00:41.900 --> 00:00:46.065
+Now lower the path until b
+equals the cylinder radius.
+
+14
+00:00:46.065 --> 00:00:49.450
+This wine line is
+the grazing characteristic.
+
+15
+00:00:50.460 --> 00:00:52.600
+At the marked point, what changes
+
+16
+00:00:52.600 --> 00:00:54.575
+when the velocity arrow swings
+
+17
+00:00:54.575 --> 00:00:56.970
+through a right angle
+to the outward normal?
+
+18
+00:00:57.700 --> 00:01:01.315
+On the orange side,
+the arrow points out of the wall.
+
+19
+00:01:01.315 --> 00:01:06.490
+Diffuse reflection sets the outgoing
+distribution to a wall Maxwellian.
+
+20
+00:01:06.890 --> 00:01:09.830
+On the blue side, the arrow points in.
+
+21
+00:01:09.830 --> 00:01:14.240
+The gas and its past collisions
+determine the arriving distribution.
+
+22
+00:01:14.640 --> 00:01:18.180
+Look at the two open ends
+of the sketch at one fixed speed.
+
+23
+00:01:18.180 --> 00:01:19.530
+They need not meet.
+
+24
+00:01:19.930 --> 00:01:23.545
+The gap at ninety degrees
+is a jump in velocity space,
+
+25
+00:01:23.545 --> 00:01:25.550
+even with smooth wall data.
+
+26
+00:01:26.710 --> 00:01:29.500
+Where does that gap go once
+we leave the surface?
+
+27
+00:01:29.500 --> 00:01:31.980
+Follow the wine tangent into the gas.
+
+28
+00:01:32.380 --> 00:01:37.280
+At X, trace the two limiting rays
+backwards. Each just touches the body.
+
+29
+00:01:37.680 --> 00:01:41.620
+Inside the orange wedge,
+a backward ray hits the wall.
+
+30
+00:01:41.620 --> 00:01:45.260
+Outside it, the blue ray samples
+the gas beyond the body.
+
+31
+00:01:45.660 --> 00:01:49.325
+The right triangle puts the jump
+at the angle shown here.
+
+32
+00:01:49.325 --> 00:01:52.700
+Only the ratio of radius
+to distance matters.
+
+33
+00:01:53.100 --> 00:01:56.065
+Now take a sphere evaporating into vacuum,
+
+34
+00:01:56.065 --> 00:01:59.090
+as in Sone and Sugimoto's study.
+
+35
+00:01:59.090 --> 00:02:02.550
+In three dimensions
+the orange wedge becomes a cone.
+
+36
+00:02:02.950 --> 00:02:06.715
+Without collisions,
+the wall Maxwellian fills the cone.
+
+37
+00:02:06.715 --> 00:02:09.170
+The blue region outside is empty.
+
+38
+00:02:09.570 --> 00:02:13.035
+Watch X move away.
+The orange cone narrows,
+
+39
+00:02:13.035 --> 00:02:16.760
+but at this fixed speed the step
+keeps exactly the same height.
+
+40
+00:02:17.960 --> 00:02:20.750
+Follow the wine line
+from the tangent point.
+
+41
+00:02:20.750 --> 00:02:22.700
+Why does the gap shrink along it?
+
+42
+00:02:23.430 --> 00:02:27.570
+On the orange side,
+follow the distribution leaving the wall.
+
+43
+00:02:27.570 --> 00:02:32.010
+On the blue side, apply the same
+transport law to the arriving gas.
+
+44
+00:02:32.410 --> 00:02:37.300
+The gain and collision frequency
+involve integrals over velocities.
+
+45
+00:02:37.300 --> 00:02:40.540
+Here they have matching limits,
+even across the gap.
+
+46
+00:02:40.940 --> 00:02:44.605
+Subtract the two equations.
+The gains cancel,
+
+47
+00:02:44.605 --> 00:02:48.850
+but the loss still multiplies
+two different values of the distribution.
+
+48
+00:02:49.250 --> 00:02:53.090
+The minus sign tells us
+that collisions reduce the gap.
+
+49
+00:02:53.090 --> 00:02:57.260
+The exponential accumulates this loss
+along the wine segment.
+
+50
+00:02:57.660 --> 00:03:00.150
+At a constant rate, the marked distance
+
+51
+00:03:00.150 --> 00:03:02.375
+leaves about a third of the gap.
+
+52
+00:03:02.375 --> 00:03:04.900
+It is the free path for this velocity,
+
+53
+00:03:04.900 --> 00:03:07.280
+which can differ from the gas average.
+
+54
+00:03:07.680 --> 00:03:10.770
+Compare the arrows
+at the same collision rate.
+
+55
+00:03:10.770 --> 00:03:14.680
+The slower molecule loses
+the jump over a shorter distance.
+
+56
+00:03:15.080 --> 00:03:17.870
+Both arrows follow the same tangent.
+
+57
+00:03:17.870 --> 00:03:22.180
+Speed changes the fading,
+while geometry fixes the direction.
+
+58
+00:03:23.210 --> 00:03:26.290
+Which side of the boundary
+does the wine line enter?
+
+59
+00:03:27.020 --> 00:03:31.335
+Outside this convex surface,
+the tangent runs through gas.
+
+60
+00:03:31.335 --> 00:03:33.180
+The jump can travel with it.
+
+61
+00:03:33.580 --> 00:03:36.420
+Now put the gas inside a curved wall.
+
+62
+00:03:36.420 --> 00:03:40.990
+The tangent immediately enters solid,
+so the jump stays at the wall.
+
+63
+00:03:41.390 --> 00:03:45.005
+Flatten the arc and the line
+lies along the surface.
+
+64
+00:03:45.005 --> 00:03:48.480
+It still cannot carry
+a grazing jump into the interior.
+
+65
+00:03:48.880 --> 00:03:52.795
+In the square cavity, look instead
+at the rays through the corners.
+
+66
+00:03:52.795 --> 00:03:54.910
+There the emitting wall can change.
+
+67
+00:03:55.960 --> 00:03:59.225
+How far above the curved
+wall does the wine tangent
+
+68
+00:03:59.225 --> 00:04:01.600
+rise in one typical free path?
+
+69
+00:04:02.330 --> 00:04:05.495
+The radius to the contact
+point makes a right angle
+
+70
+00:04:05.495 --> 00:04:07.640
+with the distance travelled, s.
+
+71
+00:04:08.040 --> 00:04:10.855
+The long side reaches the moving dot.
+
+72
+00:04:10.855 --> 00:04:15.600
+Subtract the radius and the little
+radial gap is the height above the wall.
+
+73
+00:04:16.000 --> 00:04:18.740
+When the path is short
+compared with the radius,
+
+74
+00:04:18.740 --> 00:04:21.460
+the height grows
+with the square of the distance.
+
+75
+00:04:21.860 --> 00:04:25.175
+Let the dot travel about
+one mean free path.
+
+76
+00:04:25.175 --> 00:04:27.600
+The orange band is then only of order
+
+77
+00:04:27.600 --> 00:04:31.060
+the mean free path squared
+divided by the radius.
+
+78
+00:04:31.460 --> 00:04:33.875
+That is the S layer, tucked at the base
+
+79
+00:04:33.875 --> 00:04:36.290
+of the much thicker teal Knudsen layer.
+
+80
+00:04:36.690 --> 00:04:40.080
+Sone found this thin layer in 1973
+
+81
+00:04:40.080 --> 00:04:43.930
+for flow along a cylinder
+with a temperature gradient.
+
+82
+00:04:43.930 --> 00:04:46.305
+Sone and Takata explained it
+
+83
+00:04:46.305 --> 00:04:49.820
+and demonstrated it numerically in 1992.
+
+84
+00:04:50.220 --> 00:04:55.235
+When the mean free path rivals the radius,
+the thin band disappears.
+
+85
+00:04:55.235 --> 00:04:58.870
+The jump can reach a mean free
+path or more into the gas.
+
+86
+00:04:59.960 --> 00:05:03.840
+How can we keep the two colours
+separate on a numerical grid?
+
+87
+00:05:04.570 --> 00:05:09.435
+Take the radially symmetric
+evaporation problem and fix the speed.
+
+88
+00:05:09.435 --> 00:05:13.910
+Radius runs across the page
+and velocity angle runs upwards.
+
+89
+00:05:14.310 --> 00:05:18.675
+In the BKW model,
+the two derivatives describe motion
+
+90
+00:05:18.675 --> 00:05:21.675
+along one curved path in this plane.
+
+91
+00:05:21.675 --> 00:05:25.070
+The right side accounts
+for collisions per unit distance.
+
+92
+00:05:25.470 --> 00:05:28.635
+The wine curve starts
+at the wall at ninety degrees.
+
+93
+00:05:28.635 --> 00:05:33.400
+Below it, the orange region sees the wall.
+Above it, blue means gas.
+
+94
+00:05:33.800 --> 00:05:35.940
+Look at the three marked nodes.
+
+95
+00:05:35.940 --> 00:05:39.790
+An ordinary second-order difference
+across the jump would smear it.
+
+96
+00:05:40.190 --> 00:05:43.680
+Keep the nodes on one side
+and use the matching limit
+
+97
+00:05:43.680 --> 00:05:46.140
+where the wine curve cuts the grid line.
+
+98
+00:05:46.540 --> 00:05:48.355
+How do we find that limit?
+
+99
+00:05:48.355 --> 00:05:51.455
+Start with the wall Maxwellian
+on the orange side
+
+100
+00:05:51.455 --> 00:05:53.970
+and the arriving gas on the blue side.
+
+101
+00:05:54.370 --> 00:05:57.035
+Integrate along the wine curve twice.
+
+102
+00:05:57.035 --> 00:06:01.040
+The gain and rate agree,
+but each loss uses its own trace.
+
+103
+00:06:01.440 --> 00:06:03.680
+March through the two regions separately,
+
+104
+00:06:03.680 --> 00:06:05.980
+following the velocity arrows.
+
+105
+00:06:05.980 --> 00:06:09.005
+Update density, velocity and temperature,
+
+106
+00:06:09.005 --> 00:06:10.980
+then repeat until they settle.
+
+107
+00:06:11.380 --> 00:06:15.695
+Sugimoto and Sone called
+this an ordinary difference system
+
+108
+00:06:15.695 --> 00:06:18.520
+supplemented with a characteristic method.
+
+109
+00:06:18.520 --> 00:06:21.710
+The two sphere studies used this idea too.
+
+110
+00:06:22.710 --> 00:06:24.800
+Look at these two sphere problems.
+
+111
+00:06:24.800 --> 00:06:27.440
+Does the jump always fade away completely?
+
+112
+00:06:28.170 --> 00:06:31.060
+In the hard-sphere
+calculation of slow flow,
+
+113
+00:06:31.060 --> 00:06:34.320
+the first sphere has
+a Knudsen number of one tenth.
+
+114
+00:06:34.720 --> 00:06:38.660
+The jump is confined
+to the thin orange S layer.
+
+115
+00:06:38.660 --> 00:06:42.500
+The distribution changes throughout
+the thicker teal Knudsen layer.
+
+116
+00:06:42.900 --> 00:06:45.140
+At Knudsen numbers one and ten,
+
+117
+00:06:45.140 --> 00:06:48.560
+the jump reaches about
+a mean free path from the sphere.
+
+118
+00:06:48.960 --> 00:06:52.525
+Now switch to the sphere
+evaporating into vacuum.
+
+119
+00:06:52.525 --> 00:06:54.400
+The outward arrows spread,
+
+120
+00:06:54.400 --> 00:06:58.490
+and far away the density falls
+as the inverse square of radius.
+
+121
+00:06:58.890 --> 00:07:01.605
+The integral on the right is finite.
+
+122
+00:07:01.605 --> 00:07:06.280
+A molecule expects only finitely many
+collisions on the way to infinity.
+
+123
+00:07:06.680 --> 00:07:09.270
+Even at a Knudsen number of point two,
+
+124
+00:07:09.270 --> 00:07:12.020
+the jump was appreciable
+at the distant mark,
+
+125
+00:07:12.020 --> 00:07:14.630
+two thousand sphere radii away.
+
+126
+00:07:15.030 --> 00:07:18.745
+That last mark belongs only
+to the evaporating sphere.
+
+127
+00:07:18.745 --> 00:07:21.400
+We cannot carry it over to a cylinder.
+
+128
+00:07:22.460 --> 00:07:26.310
+Which part of this construction can
+we give the network in advance?
+
+129
+00:07:27.040 --> 00:07:30.755
+Sugimoto and Sone carried
+the two limiting values
+
+130
+00:07:30.755 --> 00:07:33.155
+along the wine characteristic.
+
+131
+00:07:33.155 --> 00:07:35.950
+Here we trace every ray backwards from X.
+
+132
+00:07:36.350 --> 00:07:38.440
+When the ray just misses the wall,
+
+133
+00:07:38.440 --> 00:07:42.180
+its source switches to the arriving gas
+at the tangent point.
+
+134
+00:07:42.580 --> 00:07:45.495
+On the shared segment,
+the orange boundary term
+
+135
+00:07:45.495 --> 00:07:49.970
+carries that switch to X,
+attenuated by the survival factor.
+
+136
+00:07:50.370 --> 00:07:53.760
+The teal collision contribution
+on this common segment
+
+137
+00:07:53.760 --> 00:07:56.235
+is smooth across the switch.
+
+138
+00:07:56.235 --> 00:07:58.335
+The network adjusts the exponent
+
+139
+00:07:58.335 --> 00:08:01.290
+to correct the positive
+reference distribution.
+
+140
+00:08:01.690 --> 00:08:03.955
+Add the two coloured terms.
+
+141
+00:08:03.955 --> 00:08:06.530
+The network can change the smooth profile
+
+142
+00:08:06.530 --> 00:08:09.260
+without having to discover
+the grazing angle.
+
+143
+00:08:10.460 --> 00:08:14.250
+Follow the first three marks
+from the discovery of the S layer,
+
+144
+00:08:14.250 --> 00:08:18.180
+through the cylinder calculations,
+to the two sphere studies.
+
+145
+00:08:18.580 --> 00:08:21.720
+The next marks distinguish
+the model equation
+
+146
+00:08:21.720 --> 00:08:24.210
+from the nonlinear Boltzmann equation.
+
+147
+00:08:24.610 --> 00:08:26.250
+The two book dates at the bottom
+
+148
+00:08:26.250 --> 00:08:29.440
+point to Sone's accounts
+of the kinetic theory.
