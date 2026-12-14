@@ -10,6 +10,7 @@ reduced to g(vx, vy) = integral of f over vz, and numbers are rounded to four si
 --cyl      the cylinder_pinn folder (results/boltz/bz17p, results/boltz/ref, results/runs, shk0/results)
 --shock    folder of the shock profiles (see shock_cases below)
 --proj     folder of the conservative-projection shock runs (Mach 30 and 40)
+--sphere   Sphere_PINN_20261209/figs_site/data (see sphere_cases below)
 Each case is one JSON file, listed with its labels in index.json; the page loads a case only when it is selected.
 """
 import argparse, json, math, os
@@ -17,7 +18,7 @@ import numpy as np
 from scipy.interpolate import RegularGridInterpolator as RGI, griddata
 
 ap = argparse.ArgumentParser()
-for a in ("cav", "cavf", "cav1bgk", "cyl", "shock", "proj", "out"):
+for a in ("cav", "cavf", "cav1bgk", "cyl", "shock", "proj", "sphere", "out"):
     ap.add_argument("--" + a)
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
@@ -302,6 +303,13 @@ if A.shock:
         if not c["quantities"]:
             print("skipped", c["id"], "(one series only)")
             continue
+        dump(c["id"] + ".json", c)
+        INDEX.append(meta)
+
+# ------------------------------------------------------------------------------------------------ sphere
+if A.sphere:
+    import sphere_cases                                 # tools/sphere_cases.py: stored axisymmetric fields
+    for c, meta in sphere_cases.build(A.sphere, r4):
         dump(c["id"] + ".json", c)
         INDEX.append(meta)
 

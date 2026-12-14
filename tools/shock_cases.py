@@ -77,12 +77,14 @@ def build(root, r4, logg, proj=None):
 
     # ---- hard-sphere Boltzmann
     HS = {2: "M2_boltzmann_v100", 3: "M3_boltzmann_c", 5: "M5_boltzmann_split", 8: "G8_boltzmann", 10: "G10_boltzmann",
-          15: "G15_boltzmann_final", 20: "G20_boltzmann_v2", 30: "G30_boltzmann", 40: None, 50: None, 100: None}
+          15: "G15_boltzmann_final", 20: "G20_boltzmann_v2", 30: "G30_boltzmann", 40: None, 50: None, 100: None, "inf": None}
     DSMC = {2: "M2", 3: "M3", 5: "M5", 8: "M8", 10: "M10_fine", 15: "M15", 20: "M20", 30: "M30", 40: "M40"}
     PROJ_RAW = {30: "M30_B_h0.6889", 40: "M40_B_h0.9178_t19.25"} if proj else {}
     PAPER = J("Boltzmann_Strong_Shock_Paper_20261130", "manuscript", "data_files")
     for M, run in HS.items():
-        u1 = M * g53
+        inf = M == "inf"
+        u1 = 1.0 if inf else M * g53
+        T1 = u1 ** 2 if inf else 1.0  # at Mach infinity T is kept in units of u1^2/R
         ser = {}
         if run:
             p = np.load(J("Boltzmann_Shock_PINN_20261118", "runs", run, "profiles.npz"))
@@ -95,13 +97,13 @@ def build(root, r4, logg, proj=None):
         elif os.path.exists(os.path.join(PAPER, f"profile_Ma{M}_DSMC.csv")):
             a = csv(os.path.join(PAPER, f"profile_Ma{M}_DSMC.csv"))
             ser["dsmc"] = (midshift(a["x"], a["rho"]), scaled(None, {"rho": a["rho"], "u": a["u"], "T": a["T"], "sigma": a["sigma"], "q": a["q"],
-                                                                    "m": a["m"], "R": a["R"], "Delta": a["Delta"]}, u1, raw=False))
+                                                                    "m": a["m"], "R": a["R"], "Delta": a["Delta"]}, u1, raw=False, T1=T1))
         for key, meth in (("fsm", "FSM"), ("dgfs", "DGFS"), ("proj", "projection")):
             f = os.path.join(PAPER, f"profile_Ma{M}_{meth}.csv")
             if os.path.exists(f):
                 a = csv(f)
                 ser[key] = (midshift(a["x"], a["rho"]), scaled(None, {"rho": a["rho"], "u": a["u"], "T": a["T"], "sigma": a["sigma"], "q": a["q"],
-                                                                     "m": a["m"], "R": a["R"], "Delta": a["Delta"]}, u1, raw=False))
+                                                                     "m": a["m"], "R": a["R"], "Delta": a["Delta"]}, u1, raw=False, T1=T1))
         if "proj" not in ser and M in PROJ_RAW:
             a = csv(os.path.join(proj, PROJ_RAW[M], "profiles.csv"))
             ser["proj"] = (midshift(a["x"], a["rho"]), scaled(None, {"rho": a["rho"], "u": a["u"], "T": a["T"], "sigma": a["sigma"], "q": a["q"],
@@ -109,10 +111,16 @@ def build(root, r4, logg, proj=None):
         first = ser.get("dsmc") or next(iter(ser.values()))
         lo, hi = window(first[0], first[1]["rho"])
         lo, hi = max(lo, -40.0), min(hi, 30.0)
-        out.append(case(f"shk_hs_m{M}", ser, HSQ, lo, hi, r4, "x / λ₁ (upstream mean free path; x = 0 at the density midpoint)",
-                        {"geo": "Normal shock", "mach": str(M), "kn": "not a parameter (shock structure)", "op": "Hard-sphere Boltzmann",
-                         "sort": (0, 0, M)}, SER,
-                        None if run else "No PINN at this Mach number: the deterministic solutions are compared with DSMC."))
+        QL = HSQ
+        note = None if run else "No PINN at this Mach number: the deterministic solutions are compared with DSMC."
+        if inf:
+            ser = {k: (x, {("Tu" if q == "T" else q): v for q, v in Z.items()}) for k, (x, Z) in ser.items()}
+            QL = [("Tu", "Temperature RT/u₁²") if q == "T" else (q, l) for q, l in HSQ]
+            note = ("Limit of infinite Mach number: the upstream temperature is zero, so the temperature is shown in units of u₁²/R; "
+                    "x is in hard-sphere mean free paths, which do not depend on temperature. " + note)
+        out.append(case(f"shk_hs_m{M}", ser, QL, lo, hi, r4, "x / λ₁ (upstream mean free path; x = 0 at the density midpoint)",
+                        {"geo": "Normal shock", "mach": "∞" if inf else str(M), "kn": "not a parameter (shock structure)", "op": "Hard-sphere Boltzmann",
+                         "sort": (0, 0, 1e9 if inf else M)}, SER, note))
 
     # ---- BGK and Shakhov
     MONO = J("Monatomic_Shock_PINN_20261118")
