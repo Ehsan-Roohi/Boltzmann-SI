@@ -162,7 +162,10 @@ def on_grid_polar(F, X, Y):
     m = F["active"] > 0
     pts = np.stack([F["xc"][m], F["yc"][m]], -1)
     Z = fieldset(F, {"rho": "n"})
-    return {k: griddata(pts, v[m], (X, Y), method="linear") for k, v in Z.items()}
+    # the flow is symmetric about y = 0: mirror the cells, so that the rows next to the axis are interpolated, not left empty
+    pm = np.concatenate([pts, pts * [1, -1]])
+    odd = ("uy", "sxy", "qy")
+    return {k: griddata(pm, np.concatenate([v[m], -v[m] if k in odd else v[m]]), (X, Y), method="linear") for k, v in Z.items()}
 
 
 def on_grid_dsmc(D, x, y):

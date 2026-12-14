@@ -24,6 +24,10 @@ SER = {"pinn": "Boltzmann (hard-sphere) PINN", "dsmc": "DSMC (hard spheres)",
        "proj": "Deterministic Boltzmann: conservative projection method"}
 
 
+FOURTH = ("The fourth moments R_xx and Δ, carried by the few fast molecules ahead of the shock, are the least accurate "
+          "moments of this PINN; the Shocks page gives the figures.")
+
+
 def midshift(x, rho):
     d = rho - 0.5 * (rho[0] + rho[-1])
     i = np.where(d[:-1] * d[1:] <= 0)[0][0]
@@ -124,7 +128,7 @@ def build(root, r4, logg, proj=None):
         out.append(case(f"shk_{op.lower()}_m{M}", ser, HSQ, lo, hi, r4, "x / (μ₁/(ρ₁√(RT₁))); x = 0 at the density midpoint",
                         {"geo": "Normal shock", "mach": str(M), "kn": "not a parameter (shock structure)", "op": op,
                          "sort": (0, 1 if op == "BGK" else 2, M)}, lab,
-                        "Blind test: the PINN prediction was recorded before the reference was opened." if blind else None))
+                        (("Blind test: the PINN prediction was recorded before the reference was opened. " if blind else "") + FOURTH)))
 
     # ---- nitrogen, Rykov model
     RY = J("Rykov_M2_PINN_20261117")
@@ -142,7 +146,7 @@ def build(root, r4, logg, proj=None):
                         {"geo": "Normal shock", "mach": str(M), "kn": "not a parameter (shock structure)",
                          "op": "Nitrogen, Rykov model", "sort": (0, 3, M)},
                         {"pinn": "Rykov-model PINN (nitrogen)", "dvm": "Deterministic Rykov model: discrete velocity method"},
-                        "Blind test: the PINN prediction was recorded before the reference was opened." if blind else None))
+                        (("Blind test: the PINN prediction was recorded before the reference was opened. " if blind else "") + FOURTH)))
     return out
 
 
