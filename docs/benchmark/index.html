@@ -180,7 +180,7 @@ function mapView(D,q,keys){
  var div=e[0]<0&&e[1]>0,am=Math.max(Math.abs(e[0]),Math.abs(e[1]));
  var c0=e[0],c1=e[1];
  if(!state.pt)state.pt=cyl?[-2,0.3]:[0.5,0.5];
- el('bm-what').innerHTML=(cyl?'The <strong>'+D.series.pinn+'</strong> (upper half) and <strong>'+D.series[rk]+'</strong> (lower half, mirrored)':'<strong>'+D.series[rk]+'</strong> and the <strong>'+D.series.pinn+'</strong>')+', on one colour scale; then the pointwise error |PINN − reference| in per cent of max|reference|. Relative L<sub>2</sub> error over the map: <strong>'+L2.toFixed(2)+' %</strong>; relative L<sub>∞</sub> error: <strong>'+Linf.toFixed(2)+' %</strong>'+(dmax>dm*1.05?' (the colour scale of the error stops at the 99th percentile, '+dm.toFixed(2)+' %)':'')+'. Click a map to draw the profiles through that point.';
+ el('bm-what').innerHTML=(cyl?'The <strong>'+D.series.pinn+'</strong> (upper half) and <strong>'+D.series[rk]+'</strong> (lower half, mirrored)':'<strong>'+D.series[rk]+'</strong> and the <strong>'+D.series.pinn+'</strong>')+', on one colour scale; then the pointwise error |PINN − reference| in per cent of max|reference|. Relative L<sub>2</sub> error over the map: <strong>'+L2.toFixed(2)+' %</strong>; relative L<sub>∞</sub> error: <strong>'+Linf.toFixed(2)+' %</strong>'+(dmax>dm*1.05?' (the colour scale of the error stops at the 99th percentile, '+dm.toFixed(2)+' %)':'')+(cyl?'. Click a map to draw the profiles through that point.':'.');
  var X0=x[0],X1=x[x.length-1],Y0=cyl?0:y[0],Y1=y[y.length-1];
  var mk=function(a,ylo){return[{type:'line',xref:'x'+a,yref:'y'+a,x0:state.pt[0],x1:state.pt[0],y0:ylo,y1:Y1,line:{color:'#000',width:0.8,dash:'dot'}},{type:'line',xref:'x'+a,yref:'y'+a,x0:X0,x1:X1,y0:state.pt[1],y1:state.pt[1],line:{color:'#000',width:0.8,dash:'dot'}}]};
  var lay,tr;
@@ -212,7 +212,9 @@ function mapView(D,q,keys){
   lay.coloraxis2={colorscale:TURBO,cmin:0,cmax:dm,colorbar:CB('error (%)',{x:1.005,len:0.86})};
   tr=[cf(x,y,R,'','coloraxis','reference',c0,c1),cf(x,y,P,'2','coloraxis','PINN',c0,c1),cf(x,y,dif,'3','coloraxis2','error (%)',0,dm),cl(x,y,R,'',c0,c1),cl(x,y,P,'2',c0,c1)];
  }
+ if(!cyl){lay.shapes=[];}
  Plotly.react('bm-a',tr,lay,CFG);
+ if(!cyl){Plotly.purge('bm-b');el('bm-b').innerHTML='';hook('bm-a',null);return}
  var i=near(x,state.pt[0]),j=near(y,state.pt[1]),t=[];
  ['pinn'].concat(keys).forEach(function(k,n){var Z=D.maps[k][q.id],st=style(k,n-1);
   if(/dsmc/.test(k))st={mode:'markers',marker:{symbol:'circle-open',size:6,color:'#000',line:{width:1}}};
