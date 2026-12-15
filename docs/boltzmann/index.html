@@ -161,7 +161,7 @@ ho\) and \(q_{x}\), 32³ against 48³) is larger than the spatial one (about 0.0
 <tr><td>0.1</td><td>+0.07 %</td><td>+0.30 %</td><td>0.00 %</td><td>+0.10 %</td><td>1.6517 / 494.0</td></tr>
 <tr><td>0.05</td><td>–</td><td>+1.2 %</td><td>−0.10 %</td><td>−0.21 %</td><td>1.5371 / 375.6–376.0</td></tr>
 <tr><td>0.01</td><td>+0.15 %</td><td>+2.0 %</td><td>in progress</td><td></td><td>1.3584 / 185.1</td></tr>
-<tr><td>0.002</td><td colspan="4">fast spectral done (\(C_{d}\) = 1.2721); DSMC running</td><td>–</td></tr>
+<tr><td>0.002</td><td colspan="4">fast spectral done (\(C_{d}\) = 1.2721); DSMC done in Lofthouse's gas model only (<a href="#cylinder-kn">see the Lofthouse comparison</a>)</td><td>–</td></tr>
 </tbody></table></div>
 <p><a href="#cylinder">Fast spectral at Kn = 0.25</a> · <a href="#cylinder-kn">fast spectral at all Kn, with higher moments</a> · <a href="#cylinder-projection">conservative projection</a> · <a href="../cylinder/">Boltzmann PINN</a></p></section>
 
@@ -212,7 +212,7 @@ ho\) and \(q_{x}\), 32³ against 48³) is larger than the spatial one (about 0.0
 <tr><td>0.1</td><td>1.6528 / 1.6517 (+0.07 %)</td><td>159.66 / 159.50 (+0.10 %)</td><td>506.1 / 504.9 (+0.24 %)</td><td>495.5 / 494.0 (+0.30 %)</td></tr>
 <tr><td>0.05</td><td>1.5378 / –</td><td>154.76 / 154.69 (+0.05 %)</td><td>384.6 / 381.3 (+0.85 %)</td><td>380.0 / 375.6 (+1.2 %)</td></tr>
 <tr><td>0.01</td><td>1.3604 / 1.3584 (+0.15 %)</td><td>148.59 / 148.32 (+0.19 %)</td><td>190.3 / 186.8 (+1.9 %)</td><td>188.9 / 185.1 (+2.0 %)</td></tr>
-<tr><td>0.002</td><td>1.2721 / running</td><td colspan="3">Fast-spectral solution done; the DSMC reference (17 million cells, 118 million particles) is in its last sampling stage.</td></tr>
+<tr><td>0.002</td><td>1.2721 / –</td><td colspan="3">Fast-spectral solution done. The DSMC run at this Kn (17 million cells, 118 million particles) uses Lofthouse's gas model, not \(\omega\) = 0.81, so it is compared with Lofthouse below and not with the fast spectral solution.</td></tr>
 </tbody></table></div>
 <p class="muted">Units as in the notation table. Here \(p_{0}\) and \(q_{0}\) are means of the first three wall faces, so they differ slightly from the single-cell values in the Kn = 0.25 table above.</p>
 <figure><img src="fig/cyl_fsm_allkn_error.png" alt="Difference between fast spectral and DSMC in drag, stagnation pressure, stagnation heat flux and heat load, against Knudsen number" loading="lazy" style="min-width:0;max-width:720px;margin:auto"><figcaption>Fast spectral − DSMC, in per cent, against Kn (log scales; denser gas to the right). Drag and pressure stay within 0.2 % at every Kn. The heat flux and heat load drift from 0.1–0.2 % at Kn = 0.25 to 2 % at Kn = 0.01: as the shock layer thins, the same velocity grid resolves it less well. This is the solver's known limit, not a change of physics.</figcaption></figure>
@@ -233,15 +233,18 @@ ho\) and \(q_{x}\), 32³ against 48³) is larger than the spatial one (about 0.0
 <figure><img src="fig/cyl_fsm_kn001_contours.png" alt="Kn 0.01: density and temperature contours, fast spectral in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Kn = 0.01: density (left) and temperature (right). Upper half, red: fast spectral; lower half, black: DSMC, at the same levels.</figcaption></figure>
 
 <h3>Link to Lofthouse's DSMC (MONACO)</h3>
-<p>The cylinder follows Lofthouse (PhD thesis, University of Michigan, 2008), who used a different argon model (VHS \(\omega\) = 0.734, \(T_{\mathrm{ref}}\) = 1000 K, d = 3.595×10<sup>−10</sup> m) and so a 10 % higher free-stream density at the same nominal Kn. Our runs above use \(\omega\) = 0.81, so their dimensional heating is not his. To connect the two, the Kn = 0.01 case was rerun with SPARTA in exactly his gas model and free stream (U = 2624 m/s, n = 4.247×10<sup>20</sup> m<sup>−3</sup>, \(T_{\infty}\) = 200 K, D = 0.3048 m):</p>
+<p>The cylinder follows Lofthouse (PhD thesis, University of Michigan, 2008), who used a different argon model (VHS \(\omega\) = 0.734, \(T_{\mathrm{ref}}\) = 1000 K, d = 3.595×10<sup>−10</sup> m) and so a 10 % higher free-stream density at the same nominal Kn. Our runs above use \(\omega\) = 0.81, so their dimensional heating is not his. To connect the two, the Kn = 0.01 and Kn = 0.002 cases were rerun with SPARTA in exactly his gas model and free stream (U = 2624 m/s, \(T_{\infty}\) = 200 K, D = 0.3048 m; n = 4.247×10<sup>20</sup> and 2.124×10<sup>21</sup> m<sup>−3</sup>):</p>
 <div class="scroll"><table>
-<thead><tr><th>Kn = 0.01, Lofthouse gas model</th><th>SPARTA (ours)</th><th>MONACO (Lofthouse 2008)</th><th>Difference</th></tr></thead>
+<thead><tr><th>Lofthouse gas model</th><th>Kn</th><th>SPARTA (ours)</th><th>MONACO (Lofthouse 2008)</th><th>Difference</th></tr></thead>
 <tbody>
-<tr><td>Drag per unit length (N/m)</td><td>39.1</td><td>40.02</td><td>−2.2 %</td></tr>
-<tr><td>Stagnation heat flux (kW/m²)</td><td>37.6</td><td>39.13</td><td>−3.8 %</td></tr>
-<tr><td>Stagnation pressure (Pa)</td><td>173.3</td><td>–</td><td></td></tr>
+<tr><td>Drag per unit length (N/m)</td><td>0.01</td><td>39.1</td><td>40.02</td><td>−2.2 %</td></tr>
+<tr><td>Stagnation heat flux (kW/m²)</td><td>0.01</td><td>37.6</td><td>39.13</td><td>−3.8 %</td></tr>
+<tr><td>Stagnation pressure (Pa)</td><td>0.01</td><td>173.3</td><td>–</td><td></td></tr>
+<tr><td>Drag per unit length (N/m)</td><td>0.002</td><td>184.2</td><td>187.6</td><td>−1.8 %</td></tr>
+<tr><td>Stagnation heat flux (kW/m²)</td><td>0.002</td><td>86.4</td><td>89.80</td><td>−3.8 %</td></tr>
+<tr><td>Stagnation pressure (Pa)</td><td>0.002</td><td>855</td><td>–</td><td></td></tr>
 </tbody></table></div>
-<p class="note">With the \(\omega\) = 0.81 model and lower density our stagnation heating at "Kn = 0.01" was about 12 % above Lofthouse's; with his gas model it falls to −4 %. The difference was the gas model, not the solvers. An independent run of Bird's DS2V code with the same inputs (in progress) gives a stagnation pressure of 173 Pa and a stagnation heat flux of 37–38 kW/m², in line with SPARTA.</p></section>
+<p class="note">With the \(\omega\) = 0.81 model and lower density our stagnation heating at "Kn = 0.01" was about 12 % above Lofthouse's; with his gas model it falls to −4 %, and the same −2 % in drag and −4 % in heating appear again at Kn = 0.002. The difference was the gas model, not the solvers; the small remaining offset is consistent across Kn. An independent run of Bird's DS2V code with the same inputs (in progress) gives a stagnation pressure of 173 Pa and a stagnation heat flux of 37–38 kW/m², in line with SPARTA.</p></section>
 
 <section id="cylinder-projection"><h2>Cylinder, Mach 10: conservative projection method, Kn = 0.25, 0.1 and 0.05</h2>
 <p>The same cylinder (argon, VHS \(\omega\) = 0.81, Mach 10, diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\)) solved by a second, independent deterministic method: the conservative projection method of Tcheremissine for the full Boltzmann collision integral, on one GPU. The velocity grid has step 0.5 and 329 764 nodes; mass, momentum and energy are conserved exactly in every collision and f stays positive. In space: a body-fitted ray grid, second-order limited finite volumes and local time stepping to the steady state. Reference: DSMC (SPARTA) with the same molecular model.</p>
