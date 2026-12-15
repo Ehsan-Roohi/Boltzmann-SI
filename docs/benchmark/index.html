@@ -50,7 +50,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><a href="../method/">Method</a><a href="../theory/">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></span></span><a href="../benchmark/" aria-current="page">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a><a href="../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <h1>Interactive Benchmark</h1>
-<p class="lede">Compare the kinetic PINN with DSMC and with deterministic solutions of the Boltzmann, Shakhov and BGK equations, case by case: maps and profiles of the flow, the stresses, the heat flux and the higher moments, and the distribution function itself at selected points. The plots are drawn from stored solver and network output; nothing is computed in the browser except the differences. Only combinations with stored data are offered.</p>
+<p class="lede">Compare the kinetic PINN with DSMC and with deterministic solutions of the Boltzmann, Shakhov and BGK equations, case by case: maps and profiles of the flow, the stresses, the heat flux and the higher moments, and the distribution function itself at selected points. The plots are drawn from stored solver and network output; nothing is computed in the browser except the error norms. Only combinations with stored data are offered.</p>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/stix-two-text@5/400.css" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/stix-two-text@5/400-italic.css" crossorigin="anonymous">
 <style>
 .bm-sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:0 0 14px;max-width:1060px}
@@ -83,7 +83,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <li><strong>Cylinder</strong>, argon, Mach 10, Kn 0.25, wall at 2.5 T<sub>∞</sub>. Boltzmann (VHS) PINN against DSMC, the fast spectral solution of the Boltzmann equation and the BGK solution of the same solver; Shakhov and BGK PINNs against the exact grid solution of their own model. Fields on the PINN grid (DSMC cells averaged onto it, the polar fast spectral solution interpolated onto it), wall loads, the stagnation line, and the distribution function at eight points as ∫f dv<sub>z</sub> (not stored for DSMC).</li>
 <li><strong>Sphere</strong>, monatomic gas, Mach 1, 2, 5 and 10, rarefaction parameter δ = 1 (Kn ≈ 0.9), diffuse wall at the free-stream temperature. Axisymmetric Shakhov (S-model) PINN against our deterministic S-model solution by a discrete velocity method (96 × 96 cells at Mach 1 and 5, 72 × 72 at Mach 2 and 10) and, at Mach 5 and 10, hard-sphere DSMC (so part of that difference is the collision model). Density, velocity, temperature and local Mach number in the meridian plane, interpolated from the stored polar grids onto one plotting grid, and the stagnation line. Drag and heat transfer are on the <a href="../sphere/" style="color:var(--wine);font-weight:600">Sphere</a> page.</li>
 </ul>
-<p class="note">Differences shown on this page are pointwise, in per cent of the range of the reference curve or as an RMS over a map; the accuracy figures quoted on the other pages use other norms (for the shocks, relative L2 differences). DSMC differences include its statistical scatter. Not yet on this page, for want of stored output in the right form: the distribution function in the shocks, the cylinder at Kn 0.1 and 0.05, and the higher moments R<sub>ij</sub>, Δ and m<sub>ijk</sub> around the cylinder. Results and methods are on the <a href="../shocks/">Shocks</a>, <a href="../cavity/">Cavity</a>, <a href="../cylinder/">Cylinder</a> and <a href="../boltzmann/">Deterministic Boltzmann</a> pages.</p>
+<p class="note">Errors on this page are relative norms: the pointwise error |PINN − reference| in per cent of max|reference|, and over a map or a profile the relative L<sub>2</sub> error ‖PINN − reference‖<sub>2</sub>/‖reference‖<sub>2</sub> and the relative L<sub>∞</sub> error max|PINN − reference|/max|reference|. Figures quoted on the other pages may use other norms. Errors against DSMC include its statistical scatter. Not yet on this page, for want of stored output in the right form: the distribution function in the shocks, the cylinder at Kn 0.1 and 0.05, and the higher moments R<sub>ij</sub>, Δ and m<sub>ijk</sub> around the cylinder. Results and methods are on the <a href="../shocks/">Shocks</a>, <a href="../cavity/">Cavity</a>, <a href="../cylinder/">Cylinder</a> and <a href="../boltzmann/">Deterministic Boltzmann</a> pages.</p>
 </section>
 <script>
 (function(){
@@ -171,14 +171,16 @@ function cf(x,y,z,a,ca,nm,lo,hi){return{type:'contour',x:x,y:y,z:z,xaxis:'x'+a,y
 
 function mapView(D,q,keys){
  var rk=sel.ref.value,cyl=D.type==='cylinder',x=D.grid.x,y=D.grid.y,R=D.maps[rk][q.id],P=D.maps.pinn[q.id],L=lab(D,q);
- var dif=P.map(function(r,j){return r.map(function(v,i){var w=R[j][i];return v===null||w===null?null:+(v-w).toPrecision(4)})});
- var s=0,n=0;dif.forEach(function(r,j){r.forEach(function(v,i){if(v!==null&&(!cyl||x[i]*x[i]+y[j]*y[j]>1)){s+=v*v;n++}})});var rms=Math.sqrt(s/Math.max(n,1));
+ var inq=function(i,j){return !cyl||x[i]*x[i]+y[j]*y[j]>1};
+ var Rinf=0,s=0,s2=0;P.forEach(function(r,j){r.forEach(function(v,i){var w=R[j][i];if(v!==null&&w!==null&&inq(i,j)){if(Math.abs(w)>Rinf)Rinf=Math.abs(w);s+=(v-w)*(v-w);s2+=w*w}})});Rinf=Rinf||1e-12;
+ var L2=100*Math.sqrt(s/Math.max(s2,1e-30));
+ var dif=P.map(function(r,j){return r.map(function(v,i){var w=R[j][i];return v===null||w===null?null:+(100*Math.abs(v-w)/Rinf).toPrecision(4)})});
  var e=ext([R,P]),ad=[];dif.forEach(function(r,j){r.forEach(function(v,i){if(v!==null&&(!cyl||x[i]*x[i]+y[j]*y[j]>1))ad.push(Math.abs(v))})});ad.sort(function(a,b){return a-b});
- var dmax=ad.length?ad[ad.length-1]:0,dm=(ad.length?ad[Math.floor(0.99*(ad.length-1))]:0)||dmax||1e-12;
+ var dmax=ad.length?ad[ad.length-1]:0,Linf=dmax,dm=(ad.length?ad[Math.floor(0.99*(ad.length-1))]:0)||dmax||1e-12;
  var div=e[0]<0&&e[1]>0,am=Math.max(Math.abs(e[0]),Math.abs(e[1]));
  var c0=e[0],c1=e[1];
  if(!state.pt)state.pt=cyl?[-2,0.3]:[0.5,0.5];
- el('bm-what').innerHTML=(cyl?'The <strong>'+D.series.pinn+'</strong> (upper half) and <strong>'+D.series[rk]+'</strong> (lower half, mirrored)':'<strong>'+D.series[rk]+'</strong> and the <strong>'+D.series.pinn+'</strong>')+', on one colour scale; then their difference. RMS of the difference over the map: <strong>'+fmt(rms)+'</strong>, for a field that ranges from '+fmt(e[0])+' to '+fmt(e[1])+'; largest |difference| '+fmt(dmax)+(dmax>dm*1.05?' (the colour scale of the difference stops at the 99th percentile, '+fmt(dm)+')':'')+'. Click a map to draw the profiles through that point.';
+ el('bm-what').innerHTML=(cyl?'The <strong>'+D.series.pinn+'</strong> (upper half) and <strong>'+D.series[rk]+'</strong> (lower half, mirrored)':'<strong>'+D.series[rk]+'</strong> and the <strong>'+D.series.pinn+'</strong>')+', on one colour scale; then the pointwise error |PINN − reference| in per cent of max|reference|. Relative L<sub>2</sub> error over the map: <strong>'+L2.toFixed(2)+' %</strong>; relative L<sub>∞</sub> error: <strong>'+Linf.toFixed(2)+' %</strong>'+(dmax>dm*1.05?' (the colour scale of the error stops at the 99th percentile, '+dm.toFixed(2)+' %)':'')+'. Click a map to draw the profiles through that point.';
  var X0=x[0],X1=x[x.length-1],Y0=cyl?0:y[0],Y1=y[y.length-1];
  var mk=function(a,ylo){return[{type:'line',xref:'x'+a,yref:'y'+a,x0:state.pt[0],x1:state.pt[0],y0:ylo,y1:Y1,line:{color:'#000',width:0.8,dash:'dot'}},{type:'line',xref:'x'+a,yref:'y'+a,x0:X0,x1:X1,y0:state.pt[1],y1:state.pt[1],line:{color:'#000',width:0.8,dash:'dot'}}]};
  var lay,tr;
@@ -195,20 +197,20 @@ function mapView(D,q,keys){
   lay.yaxis2=AX({domain:[0,0.29],range:[0,Y1],scaleanchor:'x2',constrain:'domain',anchor:'x2',title:T(YL)});
   lay.shapes=[{type:'circle',xref:'x',yref:'y',x0:-1,x1:1,y0:-1,y1:1,fillcolor:'#fff',line:{color:'#000',width:1.5},layer:'above'},
    {type:'line',xref:'x',yref:'y',x0:X0,x1:X1,y0:0,y1:0,line:{color:'#000',width:0.8}},body('2')].concat(mk('',0)).concat(mk('2',0));
-  lay.annotations=[ptitle('Upper half: PINN.  Lower half: reference (mirrored).',0,1.005,'left'),ptitle('PINN − reference',0,0.295,'left')];
+  lay.annotations=[ptitle('Upper half: PINN.  Lower half: reference (mirrored).',0,1.005,'left'),ptitle('|PINN − reference| / max|reference|  (%)',0,0.295,'left')];
   lay.coloraxis={colorscale:TURBO,cmin:c0,cmax:c1,colorbar:CB(L,{x:0.875,y:0.685,yanchor:'middle',len:0.6})};
-  lay.coloraxis2={colorscale:TURBO,cmin:-dm,cmax:dm,colorbar:CB('difference',{x:0.875,y:0.145,yanchor:'middle',len:0.28})};
-  tr=[cf(x,y0,P0,'','coloraxis','PINN',c0,c1),cf(x,ym,Rm,'','coloraxis','reference',c0,c1),cf(x,y0,d0,'2','coloraxis2','difference',-dm,dm),cl(x,y0,P0,'',c0,c1),cl(x,ym,Rm,'',c0,c1)];
+  lay.coloraxis2={colorscale:TURBO,cmin:0,cmax:dm,colorbar:CB('error (%)',{x:0.875,y:0.145,yanchor:'middle',len:0.28})};
+  tr=[cf(x,y0,P0,'','coloraxis','PINN',c0,c1),cf(x,ym,Rm,'','coloraxis','reference',c0,c1),cf(x,y0,d0,'2','coloraxis2','error (%)',0,dm),cl(x,y0,P0,'',c0,c1),cl(x,ym,Rm,'',c0,c1)];
  }else{
   lay=BASE(470,{l:70,r:30,t:40,b:70});lay.shapes=[];lay.annotations=[];
-  var titles=['Reference','PINN','PINN − reference'];
+  var titles=['Reference','PINN','|PINN − reference| / max|reference|  (%)'];
   ['','2','3'].forEach(function(a,i){var dom=[[0,0.27],[0.32,0.59],[0.75,0.99]][i];
    lay['xaxis'+a]=AX({domain:dom,range:[0,1],constrain:'domain',anchor:'y'+a,title:T(I('x')+'/'+I('L'))});
    lay['yaxis'+a]=AX({range:[0,1],scaleanchor:'x'+a,constrain:'domain',anchor:'x'+a,title:T(i===0?I('y')+'/'+I('L'):'')});
    lay.annotations.push(ptitle(titles[i],(dom[0]+dom[1])/2,1.02));lay.shapes=lay.shapes.concat(mk(a,Y0))});
   lay.coloraxis={colorscale:TURBO,cmin:c0,cmax:c1,colorbar:CB(L,{x:0.6,len:0.86})};
-  lay.coloraxis2={colorscale:TURBO,cmin:-dm,cmax:dm,colorbar:CB('difference',{x:1.005,len:0.86})};
-  tr=[cf(x,y,R,'','coloraxis','reference',c0,c1),cf(x,y,P,'2','coloraxis','PINN',c0,c1),cf(x,y,dif,'3','coloraxis2','difference',-dm,dm),cl(x,y,R,'',c0,c1),cl(x,y,P,'2',c0,c1)];
+  lay.coloraxis2={colorscale:TURBO,cmin:0,cmax:dm,colorbar:CB('error (%)',{x:1.005,len:0.86})};
+  tr=[cf(x,y,R,'','coloraxis','reference',c0,c1),cf(x,y,P,'2','coloraxis','PINN',c0,c1),cf(x,y,dif,'3','coloraxis2','error (%)',0,dm),cl(x,y,R,'',c0,c1),cl(x,y,P,'2',c0,c1)];
  }
  Plotly.react('bm-a',tr,lay,CFG);
  var i=near(x,state.pt[0]),j=near(y,state.pt[1]),t=[];
@@ -233,15 +235,15 @@ function lineView(D,q,keys){
  var thin=function(a,k){if(!/dsmc/.test(k)||a.length<=90)return a;var st=Math.ceil(a.length/90);return a.filter(function(v,i){return i%st===0})};
  var t=[];show.forEach(function(k){t.push(Object.assign({x:thin(L.data[k][0],k),y:thin(L.data[k][1],k),name:D.series[k],legendgroup:k},style(k,keys.indexOf(k))))});
  if(hasP)t.push(Object.assign({x:L.data.pinn[0],y:L.data.pinn[1],name:D.series.pinn,legendgroup:'pinn'},style('pinn')));
- var mx=0,dx=[],dy=[];
- if(A&&B&&L.data[A]&&L.data[B]){var rx=L.data[B][0],ry=L.data[B][1],px=L.data[A][0],py=L.data[A][1],rr=ext([[ry.filter(function(v){return v!==null})]]),span=(rr[1]-rr[0])||1;
-  px.forEach(function(xv,i){var r=interp(rx,ry,xv);if(r!==null&&py[i]!==null){var v=(py[i]-r)/span*100;dx.push(xv);dy.push(v);if(Math.abs(v)>mx)mx=Math.abs(v)}});}
+ var mx=0,dx=[],dy=[],se=0,sr=0;
+ if(A&&B&&L.data[A]&&L.data[B]){var rx=L.data[B][0],ry=L.data[B][1],px=L.data[A][0],py=L.data[A][1],rr=ext([[ry.filter(function(v){return v!==null})]]),span=Math.max(Math.abs(rr[0]),Math.abs(rr[1]))||1;
+  px.forEach(function(xv,i){var r=interp(rx,ry,xv);if(r!==null&&py[i]!==null){var v=Math.abs(py[i]-r)/span*100;se+=(py[i]-r)*(py[i]-r);sr+=r*r;dx.push(xv);dy.push(v);if(Math.abs(v)>mx)mx=Math.abs(v)}});}
  t.push({x:dx,y:dy,mode:'lines',line:{color:'#000',width:1.3},xaxis:'x2',yaxis:'y2',showlegend:false,hovertemplate:'%{y:.3f} %<extra></extra>'});
- el('bm-what').innerHTML=(A&&B?'Lower panel: <strong>'+D.series[A]+'</strong> minus <strong>'+D.series[B]+'</strong>, point by point, in per cent of the range of the second curve; largest |difference| '+mx.toFixed(2)+' %'+(/dsmc/.test(B)||/dsmc/.test(A)?', which includes the statistical scatter of DSMC':'')+'. ':'')+'Click a legend entry to hide or show a curve; drag to zoom, double-click to reset.';
+ el('bm-what').innerHTML=(A&&B?'Lower panel: pointwise error |<strong>'+D.series[A]+'</strong> − <strong>'+D.series[B]+'</strong>| in per cent of max|'+D.series[B]+'|. Relative L<sub>2</sub> error <strong>'+(100*Math.sqrt(se/Math.max(sr,1e-30))).toFixed(2)+' %</strong>, relative L<sub>∞</sub> error <strong>'+mx.toFixed(2)+' %</strong>'+(/dsmc/.test(B)||/dsmc/.test(A)?', which includes the statistical scatter of DSMC':'')+'. ':'')+'Click a legend entry to hide or show a curve; drag to zoom, double-click to reset.';
  var lay=BASE(620,{l:85,r:25,t:30,b:60});
  lay.legend={orientation:'h',y:1.02,yanchor:'bottom',x:0.5,xanchor:'center',font:{family:SERIF,size:16}};
  lay.xaxis=AX({anchor:'y',showticklabels:false,range:L.xrange||null});lay.yaxis=AX({domain:[0.34,1],title:T(Y)});
- lay.xaxis2=AX({anchor:'y2',matches:'x',title:T(xlab(D,L))});lay.yaxis2=AX({domain:[0,0.25],title:T('difference (%)'),zeroline:true,zerolinecolor:'#888',zerolinewidth:0.8});
+ lay.xaxis2=AX({anchor:'y2',matches:'x',title:T(xlab(D,L))});lay.yaxis2=AX({domain:[0,0.25],title:T('error (%)'),rangemode:'tozero',zeroline:true,zerolinecolor:'#888',zerolinewidth:0.8});
  lay.margin.t=Math.max(30,24*Math.ceil((t.length-1)/2));
  Plotly.react('bm-a',t,lay,CFG);
  Plotly.purge('bm-b');el('bm-b').innerHTML='';hook('bm-a',null);
@@ -253,7 +255,7 @@ function fView(D,q,keys){
  var tolin=function(z){return z.map(function(r){return r.map(function(v){return v===null?0:Math.pow(10,v)})})};
  var gp=tolin(F.pinn[k]),gr=tolin(F[rk][k]),num=0,den=0;gp.forEach(function(r,j){r.forEach(function(v,i){num+=Math.abs(v-gr[j][i]);den+=gr[j][i]})});
  var e=ext([F.pinn[k],F[rk][k]]);
- el('bm-what').innerHTML='Click a numbered point to see the distribution function there, as the reduced distribution ∫<i>f</i> d<i>v<sub>z</sub></i>. Point '+(k+1)+': '+F.names[k]+', ('+F.P[k][0].toFixed(2)+', '+F.P[k][1].toFixed(2)+'). L1 difference of the PINN from <strong>'+D.series[rk]+'</strong>: <strong>'+(100*num/den).toFixed(2)+' %</strong>.'+(F.refnote?' ('+F.refnote+'.)':'');
+ el('bm-what').innerHTML='Click a numbered point to see the distribution function there, as the reduced distribution ∫<i>f</i> d<i>v<sub>z</sub></i>. Point '+(k+1)+': '+F.names[k]+', ('+F.P[k][0].toFixed(2)+', '+F.P[k][1].toFixed(2)+'). Relative L<sub>1</sub> error of the PINN against <strong>'+D.series[rk]+'</strong>: <strong>'+(100*num/den).toFixed(2)+' %</strong>.'+(F.refnote?' ('+F.refnote+'.)':'');
  var me=ext([M]),am=Math.max(Math.abs(me[0]),Math.abs(me[1]));
  var la=BASE(cyl?430:440,{l:75,r:30,t:20,b:60});
  la.xaxis=AX({title:T(I('x')+'/'+(cyl?I('R'):I('L'))),range:cyl?[x[0],x[x.length-1]]:[0,1],constrain:'domain'});
