@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Theory of the fast spectral method for the Boltzmann collision operator (Mouhot and Pareschi; general kernels by Gamba et al. and Wu, Zhang and Reese), and how it is combined with a transport scheme.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/methods/fast-spectral/">
+<title>Fast spectral method | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h3{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:22px 0 6px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:92ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;vertical-align:top}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+table.txt td,table.txt th{text-align:left;line-height:1.45}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px}.card h3{margin-top:0}.card p,.card li{font-size:.93rem}
+.card.euler{border-top:3px solid #8a9a9f}.card.boltz{border-top:3px solid var(--wine)}
+.card ul{margin:0;padding-left:18px;line-height:1.55}
+.quote{border-left:3px solid var(--wine);padding:6px 0 6px 16px;margin:16px 0;color:var(--ink);font:400 1.08rem/1.55 Georgia,serif;max-width:78ch}
+.tag{display:inline-block;font:600 .7rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.ok{background:#e4efe7;color:#256b3a}.tag.open{background:#fbeee2;color:#9a4a12}.tag.fix{background:#f3e6ea;color:var(--wine)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px;margin:14px 0 0;overflow-x:auto}.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}figure.sm img{min-width:0;max-width:520px;margin:auto}figure.md img{min-width:0;max-width:760px;margin:auto}details{max-width:80ch;margin:0 0 10px;line-height:1.55}details summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0 18px}h2 .part{display:block;font:600 .8rem/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:10px}
+.rung h3{margin:0;font-size:1.15rem}.rung .sub{color:var(--muted);font-size:.88rem;margin:2px 0 8px}.rung .what{font-size:.92rem;line-height:1.55;margin:4px 0 0;color:var(--ink)}.rung .eq{font-family:Georgia,serif;font-size:1.02rem;margin:0 0 10px}
+.rung ul{margin:0 0 6px;padding-left:18px;font-size:.88rem;line-height:1.5}.rung .k{color:#2b6cb0;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.rung .l{color:#c0502a;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.rung svg{width:150px;height:auto;display:block}.rung figure{margin:0}.rung figure img{width:100%;height:auto;display:block}.rung figcaption{font-size:.8rem;color:var(--muted);line-height:1.4;padding-top:4px}
+.bridge{color:var(--muted);font-size:.88rem;margin:0 0 10px 6px}
+@media(max-width:900px){.rung{grid-template-columns:1fr}.rung svg{width:180px}}
+.rung figure{border:0;padding:0;overflow:visible;background:none}.rung figure img{min-width:0}
+</style>
+<link rel="stylesheet" href="../../../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<style>
+.crumbs{font-size:.88rem;color:var(--muted);margin:22px 0 0}.crumbs a{color:var(--wine);text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+nav.mnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;font-size:.86rem}nav.mnav a{border:1px solid var(--line);border-radius:3px;padding:4px 9px;text-decoration:none;background:#fff}nav.mnav a:hover{border-color:var(--wine)}nav.mnav a[aria-current]{background:var(--wine);color:#fff;border-color:var(--wine)}
+table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7px 9px;line-height:1.42}table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.status{font-size:.85rem;color:var(--muted)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.mcards a.card{text-decoration:none;display:block}.mcards a.card:hover{border-color:var(--wine)}.mcards .card h3{color:var(--wine)}
+.idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
+</style>
+</head><body>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Fast spectral method for the collision integral</p>
+<h1>Fast spectral method for the collision integral</h1>
+<p class="lede">The full Boltzmann collision operator in \(O(MN^3\log N)\) operations per point, by Fourier series and FFTs. It evaluates collisions only and is paired with a transport scheme; on this site it is inside the DVM, RaySpec, the PINN losses and DGFS.</p>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/" aria-current="page">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Kinetic PINN (ours)</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<section id="idea"><span class="step-no">1 · The idea</span>
+<h2>Compute the collision integral as a few convolutions, by FFT</h2>
+<p class="idea">The distribution is expanded in a truncated Fourier series on a periodic box in velocity space, and the collision operator becomes a sum over pairs of Fourier modes. Written in Carleman's form, the kernel of that sum separates into products, so the operator reduces to a sum of \(M\) convolutions that the FFT computes in \(O(MN^3\log N)\) operations instead of \(O(N^6)\).</p>
+<p>The fast spectral method (FSM) evaluates the collision term only. It is combined with a transport scheme: finite volumes on a discrete velocity grid (<a href="../dvm/">DVM</a>), discontinuous Galerkin elements (<a href="../dg/">DGFS</a>), the ray integral of <a href="../rayspec/">RaySpec</a>, or the training stations of our <a href="../pinn/">PINNs</a>.</p>
+</section>
+<section id="equations"><span class="step-no">2 · The equations</span>
+<h2>Fourier–Galerkin approximation and the fast algorithm</h2>
+<h3>Truncation and periodisation</h3>
+<p>Assume \(f\) is (essentially) supported in a ball \(B_S\). Truncate the relative velocity, put \(f\) on the periodic box \([-L,L]^3\), and expand</p>
+<div class="eq">\[f_N(\boldsymbol\xi)=\sum_{|k_i|\le N/2}\hat f_{\mathbf k}\,e^{i\frac{\pi}{L}\mathbf k\cdot\boldsymbol\xi}\]</div>
+<p>The box must be large enough that the truncated operator does not alias: Pareschi &amp; Russo (2000) and Mouhot &amp; Pareschi (2006) take \(L\ge(3+\sqrt2)S/2\), with the Carleman variables truncated at \(R=\sqrt2\,S\).</p>
+<h3>Carleman form and the Galerkin sum</h3>
+<p>With \(\mathbf x\) and \(\mathbf y\) the two orthogonal pieces of the velocity change, the operator reads</p>
+<div class="eq">\[Q(f,f)(\boldsymbol\xi)=\int_{B_R}\!\int_{B_R}\tilde B(\mathbf x,\mathbf y)\,\delta(\mathbf x\cdot\mathbf y)\,\big[f(\boldsymbol\xi+\mathbf y)f(\boldsymbol\xi+\mathbf x)-f(\boldsymbol\xi+\mathbf x+\mathbf y)f(\boldsymbol\xi)\big]\,d\mathbf x\,d\mathbf y\]</div>
+<p>Projecting on the Fourier modes gives a quadratic sum with a weight \(\hat\beta\) that does not depend on \(f\):</p>
+<div class="eq">\[\hat Q_{\mathbf k}=\sum_{\mathbf l+\mathbf m=\mathbf k}\hat\beta(\mathbf l,\mathbf m)\,\hat f_{\mathbf l}\hat f_{\mathbf m},\qquad \hat\beta(\mathbf l,\mathbf m)=\int_{B_R}\!\int_{B_R}\tilde B\,\delta(\mathbf x\cdot\mathbf y)\Big[e^{i\frac{\pi}{L}(\mathbf l\cdot\mathbf x+\mathbf m\cdot\mathbf y)}-e^{i\frac{\pi}{L}\mathbf m\cdot(\mathbf x+\mathbf y)}\Big]\,d\mathbf x\,d\mathbf y\]</div>
+<p>Evaluated directly, the sum costs \(O(N^6)\) per spatial point; this is the classical spectral method (Pareschi &amp; Russo 2000; with Maxwell molecules, Bobylev &amp; Rjasanow 1997).</p>
+<h3>Separation of the kernel</h3>
+<p>For hard spheres in three dimensions \(\tilde B\) is a constant. In spherical coordinates \(\mathbf x=\rho\mathbf e\), \(\mathbf y=\rho'\mathbf e'\), the gain part of \(\hat\beta\) becomes</p>
+<div class="eq">\[\hat\beta^{+}(\mathbf l,\mathbf m)=\frac{\tilde B}{4}\int_{S^2}\!\int_{S^2}\delta(\mathbf e\cdot\mathbf e')\,\phi_R(\mathbf l\cdot\mathbf e)\,\phi_R(\mathbf m\cdot\mathbf e')\,d\mathbf e\,d\mathbf e',\qquad \phi_R(s)=\int_{-R}^{R}|\rho|\,e^{i\frac{\pi}{L}\rho s}\,d\rho\]</div>
+<p>A quadrature over the directions \(\mathbf e_p\) and over the great circle \(\mathbf e'_{pq}\perp\mathbf e_p\), \(M\) points in all, turns it into a sum of products, and each product into a convolution:</p>
+<div class="eq">\[\hat Q^{+}_{\mathbf k}\approx\sum_{p,q}w_{pq}\sum_{\mathbf l+\mathbf m=\mathbf k}\big[\phi_R(\mathbf l\cdot\mathbf e_p)\hat f_{\mathbf l}\big]\big[\phi_R(\mathbf m\cdot\mathbf e'_{pq})\hat f_{\mathbf m}\big]\]</div>
+<p>Each convolution is a pointwise product in velocity space, computed with two inverse FFTs. The loss part depends on \(\mathbf m\) alone: it is \(\nu(\boldsymbol\xi)f(\boldsymbol\xi)\), with the collision frequency \(\nu\) one more convolution. The total cost is \(O(MN^3\log N)\) per spatial point (Mouhot &amp; Pareschi 2006).</p>
+<h3>Other kernels</h3>
+<p>For variable hard spheres and other power-law kernels \(\tilde B\) is not constant. Wu et al. (2013) extended the fast method to such kernels, including soft potentials, and applied it to micro-flows (Wu, Reese &amp; Zhang 2014). Gamba, Haack, Hauck &amp; Hu (2017) gave a fast algorithm for general kernels, including angle-dependent ones, at \(O(MN^4\log N)\). Gas mixtures were treated by Wu et al. (2015).</p>
+<h3>Conservation and equilibrium</h3>
+<p>The Fourier–Galerkin operator conserves mass but conserves momentum and energy only to spectral accuracy, and a Maxwellian is not an exact zero of it. Two standard repairs:</p>
+<div class="eq">\[\tilde{\mathbf Q}=\mathbf Q-\mathsf C^{T}(\mathsf C\mathsf C^{T})^{-1}\mathsf C\,\mathbf Q,\quad \mathsf C=\big[w_k(1,\boldsymbol\xi_k,|\boldsymbol\xi_k|^2)\big]_{5\times N_v};\qquad Q_{\rm wb}(f)=Q(f)-Q(\mathcal M[f])\]</div>
+<p>The first is the smallest change of the discrete operator that restores the five conservation laws (a Lagrange-multiplier correction, Gamba &amp; Tharkabhushanam 2009). The second, the well-balanced or steady-state-preserving form, subtracts the operator applied to the local Maxwellian, so that equilibrium is preserved exactly (Filbet, Pareschi &amp; Rey 2015); RaySpec uses this form.</p>
+</section>
+<section id="properties"><span class="step-no">3 · Properties</span>
+<h2>Conservation, accuracy, cost and memory</h2>
+<div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Fast spectral method (collision only)</th></tr></thead><tbody>
+<tr><td>Conservation</td><td>Mass exact; momentum and energy to spectral accuracy, made exact by a correction on the velocity nodes. Equilibrium exact only in the well-balanced form. Positivity not guaranteed.</td></tr>
+<tr><td>Accuracy</td><td>Spectral (faster than any power of \(1/N\)) for smooth \(f\), plus the truncation error of the box and of the direction quadrature. If \(f\) has jumps its Fourier coefficients decay slowly, but the gain \(G\) and the frequency \(\nu\), integrals over the partner velocity, stay smooth.</td></tr>
+<tr><td>Cost</td><td>\(O(MN^3\log N)\) per spatial point and evaluation, against \(O(N^6)\) for the direct spectral sum; \(M\), the number of direction pairs, is much smaller than \(N^3\). General kernels: \(O(MN^4\log N)\).</td></tr>
+<tr><td>Memory</td><td>\(N^3\) per point for \(f\), plus the precomputed weights, \(O(MN^3)\).</td></tr>
+<tr><td>Hardware</td><td>Dominated by batched FFTs: well suited to GPUs, in single or double precision.</td></tr>
+</tbody></table></div>
+</section>
+<section id="strengths"><span class="step-no">4 · Strengths</span>
+<h2>Strengths</h2>
+<ul>
+<li>The full Boltzmann operator for hard spheres, VHS and general kernels, at a cost not far above a model equation.</li>
+<li>Spectral accuracy and no statistical noise.</li>
+<li>Independent of the transport scheme: the same operator serves DVM, DG, RaySpec and the PINN loss.</li>
+<li>Runs at the speed of the FFT on a GPU.</li>
+</ul>
+</section>
+<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<h2>Weaknesses</h2>
+<ul>
+<li>One periodic box must contain the whole distribution: at high Mach numbers a cold beam and a hot gas need a large \(N\) (144³ for our Mach 10 cylinder).</li>
+<li>Momentum and energy need a correction; equilibrium needs the well-balanced form; positivity is not guaranteed.</li>
+<li>The uniform Fourier grid cannot adapt to local features in velocity.</li>
+<li>Discontinuous \(f\) reduces the accuracy of the Fourier representation of \(f\) itself.</li>
+<li>Memory of \(N_x\times N^3\) values when it is used with a discrete velocity grid.</li>
+</ul>
+</section>
+<section id="here"><span class="step-no">6 · On this site</span>
+<h2>Where we use it</h2>
+<ul>
+<li><strong>Cylinder, Mach 10, VHS argon.</strong> Fast spectral collisions on a 144³ cube, with mass, momentum and energy conserved on the nodes, on a body-fitted polar grid. Against DSMC: drag +0.03 % and heat load +0.17 % at Kn 0.25; drag within 0.2 % down to Kn 0.01, where the heat load is 2 % high because the same velocity grid resolves the thinner shock layer less well (<a href="../../../boltzmann/#cylinder">Kn 0.25</a>, <a href="../../../boltzmann/#cylinder-kn">Kn 0.25 to 0.002</a>).</li>
+<li><strong>Cavity, hard spheres.</strong> The collision operator of the DVM reference (<a href="../../../boltzmann/#cavity">Deterministic Boltzmann</a>) and of <a href="../rayspec/">RaySpec</a>, in the well-balanced form.</li>
+<li><strong>Networks.</strong> The collision term in the loss of the hard-sphere cavity and shock PINNs, and in the fixed point of the Boltzmann cylinder network (<a href="../pinn/">Kinetic PINN</a>).</li>
+<li><strong>Shocks.</strong> Fast spectral solutions from Mach 3 to 50 in the <a href="../../../benchmark/">Benchmark</a>; in velocity space it is also the collision part of <a href="../dg/">DGFS</a>.</li>
+</ul>
+</section>
+<section id="refs"><span class="step-no">7 · References</span>
+<h2>Key references</h2>
+<ol class="refs">
+<li>A. V. Bobylev and S. Rjasanow, Difference scheme for the Boltzmann equation based on the Fast Fourier Transform, <i>Eur. J. Mech. B/Fluids</i> 16, 293–306 (1997).</li>
+<li>L. Pareschi and G. Russo, Numerical solution of the Boltzmann equation I: spectrally accurate approximation of the collision operator, <i>SIAM J. Numer. Anal.</i> 37, 1217–1245 (2000).</li>
+<li>C. Mouhot and L. Pareschi, Fast algorithms for computing the Boltzmann collision operator, <i>Math. Comp.</i> 75, 1833–1852 (2006).</li>
+<li>F. Filbet, C. Mouhot and L. Pareschi, Solving the Boltzmann equation in N log₂N, <i>SIAM J. Sci. Comput.</i> 28, 1029–1053 (2006).</li>
+<li>I. M. Gamba and S. H. Tharkabhushanam, Spectral-Lagrangian methods for collisional models of non-equilibrium statistical states, <i>J. Comput. Phys.</i> 228, 2012–2036 (2009).</li>
+<li>L. Wu, C. White, T. J. Scanlon, J. M. Reese and Y. Zhang, Deterministic numerical solutions of the Boltzmann equation using the fast spectral method, <i>J. Comput. Phys.</i> 250, 27–52 (2013).</li>
+<li>L. Wu, J. M. Reese and Y. Zhang, Solving the Boltzmann equation deterministically by the fast spectral method: application to gas microflows, <i>J. Fluid Mech.</i> 746, 53–84 (2014).</li>
+<li>L. Wu, J. Zhang, J. M. Reese and Y. Zhang, A fast spectral method for the Boltzmann equation for monatomic gas mixtures, <i>J. Comput. Phys.</i> 298, 602–621 (2015).</li>
+<li>F. Filbet, L. Pareschi and T. Rey, On steady-state preserving spectral methods for homogeneous Boltzmann equations, <i>C. R. Math. Acad. Sci. Paris</i> 353, 309–314 (2015).</li>
+<li>I. M. Gamba, J. R. Haack, C. D. Hauck and J. Hu, A fast spectral method for the Boltzmann collision operator with general collision kernels, <i>SIAM J. Sci. Comput.</i> 39, B658–B674 (2017).</li>
+</ol>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../../support/">Computing resources: NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>

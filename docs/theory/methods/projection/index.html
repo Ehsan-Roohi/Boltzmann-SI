@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Theory of the conservative projection methods of F. G. Tcheremissine and co-workers for the Boltzmann collision integral: conservative splitting, two-point projection with interpolation, multipoint projection for mixtures, and the method for polyatomic gases.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/methods/projection/">
+<title>Conservative projection methods of Tcheremissine | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h3{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:22px 0 6px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:92ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;vertical-align:top}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+table.txt td,table.txt th{text-align:left;line-height:1.45}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px}.card h3{margin-top:0}.card p,.card li{font-size:.93rem}
+.card.euler{border-top:3px solid #8a9a9f}.card.boltz{border-top:3px solid var(--wine)}
+.card ul{margin:0;padding-left:18px;line-height:1.55}
+.quote{border-left:3px solid var(--wine);padding:6px 0 6px 16px;margin:16px 0;color:var(--ink);font:400 1.08rem/1.55 Georgia,serif;max-width:78ch}
+.tag{display:inline-block;font:600 .7rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.ok{background:#e4efe7;color:#256b3a}.tag.open{background:#fbeee2;color:#9a4a12}.tag.fix{background:#f3e6ea;color:var(--wine)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px;margin:14px 0 0;overflow-x:auto}.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}figure.sm img{min-width:0;max-width:520px;margin:auto}figure.md img{min-width:0;max-width:760px;margin:auto}details{max-width:80ch;margin:0 0 10px;line-height:1.55}details summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0 18px}h2 .part{display:block;font:600 .8rem/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:10px}
+.rung h3{margin:0;font-size:1.15rem}.rung .sub{color:var(--muted);font-size:.88rem;margin:2px 0 8px}.rung .what{font-size:.92rem;line-height:1.55;margin:4px 0 0;color:var(--ink)}.rung .eq{font-family:Georgia,serif;font-size:1.02rem;margin:0 0 10px}
+.rung ul{margin:0 0 6px;padding-left:18px;font-size:.88rem;line-height:1.5}.rung .k{color:#2b6cb0;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.rung .l{color:#c0502a;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.rung svg{width:150px;height:auto;display:block}.rung figure{margin:0}.rung figure img{width:100%;height:auto;display:block}.rung figcaption{font-size:.8rem;color:var(--muted);line-height:1.4;padding-top:4px}
+.bridge{color:var(--muted);font-size:.88rem;margin:0 0 10px 6px}
+@media(max-width:900px){.rung{grid-template-columns:1fr}.rung svg{width:180px}}
+.rung figure{border:0;padding:0;overflow:visible;background:none}.rung figure img{min-width:0}
+</style>
+<link rel="stylesheet" href="../../../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<style>
+.crumbs{font-size:.88rem;color:var(--muted);margin:22px 0 0}.crumbs a{color:var(--wine);text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+nav.mnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;font-size:.86rem}nav.mnav a{border:1px solid var(--line);border-radius:3px;padding:4px 9px;text-decoration:none;background:#fff}nav.mnav a:hover{border-color:var(--wine)}nav.mnav a[aria-current]{background:var(--wine);color:#fff;border-color:var(--wine)}
+table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7px 9px;line-height:1.42}table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.status{font-size:.85rem;color:var(--muted)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.mcards a.card{text-decoration:none;display:block}.mcards a.card:hover{border-color:var(--wine)}.mcards .card h3{color:var(--wine)}
+.idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
+</style>
+</head><body>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Conservative projection methods of Tcheremissine</p>
+<h1>Conservative projection methods of Tcheremissine</h1>
+<p class="lede">A discrete-ordinate evaluation of the full collision integral in which every single collision conserves mass, momentum and energy exactly and the Maxwellian is an exact equilibrium. Four methods of one family, used here for shocks, the nitrogen shock with rotational levels and the Mach 10 cylinder.</p>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/" aria-current="page">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Kinetic PINN (ours)</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<section id="idea"><span class="step-no">1 · The idea</span>
+<h2>Every collision conserves exactly on a uniform velocity grid</h2>
+<p class="idea">The collision integral is evaluated on a uniform velocity grid by a number-theoretic cubature over pairs of colliding nodes, and each post-collision velocity, which in general falls between nodes, is replaced by (projected onto) a pair of nodes with weights chosen so that every single collision conserves mass, momentum and energy exactly. An interpolation of the inverse-collision product makes the discrete Maxwellian an exact zero of the operator.</p>
+<p>F. G. Tcheremissine (also transliterated Cheremisin) developed this family of methods from the late 1970s, first with V. V. Aristov and later with O. I. Dodulad, Yu. Yu. Kloss, P. V. Shuvalov and others. The <a href="../../../boltzmann/">Deterministic Boltzmann</a> page uses it for shocks, the nitrogen shock with rotational levels and the Mach 10 cylinder.</p>
+<div class="box"><h4>Four methods</h4>
+<p>Tcheremissine’s papers describe successive versions of one approach rather than a numbered list. From the published record we group them into four methods; the grouping is ours.</p>
+<div class="scroll"><table class="txt"><thead><tr><th></th><th>Method</th><th>Key papers</th><th>What it adds</th></tr></thead><tbody>
+<tr><td>A</td><td>Conservative splitting method</td><td>Aristov &amp; Tcheremissine 1976, 1980</td><td>Splitting of the kinetic operator into free transport and spatially homogeneous relaxation; conservation of mass, momentum and energy restored at every collision step by a correction of \(f\)</td></tr>
+<tr><td>B</td><td>Conservative projection method (two-point), with projection–interpolation</td><td>Tcheremissine 1997, 1998; Popov &amp; Tcheremissine 1999; Tcheremissine 2006; Dodulad &amp; Tcheremissine 2013</td><td>Each post-collision velocity shared between two nodes (the nearest node and a vertex of its cell): every collision conserves exactly; interpolation of the inverse term: the discrete Maxwellian is an exact equilibrium; arbitrary central potentials</td></tr>
+<tr><td>C</td><td>Multipoint conservative projection</td><td>Dodulad &amp; Tcheremissine 2012; Dodulad et al. 2016</td><td>Projection on more than two nodes, for gas mixtures with a large mass ratio</td></tr>
+<tr><td>D</td><td>Projection method for polyatomic gases</td><td>Tcheremissine 2012</td><td>Generalised (Wang Chang–Uhlenbeck) equation with discrete internal energy levels; total energy conserved in every collision</td></tr>
+</tbody></table></div>
+<p class="status">A later development, discarding contributions below a threshold to accelerate the method, is in Tcheremissine (2023). Section 2 gives the common core and then each method.</p></div>
+</section>
+<section id="equations"><span class="step-no">2 · The equations</span>
+<h2>The eight-fold integral, the cubature, the projection and the four methods</h2>
+<h3>The collision integral as an eight-fold integral</h3>
+<p>With pre-collision velocities \(\boldsymbol\xi_\alpha,\boldsymbol\xi_\beta\), impact parameter \(b\) and azimuth \(\varepsilon\), and the post-collision velocities \(\boldsymbol\xi'_\alpha,\boldsymbol\xi'_\beta\) they determine, the symmetrised collision integral at a node \(\boldsymbol\xi_\gamma\) is</p>
+<div class="eq">\[J(\boldsymbol\xi_\gamma)=\frac14\int\!\!\int\!\!\int_0^{b_m}\!\!\int_0^{2\pi}\big[\delta(\boldsymbol\xi_\alpha-\boldsymbol\xi_\gamma)+\delta(\boldsymbol\xi_\beta-\boldsymbol\xi_\gamma)-\delta(\boldsymbol\xi'_\alpha-\boldsymbol\xi_\gamma)-\delta(\boldsymbol\xi'_\beta-\boldsymbol\xi_\gamma)\big]\big(f'_\alpha f'_\beta-f_\alpha f_\beta\big)\,g\,b\,db\,d\varepsilon\,d\boldsymbol\xi_\alpha\,d\boldsymbol\xi_\beta\]</div>
+<p>with \(g=|\boldsymbol\xi_\alpha-\boldsymbol\xi_\beta|\). The scattering law of the molecular model (hard spheres, VHS, Lennard-Jones) enters only through the map from \((\boldsymbol\xi_\alpha,\boldsymbol\xi_\beta,b,\varepsilon)\) to \((\boldsymbol\xi'_\alpha,\boldsymbol\xi'_\beta)\).</p>
+<h3>Number-theoretic cubature</h3>
+<p>The eight variables are sampled with a Korobov lattice of \(p\) points (\(p\) prime, \(a\) an optimal generator), shifted at random:</p>
+<div class="eq">\[\mathbf y_k=\Big(\Big\{\tfrac{k z_1}{p}\Big\},\dots,\Big\{\tfrac{k z_8}{p}\Big\}\Big),\qquad z_j=a^{\,j-1}\bmod p,\quad k=0,\dots,p-1\]</div>
+<p>The first six coordinates select two grid nodes \(\alpha_\nu,\beta_\nu\) inside the velocity domain, the last two \(b_\nu\) and \(\varepsilon_\nu\). For smooth periodic integrands such lattices converge faster than random sampling (Korobov 1992); their accuracy deteriorates when the integrand is not smooth (Alekseenko &amp; Josyula 2014). The geometry of each point, its nodes and post-collision velocities, does not depend on \(f\) and is shared by all spatial cells.</p>
+<h3>Projection</h3>
+<p>Let \(\lambda\) be the node nearest to \(\boldsymbol\xi'_\alpha\), \(\mu=\alpha+\beta-\lambda\), and \(s\) the shift to a vertex of the cell containing \(\boldsymbol\xi'_\alpha\). The delta functions at the off-grid post-collision velocities are replaced by</p>
+<div class="eq">\[\delta(\boldsymbol\xi'_\alpha-\boldsymbol\xi_\gamma)\to(1-r_\nu)\,\delta_{\lambda\gamma}+r_\nu\,\delta_{\lambda+s,\gamma},\qquad \delta(\boldsymbol\xi'_\beta-\boldsymbol\xi_\gamma)\to(1-r_\nu)\,\delta_{\mu\gamma}+r_\nu\,\delta_{\mu-s,\gamma}\]</div>
+<div class="eq">\[r_\nu=\frac{E_0-E_1}{E_2-E_1},\qquad E_0=\xi_\alpha^2+\xi_\beta^2,\quad E_1=\xi_\lambda^2+\xi_\mu^2,\quad E_2=\xi_{\lambda+s}^2+\xi_{\mu-s}^2\]</div>
+<p>On a uniform grid \(\boldsymbol\xi_\lambda+\boldsymbol\xi_\mu=\boldsymbol\xi_{\lambda+s}+\boldsymbol\xi_{\mu-s}=\boldsymbol\xi_\alpha+\boldsymbol\xi_\beta\), so momentum is conserved; \(r_\nu\) makes the energy exact. Mass is conserved because four nodes gain what two lose.</p>
+<h3>Interpolation and the discrete operator</h3>
+<p>The inverse-collision product is interpolated in the same proportion, geometrically:</p>
+<div class="eq">\[f'_\alpha f'_\beta\approx(f_\lambda f_\mu)^{1-r_\nu}\,(f_{\lambda+s}f_{\mu-s})^{r_\nu}\]</div>
+<p>For a discrete Maxwellian \(\ln f\) is a linear combination of \(1,\boldsymbol\xi,|\boldsymbol\xi|^2\), and the right side equals \(f_\alpha f_\beta\) exactly, so the discrete collision integral of a Maxwellian is zero. Each cubature point \(\nu\) then changes six values of \(f\) in a relaxation step of length \(\tau\):</p>
+<div class="eq">\[\begin{aligned}\Delta_\nu&amp;=\big[f_\alpha f_\beta-(f_\lambda f_\mu)^{1-r_\nu}(f_{\lambda+s}f_{\mu-s})^{r_\nu}\big]\,g_\nu\\ f_\alpha,\ f_\beta&amp;\;\leftarrow\;f-\tau B\Delta_\nu\\ f_\lambda,\ f_\mu&amp;\;\leftarrow\;f+(1-r_\nu)\,\tau B\Delta_\nu\\ f_{\lambda+s},\ f_{\mu-s}&amp;\;\leftarrow\;f+r_\nu\,\tau B\Delta_\nu\end{aligned}\]</div>
+<p>\(B\) collects the volume of the velocity domain, the number of nodes and of points, and the cross-section. Every point conserves mass, momentum and energy by itself, so any subset of points, in any order, is conservative.</p>
+<p><strong>Positivity.</strong> The time step and the number of points must be chosen so that no node loses more than it holds; the condition involves the product of the step and the largest values of \(f\). If a node would still become negative, the points that drain it are recomputed with a symmetric projection, in which each node loses in proportion to its own \(f\) (still conservative, but the Maxwellian is then a zero only to \(O(\Delta\xi)\)), and rejected if that is not enough (Tcheremissine 2023).</p>
+<h3>Transport and time</h3>
+<p>The kinetic equation is split symmetrically into free transport \(\mathcal A\) and relaxation \(\mathcal C\), \(f^{n+1}=\mathcal A(\tau/2)\,\mathcal C(\tau)\,\mathcal A(\tau/2)\,f^n\), with a second-order explicit conservative finite-volume scheme for \(\mathcal A\); steady states are reached by relaxation in time (Tcheremissine 2006).</p>
+
+<h3>A · Conservative splitting method (Aristov &amp; Tcheremissine 1980)</h3>
+<p>The first member of the family. The inhomogeneous kinetic operator is split into free transport and a spatially homogeneous collision step (Aristov &amp; Tcheremissine 1976), and the method is built so that mass, momentum and energy are conserved at every step (1980). Aristov’s monograph (2001) describes a conservative correction of this kind, which multiplies \(f\) by a polynomial in the collision invariants (his Eqs. 5.10–5.13, quoted on our <a href="../../sone/#aristov">Sone</a> page),</p>
+<div class="eq">\[f\;\leftarrow\;f\,\big(1+a_0+\mathbf a\cdot\boldsymbol\xi+a_4|\boldsymbol\xi|^2\big),\]</div>
+<p>with the five coefficients fixed by conservation of mass, momentum and energy. <span class="tag ok">established</span> splitting and conservation; <span class="tag open">not checked by us</span> how the 1980 paper evaluates the collision integral (the monograph’s chapter on direct methods cites Korobov’s number-theoretic work), as we have read only the bibliographic record and later summaries.</p>
+
+<h3>B · Conservative projection method (two-point), with projection–interpolation</h3>
+<p>The method of the equations above. The 1998 paper presents two conservative evaluations in the discrete-ordinate setting: a partially conservative one, which conserves density and momentum and is built on cubic cells around the nodes, and the completely conservative projection. Popov &amp; Tcheremissine (1999) extended it to arbitrary central potentials. In the 2006 paper the projection method is used for high-speed flows with a finite-difference transport scheme, the collision integral vanishing at thermodynamic equilibrium. In the earlier, pure projection, the collision integral is conservative but a Maxwellian is stationary only to \(O(\Delta\xi)\); the interpolation of the inverse term removes this error. Dodulad &amp; Tcheremissine (2013) computed hard-sphere and Lennard-Jones shocks with the computational parameters controlled for accuracy (shock thickness within 3 %, local density and temperature within 1 %). Korobov cubature with two-point conservative projection on a uniform grid is also the baseline Boltzmann solver of the Unified Flow Solver (Kolobov et al. 2007; Arslanbekov, Kolobov &amp; Frolova 2013). <span class="tag ok">established</span></p>
+
+<h3>C · Multipoint conservative projection (Dodulad &amp; Tcheremissine 2012)</h3>
+<p>For a mixture with molecular masses \(m_1\ne m_2\) the momentum condition becomes \(m_1\boldsymbol\xi_\lambda+m_2\boldsymbol\xi_\mu=m_1\boldsymbol\xi_\alpha+m_2\boldsymbol\xi_\beta\). On a common grid and for a mass ratio far from one, a single pair of nodes generally cannot satisfy it together with energy, and the post-collision velocity is distributed over more nodes, with weights fixed by the conservation laws. Dodulad et al. (2016) use the two-point method for a simple gas and for mixtures with a small mass difference, and the multipoint method for a large mass difference. <span class="tag ok">established</span> Multi-point projections onto neighbouring cells were also developed independently for non-uniform and adaptive velocity grids (Morris, Varghese &amp; Goldstein 2011; Arslanbekov, Kolobov &amp; Frolova 2013).</p>
+
+<h3>D · Polyatomic gases: discrete internal levels (Tcheremissine 2012)</h3>
+<p>Molecules in internal level \(i\) (energy \(e_i\), degeneracy or width \(q_i\)) have their own distribution \(f_i\), and collisions move molecules between levels:</p>
+<div class="eq">\[\frac{\partial f_i}{\partial t}+\boldsymbol\xi\cdot\nabla f_i=J_i,\qquad J_i=\sum_{j,k,l}\int\!\!\int\Big[\frac{q_iq_j}{q_kq_l}f_k(\boldsymbol\xi')f_l(\boldsymbol\xi'_1)-f_i(\boldsymbol\xi)f_j(\boldsymbol\xi_1)\Big]g\,\sigma_{ij}^{kl}\,d\Omega\,d\boldsymbol\xi_1,\qquad \tfrac{m}{4}g^2+e_i+e_j=\tfrac{m}{4}g'^2+e_k+e_l\]</div>
+<p>The relative speed after a collision depends on the level transition, and the projection conserves the total, translational plus internal, energy. The paper also proposes approximate models that reduce the cost of rotational–translational relaxation. <span class="tag ok">established</span></p>
+</section>
+<section id="properties"><span class="step-no">3 · Properties</span>
+<h2>Conservation, accuracy, cost and memory</h2>
+<div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Conservative projection method</th></tr></thead><tbody>
+<tr><td>Conservation</td><td>Mass, momentum and energy exact for every cubature point, hence for the whole operator; the discrete Maxwellian is an exact equilibrium (with the interpolation); positivity kept by the step condition and by modifying or rejecting offending points.</td></tr>
+<tr><td>Accuracy</td><td>Set by the velocity step (projection and interpolation), the number of cubature points, and the transport scheme (second order). The cubature error changes from step to step when the lattice is reshifted, but it is not the particle noise of DSMC: the solution itself is a deterministic grid function.</td></tr>
+<tr><td>Cost</td><td>\(O(N_\nu)\) operations per cell and collision step, with \(N_\nu\) the number of cubature points (in our nitrogen run, 16 per entry of \(f\)). The point geometry is computed once per step for all cells.</td></tr>
+<tr><td>Memory</td><td>\(N_xN_v\) values of \(f\) (times the number of levels for polyatomic gases), plus one table of points shared by all cells (or by groups of cells with similar positivity limits).</td></tr>
+<tr><td>Hardware</td><td>Ported to GPUs by Kloss, Shuvalov &amp; Tcheremissine (2010); our PyTorch implementation runs the nitrogen shock on eight GPUs at \(3.9\times10^9\) cell-points per second.</td></tr>
+</tbody></table></div>
+</section>
+<section id="strengths"><span class="step-no">4 · Strengths</span>
+<h2>Strengths</h2>
+<ul>
+<li>Exact conservation and an exact discrete equilibrium, without any correction step.</li>
+<li>Positivity of \(f\) can be guaranteed.</li>
+<li>Any interaction potential, gas mixtures and internal energy levels in one framework.</li>
+<li>Independent of the fast spectral method: on this site the two agree with each other and with DSMC to 0.1–0.2 % on the Mach 10 cylinder, a strong cross-check.</li>
+<li>One point table serves all cells, which makes the collision step efficient on GPUs.</li>
+</ul>
+</section>
+<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<h2>Weaknesses</h2>
+<ul>
+<li>The two-point method needs a uniform velocity grid; strong shocks and cold beams then need many nodes (329,764 in our cylinder runs).</li>
+<li>The quasi-random cubature loses accuracy where \(f\) is not smooth, and its error varies from step to step.</li>
+<li>Where \(f\) is large and the gas is cold, positivity demands many points or small steps.</li>
+<li>Explicit time marching to a steady state is slow at small Knudsen numbers.</li>
+<li>Most of the method’s literature is in Russian journals and their translations, with few public codes.</li>
+</ul>
+</section>
+<section id="here"><span class="step-no">6 · On this site</span>
+<h2>Where we use it</h2>
+<ul>
+<li><strong>Normal shock, hard spheres.</strong> The published conservative-projection profiles of Dodulad &amp; Tcheremissine (2013) at Mach 3, 8 and 20 are our reference tables; at Mach 10 the deterministic data, including \(f\) at four stations, are unpublished projection solutions (Tcheremissine, private communication, 2026): <a href="../../../boltzmann/#shock">Deterministic Boltzmann, shock</a>.</li>
+<li><strong>Nitrogen shock, Mach 7.0, 60 rotational levels.</strong> Our GPU implementation of the polyatomic (Wang Chang–Uhlenbeck) projection method with a trajectory-based kernel, against DSMC with the same kernel: <a href="../../../boltzmann/#n2shock">nitrogen shock</a>.</li>
+<li><strong>Cylinder, Mach 10, VHS argon, Kn 0.25, 0.1 and 0.05.</strong> Our GPU implementation (shifted Korobov grids, 329,764 velocity nodes, body-fitted ray grid, second-order limited finite volumes, local time stepping): drag within 0.1 % of DSMC: <a href="../../../boltzmann/#cylinder-projection">cylinder by projection</a>.</li>
+<li><strong>Cavity at \(\delta\) = 1.</strong> An independent check of the hard-sphere result (<a href="../../../boltzmann/#solvers">table of solvers</a>).</li>
+</ul>
+</section>
+<section id="refs"><span class="step-no">7 · References</span>
+<h2>Key references</h2>
+<ol class="refs">
+<li>V. V. Aristov and F. G. Tcheremissine, Splitting of the inhomogeneous kinetic operator of the Boltzmann equation, <i>Dokl. Akad. Nauk SSSR</i> 231(1), 49–52 (1976), in Russian.</li>
+<li>V. V. Aristov and F. G. Tcheremissine, The conservative splitting method for solving Boltzmann’s equation, <i>USSR Comput. Math. Math. Phys.</i> 20(1), 208–225 (1980).</li>
+<li>F. G. Tcheremissine, Conservative method for evaluating the Boltzmann collision integral, <i>Dokl. Phys.</i> 42, 607–610 (1997).</li>
+<li>F. G. Tcheremissine, Conservative evaluation of Boltzmann collision integral in discrete ordinates approximation, <i>Comput. Math. Appl.</i> 35(1–2), 215–221 (1998).</li>
+<li>S. P. Popov and F. G. Tcheremissine, A conservative method for solving the Boltzmann equation with centrally symmetric interaction potentials, <i>Comput. Math. Math. Phys.</i> 39(1), 156 (1999).</li>
+<li>V. V. Aristov, <i>Direct Methods for Solving the Boltzmann Equation and Study of Nonequilibrium Flows</i>, Kluwer (2001).</li>
+<li>F. G. Tcheremissine, Solution to the Boltzmann kinetic equation for high-speed flows, <i>Comput. Math. Math. Phys.</i> 46, 315–329 (2006).</li>
+<li>V. I. Kolobov, R. R. Arslanbekov, V. V. Aristov, A. A. Frolova and S. A. Zabelok, Unified solver for rarefied and continuum flows with adaptive mesh and algorithm refinement, <i>J. Comput. Phys.</i> 223, 589–608 (2007).</li>
+<li>Yu. Yu. Kloss, F. G. Tcheremissine and P. V. Shuvalov, Solution of the Boltzmann equation for unsteady flows with shock waves in narrow channels, <i>Comput. Math. Math. Phys.</i> 50, 1093–1103 (2010).</li>
+<li>Yu. Yu. Kloss, P. V. Shuvalov and F. G. Tcheremissine, Solving Boltzmann equation on GPU, <i>Procedia Comput. Sci.</i> 1(1), 1077–1085 (2010).</li>
+<li>O. I. Dodulad and F. G. Tcheremissine, Multipoint conservative projection method for computing the Boltzmann collision integral for gas mixtures, <i>AIP Conf. Proc.</i> 1501, 302–309 (2012).</li>
+<li>F. G. Tcheremissine, Method for solving the Boltzmann kinetic equation for polyatomic gases, <i>Comput. Math. Math. Phys.</i> 52, 252–268 (2012).</li>
+<li>O. I. Dodulad and F. G. Tcheremissine, Computation of a shock wave structure in monatomic gas with accuracy control, <i>Comput. Math. Math. Phys.</i> 53, 827–844 (2013).</li>
+<li>O. I. Dodulad, Yu. Yu. Kloss, A. P. Potapov, F. G. Tcheremissine and P. V. Shuvalov, Simulation of rarefied gas flows on the basis of the Boltzmann kinetic equation solved by applying a conservative projection method, <i>Zh. Vychisl. Mat. Mat. Fiz.</i> 56(6), 1008–1024 (2016); English translation in <i>Comput. Math. Math. Phys.</i> 56(6) (2016).</li>
+<li>F. G. Tcheremissine, Accelerating the solution of the Boltzmann equation by controlling contributions to the collision integral, <i>Comput. Math. Math. Phys.</i> 63, 2315–2329 (2023).</li>
+<li>N. M. Korobov, <i>Exponential Sums and their Applications</i>, Kluwer (1992).</li>
+<li>A. Alekseenko and E. Josyula, Deterministic solution of the spatially homogeneous Boltzmann equation using discontinuous Galerkin discretizations in the velocity space, <i>J. Comput. Phys.</i> 272, 170–188 (2014).</li>
+<li>A. B. Morris, P. L. Varghese and D. B. Goldstein, Monte Carlo solution of the Boltzmann equation via a discrete velocity model, <i>J. Comput. Phys.</i> 230, 1265–1280 (2011).</li>
+<li>R. R. Arslanbekov, V. I. Kolobov and A. A. Frolova, Kinetic solvers with adaptive mesh in phase space, <i>Phys. Rev. E</i> 88, 063301 (2013).</li>
+</ol>
+<p class="note">Tcheremissine is also written Cheremisin in transliterations of the Russian originals. Unpublished numerical data of F. G. Tcheremissine shown on this site are private communications.</p>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../../support/">Computing resources: NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Theory of the discrete velocity method with finite-volume transport for the Boltzmann equation, with notes on UGKS, DUGKS and GSIS acceleration.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/methods/dvm/">
+<title>Discrete velocity method and finite volumes | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h3{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:22px 0 6px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:92ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;vertical-align:top}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+table.txt td,table.txt th{text-align:left;line-height:1.45}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px}.card h3{margin-top:0}.card p,.card li{font-size:.93rem}
+.card.euler{border-top:3px solid #8a9a9f}.card.boltz{border-top:3px solid var(--wine)}
+.card ul{margin:0;padding-left:18px;line-height:1.55}
+.quote{border-left:3px solid var(--wine);padding:6px 0 6px 16px;margin:16px 0;color:var(--ink);font:400 1.08rem/1.55 Georgia,serif;max-width:78ch}
+.tag{display:inline-block;font:600 .7rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.ok{background:#e4efe7;color:#256b3a}.tag.open{background:#fbeee2;color:#9a4a12}.tag.fix{background:#f3e6ea;color:var(--wine)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px;margin:14px 0 0;overflow-x:auto}.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}figure.sm img{min-width:0;max-width:520px;margin:auto}figure.md img{min-width:0;max-width:760px;margin:auto}details{max-width:80ch;margin:0 0 10px;line-height:1.55}details summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0 18px}h2 .part{display:block;font:600 .8rem/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:10px}
+.rung h3{margin:0;font-size:1.15rem}.rung .sub{color:var(--muted);font-size:.88rem;margin:2px 0 8px}.rung .what{font-size:.92rem;line-height:1.55;margin:4px 0 0;color:var(--ink)}.rung .eq{font-family:Georgia,serif;font-size:1.02rem;margin:0 0 10px}
+.rung ul{margin:0 0 6px;padding-left:18px;font-size:.88rem;line-height:1.5}.rung .k{color:#2b6cb0;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.rung .l{color:#c0502a;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.rung svg{width:150px;height:auto;display:block}.rung figure{margin:0}.rung figure img{width:100%;height:auto;display:block}.rung figcaption{font-size:.8rem;color:var(--muted);line-height:1.4;padding-top:4px}
+.bridge{color:var(--muted);font-size:.88rem;margin:0 0 10px 6px}
+@media(max-width:900px){.rung{grid-template-columns:1fr}.rung svg{width:180px}}
+.rung figure{border:0;padding:0;overflow:visible;background:none}.rung figure img{min-width:0}
+</style>
+<link rel="stylesheet" href="../../../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<style>
+.crumbs{font-size:.88rem;color:var(--muted);margin:22px 0 0}.crumbs a{color:var(--wine);text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+nav.mnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;font-size:.86rem}nav.mnav a{border:1px solid var(--line);border-radius:3px;padding:4px 9px;text-decoration:none;background:#fff}nav.mnav a:hover{border-color:var(--wine)}nav.mnav a[aria-current]{background:var(--wine);color:#fff;border-color:var(--wine)}
+table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7px 9px;line-height:1.42}table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.status{font-size:.85rem;color:var(--muted)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.mcards a.card{text-decoration:none;display:block}.mcards a.card:hover{border-color:var(--wine)}.mcards .card h3{color:var(--wine)}
+.idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
+</style>
+</head><body>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Discrete velocity method and finite-volume transport</p>
+<h1>Discrete velocity method and finite-volume transport</h1>
+<p class="lede">The workhorse of deterministic kinetic solvers: a fixed velocity grid, one advection equation per velocity, and any collision model. Used on this site for the cavity, cylinder, sphere and shock references.</p>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/" aria-current="page">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Kinetic PINN (ours)</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<section id="idea"><span class="step-no">1 · The idea</span>
+<h2>Replace the molecular velocity by a fixed set of discrete velocities</h2>
+<p class="idea">The continuous molecular velocity is replaced by a fixed set of discrete velocities, so the kinetic equation becomes a system of linear advection equations, one per velocity, coupled only through the collision term. Each advection equation is solved by an ordinary CFD scheme, here finite volumes, and every moment of \(f\) becomes a quadrature sum over the discrete velocities.</p>
+<p>The discrete velocity method (DVM, also called the discrete ordinate method) is the oldest deterministic approach and the most widely used one. It is a <em>transport</em> method: the collision term can be a model (BGK, Shakhov, the S-model) or the full Boltzmann operator evaluated by the <a href="../fast-spectral/">fast spectral</a> or the <a href="../projection/">conservative projection</a> method on the same velocity grid.</p>
+</section>
+<section id="equations"><span class="step-no">2 · The equations</span>
+<h2>Velocity grid, finite volumes, boundary condition and iteration</h2>
+<h3>Velocity discretisation</h3>
+<p>Choose nodes \(\boldsymbol\xi_k\) with weights \(w_k\), \(k=1,\dots,N_v\): a Cartesian cube of \(N^3\) nodes (spacing \(\Delta\xi\), \(w_k=\Delta\xi^3\)), a Gauss–Hermite set, or a polar set. Writing \(f_k(\mathbf x,t)=f(\mathbf x,\boldsymbol\xi_k,t)\),</p>
+<div class="eq">\[\frac{\partial f_k}{\partial t}+\boldsymbol\xi_k\cdot\nabla_{\mathbf x}f_k=Q_k[f],\qquad \rho=\sum_k w_kf_k,\quad \rho\mathbf u=\sum_k w_k\boldsymbol\xi_kf_k,\quad \tfrac32\rho RT=\sum_k w_k\tfrac12|\boldsymbol\xi_k-\mathbf u|^2f_k\]</div>
+<h3>Finite-volume transport</h3>
+<p>Integrate over a cell \(i\) of volume \(V_i\) with faces \(j\) of area \(A_j\) and outward normal \(\mathbf n_j\). The face value is taken from the upwind side:</p>
+<div class="eq">\[\frac{d\bar f_{k,i}}{dt}+\frac{1}{V_i}\sum_{j}A_j\,(\boldsymbol\xi_k\cdot\mathbf n_j)\,\hat f_{k,j}=Q_k(\bar f_i),\qquad \hat f_{k,j}=\begin{cases}f^{\rm L}_{k,j}, &amp; \boldsymbol\xi_k\cdot\mathbf n_j\gt 0\\[2pt] f^{\rm R}_{k,j}, &amp; \boldsymbol\xi_k\cdot\mathbf n_j\lt 0\end{cases}\]</div>
+<p>\(f^{\rm L},f^{\rm R}\) are the cell averages on the two sides (first order) or limited linear reconstructions (MUSCL, second order). On a diffuse wall at temperature \(T_w\) the molecules leaving the wall carry the wall Maxwellian, with a density \(\rho_w\) fixed by zero net mass flux:</p>
+<div class="eq">\[f_k=\rho_w M_w(\boldsymbol\xi_k)\ \ (\boldsymbol\xi_k\cdot\mathbf n\gt 0),\qquad \rho_w\!\!\sum_{\boldsymbol\xi_k\cdot\mathbf n\gt 0}\!\! w_k(\boldsymbol\xi_k\cdot\mathbf n)M_w(\boldsymbol\xi_k)=-\!\!\sum_{\boldsymbol\xi_k\cdot\mathbf n\lt 0}\!\! w_k(\boldsymbol\xi_k\cdot\mathbf n)f_k\]</div>
+<h3>Collision term</h3>
+<p>For BGK, \(Q_k=\nu\,(\mathcal M_k-f_k)\). If \(\mathcal M_k\) is the <em>discrete</em> Maxwellian whose quadrature moments equal those of \(f\) (Mieussens 2000), mass, momentum and energy are conserved exactly on the grid. For the full Boltzmann equation \(Q_k\) is computed by the fast spectral or the projection method on the same nodes.</p>
+<h3>Steady state: source iteration</h3>
+<p>Write \(Q=G-\nu f\) (gain minus loss). Steady problems are usually solved by sweeping, for each velocity, through the cells in the upwind order with the gain and the collision frequency from the previous iterate:</p>
+<div class="eq">\[\boldsymbol\xi_k\cdot\nabla f_k^{(n+1)}+\nu_k^{(n)}f_k^{(n+1)}=G_k^{(n)}\]</div>
+<p>Each sweep moves information by about one mean free path. In the near-continuum limit the error is damped by a factor close to one per sweep, and the number of sweeps grows roughly like \(\mathrm{Kn}^{-2}\); this is the classical slow convergence of source iteration in transport theory (Adams &amp; Larsen 2002).</p>
+<h3>Note: UGKS, DUGKS and GSIS</h3>
+<p><strong>Unified gas-kinetic schemes.</strong> UGKS (Xu &amp; Huang 2010) and DUGKS (Guo, Xu &amp; Wang 2013) keep the discrete velocities and finite volumes but change the face value. Instead of the upwind \(f\), they use the integral solution of the BGK equation along the characteristic over the time step \(h\):</p>
+<div class="eq">\[f(\mathbf x_j,t_n+h,\boldsymbol\xi)=e^{-h/\tau}f(\mathbf x_j-\boldsymbol\xi h,t_n,\boldsymbol\xi)+\int_{t_n}^{t_n+h}\frac{e^{-(t_n+h-t)/\tau}}{\tau}\,\mathcal M(\mathbf x_j-\boldsymbol\xi(t_n+h-t),t,\boldsymbol\xi)\,dt\]</div>
+<p>Collisions act during the flux evaluation, so the cell need not resolve the mean free path when the gas is near equilibrium (the schemes are asymptotic preserving). UGKS evaluates this expression over the full step; DUGKS uses a half step and the trapezoidal rule. It is the same integral form that <a href="../rayspec/">RaySpec</a> and our <a href="../pinn/">PINNs</a> use, but over one cell and one time step instead of along the whole ray to the wall.</p>
+<p><strong>General synthetic iterative scheme.</strong> GSIS (Su et al. 2020; Zhu et al. 2021) solves, at every iteration, macroscopic synthetic equations together with the kinetic sweep:</p>
+<div class="eq">\[\nabla\!\cdot\!(\rho\mathbf u)=0,\quad \nabla\!\cdot\!(\rho\mathbf u\mathbf u+p\mathsf I+\boldsymbol\sigma)=0,\quad \nabla\!\cdot\!\big[(\rho E+p)\mathbf u+\boldsymbol\sigma\!\cdot\!\mathbf u+\mathbf q\big]=0,\qquad \boldsymbol\sigma=\boldsymbol\sigma_{\rm NS}+\mathrm{HoT}_\sigma[f],\ \ \mathbf q=\mathbf q_{\rm F}+\mathrm{HoT}_q[f]\]</div>
+<p>Here \(E=\tfrac32RT+\tfrac12|\mathbf u|^2\), and \(\boldsymbol\sigma_{\rm NS}\), \(\mathbf q_{\rm F}\) are the Newton and Fourier laws. These laws carry information across the whole domain in one solve; the higher-order terms (HoT), the difference between the kinetic and the Navier–Stokes–Fourier stress and heat flux, are computed from the current \(f\). Steady solutions are then found in tens of iterations at any Knudsen number, against thousands for plain source iteration near the continuum. Earlier synthetic accelerations for the DVM are reviewed by Valougeorgis &amp; Naris (2003).</p>
+</section>
+<section id="properties"><span class="step-no">3 · Properties</span>
+<h2>Conservation, accuracy, cost and memory</h2>
+<div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Discrete velocity method with finite volumes</th></tr></thead><tbody>
+<tr><td>Conservation</td><td>Finite volumes conserve each \(f_k\) between cells. BGK with the discrete Maxwellian conserves mass, momentum and energy exactly; with the full operator, conservation is that of the collision scheme. A truncated velocity domain loses the tails.</td></tr>
+<tr><td>Accuracy in space</td><td>First order (upwind) or second order (limited reconstruction). The first-order scheme adds a numerical diffusion of order \(h|\boldsymbol\xi|\), which must stay small compared with the physical viscosity, i.e. \(h\ll\lambda\) at small Kn, unless an asymptotic-preserving scheme (UGKS, DUGKS) is used.</td></tr>
+<tr><td>Accuracy in velocity</td><td>Spectral (trapezoid or Gauss) when \(f\) is smooth in \(\boldsymbol\xi\). Near walls \(f\) jumps across directions set by the geometry; Cartesian cells straddle the jump and moments converge only like \(\Delta\xi\). In multi-dimensional flows at large Kn the discrete directions also show up as rays (the “ray effect”).</td></tr>
+<tr><td>Time</td><td>Explicit or implicit time marching, first or second order; or steady iteration.</td></tr>
+<tr><td>Cost</td><td>BGK: \(O(N_xN_v)\) per sweep. Full Boltzmann: add the collision cost per cell, \(O(MN^3\log N)\) with the fast spectral method. Number of sweeps: a few at large Kn, growing like \(\mathrm{Kn}^{-2}\) at small Kn without acceleration; tens with GSIS.</td></tr>
+<tr><td>Memory</td><td>\(N_xN_v\) values of \(f\); with \(N_v=N^3\) this is usually the limit in two and three space dimensions.</td></tr>
+</tbody></table></div>
+<figure class="md"><img src="../../fig/t_quad_schematic.png" alt="A Cartesian velocity grid whose cells straddle the jump of f, against a polar rule whose sectors end on the jump directions" loading="lazy"><figcaption>Velocity space at one point near a wall. Left: Cartesian cells straddle the jump of \(f\), so integrals converge only like \(1/N\). Right: a polar rule with sectors ending on the jump directions, as used by <a href="../rayspec/">RaySpec</a> and our <a href="../pinn/">PINNs</a>.</figcaption></figure>
+</section>
+<section id="strengths"><span class="step-no">4 · Strengths</span>
+<h2>Strengths</h2>
+<ul>
+<li>Simple, robust, and well understood; convergence is checked by refining the spatial and the velocity grid.</li>
+<li>Any collision model: BGK, Shakhov, S-model, Rykov, or the full Boltzmann operator on the same nodes.</li>
+<li>Steady and unsteady flows, complex geometry through finite volumes on unstructured or body-fitted grids.</li>
+<li>No statistical noise: small signals, such as a lid moving at Mach 0.055, are computed as easily as large ones.</li>
+<li>With synthetic acceleration (GSIS) or an asymptotic-preserving flux (UGKS, DUGKS) the method covers the continuum limit at reasonable cost.</li>
+</ul>
+</section>
+<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<h2>Weaknesses</h2>
+<ul>
+<li>One velocity grid for the whole domain must contain both a cold free-stream beam and the hot gas behind a shock; at Mach 10 our cylinder grid is a 144³ cube with the nodes kept inside a ball.</li>
+<li>Discontinuities of \(f\) in velocity are smeared: the moments converge only like \(\Delta\xi\) near walls and corners, and rays appear at large Kn.</li>
+<li>First-order upwinding adds numerical viscosity; at small Kn the spatial grid must resolve the mean free path unless the scheme is asymptotic preserving.</li>
+<li>Plain source iteration slows down as Kn falls.</li>
+<li>Memory \(N_xN_v\) grows quickly with dimension and Mach number.</li>
+</ul>
+</section>
+<section id="here"><span class="step-no">6 · On this site</span>
+<h2>Where we use it</h2>
+<ul>
+<li><strong>Lid-driven cavity, hard spheres.</strong> Finite volumes with first-order upwind fluxes on wall-clustered grids (64² to 256² cells), the fast spectral hard-sphere operator on velocity cubes of 32³ to 96³, source iteration to \(10^{-7}U\): the <a href="../../../boltzmann/#cavity">Deterministic Boltzmann</a> and <a href="../../../cavity/">Cavity</a> pages. Away from the lid this DVM converges to our <a href="../rayspec/">RaySpec</a> solution as the grid is refined; under the lid its remaining difference falls as the velocity grid is refined.</li>
+<li><strong>Cylinder at Mach 10.</strong> The fast spectral solver on a body-fitted polar grid, with implicit source-iteration sweeps (<a href="../../../boltzmann/#cylinder-kn">Kn 0.25 to 0.002</a>); BGK and Shakhov discrete-velocity references for the networks on the <a href="../../../cylinder/">Cylinder</a> page.</li>
+<li><strong>Sphere.</strong> Axisymmetric S-model DVM on 48², 72² and 96² grids, extrapolated to zero cell size (<a href="../../../sphere/">Sphere</a> page).</li>
+<li><strong>Shocks.</strong> BGK, Shakhov and Rykov references on discrete velocity grids (<a href="../../../benchmark/">Benchmark</a>).</li>
+</ul>
+</section>
+<section id="refs"><span class="step-no">7 · References</span>
+<h2>Key references</h2>
+<ol class="refs">
+<li>J. E. Broadwell, Study of rarefied shear flow by the discrete velocity method, <i>J. Fluid Mech.</i> 19, 401–414 (1964).</li>
+<li>L. Mieussens, Discrete-velocity models and numerical schemes for the Boltzmann-BGK equation in plane and axisymmetric geometries, <i>J. Comput. Phys.</i> 162, 429–466 (2000).</li>
+<li>F. Sharipov and V. Seleznev, Data on internal rarefied gas flows, <i>J. Phys. Chem. Ref. Data</i> 27, 657–706 (1998).</li>
+<li>D. Valougeorgis and S. Naris, Acceleration schemes of the discrete velocity method: gaseous flows in rectangular microchannels, <i>SIAM J. Sci. Comput.</i> 25, 534–552 (2003).</li>
+<li>M. L. Adams and E. W. Larsen, Fast iterative methods for discrete-ordinates particle transport calculations, <i>Prog. Nucl. Energy</i> 40, 3–159 (2002).</li>
+<li>K. Xu and J.-C. Huang, A unified gas-kinetic scheme for continuum and rarefied flows, <i>J. Comput. Phys.</i> 229, 7747–7764 (2010).</li>
+<li>Z. Guo, K. Xu and R. Wang, Discrete unified gas kinetic scheme for all Knudsen number flows: low-speed isothermal case, <i>Phys. Rev. E</i> 88, 033305 (2013).</li>
+<li>W. Su, L. Zhu, P. Wang, Y. Zhang and L. Wu, Can we find steady-state solutions to multiscale rarefied gas flows within dozens of iterations?, <i>J. Comput. Phys.</i> 407, 109245 (2020).</li>
+<li>L. Zhu, X. Pi, W. Su, Z.-H. Li, Y. Zhang and L. Wu, General synthetic iterative scheme for nonlinear gas kinetic simulation of multi-scale rarefied gas flows, <i>J. Comput. Phys.</i> 430, 110091 (2021).</li>
+<li>G. Dimarco and L. Pareschi, Numerical methods for kinetic equations, <i>Acta Numerica</i> 23, 369–520 (2014).</li>
+</ol>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../../support/">Computing resources: NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>

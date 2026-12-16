@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="RaySpec, the ray-integral fast-spectral Boltzmann solver of Boltzmann-SI: the steady nonlinear hard-sphere Boltzmann equation integrated along characteristics, with cavity results, convergence of the DVM to it, and its limitations.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/methods/rayspec/">
+<title>RaySpec: ray-integral fast-spectral Boltzmann solver | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h3{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:22px 0 6px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:92ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;vertical-align:top}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+table.txt td,table.txt th{text-align:left;line-height:1.45}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px}.card h3{margin-top:0}.card p,.card li{font-size:.93rem}
+.card.euler{border-top:3px solid #8a9a9f}.card.boltz{border-top:3px solid var(--wine)}
+.card ul{margin:0;padding-left:18px;line-height:1.55}
+.quote{border-left:3px solid var(--wine);padding:6px 0 6px 16px;margin:16px 0;color:var(--ink);font:400 1.08rem/1.55 Georgia,serif;max-width:78ch}
+.tag{display:inline-block;font:600 .7rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.ok{background:#e4efe7;color:#256b3a}.tag.open{background:#fbeee2;color:#9a4a12}.tag.fix{background:#f3e6ea;color:var(--wine)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px;margin:14px 0 0;overflow-x:auto}.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}figure.sm img{min-width:0;max-width:520px;margin:auto}figure.md img{min-width:0;max-width:760px;margin:auto}details{max-width:80ch;margin:0 0 10px;line-height:1.55}details summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0 18px}h2 .part{display:block;font:600 .8rem/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:10px}
+.rung h3{margin:0;font-size:1.15rem}.rung .sub{color:var(--muted);font-size:.88rem;margin:2px 0 8px}.rung .what{font-size:.92rem;line-height:1.55;margin:4px 0 0;color:var(--ink)}.rung .eq{font-family:Georgia,serif;font-size:1.02rem;margin:0 0 10px}
+.rung ul{margin:0 0 6px;padding-left:18px;font-size:.88rem;line-height:1.5}.rung .k{color:#2b6cb0;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.rung .l{color:#c0502a;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.rung svg{width:150px;height:auto;display:block}.rung figure{margin:0}.rung figure img{width:100%;height:auto;display:block}.rung figcaption{font-size:.8rem;color:var(--muted);line-height:1.4;padding-top:4px}
+.bridge{color:var(--muted);font-size:.88rem;margin:0 0 10px 6px}
+@media(max-width:900px){.rung{grid-template-columns:1fr}.rung svg{width:180px}}
+.rung figure{border:0;padding:0;overflow:visible;background:none}.rung figure img{min-width:0}
+</style>
+<link rel="stylesheet" href="../../../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<style>
+.crumbs{font-size:.88rem;color:var(--muted);margin:22px 0 0}.crumbs a{color:var(--wine);text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+nav.mnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;font-size:.86rem}nav.mnav a{border:1px solid var(--line);border-radius:3px;padding:4px 9px;text-decoration:none;background:#fff}nav.mnav a:hover{border-color:var(--wine)}nav.mnav a[aria-current]{background:var(--wine);color:#fff;border-color:var(--wine)}
+table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7px 9px;line-height:1.42}table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.status{font-size:.85rem;color:var(--muted)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.mcards a.card{text-decoration:none;display:block}.mcards a.card:hover{border-color:var(--wine)}.mcards .card h3{color:var(--wine)}
+.idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
+</style>
+</head><body>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › RaySpec: ray-integral fast-spectral Boltzmann solver</p>
+<h1>RaySpec: ray-integral fast-spectral Boltzmann solver</h1>
+<p class="lede">Our deterministic solver for steady rarefied flows: the Boltzmann equation integrated exactly along rays to the walls, with the fast spectral hard-sphere operator. On the cavity it is more accurate than a 128² DVM in minutes on one GPU, and the DVM converges to it.</p>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/" aria-current="page">RaySpec (ours)</a><a href="../pinn/">Kinetic PINN (ours)</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<div class="box"><p><strong>RaySpec</strong> (ray-integral fast-spectral Boltzmann solver) is our deterministic solver of the steady, nonlinear, full hard-sphere Boltzmann equation, written for the rarefied lid-driven cavity. It is the primary reference of the <a href="../../../benchmark/cavity-v1/">Cavity Benchmark v1</a>. A dedicated paper is in preparation; this page describes the method and the results computed so far.</p></div>
+<section id="idea"><span class="step-no">1 · The idea</span>
+<h2>Integrate along rays to the wall, collide with the fast spectral method</h2>
+<p class="idea">For every point in the gas and every molecular velocity, the steady Boltzmann equation is integrated exactly along the straight line (the characteristic) back to the wall the molecule left, so \(f\) is the wall emission attenuated by collisions plus the molecules scattered into that line on the way. The collision terms along the line come from the well-balanced fast spectral operator, and the whole field is iterated to a fixed point; there is no finite-difference or finite-volume approximation of \(\boldsymbol\xi\cdot\nabla f\), so no numerical diffusion, and the wall discontinuities of \(f\) are carried exactly.</p>
+<p>It is the same integral form that our <a href="../pinn/">kinetic PINN</a> for the cavity uses, with the network removed: the collision part is computed instead of learned.</p>
+</section>
+<section id="equations"><span class="step-no">2 · The equations</span>
+<h2>Integral form, velocity rule, collision operator, rays and iteration</h2>
+<h3>Integral form along characteristics</h3>
+<p>Write the collision term as gain minus loss, \(Q=G-\nu f\). For a station \(\mathbf x\) and a velocity \(\boldsymbol\xi\) with in-plane speed \(c\) and direction \(\hat{\mathbf c}\), follow the ray \(\mathbf x-s\hat{\mathbf c}\) back to the wall point \(\mathbf x_w\) it came from, at distance \(s_w\). Along the ray \(c\,df/ds=G-\nu f\), whose exact solution is</p>
+<div class="eq">\[f(\mathbf x,\boldsymbol\xi)=\rho_w(\mathbf x_w)\,M_w(\boldsymbol\xi)\,e^{-\tau_w}+\int_0^{\tau_w}\frac{G}{\nu}\,e^{-\tau}\,d\tau,\qquad \tau(s)=\int_0^{s}\frac{\nu(\mathbf x-s'\hat{\mathbf c},\boldsymbol\xi)}{c}\,ds',\quad \tau_w=\tau(s_w)\]</div>
+<p>The first term is the diffuse wall emission, attenuated over the optical depth \(\tau_w\); the second collects molecules scattered into the ray. Because the wall term is carried along the ray, the jump of \(f\) across the directions that point at the cavity corners, where the emitting wall changes (Sone 2007), is represented exactly.</p>
+<figure class="sm"><img src="../../fig/t_v7_ray.png" alt="A ray traced back from the point P along minus xi to the wall point x_b, with the last collision at distance s" loading="lazy"><figcaption>The ray from a station back to the wall the molecule left; collisions along it add molecules to the ray and remove them from it.</figcaption></figure>
+<h3>Corner-aligned polar velocity rule</h3>
+<p>At each station the in-plane velocity is written in polar coordinates \((c,\theta)\), with \(\xi_z\) separate. The azimuth is split at the four directions that point at the cavity corners, with Gauss angles in each sector; the speed \(c\) uses composite Gauss rules on the fixed breaks 0, 0.05, 0.15, 0.4, 0.9, 1.7, 2.8, 4.2, 6.4; \(\xi_z\) uses Gauss nodes. Then \(f\) is smooth inside every cell of the rule, and moments converge at the high order of Gauss quadrature, unlike a Cartesian grid that straddles the jumps. The production rule has 24 angles per sector, 8 speeds per panel and 20 nodes in \(\xi_z\).</p>
+<h3>Collision operator</h3>
+<p>\(G\) and \(\nu\) are computed by the Mouhot–Pareschi <a href="../fast-spectral/">fast spectral</a> hard-sphere operator on an \(N^3\) cube (\(N\) = 32 or 48), in the well-balanced form</p>
+<div class="eq">\[G'=G_h(f)-G_h(\mathcal M[f])+\nu_h(\mathcal M[f])\,\mathcal M[f],\qquad \nu'=\nu_h(f)\]</div>
+<p>where \(\mathcal M[f]\) is the local Maxwellian with the moments of \(f\). Then \(G'-\nu'\mathcal M=0\) exactly when \(f=\mathcal M\): the discrete operator has the Maxwellian as an exact equilibrium, which matters at a lid Mach number of 0.055, where the departure from equilibrium is small. The Fourier coefficients on the cube are formed directly from the polar nodes of each station by a non-uniform Fourier sum (dense matrix products), and \(G'\), \(\nu'\) are evaluated back by Fourier series on a global polar table of directions, from which the rays sample them.</p>
+<h3>Rays</h3>
+<p>Each ray is cut into \(J\) segments. \(G'\) and \(\nu'\) are interpolated bilinearly in space between stations and linearly in angle on the table; \(\tau\) is accumulated by the trapezoidal rule. On each segment the source \(S=G'/\nu'\) is taken linear in \(\tau\), and the integral is done exactly:</p>
+<div class="eq">\[\int_{\tau_j}^{\tau_{j+1}}S\,e^{-\tau}\,d\tau=e^{-\tau_j}\Big[S_j\big(1-e^{-D}\big)+(S_{j+1}-S_j)\,\frac{1-e^{-D}(1+D)}{D}\Big],\qquad D=\tau_{j+1}-\tau_j\]</div>
+<p>This is stable for any optical thickness of a segment, from free molecular flow (\(D\to0\)) to dense gas (\(D\gg1\)).</p>
+<h3>Wall density and iteration</h3>
+<p>The wall densities \(\rho_w\) at 48 cosine-clustered nodes per wall are fixed by zero net mass flux through every wall element, a small linear system because the emitted flux depends on \(\rho_w\) through the rays. The fixed point \(f=\mathcal K[f]\) is found by source iteration, with the total mass renormalised after every iteration and Anderson acceleration (type II, depth 4; Anderson 1965; Walker &amp; Ni 2011) using the inner product \(\sum w\,(\cdot)(\cdot)/M_0\) weighted by the reference Maxwellian. The code runs on one GPU in double precision, or in mixed precision (collisions and rays in single precision; moments, wall density and mass in double).</p>
+</section>
+<section id="properties"><span class="step-no">3 · Properties</span>
+<h2>Conservation, accuracy, cost and memory</h2>
+<div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>RaySpec</th></tr></thead><tbody>
+<tr><td>Conservation</td><td>Not built in. Mass is renormalised after each iteration, not conserved by the discretisation; zero mass flux holds at every wall node through \(\rho_w\); momentum and energy are conserved only to discretisation accuracy. The Maxwellian is an exact equilibrium of the collision operator (well-balanced form).</td></tr>
+<tr><td>Accuracy</td><td>No discretisation of \(\boldsymbol\xi\cdot\nabla f\) and no numerical diffusion; wall discontinuities exact. Errors come from the velocity rule (high order, because \(f\) is smooth inside its cells), the collision cube, the interpolation of \(G'\), \(\nu'\) between stations and table angles, and the ray segmentation. Measured self-convergence over grid, cube and velocity rule: \(\le5\times10^{-4}U\) over the cavity and \(\le10^{-3}U\) under the lid.</td></tr>
+<tr><td>Cost per iteration</td><td>For each of \(N_x\) stations: a non-uniform Fourier sum from the polar nodes to the \(N^3\) cube (dense matrix products), the fast spectral operator \(O(MN^3\log N)\), and the evaluation on the table; then \(N_xN_v\) rays of \(J\) segments. All of it is batched dense linear algebra and FFTs on the GPU.</td></tr>
+<tr><td>Iterations</td><td>Grow with \(\delta\): 6 at \(\delta\) = 0.1, 17 at \(\delta\) = 1 and 118 at \(\delta\) = 10 in the production runs, with Anderson acceleration.</td></tr>
+<tr><td>Memory</td><td>\(f\) on the polar rule at every station (\(N_xN_v\) values) and \(G'\), \(\nu'\) on the global table at every station.</td></tr>
+<tr><td>Time</td><td>Steady only.</td></tr>
+</tbody></table></div>
+</section>
+<section id="strengths"><span class="step-no">4 · Strengths and results</span>
+<h2>Strengths, with the cavity results</h2>
+<h3>Accuracy at small cost</h3>
+<p>Production runs: 65² clustered stations, 48³ collision cube, rule (24, 8, 20), double precision, one GH200 GPU; lid \(U=0.05\sqrt2\) (Mach 0.055) unless stated.</p>
+<div class="scroll"><table class="txt"><thead><tr><th>Case</th><th>\(\delta\)</th><th>Lid Mach</th><th>Iterations</th><th>Time (s)</th></tr></thead><tbody>
+<tr><td>p_d01</td><td>0.1</td><td>0.055</td><td>6</td><td>116</td></tr>
+<tr><td>p_d1</td><td>1</td><td>0.055</td><td>17</td><td>323</td></tr>
+<tr><td>p_d10</td><td>10</td><td>0.055</td><td>118</td><td>2781 (final residual \(5.4\times10^{-8}\))</td></tr>
+<tr><td>p_f1</td><td>1</td><td>0.55</td><td>17</td><td>320</td></tr>
+<tr><td>p_f2</td><td>1</td><td>1.1</td><td>18</td><td>339</td></tr>
+</tbody></table></div>
+<p>Coarse runs (49² stations, 32³ cube) take 25 s at \(\delta\) = 0.1 (6 iterations), 67 s at \(\delta\) = 1 (17) and 321 s at \(\delta\) = 10 (82, with Anderson), and differ from the production runs by at most \(4\times10^{-4}U\) at \(\delta\) = 0.1 and 1. On a laptop GPU in mixed precision the coarse \(\delta\) = 1 case takes about 7 minutes (13 iterations) and agrees with the double-precision result to \(10^{-4}U\).</p>
+<figure><img src="contours_det.png" alt="RaySpec solutions of the rarefied lid-driven cavity: density, speed with streamlines, temperature with heat-flux lines, and shear stress for delta 0.1, delta 1, and delta 1 with lid Mach 0.55 and 1.1" loading="lazy"><figcaption>RaySpec solutions of the hard-sphere cavity, no network. Rows: \(\delta\) = 0.1 (Kn 8.9), \(\delta\) = 1 (Kn 0.89), \(\delta\) = 1 with lid Mach 0.55, \(\delta\) = 1 with lid Mach 1.1. Columns: \(\rho-1\), \(|\mathbf u|\) with streamlines, \(T-1\) with heat-flux lines, \(\sigma_{xy}\), all divided by \(U\).</figcaption></figure>
+<h3>It is more accurate than the 128² DVM, and the DVM converges to it</h3>
+<p>Root-mean-square differences from the RaySpec production run over the 80 × 80 benchmark grid, in units of \(U\); \(f\): relative \(L^1\) error of \(\int f\,d\xi_z\) at ten probe points.</p>
+<div class="scroll"><table class="txt"><thead><tr><th>Case</th><th>Solution</th><th>\(\rho\)</th><th>\(u_x\)</th><th>\(u_y\)</th><th>\(T\)</th><th>\(\sigma_{xy}\)</th><th>\(q_x\)</th><th>\(q_y\)</th><th>\(f\) (%)</th></tr></thead><tbody>
+<tr><td>\(\delta\) = 0.1</td><td>DVM 128²</td><td>.0020</td><td>.0020</td><td>.0016</td><td>.0007</td><td>.0025</td><td>.0012</td><td>.0005</td><td>0.10</td></tr>
+<tr><td></td><td>PINN</td><td>.0004</td><td>.0004</td><td>.0005</td><td>.0000</td><td>.0003</td><td>.0002</td><td>.0003</td><td>0.05</td></tr>
+<tr><td></td><td>RaySpec coarse</td><td>.0004</td><td>.0003</td><td>.0002</td><td>.0001</td><td>.0002</td><td>.0001</td><td>.0001</td><td>–</td></tr>
+<tr><td>\(\delta\) = 1</td><td>DVM 128²</td><td>.0017</td><td>.0019</td><td>.0017</td><td>.0005</td><td>.0023</td><td>.0009</td><td>.0003</td><td>0.07</td></tr>
+<tr><td></td><td>PINN</td><td>.0009</td><td>.0008</td><td>.0008</td><td>.0002</td><td>.0006</td><td>.0005</td><td>.0005</td><td>0.06</td></tr>
+<tr><td></td><td>RaySpec coarse</td><td>.0004</td><td>.0003</td><td>.0002</td><td>.0001</td><td>.0002</td><td>.0001</td><td>.0001</td><td>–</td></tr>
+<tr><td>Lid Mach 0.55</td><td>DVM 128²</td><td>.0017</td><td>.0019</td><td>.0016</td><td>.0006</td><td>.0024</td><td>.0010</td><td>.0005</td><td>0.43</td></tr>
+<tr><td></td><td>PINN</td><td>.0014</td><td>.0009</td><td>.0007</td><td>.0005</td><td>.0008</td><td>.0009</td><td>.0004</td><td>0.30</td></tr>
+<tr><td>Lid Mach 1.1</td><td>DVM 128²</td><td>.0019</td><td>.0020</td><td>.0015</td><td>.0009</td><td>.0027</td><td>.0018</td><td>.0011</td><td>0.87</td></tr>
+<tr><td></td><td>PINN</td><td>.0023</td><td>.0011</td><td>.0012</td><td>.0010</td><td>.0014</td><td>.0014</td><td>.0007</td><td>not scored</td></tr>
+</tbody></table></div>
+<p>At \(\delta\) = 1 the 128² DVM differs from RaySpec by 1.90 % (relative \(L^2\)) and 7.10 % (\(L^\infty\), in \(u_x\)). The coarse RaySpec run, at about a minute on one GPU, is closer to the production run than either the DVM or the PINN. The \(\delta\) = 10 comparisons with the DVM and the PINN are not yet computed.</p>
+<p>When the DVM grid is refined, in space or in velocity, it approaches RaySpec (\(\delta\) = 1, rms \(\rho\) difference / \(U\)):</p>
+<div class="scroll"><table class="txt"><thead><tr><th>DVM cells</th><th>Velocity \(N\)</th><th>Whole cavity</th><th>Under the lid</th><th>Rest</th></tr></thead><tbody>
+<tr><td>128²</td><td>48</td><td>.0023</td><td>.0052</td><td>.0012</td></tr>
+<tr><td>128²</td><td>64</td><td>.0019</td><td>.0037</td><td>.0013</td></tr>
+<tr><td>128²</td><td>80</td><td>.0017</td><td>.0031</td><td>.0013</td></tr>
+<tr><td>128²</td><td>96</td><td>.0016</td><td>.0028</td><td>.0013</td></tr>
+<tr><td>192²</td><td>64</td><td>.0015</td><td>.0034</td><td>.0008</td></tr>
+<tr><td>256²</td><td>64</td><td>.0014</td><td>.0034</td><td>.0006</td></tr>
+<tr><td>Richardson (128², 256²)</td><td>64</td><td>.0014</td><td>.0034</td><td>.0003</td></tr>
+</tbody></table></div>
+<p>Away from the lid the spatial error of the first-order DVM dominates, and the Richardson-extrapolated DVM agrees with RaySpec to \(3\times10^{-4}U\). Under the lid the difference of about \(3.4\times10^{-3}U\) does not change with the DVM cell size but falls as the DVM velocity grid is refined: it is the Cartesian velocity grid’s resolution of the lid discontinuity. The picture at \(\delta\) = 0.1 is similar (256², \(N\) = 64: .0008 away from the lid).</p>
+<figure><img src="leaderboard_convergence.png" alt="Bar charts of rms differences from RaySpec for PINN, DVM and coarse RaySpec at delta 0.1 and 1, and DVM convergence towards RaySpec with cells and velocity points" loading="lazy"><figcaption>Left and middle: rms difference from the reference (RaySpec production) for the PINN, the 128² DVM and the coarse RaySpec run at \(\delta\) = 0.1 and 1. Right: at \(\delta\) = 1 the DVM approaches RaySpec as its cells (away from the lid, bottom axis) and its velocity grid (under the lid, top axis) are refined; dotted: Richardson extrapolation.</figcaption></figure>
+<h3>Other strengths</h3>
+<ul>
+<li>No numerical diffusion and exact wall discontinuities, in 6 to 18 iterations for \(\delta\le1\).</li>
+<li>A continuous \(f\) along every ray: the distribution function at any point and velocity follows from one ray integral of the converged \(G'\), \(\nu'\).</li>
+<li>Deterministic and noise-free at any lid speed: Mach 0.055 costs the same as Mach 1.1.</li>
+<li>Batched dense algebra and FFTs: fast on a GPU, and usable in mixed precision on a laptop GPU.</li>
+</ul>
+</section>
+<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<h2>Weaknesses, stated plainly</h2>
+<ul>
+<li><strong>Steady flows only.</strong> The method solves the steady integral equation; unsteady flows would need a space–time version.</li>
+<li><strong>Slow at large \(\delta\) without acceleration.</strong> Each source iteration carries information about one optical depth along every ray, so the number of iterations grows with \(\delta\): 118 iterations and 2781 s at \(\delta\) = 10 even with Anderson acceleration, against 6 at \(\delta\) = 0.1. A synthetic (GSIS-type) acceleration, as used for the DVM, would be needed towards the continuum.</li>
+<li><strong>Mass is renormalised, not conserved.</strong> Conservation of mass, momentum and energy is not built into the discretisation; mass is restored by renormalisation after each iteration, and momentum and energy are conserved only to the accuracy of the discretisation.</li>
+<li><strong>Geometry-specific velocity rule.</strong> The rule is aligned with the jump directions of this geometry (the cavity corners). For a convex body they are the tangent directions to the body from each station, and rays end either on the body or on the outer boundary; this port is designed but not yet reported.</li>
+<li><strong>Scope so far.</strong> Two space dimensions, hard spheres, one geometry; other molecular models need the corresponding fast spectral kernel.</li>
+<li><strong>Memory.</strong> \(f\) on a full polar rule at every station, and the collision table, limit the grid on one GPU.</li>
+</ul>
+</section>
+<section id="here"><span class="step-no">6 · On this site, and where it comes from</span>
+<h2>Where we use it, and the integral-equation tradition</h2>
+<h3>On this site</h3>
+<ul>
+<li>Primary reference of the <a href="../../../benchmark/cavity-v1/">Cavity Benchmark v1</a> (\(\delta\) = 0.1, 1 and 10; lid Mach 0.055, 0.55 and 1.1), against which the DVM and the PINN are scored.</li>
+<li>Reference for the hard-sphere cavity on the <a href="../../../cavity/">Cavity</a> and <a href="../../../boltzmann/#cavity">Deterministic Boltzmann</a> pages, and the reason why the extrapolated DVM can be trusted away from the lid.</li>
+<li>The integral form behind it is explained on the <a href="../../../theory/#integral">Theory</a> and <a href="../../../theory/sone/#integral">Sone</a> pages.</li>
+</ul>
+<h3>The integral-equation tradition</h3>
+<p>Integrating the kinetic equation along characteristics is old. For linearised model equations between plates and in tubes it turns the problem into integral equations for a few macroscopic quantities: Loyalka, Petrellis &amp; Storvick (1975, 1979) obtained numerically exact BGK results for thermal creep, viscous slip, Couette and Poiseuille flows in this way, and Valougeorgis &amp; Thomas (1986) solved the resulting singular integral equations for flow in a tube by polynomial expansion and collocation (the F\(_N\) method). Sharipov &amp; Seleznev (1998) collect results of this and other kinds for internal flows. In neutron transport the same idea is the method of characteristics: rays traced across the domain with exponential attenuation and a source that is flat or linear along each segment (Lewis &amp; Miller 1984). Aristov (2001) writes the nonlinear Boltzmann equation in the same integral form and discusses the iteration; the Kyoto school solved it with finite differences along characteristic directions, paying particular attention to the discontinuities of \(f\) (Sone &amp; Takata 1992; Sone 2007).</p>
+<p>What RaySpec adds is the combination for the nonlinear problem: the full hard-sphere collision operator by the well-balanced fast spectral method, a velocity rule aligned with the discontinuities, exact exponential integration along rays traced to the walls, and Anderson acceleration on a GPU.</p>
+</section>
+<section id="refs"><span class="step-no">7 · References</span>
+<h2>Key references</h2>
+<ol class="refs">
+<li>S. K. Loyalka, N. Petrellis and T. S. Storvick, Some numerical results for the BGK model: thermal creep and viscous slip problems with arbitrary accommodation at the surface, <i>Phys. Fluids</i> 18, 1094–1099 (1975).</li>
+<li>S. K. Loyalka, N. Petrellis and T. S. Storvick, Some exact numerical results for the BGK model: Couette, Poiseuille and thermal creep flow between parallel plates, <i>Z. Angew. Math. Phys.</i> 30, 514 (1979).</li>
+<li>D. Valougeorgis and J. R. Thomas, Exact numerical results for Poiseuille and thermal creep flow in a cylindrical tube, <i>Phys. Fluids</i> 29, 423 (1986).</li>
+<li>F. Sharipov and V. Seleznev, Data on internal rarefied gas flows, <i>J. Phys. Chem. Ref. Data</i> 27, 657–706 (1998).</li>
+<li>E. E. Lewis and W. F. Miller, <i>Computational Methods of Neutron Transport</i>, Wiley (1984).</li>
+<li>Y. Sone and S. Takata, Discontinuity of the velocity distribution function in a rarefied gas around a convex body and the S layer at the bottom of the Knudsen layer, <i>Transport Theory Stat. Phys.</i> 21, 501–530 (1992).</li>
+<li>Y. Sone, <i>Molecular Gas Dynamics: Theory, Techniques, and Applications</i>, Birkhäuser (2007).</li>
+<li>V. V. Aristov, <i>Direct Methods for Solving the Boltzmann Equation and Study of Nonequilibrium Flows</i>, Kluwer (2001).</li>
+<li>C. Mouhot and L. Pareschi, Fast algorithms for computing the Boltzmann collision operator, <i>Math. Comp.</i> 75, 1833–1852 (2006).</li>
+<li>F. Filbet, L. Pareschi and T. Rey, On steady-state preserving spectral methods for homogeneous Boltzmann equations, <i>C. R. Math. Acad. Sci. Paris</i> 353, 309–314 (2015).</li>
+<li>D. G. Anderson, Iterative procedures for nonlinear integral equations, <i>J. ACM</i> 12, 547–560 (1965).</li>
+<li>H. F. Walker and P. Ni, Anderson acceleration for fixed-point iterations, <i>SIAM J. Numer. Anal.</i> 49, 1715–1735 (2011).</li>
+</ol>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../../support/">Computing resources: NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>

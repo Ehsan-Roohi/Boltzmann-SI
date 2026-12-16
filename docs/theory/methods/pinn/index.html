@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Theory of the kinetic physics-informed neural networks of Boltzmann-SI: a characteristics-based representation of the distribution function, training without solution data, and the aim of a parametric surrogate.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/methods/pinn/">
+<title>Kinetic PINN | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h3{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:22px 0 6px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:92ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;vertical-align:top}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+table.txt td,table.txt th{text-align:left;line-height:1.45}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px}.card h3{margin-top:0}.card p,.card li{font-size:.93rem}
+.card.euler{border-top:3px solid #8a9a9f}.card.boltz{border-top:3px solid var(--wine)}
+.card ul{margin:0;padding-left:18px;line-height:1.55}
+.quote{border-left:3px solid var(--wine);padding:6px 0 6px 16px;margin:16px 0;color:var(--ink);font:400 1.08rem/1.55 Georgia,serif;max-width:78ch}
+.tag{display:inline-block;font:600 .7rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.ok{background:#e4efe7;color:#256b3a}.tag.open{background:#fbeee2;color:#9a4a12}.tag.fix{background:#f3e6ea;color:var(--wine)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px;margin:14px 0 0;overflow-x:auto}.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.refs{font-size:.9rem;line-height:1.55;color:var(--ink);padding-left:20px;max-width:100ch}.refs li{margin-bottom:5px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wine);border-radius:3px;padding:14px 18px;margin:16px 0;max-width:900px}.box h4{font:600 1.02rem/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:0 0 8px}.box p:last-child{margin-bottom:0}.box ol,.box ul{line-height:1.55;padding-left:22px;max-width:76ch}.box ol li{margin:0 0 6px}section ol,section ul{line-height:1.6;max-width:76ch}figure.tfig img{min-width:560px}@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}figure.sm img{min-width:0;max-width:520px;margin:auto}figure.md img{min-width:0;max-width:760px;margin:auto}details{max-width:80ch;margin:0 0 10px;line-height:1.55}details summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0 18px}h2 .part{display:block;font:600 .8rem/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:10px}
+.rung h3{margin:0;font-size:1.15rem}.rung .sub{color:var(--muted);font-size:.88rem;margin:2px 0 8px}.rung .what{font-size:.92rem;line-height:1.55;margin:4px 0 0;color:var(--ink)}.rung .eq{font-family:Georgia,serif;font-size:1.02rem;margin:0 0 10px}
+.rung ul{margin:0 0 6px;padding-left:18px;font-size:.88rem;line-height:1.5}.rung .k{color:#2b6cb0;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.rung .l{color:#c0502a;font-weight:650;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.rung svg{width:150px;height:auto;display:block}.rung figure{margin:0}.rung figure img{width:100%;height:auto;display:block}.rung figcaption{font-size:.8rem;color:var(--muted);line-height:1.4;padding-top:4px}
+.bridge{color:var(--muted);font-size:.88rem;margin:0 0 10px 6px}
+@media(max-width:900px){.rung{grid-template-columns:1fr}.rung svg{width:180px}}
+.rung figure{border:0;padding:0;overflow:visible;background:none}.rung figure img{min-width:0}
+</style>
+<link rel="stylesheet" href="../../../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<style>
+.crumbs{font-size:.88rem;color:var(--muted);margin:22px 0 0}.crumbs a{color:var(--wine);text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+nav.mnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;font-size:.86rem}nav.mnav a{border:1px solid var(--line);border-radius:3px;padding:4px 9px;text-decoration:none;background:#fff}nav.mnav a:hover{border-color:var(--wine)}nav.mnav a[aria-current]{background:var(--wine);color:#fff;border-color:var(--wine)}
+table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7px 9px;line-height:1.42}table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.status{font-size:.85rem;color:var(--muted)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.mcards a.card{text-decoration:none;display:block}.mcards a.card:hover{border-color:var(--wine)}.mcards .card h3{color:var(--wine)}
+.idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
+</style>
+</head><body>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Kinetic PINN: a network for the distribution function</p>
+<h1>Kinetic PINN: a network for the distribution function</h1>
+<p class="lede">Our physics-informed networks represent \(f\) itself, built on the integral form along characteristics and trained by the kinetic equation alone. Per case today; a parametric surrogate is the aim.</p>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/" aria-current="page">Kinetic PINN (ours)</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<section id="idea"><span class="step-no">1 · The idea</span>
+<h2>A network for f, built on the integral form along characteristics</h2>
+<p class="idea">The distribution function is a neural network of position and molecular velocity, written in the shape of the integral solution along characteristics: the wall or free-stream emission and its attenuation are exact by construction, and the network supplies only a smooth, positive correction for the molecules produced by collisions. It is trained by the residual of the kinetic equation, with conservation and boundary penalties, and uses no solution data.</p>
+<p>Today each trained network is the solution of one case. The longer aim is a parametric surrogate, a network that also takes the shape, Mach and Knudsen numbers as inputs (the <a href="../../../method/#target">Hypersonic Flow Atlas</a>); that is a target, not a result yet.</p>
+</section>
+<section id="equations"><span class="step-no">2 · The equations</span>
+<h2>Representation, quadrature, residual and training</h2>
+<h3>Representation of \(f\)</h3>
+<p>Along the ray from a point back to the boundary, the integral form suggests</p>
+<div class="eq">\[f_\theta(\mathbf x,\boldsymbol\xi)=f_b\,E+(1-E)\,B(\mathbf x,\boldsymbol\xi)\,e^{N_\theta(\mathbf x,\boldsymbol\xi)},\qquad E=e^{-\tau}\]</div>
+<p>\(f_b\) is the boundary distribution at the end of the ray (the diffuse wall Maxwellian \(\rho_wM_w\), or the free stream), \(E\) the attenuation, \(B\) a known envelope and \(N_\theta\) the network. On the wall \(E=1\) and the boundary condition holds exactly; the jumps of \(f\) across the corner or tangent directions, the cold free-stream beam and the free-molecular limit are all in the formula, and the exponential keeps \(f\) positive. The three problems on this site use three versions:</p>
+<div class="scroll"><table class="txt"><thead><tr><th></th><th>Normal shock (1-D)</th><th>Lid-driven cavity (2-D)</th><th>Mach 10 cylinder (2-D)</th></tr></thead><tbody>
+<tr><td>Formula</td><td>\([(1-s)M_1+sM_2]\,(1+g\sinh N_\theta)\), after Mott-Smith (1951)</td><td>\(f_wE+(1-E)M_0e^{N_\theta}\)</td><td>\(f_bE+(1-E)Be^{N_\theta}\)</td></tr>
+<tr><td>Attenuation</td><td>none (no body)</td><td>fixed analytic rate \(\nu_0(|\boldsymbol\xi|)\)</td><td>learned \(\nu(\mathbf x,\boldsymbol\xi)\), updated every loop</td></tr>
+<tr><td>Training</td><td>residual and flux constancy; Adam, then quasi-Newton</td><td>residual; Adam, then quasi-Newton</td><td>fitted fixed point \(f=\mathcal K[f]\)</td></tr>
+</tbody></table></div>
+<h3>Velocity quadrature</h3>
+<p>Moments and collision terms are integrals of a discontinuous \(f\). At each training station a polar rule is built whose sector edges lie on the jump directions, so each piece is smooth and converges spectrally; the panel breaks are jittered at every redraw so that the network cannot fit the quadrature:</p>
+<div class="eq">\[\int\varphi f\,d\boldsymbol\xi\approx\sum_i w_i\,\varphi(\boldsymbol\xi_i)\,f(\mathbf x,\boldsymbol\xi_i),\qquad w_i=2\,w^\theta_i\,w^c_i\,c_i\,w^z_i\]</div>
+<p>On a Cartesian \(32^3\) grid the cavity integrals had errors of 2 to 200 per cent. The collision term \(Q(f,f)\) is the <a href="../fast-spectral/">fast spectral</a> operator (hard spheres, VHS) or a model (BGK, Shakhov, Rykov), evaluated on the values of the network at the nodes.</p>
+<h3>Residual and loss (cavity)</h3>
+<div class="eq">\[R_{ji}=\boldsymbol\xi_i\cdot\nabla f(\mathbf x_j,\boldsymbol\xi_i)-Q(f,f)(\mathbf x_j,\boldsymbol\xi_i),\qquad J=J_{\rm kin}+J_{\rm cons}+10\,J_{\rm wall}+10\,J_{\rm line}+10\,J_{\rm mass}\]</div>
+<p>\(J_{\rm kin}\) is the weighted mean square of \(R\); \(J_{\rm cons}\) asks that the mass, momentum and energy moments of \(\boldsymbol\xi\cdot\nabla f\) vanish, as those of \(Q\) do; \(J_{\rm wall}\) and \(J_{\rm line}\) ask for zero net mass flux through each wall and through eight lines across the cavity; \(J_{\rm mass}\) fixes the total mass. The derivative \(\boldsymbol\xi\cdot\nabla f\) is computed exactly, by carrying the directional derivative forward through the layers with the layer values (forward-mode differentiation), so it never differentiates across a jump.</p>
+<h3>Optimisation</h3>
+<p>The cavity starts from a BGK network trained with Adam, or from a converged neighbouring case, and continues with a self-scaled Broyden quasi-Newton method with a dense inverse Hessian and a strong-Wolfe line search; the stations are redrawn every 200 iterations. For the cylinder, residual descent found degenerate states, so training is a fitted fixed-point iteration: the network is refitted at every loop to</p>
+<div class="eq">\[\mathcal K[f]=f_b\,E[\nu]+\int_0^{s_b}\frac{\nu S}{c}\,e^{-\tau}\,dl,\qquad S=\frac{G[f]}{\nu[f]}\]</div>
+<p>the same map that <a href="../rayspec/">RaySpec</a> iterates on a grid.</p>
+</section>
+<section id="properties"><span class="step-no">3 · Properties</span>
+<h2>Conservation, accuracy, cost and memory</h2>
+<div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Kinetic PINN (this site)</th></tr></thead><tbody>
+<tr><td>Conservation</td><td>By penalty, not exact: mass, momentum and energy enter the loss; boundary conditions and positivity are exact by construction.</td></tr>
+<tr><td>Accuracy</td><td>No a priori order of convergence, and the loss is not an error estimate: errors are measured afterwards against independent solvers. Cavity at \(\delta\) = 1: rms differences of \(2\)–\(9\times10^{-4}U\) from RaySpec, smaller than those of a 128² DVM (<a href="../rayspec/#strengths">table</a>); cylinder: loads within 0.2 % of DSMC at Kn 0.25.</td></tr>
+<tr><td>Cost</td><td>Hours per case: in the cavity 5 to 17 GPU-hours (3000 to 5000 quasi-Newton iterations), against minutes for a deterministic solver of the same case.</td></tr>
+<tr><td>Memory</td><td>The solution is small: the cavity network has three hidden layers of width 48, 10,232 parameters with its wall network. Training memory is set by the batch of stations and velocity nodes.</td></tr>
+<tr><td>Time</td><td>Steady flows in all cases so far.</td></tr>
+<tr><td>Parametric</td><td>Not yet: one network per case; a new case starts from a neighbouring network.</td></tr>
+</tbody></table></div>
+</section>
+<section id="strengths"><span class="step-no">4 · Strengths</span>
+<h2>Strengths</h2>
+<ul>
+<li>A continuous, noise-free \(f(\mathbf x,\boldsymbol\xi)\): any position and velocity, and every moment (stress, heat flux, fourth-order moments) from the same function.</li>
+<li>Exact boundary conditions, jumps and free-molecular limit, written into the formula rather than resolved by a grid.</li>
+<li>A very compact solution (about ten thousand parameters) that is differentiable with respect to its inputs.</li>
+<li>No mesh in space or velocity during training; stations and quadrature nodes are redrawn.</li>
+<li>The natural route to a parametric surrogate: Mach number, Knudsen number and shape can become inputs of the same network.</li>
+</ul>
+</section>
+<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<h2>Weaknesses</h2>
+<ul>
+<li>Slow per case: hours of training against minutes for <a href="../rayspec/">RaySpec</a> on the same cavity.</li>
+<li>No convergence theory or a priori error bound; every solution must be checked against an independent solver.</li>
+<li>A small residual can belong to a wrong solution: our first cylinder networks found a vanishing gas (drag 0.49 instead of 1.82) and, with another loss, an infinitely dense one. The integral-form representation and the fixed-point training were needed to exclude them.</li>
+<li>Conservation only by penalty.</li>
+<li>Many choices (architecture, sampling, weights of the loss terms, optimiser) that affect the result.</li>
+<li>Not yet parametric: the surrogate is the aim, not the present state.</li>
+</ul>
+</section>
+<section id="here"><span class="step-no">6 · On this site</span>
+<h2>Where we use it</h2>
+<ul>
+<li><a href="../../../shocks/">Shocks</a>: hard-sphere Boltzmann from Mach 3 to 30, BGK, Shakhov and nitrogen (Rykov) models.</li>
+<li><a href="../../../cavity/">Cavity</a>: BGK and hard spheres, \(\delta\) = 0.1 to 10, slow and fast lids; scored in the <a href="../../../benchmark/cavity-v1/">Cavity Benchmark v1</a>.</li>
+<li><a href="../../../cylinder/">Cylinder</a>: Mach 10, Boltzmann (VHS), BGK and Shakhov at Kn 0.25 and 0.1.</li>
+<li><a href="../../../sphere/">Sphere</a>: S-model, axisymmetric, Mach 1 to 10.</li>
+<li>How the networks work: <a href="../../../theory/#pinn">Theory, Part III</a> and <a href="../../../method/">Method</a>.</li>
+</ul>
+</section>
+<section id="refs"><span class="step-no">7 · References</span>
+<h2>Key references</h2>
+<ol class="refs">
+<li>M. Raissi, P. Perdikaris and G. E. Karniadakis, Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations, <i>J. Comput. Phys.</i> 378, 686–707 (2019).</li>
+<li>Q. Lou, X. Meng and G. E. Karniadakis, Physics-informed neural networks for solving forward and inverse flow problems via the Boltzmann-BGK formulation, <i>J. Comput. Phys.</i> 447, 110676 (2021).</li>
+<li>H. M. Mott-Smith, The solution of the Boltzmann equation for a shock wave, <i>Phys. Rev.</i> 82, 885–892 (1951).</li>
+<li>Y. Sone, <i>Molecular Gas Dynamics: Theory, Techniques, and Applications</i>, Birkhäuser (2007).</li>
+<li>C. Mouhot and L. Pareschi, Fast algorithms for computing the Boltzmann collision operator, <i>Math. Comp.</i> 75, 1833–1852 (2006).</li>
+<li>D. P. Kingma and J. Ba, Adam: a method for stochastic optimization, <i>International Conference on Learning Representations</i> (2015).</li>
+<li>J. Nocedal and S. J. Wright, <i>Numerical Optimization</i>, 2nd ed., Springer (2006).</li>
+</ol>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../../support/">Computing resources: NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
