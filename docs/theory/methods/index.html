@@ -73,7 +73,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <p class="crumbs"><a href="../../theory/">Theory</a> › Methods in theory</p>
 <h1>Methods in theory</h1>
 <p class="lede">The numerical methods behind the solutions on this site: how each discretises transport and collisions, what it conserves, what it costs, where it is strong and where it is not, and which to use for which problem.</p>
-<nav class="mnav" aria-label="Methods in theory"><a href="./" aria-current="page">Overview</a><a href="dvm/">Discrete velocity / finite volumes</a><a href="fast-spectral/">Fast spectral method</a><a href="dg/">Discontinuous Galerkin, DGFS</a><a href="projection/">Conservative projection (Tcheremissine)</a><a href="dsmc/">DSMC</a><a href="rayspec/">RaySpec (ours)</a><a href="pinn/">Kinetic PINN (ours)</a></nav>
+<nav class="mnav" aria-label="Methods in theory"><a href="./" aria-current="page">Overview</a><a href="dvm/">Discrete velocity / finite volumes</a><a href="fast-spectral/">Fast spectral method</a><a href="dg/">Discontinuous Galerkin, DGFS</a><a href="projection/">Conservative projection (Tcheremissine)</a><a href="dsmc/">DSMC</a><a href="rayspec/">RaySpec (ours)</a><a href="pinn/">Ray-PINN (ours)</a></nav>
 
 <nav class="toc" aria-label="On this page"><a href="#intro">Overview</a><a href="#compare">Comparison table</a><a href="#which">Which method for which problem</a><a href="#pinn-vs">PINN versus deterministic solvers</a></nav>
 <section id="intro"><span class="step-no">Overview</span>
@@ -87,7 +87,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <a class="card" href="projection/"><h3>Conservative projection (Tcheremissine)</h3><p>Number-theoretic cubature with exact conservation in every collision; four methods of one family.</p></a>
 <a class="card" href="dsmc/"><h3>DSMC</h3><p>Particles instead of \(f\); exact conservation, any physics, and noise that does not shrink with the signal.</p></a>
 <a class="card" href="rayspec/"><h3>RaySpec (ours)</h3><p>The steady Boltzmann equation integrated exactly along rays to the walls, with fast spectral collisions.</p></a>
-<a class="card" href="pinn/"><h3>Kinetic PINN (ours)</h3><p>A network for \(f\) built on the integral form; per case today, a parametric surrogate as the aim.</p></a>
+<a class="card" href="pinn/"><h3>Ray-PINN (ours)</h3><p>A network for \(f\) built on the integral form; per case today, a parametric surrogate as the aim.</p></a>
 </div>
 </section>
 
