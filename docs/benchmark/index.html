@@ -50,7 +50,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><a href="../method/">Method</a><a href="../theory/">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></span></span><a href="../benchmark/" aria-current="page">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a><a href="../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <h1>Interactive Benchmark</h1>
-<p class="lede">Compare the kinetic PINN with DSMC and with deterministic solutions of the Boltzmann, Shakhov and BGK equations, case by case: maps and profiles of the flow, the stresses, the heat flux and the higher moments, and the distribution function itself at selected points. The plots are drawn from stored solver and network output; nothing is computed in the browser except the error norms. Only combinations with stored data are offered. The switch above the menus turns the page into a benchmark of the deterministic Boltzmann solvers themselves: the fast spectral method, the discontinuous Galerkin fast spectral method and the conservative projection method, each against DSMC, for the hard-sphere shocks up to the limit of infinite Mach number and for the Mach 10 cylinder at Kn 0.25, 0.1, 0.05 and 0.01.</p>
+<p class="lede">Compare the kinetic PINN with DSMC and with deterministic solutions of the Boltzmann, Shakhov and BGK equations, case by case: maps and profiles of the flow, the stresses, the heat flux and the higher moments, and the distribution function itself at selected points. The plots are drawn from stored solver and network output; nothing is computed in the browser except the error norms. Only combinations with stored data are offered. The switch above the menus turns the page into a benchmark of the deterministic Boltzmann solvers themselves: the fast spectral method, the discontinuous Galerkin fast spectral method and the conservative projection method, each against DSMC, for the hard-sphere shocks up to the limit of infinite Mach number and for the Mach 10 cylinder at Kn 0.25, 0.1, 0.05 and 0.01. For the hard-sphere cavity it compares a new deterministic Boltzmann solver along characteristics (no network) with the finite-volume DVM; the same solver is offered as a second reference in the PINN view. The full cavity data, a scoring script and a results table are in the <a href="cavity-v1/">Boltzmann-SI Cavity Benchmark v1</a>.</p>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/stix-two-text@5/400.css" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/stix-two-text@5/400-italic.css" crossorigin="anonymous">
 <style>
 .bm-sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:0 0 14px;max-width:1060px}
@@ -62,7 +62,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 .bm-src{padding-left:1.2em;line-height:1.6;max-width:96ch}.bm-src li{margin-bottom:8px}
 @media(max-width:760px){.bm-sel{grid-template-columns:1fr 1fr}}@media(max-width:460px){.bm-sel{grid-template-columns:1fr}}
 </style>
-<div class="bm-mode" role="group" aria-label="What to compare"><button type="button" id="m-pinn" aria-pressed="true">PINN against the references</button><button type="button" id="m-det" aria-pressed="false">Deterministic Boltzmann against DSMC</button></div>
+<div class="bm-mode" role="group" aria-label="What to compare"><button type="button" id="m-pinn" aria-pressed="true">PINN against the references</button><button type="button" id="m-det" aria-pressed="false">Deterministic Boltzmann against DSMC and DVM</button></div>
 <div class="bm-sel">
 <label>Geometry<select id="s-geo"></select></label>
 <label>Mach number<select id="s-mach"></select></label>
@@ -125,19 +125,20 @@ var LAB={
 function lab(D,q){if(/^sph/.test(D.id)&&q.id==='uy')return I('u')+'<sub><i>r</i></sub>/'+CV;return(LAB[D.type]&&LAB[D.type][q.id])||q.label}
 function xlab(D,L){if(D.type==='shock')return /λ/.test(L.x)?I('x')+'/'+I('λ')+'<sub>1</sub>':I('x')+I('ρ')+'<sub>1</sub>('+I('RT')+'<sub>1</sub>)<sup>1/2</sup>/'+I('μ')+'<sub>1</sub>';
  if(/angle|deg|φ|θ/i.test(L.x))return L.x;return I('x')+'/'+I('R')}
-var INDEX=[],ALL=[],MODE='pinn',DET=['fsm','dgfs','proj'],cache={},state={pt:null,k:0,last:''};
+var INDEX=[],ALL=[],MODE='pinn',DET=['fsm','dgfs','proj','dcs'],DREF='dsmc',cache={},state={pt:null,k:0,last:''};
 function REF(){return MODE==='det'?'dsmc':sel.ref.value}
-function RN(){return MODE==='det'?'DSMC':'reference'}
+function RN(){return MODE==='det'?(DREF==='dsmc'?'DSMC':'DVM'):'reference'}
 function CMP(){return MODE==='det'?'deterministic':'PINN'}
-/* deterministic mode: the chosen deterministic solution takes the place of the PINN, DSMC is the reference */
-function toDet(D,m){var E={id:D.id,type:D.type,grid:D.grid,note:D.note,series:{pinn:D.series[m],dsmc:D.series.dsmc},maps:{},lines:{},quantities:[]};
+/* deterministic mode: the chosen deterministic solution takes the place of the PINN; DSMC is the reference, or the DVM solution where there is no DSMC (cavity) */
+function toDet(D,m){var R=DREF,E={id:D.id,type:D.type,grid:D.grid,note:D.note,series:{pinn:D.series[m],dsmc:D.series[R]},maps:{},lines:{},quantities:[]};
  D.quantities.concat(D.detq||[]).forEach(function(q){
-  if(q.kind==='map'&&D.maps[m]&&D.maps.dsmc&&D.maps[m][q.id]&&D.maps.dsmc[q.id]){E.maps.pinn=E.maps.pinn||{};E.maps.dsmc=E.maps.dsmc||{};E.maps.pinn[q.id]=D.maps[m][q.id];E.maps.dsmc[q.id]=D.maps.dsmc[q.id];E.quantities.push(q)}
-  if(q.kind==='line'){var L=D.lines[q.id];if(L.data[m]&&L.data.dsmc){E.lines[q.id]=Object.assign({},L,{data:{pinn:L.data[m],dsmc:L.data.dsmc}});E.quantities.push(q)}}});
+  if(q.kind==='map'&&D.maps[m]&&D.maps[R]&&D.maps[m][q.id]&&D.maps[R][q.id]){E.maps.pinn=E.maps.pinn||{};E.maps.dsmc=E.maps.dsmc||{};E.maps.pinn[q.id]=D.maps[m][q.id];E.maps.dsmc[q.id]=D.maps[R][q.id];E.quantities.push(q)}
+  if(q.kind==='line'){var L=D.lines[q.id];if(L.data[m]&&L.data[R]){E.lines[q.id]=Object.assign({},L,{data:{pinn:L.data[m],dsmc:L.data[R]}});E.quantities.push(q)}}
+  if(q.kind==='f'&&D.f&&D.f[m]&&D.f[R]){E.f=Object.assign({},D.f,{pinn:D.f[m],dsmc:D.f[R]});E.maps.ref=D.maps.ref;E.quantities.push(q)}});
  return E}
 function setMode(m){MODE=m;el('m-pinn').setAttribute('aria-pressed',m==='pinn');el('m-det').setAttribute('aria-pressed',m==='det');
- el('l-ref').textContent=m==='det'?'Solver compared with DSMC':'Reference solver';
- INDEX=m==='det'?ALL.filter(function(x){return x.refs.indexOf('dsmc')>=0&&x.refs.some(function(r){return DET.indexOf(r)>=0})}):ALL.filter(function(x){return !x.detonly});state.last='';draw()}
+ el('l-ref').textContent=m==='det'?'Solver compared with the reference':'Reference solver';
+ INDEX=m==='det'?ALL.filter(function(x){return (x.refs.indexOf('dsmc')>=0||x.refs.indexOf('ref')>=0)&&x.refs.some(function(r){return DET.indexOf(r)>=0})}):ALL.filter(function(x){return !x.detonly});state.last='';draw()}
 function fill(s,opts){var cur=s.value;s.innerHTML='';opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];s.appendChild(e)});
  if(opts.some(function(o){return o[0]===cur}))s.value=cur;s.disabled=opts.length<2}
 function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
@@ -152,7 +153,7 @@ function refsFor(D,q){var keys=Object.keys(D.series).filter(function(k){return k
 function msg(t){el('bm-msg').textContent=t||''}
 function draw(){var ix=pickCase();msg('Loading…');
  load(ix.id).then(function(D){msg('');
-  if(MODE==='det'){var ms=DET.filter(function(k){return D.series[k]});fill(sel.ref,ms.map(function(k){return[k,D.series[k]]}));D=toDet(D,sel.ref.value)}
+  if(MODE==='det'){DREF=D.series.dsmc?'dsmc':'ref';el('l-ref').textContent='Solver compared with '+(DREF==='dsmc'?'DSMC':'the DVM solution');var ms=DET.filter(function(k){return D.series[k]});fill(sel.ref,ms.map(function(k){return[k,D.series[k]]}));D=toDet(D,sel.ref.value)}
   fill(sel.q,D.quantities.map(function(q){return[q.id,q.label]}));
   var q=D.quantities.filter(function(x){return x.id===sel.q.value})[0];
   var keys=refsFor(D,q),opts=keys.map(function(k){return[k,D.series[k]]});
@@ -212,7 +213,7 @@ function mapView(D,q,keys){
   lay.yaxis2=AX({domain:[0,0.29],range:[0,Y1],scaleanchor:'x2',constrain:'domain',anchor:'x2',title:T(YL)});
   lay.shapes=[{type:'circle',xref:'x',yref:'y',x0:-1,x1:1,y0:-1,y1:1,fillcolor:'#fff',line:{color:'#000',width:1.5},layer:'above'},
    {type:'line',xref:'x',yref:'y',x0:X0,x1:X1,y0:0,y1:0,line:{color:'#000',width:0.8}},body('2')].concat(mk('',0)).concat(mk('2',0));
-  lay.annotations=[ptitle('Upper half: '+(MODE==='det'?'deterministic solution':'PINN')+'.  Lower half: '+(MODE==='det'?'DSMC':'reference')+' (mirrored).',0,1.005,'left'),ptitle('|'+CMP()+' − '+RN()+'| / max|'+RN()+'|  (%)',0,0.295,'left')];
+  lay.annotations=[ptitle('Upper half: '+(MODE==='det'?'deterministic solution':'PINN')+'.  Lower half: '+(MODE==='det'?RN():'reference')+' (mirrored).',0,1.005,'left'),ptitle('|'+CMP()+' − '+RN()+'| / max|'+RN()+'|  (%)',0,0.295,'left')];
   lay.coloraxis={colorscale:TURBO,cmin:c0,cmax:c1,colorbar:CB(L,{x:0.875,y:0.685,yanchor:'middle',len:0.6})};
   lay.coloraxis2={colorscale:TURBO,cmin:0,cmax:dm,colorbar:CB('error (%)',{x:0.875,y:0.145,yanchor:'middle',len:0.28})};
   tr=[cf(x,y0,P0,'','coloraxis','PINN',c0,c1),cf(x,ym,Rm,'','coloraxis','reference',c0,c1),cf(x,y0,d0,'2','coloraxis2','error (%)',0,dm),cl(x,y0,P0,'',c0,c1),cl(x,ym,Rm,'',c0,c1)];
@@ -272,7 +273,7 @@ function fView(D,q,keys){
  var tolin=function(z){return z.map(function(r){return r.map(function(v){return v===null?0:Math.pow(10,v)})})};
  var gp=tolin(F.pinn[k]),gr=tolin(F[rk][k]),num=0,den=0;gp.forEach(function(r,j){r.forEach(function(v,i){num+=Math.abs(v-gr[j][i]);den+=gr[j][i]})});
  var e=ext([F.pinn[k],F[rk][k]]);
- el('bm-what').innerHTML='Click a numbered point to see the distribution function there, as the reduced distribution ∫<i>f</i> d<i>v<sub>z</sub></i>. Point '+(k+1)+': '+F.names[k]+', ('+F.P[k][0].toFixed(2)+', '+F.P[k][1].toFixed(2)+'). Relative L<sub>1</sub> error of the PINN against <strong>'+D.series[rk]+'</strong>: <strong>'+(100*num/den).toFixed(2)+' %</strong>.'+(F.refnote?' ('+F.refnote+'.)':'');
+ el('bm-what').innerHTML='Click a numbered point to see the distribution function there, as the reduced distribution ∫<i>f</i> d<i>v<sub>z</sub></i>. Point '+(k+1)+': '+F.names[k]+', ('+F.P[k][0].toFixed(2)+', '+F.P[k][1].toFixed(2)+'). Relative L<sub>1</sub> error of the '+(MODE==='det'?'deterministic solution':'PINN')+' against <strong>'+D.series[rk]+'</strong>: <strong>'+(100*num/den).toFixed(2)+' %</strong>.'+(F.refnote?' ('+F.refnote+'.)':'');
  var me=ext([M]),am=Math.max(Math.abs(me[0]),Math.abs(me[1]));
  var la=BASE(cyl?430:440,{l:75,r:30,t:20,b:60});
  la.xaxis=AX({title:T(I('x')+'/'+(cyl?I('R'):I('L'))),range:cyl?[x[0],x[x.length-1]]:[0,1],constrain:'domain'});
