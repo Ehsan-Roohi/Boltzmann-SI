@@ -1,5 +1,7 @@
 # Boltzmann-SI Cavity Benchmark v1
 
+Version 1.1 (16 December 2026): δ = 10 added.
+
 Reference solutions of the **full nonlinear hard-sphere Boltzmann equation** for the rarefied lid-driven cavity,
 from two independent deterministic solvers, with a physics-informed neural network (PINN) solution and a scoring
 script. Part of [Boltzmann-SI](https://ehsan-roohi.github.io/Boltzmann-SI/).
@@ -17,10 +19,10 @@ script. Part of [Boltzmann-SI](https://ehsan-roohi.github.io/Boltzmann-SI/).
 | `cav_d1_hs` | 1 | 0.888 | 0.05√2 | 0.055 |
 | `cav_f1_hs` | 1 | 0.888 | 0.5√2 | 0.55 |
 | `cav_f2_hs` | 1 | 0.888 | √2 | 1.1 |
-| `cav_d10_hs` (added in v1.1) | 10 | 0.0888 | 0.05√2 | 0.055 |
+| `cav_d10_hs` (v1.1) | 10 | 0.0888 | 0.05√2 | 0.055 |
 
 ## Reference solutions
-1. **Primary reference: deterministic Boltzmann along characteristics, no network.** The steady equation is solved in
+1. **Primary reference: RaySpec, deterministic Boltzmann along characteristics, no network** ([method](../../theory/methods/rayspec/)). The steady equation is solved in
    integral form, f = ρ_w M_w e^{−τ} + ∫ (G/ν) e^{−τ} dτ along rays traced to the walls, with the Mouhot–Pareschi
    fast spectral hard-sphere operator (48³ cube, well-balanced form), 65² clustered nodes and a polar velocity rule
    aligned with the corner directions where f is discontinuous. Self-convergence (grid, cube, velocity rule):
@@ -54,16 +56,21 @@ relative L2 and L∞ errors per quantity, and the relative L1 error of ∫ f dv_
 
 | Case | Method | ρ | u_x | u_y | T | σ_xy | q_x | q_y | f (L1 %) |
 |---|---|---|---|---|---|---|---|---|---|
-| δ = 0.1 | Characteristics, coarse (49², 32³) | 0.0004 | 0.0003 | 0.0002 | 0.0001 | 0.0002 | 0.0001 | 0.0001 | – |
+| δ = 0.1 | RaySpec, coarse (49², 32³) | 0.0004 | 0.0003 | 0.0002 | 0.0001 | 0.0002 | 0.0001 | 0.0001 | – |
 | | PINN | 0.0004 | 0.0004 | 0.0005 | 0.0000 | 0.0003 | 0.0002 | 0.0003 | 0.05 |
 | | DVM 128² | 0.0020 | 0.0020 | 0.0016 | 0.0007 | 0.0025 | 0.0012 | 0.0005 | 0.10 |
-| δ = 1 | Characteristics, coarse (49², 32³) | 0.0004 | 0.0003 | 0.0002 | 0.0001 | 0.0002 | 0.0001 | 0.0001 | – |
+| δ = 1 | RaySpec, coarse (49², 32³) | 0.0004 | 0.0003 | 0.0002 | 0.0001 | 0.0002 | 0.0001 | 0.0001 | – |
 | | PINN | 0.0009 | 0.0008 | 0.0008 | 0.0002 | 0.0006 | 0.0005 | 0.0005 | 0.06 |
 | | DVM 128² | 0.0017 | 0.0019 | 0.0017 | 0.0005 | 0.0023 | 0.0009 | 0.0003 | 0.07 |
+| δ = 10 | RaySpec, coarse (49², 32³) | 0.0004 | 0.0005 | 0.0004 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | – |
+| | PINN | 0.0007 | 0.0003 | 0.0003 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.04 |
+| | DVM, extrapolated (256², 128²; 64³) | 0.0005 | 0.0003 | 0.0003 | 0.0001 | 0.0001 | 0.0002 | 0.0001 | 0.05 |
 | δ = 1, Ma 0.55 | PINN | 0.0014 | 0.0009 | 0.0007 | 0.0005 | 0.0008 | 0.0009 | 0.0004 | 0.30 |
 | | DVM 128² | 0.0017 | 0.0019 | 0.0016 | 0.0006 | 0.0024 | 0.0010 | 0.0005 | 0.43 |
 | δ = 1, Ma 1.1 | PINN | 0.0023 | 0.0011 | 0.0012 | 0.0010 | 0.0014 | 0.0014 | 0.0007 | see note |
 | | DVM 128² | 0.0019 | 0.0020 | 0.0015 | 0.0009 | 0.0027 | 0.0018 | 0.0011 | 0.87 |
+
+At δ = 10 the PINN is the paper's final network continued with a 48³ collision cube, and the DVM is the Richardson extrapolation of 256² and 128² cells (64³ velocities).
 
 Note: the stored PINN distribution function of the Ma 1.1 case is not consistent with the PINN's own moments
 (its integral at the centre gives density 12.9 instead of 10); it is being regenerated and is not scored.
