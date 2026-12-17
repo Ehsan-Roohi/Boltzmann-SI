@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/cavity/">
 <title>Rarefied Cavity: RaySpec and Ray-PINN | Boltzmann-SI</title>
 <style>
-:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
 header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
 header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
@@ -46,7 +46,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 .dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
 <script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
-<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857);margin:14px 0}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 </head>
 <body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/" aria-current="page">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></span></span><a href="../benchmark/">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a><a href="../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
@@ -195,16 +195,16 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <figure class="schematic" id="fig-schematic"><svg viewBox="0 0 760 440" role="img" aria-label="Schematic of the lid-driven cavity: a square of side L with the origin at the lower-left corner. The lid at y = L moves in the x direction with speed U sin squared of pi x over L; all walls are at temperature T_w and reflect diffusely. From a point P, a molecule with velocity v is traced back along a ray, over the in-plane distance s, to the wall point x_b it came from. Dashed lines join P to the four corners." font-family="Georgia, 'Times New Roman', serif" fill="#1d282b">
 <defs>
 <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d282b"/></marker>
-<marker id="ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#841737"/></marker>
+<marker id="ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#840028"/></marker>
 <marker id="ah-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52636a"/></marker>
 </defs>
 <!-- lid speed profile U sin^2(pi x / L), drawn above the lid -->
-<path d="M110.0,60.0 L118.0,59.8 L126.0,59.1 L134.0,58.0 L142.0,56.6 L150.0,54.7 L158.0,52.6 L166.0,50.2 L174.0,47.6 L182.0,44.8 L190.0,42.0 L198.0,39.2 L206.0,36.4 L214.0,33.8 L222.0,31.4 L230.0,29.3 L238.0,27.4 L246.0,26.0 L254.0,24.9 L262.0,24.2 L270.0,24.0 L278.0,24.2 L286.0,24.9 L294.0,26.0 L302.0,27.4 L310.0,29.3 L318.0,31.4 L326.0,33.8 L334.0,36.4 L342.0,39.2 L350.0,42.0 L358.0,44.8 L366.0,47.6 L374.0,50.2 L382.0,52.6 L390.0,54.7 L398.0,56.6 L406.0,58.0 L414.0,59.1 L422.0,59.8 L430.0,60.0 Z" fill="#841737" fill-opacity="0.08" stroke="#841737" stroke-width="1.5"/>
-<g stroke="#841737" stroke-width="1" stroke-opacity="0.6"><line x1="190" y1="60" x2="190" y2="42"/><line x1="270" y1="60" x2="270" y2="24"/><line x1="350" y1="60" x2="350" y2="42"/></g>
+<path d="M110.0,60.0 L118.0,59.8 L126.0,59.1 L134.0,58.0 L142.0,56.6 L150.0,54.7 L158.0,52.6 L166.0,50.2 L174.0,47.6 L182.0,44.8 L190.0,42.0 L198.0,39.2 L206.0,36.4 L214.0,33.8 L222.0,31.4 L230.0,29.3 L238.0,27.4 L246.0,26.0 L254.0,24.9 L262.0,24.2 L270.0,24.0 L278.0,24.2 L286.0,24.9 L294.0,26.0 L302.0,27.4 L310.0,29.3 L318.0,31.4 L326.0,33.8 L334.0,36.4 L342.0,39.2 L350.0,42.0 L358.0,44.8 L366.0,47.6 L374.0,50.2 L382.0,52.6 L390.0,54.7 L398.0,56.6 L406.0,58.0 L414.0,59.1 L422.0,59.8 L430.0,60.0 Z" fill="#840028" fill-opacity="0.08" stroke="#840028" stroke-width="1.5"/>
+<g stroke="#840028" stroke-width="1" stroke-opacity="0.6"><line x1="190" y1="60" x2="190" y2="42"/><line x1="270" y1="60" x2="270" y2="24"/><line x1="350" y1="60" x2="350" y2="42"/></g>
 <!-- walls -->
 <path d="M110,60 L110,380 L430,380 L430,60" fill="none" stroke="#2b6cb0" stroke-width="3"/>
-<line x1="110" y1="60" x2="430" y2="60" stroke="#841737" stroke-width="4"/>
-<line x1="235" y1="76" x2="305" y2="76" stroke="#841737" stroke-width="1.5" marker-end="url(#ah-wine)"/>
+<line x1="110" y1="60" x2="430" y2="60" stroke="#840028" stroke-width="4"/>
+<line x1="235" y1="76" x2="305" y2="76" stroke="#840028" stroke-width="1.5" marker-end="url(#ah-wine)"/>
 <!-- corner directions from P -->
 <g stroke="#52636a" stroke-width="1" stroke-dasharray="4 4" fill="none"><line x1="300" y1="220" x2="110" y2="60"/><line x1="300" y1="220" x2="430" y2="60"/><line x1="300" y1="220" x2="110" y2="380"/><line x1="300" y1="220" x2="430" y2="380"/></g>
 <g fill="#1d282b"><circle cx="110" cy="60" r="3.5"/><circle cx="430" cy="60" r="3.5"/><circle cx="110" cy="380" r="3.5"/><circle cx="430" cy="380" r="3.5"/></g>
@@ -213,7 +213,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <g fill="#c0502a"><circle cx="233.5" cy="251.0" r="4"/><circle cx="186" cy="273.2" r="4"/></g>
 <circle cx="110" cy="308.6" r="4.5" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
 <line x1="300" y1="220" x2="354.4" y2="194.6" stroke="#1d282b" stroke-width="2" marker-end="url(#ah-ink)"/>
-<circle cx="300" cy="220" r="4.5" fill="#841737"/>
+<circle cx="300" cy="220" r="4.5" fill="#840028"/>
 <g font-size="15" font-style="italic">
 <text x="295" y="253">P</text>
 <text x="361" y="193" font-weight="bold" font-style="normal">v</text>
@@ -232,7 +232,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <text x="74" y="65" text-anchor="end" font-style="italic">L</text>
 </g>
 <!-- lid label -->
-<text x="442" y="38" font-size="13" fill="#841737">lid: u<tspan dy="4" font-size="10">w</tspan><tspan dy="-4"> = U sin²(πx/L), in +x</tspan></text>
+<text x="442" y="38" font-size="13" fill="#840028">lid: u<tspan dy="4" font-size="10">w</tspan><tspan dy="-4"> = U sin²(πx/L), in +x</tspan></text>
 <text x="442" y="58" font-size="13" fill="#52636a">other walls at rest</text>
 <!-- legend -->
 <g font-size="13">
@@ -249,7 +249,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <text x="470" y="292">E<tspan dy="4" font-size="10">0</tspan><tspan dy="-4"> = exp(−ν</tspan><tspan dy="4" font-size="10">0</tspan><tspan dy="-4"> s / c)</tspan></text>
 <text x="470" y="312" fill="#52636a">survival probability in the</text>
 <text x="470" y="331" fill="#52636a">gas at rest over the distance s</text>
-<text x="470" y="366" font-size="15" fill="#841737">f = f<tspan dy="4" font-size="11">w</tspan><tspan dy="-4"> E</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4"> + (1 − E</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4">) F</tspan></text>
+<text x="470" y="366" font-size="15" fill="#840028">f = f<tspan dy="4" font-size="11">w</tspan><tspan dy="-4"> E</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4"> + (1 − E</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4">) F</tspan></text>
 </g>
 </svg><figcaption><b>Figure 6.</b> The cavity in the (x, y) plane. A molecule with velocity v at the point P is traced back along −v to the wall point \(x_{b}\) where it was emitted. The ray is drawn in the plane; s is the in-plane distance and c = √(\(v_{x}\)² + \(v_{y}\)²) the in-plane speed, so s/c is the time of flight. Orange dots: collisions along the ray; molecules scattered into v there belong to the remainder. The lid profile above the lid is drawn to scale in shape, not in magnitude.</figcaption></figure>
 <p><b>The question.</b> The two walls that meet at a bottom corner are both at rest and at the same temperature. Can the difference between the densities they emit, which we call the <b>emission contrast</b> of the corner, nevertheless exceed that at the moving lid? And how far into the gas does the jump of f that this contrast causes survive collisions? A weak jump in the interior can come either from nearly equal emission or from frequent collisions along the way, and the two must be told apart.</p>
@@ -398,9 +398,9 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <text x="827" y="424" font-size="12.5" fill="#1d282b" text-anchor="start">f<tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> = ρ</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> M</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4">​</tspan></text>
 <text x="827" y="444" font-size="11.5" fill="#2b6cb0" text-anchor="start">M<tspan dy="4" font-size="8">w</tspan><tspan dy="-4">: exact, wall k, at x</tspan><tspan dy="4" font-size="8">b</tspan><tspan dy="-4">​</tspan></text>
 <polyline points="775,408 813,408" fill="none" stroke="#c0502a" stroke-width="1.4" marker-end="url(#ah-o)"/>
-<rect x="500" y="510" width="485" height="104" rx="6" fill="#fbf4f6" stroke="#841737" stroke-width="2"/>
-<text x="516" y="536" font-size="13" fill="#841737" text-anchor="start" font-weight="bold">Assembly (exact)</text>
-<text x="516" y="562" font-size="16" fill="#841737" text-anchor="start">f = f<tspan dy="4" font-size="12">w</tspan><tspan dy="-4"> E</tspan><tspan dy="4" font-size="12">0</tspan><tspan dy="-4"> + (1 − E</tspan><tspan dy="4" font-size="12">0</tspan><tspan dy="-4">) F</tspan></text>
+<rect x="500" y="510" width="485" height="104" rx="6" fill="#fbf4f6" stroke="#840028" stroke-width="2"/>
+<text x="516" y="536" font-size="13" fill="#840028" text-anchor="start" font-weight="bold">Assembly (exact)</text>
+<text x="516" y="562" font-size="16" fill="#840028" text-anchor="start">f = f<tspan dy="4" font-size="12">w</tspan><tspan dy="-4"> E</tspan><tspan dy="4" font-size="12">0</tspan><tspan dy="-4"> + (1 − E</tspan><tspan dy="4" font-size="12">0</tspan><tspan dy="-4">) F</tspan></text>
 <text x="516" y="586" font-size="12.5" fill="#1d282b" text-anchor="start">v·∇f = −ν<tspan dy="4" font-size="9">0</tspan><tspan dy="-4"> E</tspan><tspan dy="4" font-size="9">0</tspan><tspan dy="-4"> (f</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> − F) + (1 − E</tspan><tspan dy="4" font-size="9">0</tspan><tspan dy="-4">) v·∇F</tspan></text>
 <text x="516" y="605" font-size="11.5" fill="#52636a" text-anchor="start">v·∇F by forward-mode differentiation</text>
 <polyline points="985,218 994,218 994,562 987,562" fill="none" stroke="#c0502a" stroke-width="1.4" marker-end="url(#ah-o)"/>

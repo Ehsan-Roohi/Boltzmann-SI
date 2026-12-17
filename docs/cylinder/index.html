@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/cylinder/">
 <title>Hypersonic Cylinder PINN | Boltzmann-SI</title>
 <style>
-:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
 header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
 header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
@@ -42,7 +42,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 .dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
 <script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
-<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857);margin:14px 0}@media(max-width:1200px){header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></span></span><a href="../benchmark/">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a><a href="../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
@@ -57,7 +57,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <desc id="schem-d">Argon at Mach 10 flows from the left past a circular cylinder of radius R with a diffuse wall at 2.5 times the free-stream temperature. A bow shock stands ahead of the body and a rectangular box is the computational outer boundary. At a point P in the wake, the backward rays that end on the cylinder fill a wedge bounded by the two tangent lines; molecules with velocity v inside it come from the wall with the wall Maxwellian. A molecule with velocity v prime has a backward ray that starts on the outer boundary and carries the free-stream Maxwellian.</desc>
 <defs>
 <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d282b"/></marker>
-<marker id="ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#841737"/></marker>
+<marker id="ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#840028"/></marker>
 <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b6cb0"/></marker>
 </defs>
 <!-- free stream arrows, left of the box -->
@@ -81,9 +81,9 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <line x1="450" y1="280" x2="660" y2="280" stroke="#52636a" stroke-width="1" stroke-dasharray="2 4"/>
 <text x="600" y="306" fill="#52636a">wake</text>
 <!-- wedge of backward rays from P that end on the body; tangent points (397.9, 230.0) and (436.5, 314.2) -->
-<path d="M520 225 L397.94 230.04 A50 50 0 0 1 436.50 314.18 Z" fill="#841737" fill-opacity="0.13"/>
-<line x1="520" y1="225" x2="397.94" y2="230.04" stroke="#841737" stroke-width="1.1"/>
-<line x1="520" y1="225" x2="436.50" y2="314.18" stroke="#841737" stroke-width="1.1"/>
+<path d="M520 225 L397.94 230.04 A50 50 0 0 1 436.50 314.18 Z" fill="#840028" fill-opacity="0.13"/>
+<line x1="520" y1="225" x2="397.94" y2="230.04" stroke="#840028" stroke-width="1.1"/>
+<line x1="520" y1="225" x2="436.50" y2="314.18" stroke="#840028" stroke-width="1.1"/>
 <!-- cylinder -->
 <circle cx="400" cy="280" r="50" fill="#ced7d4" fill-opacity="0.55" stroke="#1d282b" stroke-width="2"/>
 <circle cx="400" cy="280" r="2" fill="#1d282b"/>
@@ -92,16 +92,16 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <text x="389" y="313" font-style="italic">R</text>
 <text x="350" y="352">diffuse wall, T<tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> = 2.5 T</tspan><tspan dy="4" font-size="9">∞</tspan></text>
 <!-- backward ray of v: from P to the wall point x_b (441.1, 251.6) -->
-<line x1="520" y1="225" x2="441.14" y2="251.58" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4"/>
-<circle cx="441.14" cy="251.58" r="2.6" fill="#841737"/>
-<text x="436" y="263" text-anchor="end" font-style="italic" fill="#841737">x<tspan dy="4" font-size="9">b</tspan></text>
+<line x1="520" y1="225" x2="441.14" y2="251.58" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
+<circle cx="441.14" cy="251.58" r="2.6" fill="#840028"/>
+<text x="436" y="263" text-anchor="end" font-style="italic" fill="#840028">x<tspan dy="4" font-size="9">b</tspan></text>
 <circle cx="480.57" cy="238.29" r="4" fill="#c0502a"/>
 <!-- backward ray of v': from P to the outer boundary (312.0, 50.5) -->
 <line x1="520" y1="225" x2="312.04" y2="50.5" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="6 4"/>
 <circle cx="312.04" cy="50.5" r="2.6" fill="#2b6cb0"/>
 <!-- velocities at P -->
-<line x1="520" y1="225" x2="575.4" y2="206.3" stroke="#841737" stroke-width="2" marker-end="url(#ah-wine)"/>
-<text x="582" y="205" font-style="italic" font-weight="bold" fill="#841737">v</text>
+<line x1="520" y1="225" x2="575.4" y2="206.3" stroke="#840028" stroke-width="2" marker-end="url(#ah-wine)"/>
+<text x="582" y="205" font-style="italic" font-weight="bold" fill="#840028">v</text>
 <line x1="520" y1="225" x2="557.2" y2="256.2" stroke="#2b6cb0" stroke-width="2" marker-end="url(#ah-blue)"/>
 <text x="562" y="270" font-style="italic" font-weight="bold" fill="#2b6cb0">v′</text>
 <circle cx="520" cy="225" r="3.4" fill="#1d282b"/>
@@ -111,11 +111,11 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <text x="157" y="492" font-style="italic">x</text><text x="106" y="440" font-style="italic">y</text>
 <text x="124" y="476" fill="#52636a" font-size="11">origin O, r = (x² + y²)<tspan dy="-4" font-size="8">1/2</tspan></text>
 <!-- legend -->
-<rect x="690" y="88" width="24" height="15" fill="#841737" fill-opacity="0.13" stroke="#841737" stroke-width="1"/>
+<rect x="690" y="88" width="24" height="15" fill="#840028" fill-opacity="0.13" stroke="#840028" stroke-width="1"/>
 <text x="722" y="100">wedge: backward rays from P</text>
 <text x="722" y="116">that end on the body,</text>
 <text x="722" y="132">f<tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> = wall Maxwellian ρ</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> M(0, T</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4">)</tspan></text>
-<line x1="690" y1="160" x2="714" y2="160" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="690" y1="160" x2="714" y2="160" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="722" y="164">backward ray of v; it starts</text>
 <text x="722" y="180">at x<tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> on the wall</tspan></text>
 <line x1="690" y1="208" x2="714" y2="208" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="6 4"/>
@@ -207,7 +207,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <desc id="nn-d">A field network maps position to the moments n, u, T, q. A ray tracer, exact, gives the optical depth tau, the uncollided fraction E, the body flag and the boundary value f_b. An f-network takes position, velocity, E, the body flag and the local n and T and outputs N1 and o2, with N2 = sinh o2. The distribution function is assembled as f = f_b E + (1 − E) B exp(N1) [1 + N2]. In the outer loop, K[f] is computed exactly from the field network along the rays and gives the targets of the f-network; the moments of the network's f give the targets of the field network.</desc>
 <defs>
 <marker id="nn-ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d282b"/></marker>
-<marker id="nn-ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#841737"/></marker>
+<marker id="nn-ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#840028"/></marker>
 <marker id="nn-ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b6cb0"/></marker>
 <marker id="nn-ah-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0502a"/></marker>
 </defs>
@@ -216,7 +216,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <text x="58" y="61">exact (geometry, quadrature)</text>
 <rect x="22" y="76" width="26" height="16" rx="3" fill="#c0502a" fill-opacity="0.08" stroke="#c0502a" stroke-width="1.6"/>
 <text x="58" y="89">learned (trained by Adam)</text>
-<line x1="22" y1="112" x2="48" y2="112" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="22" y1="112" x2="48" y2="112" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="58" y="116">outer loop: targets and refits</text>
 <text x="22" y="146" fill="#52636a" font-size="11.5">One loop: 200 stations, 15.9 million</text>
 <text x="22" y="161" fill="#52636a" font-size="11.5">velocity nodes, new each loop</text>
@@ -259,7 +259,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <text x="344" y="521">targets y<tspan dy="4" font-size="9">1</tspan><tspan dy="-4">, y</tspan><tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> at 15.9 million nodes</tspan></text>
 <text x="344" y="539" fill="#52636a" font-size="11.5">(200 stations × 79 560 velocities)</text>
 <!-- F: moments -->
-<rect x="700" y="440" width="260" height="112" rx="5" fill="#ffffff" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="700" y="440" width="260" height="112" rx="5" fill="#ffffff" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="830" y="462" text-anchor="middle" font-weight="bold">Moments of the network’s f</text>
 <text x="714" y="483">quadrature at the 200 stations: M<tspan dy="4" font-size="9">f</tspan></text>
 <text x="714" y="503">field target F + ½ (M<tspan dy="4" font-size="9">f</tspan><tspan dy="-4"> − F)</tspan></text>
@@ -278,13 +278,13 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <line x1="630" y1="292" x2="696" y2="292" stroke="#c0502a" stroke-width="1.4" marker-end="url(#nn-ah-orange)"/>
 <text x="663" y="284" text-anchor="middle" font-size="11.5">N<tspan dy="4" font-size="8.5">1</tspan><tspan dy="-4">, o</tspan><tspan dy="4" font-size="8.5">2</tspan></text>
 <!-- arrows: outer loop -->
-<line x1="830" y1="365" x2="830" y2="436" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
-<text x="840" y="405" font-size="11.5" fill="#841737">f at the nodes</text>
-<line x1="480" y1="440" x2="480" y2="369" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
-<text x="490" y="398" font-size="11.5" fill="#841737">fit N to y: 40 Adam</text>
-<text x="490" y="413" font-size="11.5" fill="#841737">steps per loop</text>
-<polyline points="830,552 830,582 110,582 110,354" fill="none" stroke="#841737" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
-<text x="470" y="575" text-anchor="middle" font-size="11.5" fill="#841737">refit the field network: 30 Adam steps on the stations of the last 8 loops</text>
+<line x1="830" y1="365" x2="830" y2="436" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
+<text x="840" y="405" font-size="11.5" fill="#840028">f at the nodes</text>
+<line x1="480" y1="440" x2="480" y2="369" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
+<text x="490" y="398" font-size="11.5" fill="#840028">fit N to y: 40 Adam</text>
+<text x="490" y="413" font-size="11.5" fill="#840028">steps per loop</text>
+<polyline points="830,552 830,582 110,582 110,354" fill="none" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
+<text x="470" y="575" text-anchor="middle" font-size="11.5" fill="#840028">refit the field network: 30 Adam steps on the stations of the last 8 loops</text>
 </svg>
 <figcaption>One outer loop. Blue blocks are exact; orange blocks are the two trained networks; wine dashed arrows close the loop. The field network supplies \(\nu\) along each ray (for \(\tau\) and E), the local n, u, T (inputs of the f-network and the envelope B) and the source S of K[f]. The f-network is fitted to K[f]; the field network is then moved halfway to the moments of the network’s f. At the fixed point the two agree and f = K[f].</figcaption></figure>
 
