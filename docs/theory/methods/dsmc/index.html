@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Theory of the direct simulation Monte Carlo method (Bird): collision sampling, statistical error and why low-Mach flows such as the rarefied cavity are hard for it.">
+<meta name="description" content="DSMC, the first generation of our work: Bird’s algorithm and the collision-partner selection schemes developed by our group with S. Stefanov (SBT, SBT-TAS, ISBT, GBT, hybrid TAS, SSBT, SGBT, NTC-Pre-Scan, TAI-TAS), with equations and step-by-step algorithms.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/methods/dsmc/">
-<title>Direct simulation Monte Carlo (DSMC) | Boltzmann-SI</title>
+<title>Direct simulation Monte Carlo (DSMC): our first generation | Boltzmann-SI</title>
 <style>
 :root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
@@ -68,111 +68,364 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 .idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
 </style>
 </head><body>
-<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../../method/">Method overview</a><a href="../../../theory/methods/">All solvers and algorithms</a><a href="../../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../../theory/methods/projection/">4 · Conservative projection</a><a href="../../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../../theory/methods/dsmc/">DSMC (comparison)</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../../theory/">Theory</a><a href="../../../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../../method/">Method overview</a><a href="../../../theory/methods/">All solvers and algorithms</a><a href="../../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../../theory/methods/projection/">4 · Conservative projection</a><a href="../../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../../theory/methods/dsmc/">DSMC (our first generation)</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../../theory/">Theory</a><a href="../../../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Direct simulation Monte Carlo</p>
-<h1>Direct simulation Monte Carlo</h1>
-<p class="lede">The particle method for rarefied gas flows: no velocity grid, exact conservation, any molecular model, and statistical noise that does not shrink with the signal. The reference for our hypersonic cylinder, sphere and shocks; not for the low-speed cavity.</p>
-<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a><a href="../dsmc/" aria-current="page">DSMC</a></nav>
-<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#algorithm">3 · Algorithm</a><a href="#properties">4 · Conservation, accuracy, cost</a><a href="#strengths">5 · Strengths</a><a href="#weaknesses">6 · Weaknesses</a><a href="#here">7 · On this site</a><a href="#refs">8 · References</a></nav>
+<h1>Direct simulation Monte Carlo: our first generation</h1>
+<p class="lede">DSMC is where our work began. Before the deterministic solvers and the networks on this site, the group spent more than a decade on the collision step of DSMC: with Stefan Stefanov we developed the simplified Bernoulli-trials family of collision-partner selection schemes (SBT on dual grids and transient adaptive subcells, intelligent SBT, generalized, symmetrized and hybrid schemes) and, most recently, a Markovian form of Bird’s NTC scheme. This page gives Bird’s algorithm, then each of our schemes with its equations and its algorithm step by step, and shows how this work led to the later generations. DSMC remains our independent check for the shocks, the cylinder and the sphere.</p>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a><a href="../dsmc/" aria-current="page">DSMC (our first generation)</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#algorithm">3 · Algorithm</a><a href="#ours">4 · Our collision schemes</a><a href="#generations">5 · From DSMC to the later generations</a><a href="#properties">6 · Conservation, accuracy, cost</a><a href="#strengths">7 · Strengths</a><a href="#weaknesses">8 · Weaknesses</a><a href="#here">9 · On this site</a><a href="#refs">10 · References</a></nav>
+
 <section id="idea"><span class="step-no">1 · The idea</span>
 <h2>Simulate molecules, not the distribution function</h2>
-<p class="idea">Direct simulation Monte Carlo (DSMC) represents the gas by simulator particles, each standing for many real molecules, that move freely during a time step and then collide in pairs chosen at random within each cell with the probabilities of the molecular model. The distribution function is never stored: macroscopic quantities are averages over the particles in a cell, and they carry statistical noise.</p>
-<p>Introduced by Bird (1963), DSMC is the standard method for rarefied hypersonic flows; Wagner (1992) proved that it converges to the Boltzmann equation as the numbers of particles grows and the time step and cells shrink.</p>
+<p class="idea">Direct simulation Monte Carlo (DSMC) represents the gas by simulator particles, each standing for many real molecules, that move freely during a time step and then collide in pairs within each cell with the probabilities of the molecular model. The distribution function is never stored: macroscopic quantities are averages over the particles in a cell, and they carry statistical noise.</p>
+<p>Introduced by Bird (1963), DSMC is the standard method for rarefied hypersonic flows; Wagner (1992) proved that it converges to the Boltzmann equation as the number of particles grows and the time step and cells shrink. Move, index and sample are nearly the same in every code. The step in which the methods differ, and the one that decides their accuracy at a given cost, is the <em>collision step</em>: how many pairs are examined in a cell, how they are chosen, and with what probability each is accepted. The review by Roohi &amp; Stefanov (2016) and Chapter 4 of our Springer book (Roohi, Akhlaghi &amp; Stefanov 2025) divide the collision schemes into two classes:</p>
+<ul>
+<li><strong>Schemes built on the Boltzmann equation</strong>: Bird’s time counter (TC) and no-time-counter (NTC) schemes, and the nearest-neighbour (NN) and near-neighbour refinements of NTC.</li>
+<li><strong>Schemes derived from the Kac master equation</strong>: pseudo-Poisson, majorant frequency, null collision, ballot box and Bernoulli trials (BT), and the family that grew out of BT: the simplified Bernoulli trials (SBT) of Stefanov (2011) and the variants our group developed with him.</li>
+</ul>
+<p>Much of our early DSMC work was on micro- and nanoflows, the rarefied lid-driven cavity among them (Mohammadzadeh et al. 2012; Akhlaghi, Roohi &amp; Stefanov 2018). Such flows need many cells and few particles per cell, which is where the standard NTC scheme loses accuracy, and where our work on collision schemes started (Amiri-Jaghargh et al. 2013).</p>
 </section>
+
 <section id="equations"><span class="step-no">2 · The equations</span>
-<h2>Splitting, pair selection, collisions and sampling</h2>
+<h2>Splitting, the Kac collision operator, pair selection and sampling</h2>
 <h3>Splitting</h3>
-<p>Over a step \(\Delta t\) the Boltzmann equation is split into free flight, \(\mathbf x_i\leftarrow\mathbf x_i+\boldsymbol\xi_i\Delta t\) with wall interactions, and spatially homogeneous collisions in each cell. Each simulator particle stands for \(F_N\) real molecules.</p>
-<h3>Collision step: no-time-counter scheme</h3>
-<p>In a cell of volume \(V_c\) with \(N\) particles (time average \(\bar N\)), Bird’s no-time-counter (NTC) scheme selects</p>
-<div class="eq" id="e2-1">\[N_{\rm cand}=\frac{1}{2}\,\frac{N\bar N F_N\,(\sigma_Tg)_{\max}\,\Delta t}{V_c}\tag{2.1}\]</div>
-<p>candidate pairs at random and accepts each with probability \(\sigma_T g/(\sigma_Tg)_{\max}\), with \(g\) the relative speed and \(\sigma_T\) the total cross-section. On average this reproduces the collision rate \(\tfrac12 n^2\langle\sigma_Tg\rangle\) of the Boltzmann equation. For the variable hard sphere (VHS) model \(\sigma_T\propto g^{-(2\omega-1)}\), with \(\omega\) the viscosity–temperature exponent (\(\omega=\tfrac12\) for hard spheres).</p>
+<p>Over a step \(\Delta t\) the Boltzmann equation is split into free flight, \(\mathbf x_i\leftarrow\mathbf x_i+\boldsymbol\xi_i\Delta t\) with wall interactions, and spatially homogeneous collisions in each cell \(l\) of volume \(V^{(l)}\) holding \(N^{(l)}\) particles. Each simulator particle stands for \(F_N\) real molecules. The splitting error is of first order in \(\Delta t\) and in the cell size.</p>
+<h3>The collision step as a Markov process</h3>
+<p>In the Kac picture, the \(N^{(l)}\) particles of a cell form a Markov jump process in velocity space. Pair \((i,j)\) collides at the rate</p>
+<div class="eq" id="e2-1">\[\omega_{ij}=\frac{F_N\,\sigma_{ij}\,g_{ij}}{V^{(l)}},\qquad g_{ij}=|\boldsymbol\xi_i-\boldsymbol\xi_j|,\qquad \nu=\sum_{1\le i\lt j\le N^{(l)}}\omega_{ij},\tag{2.1}\]</div>
+<p>with \(\sigma_{ij}\) the total cross-section of the pair, and the state after one step is given by the transition operator</p>
+<div class="eq" id="e2-2">\[G(\Delta t)=\exp\Big[\Delta t\!\!\sum_{1\le i\lt j\le N^{(l)}}\!\!\omega_{ij}\,\big(T_{ij}-I\big)\Big],\tag{2.2}\]</div>
+<p>where \(I\) is the identity and \(T_{ij}\) replaces \((\boldsymbol\xi_i,\boldsymbol\xi_j)\) by post-collision velocities. Under molecular chaos the Kac equation reduces to the Boltzmann equation. Every collision scheme is an approximation of \(G(\Delta t)\) that is accurate to first order in \(\Delta t\); they differ in how they sample it.</p>
+<h3>Bird’s no-time-counter scheme</h3>
+<p>The NTC scheme examines</p>
+<div class="eq" id="e2-3">\[N_c=\frac{N^{(l)}\big(N^{(l)}-1\big)}{2\,V^{(l)}}\;F_N\,(\sigma g)^{(l)}_{\max}\,\Delta t\tag{2.3}\]</div>
+<p>pairs, chosen at random in the cell, and accepts each with probability</p>
+<div class="eq" id="e2-4">\[p_{ij}=\frac{\sigma_{ij}\,g_{ij}}{(\sigma g)_{\max}},\tag{2.4}\]</div>
+<p>where \((\sigma g)_{\max}\) is a majorant updated during the run. On average this reproduces the collision rate \(\tfrac12 n^2\langle\sigma g\rangle\). (Bird’s earlier form uses \(N\bar N\), with \(\bar N\) the time average, in place of \(N(N-1)\).) Because the pairs are drawn at random, the same pair can be drawn, and can collide, more than once in a step; with few particles per cell these repeated collisions become frequent.</p>
+<h3>Bernoulli trials (Yanitskiy)</h3>
+<p>Linearising each factor of (<a class="eqref" href="#e2-2">2.2</a>) in \(\Delta t\) gives the Bernoulli-trials operator</p>
+<div class="eq" id="e2-5">\[G_{\rm BT}(\Delta t)=\prod_{i=1}^{N^{(l)}-1}\ \prod_{j=i+1}^{N^{(l)}}\Big[\big(1-\omega_{ij}\Delta t\big)I+\omega_{ij}\Delta t\,T_{ij}\Big]:\tag{2.5}\]</div>
+<p>every one of the \(N^{(l)}(N^{(l)}-1)/2\) pairs is tested once, with probability \(W_{ij}=\omega_{ij}\Delta t=F_N\sigma_{ij}g_{ij}\Delta t/V^{(l)}\), and \(\Delta t\) must keep \(\operatorname{Prob}\{W_{ij}\ge1\}\to0\). BT has no repeated collisions within a step, but its cost is \(O(N^2)\) per cell. The schemes of Section&nbsp;<a href="#ours">4</a> reduce this cost while keeping the Kac probabilities.</p>
 <h3>Post-collision velocities</h3>
-<p>Momentum and energy are conserved exactly in each collision. For hard spheres and VHS the scattering is isotropic in the centre-of-mass frame:</p>
-<div class="eq" id="e2-2">\[\boldsymbol\xi'_{1,2}=\mathbf c_m\pm\tfrac12 g\,\mathbf e,\qquad \mathbf c_m=\tfrac12(\boldsymbol\xi_1+\boldsymbol\xi_2),\qquad \mathbf e\ \text{uniform on }S^2\tag{2.2}\]</div>
-<p>Internal energy (rotation, vibration) is exchanged with the Larsen–Borgnakke model or, as in our nitrogen shock, with level-to-level collision probabilities.</p>
+<p>Momentum and energy are conserved exactly in each collision. For hard spheres and the variable hard sphere (VHS) model the scattering is isotropic in the centre-of-mass frame:</p>
+<div class="eq" id="e2-6">\[\boldsymbol\xi'_{i,j}=\mathbf c_m\pm\tfrac12 g_{ij}\,\mathbf e,\qquad \mathbf c_m=\tfrac12(\boldsymbol\xi_i+\boldsymbol\xi_j),\qquad \mathbf e\ \text{uniform on }S^2.\tag{2.6}\]</div>
+<p>For VHS, \(\sigma\propto g^{-(2\omega-1)}\), with \(\omega\) the viscosity–temperature exponent (\(\omega=\tfrac12\) for hard spheres). Internal energy (rotation, vibration) is exchanged with the Larsen–Borgnakke model or, as in our nitrogen shock, with level-to-level collision probabilities.</p>
 <h3>Sampling and statistical error</h3>
 <p>A quantity \(\phi\) is estimated by the average over the particles in a cell and over \(M\) independent samples. Its error falls like \((N_0M)^{-1/2}\), with \(N_0\) the mean number of particles per cell. For the flow velocity at equilibrium Hadjiconstantinou et al. (2003) give the relative error</p>
-<div class="eq" id="e2-3">\[E_u=\frac{\sigma_u}{u}=\frac{1}{\sqrt{N_0M}}\,\frac{1}{\mathrm{Ma}\sqrt{\gamma}}\qquad\Longrightarrow\qquad N_0M=\frac{1}{E_u^2\,\gamma\,\mathrm{Ma}^2}\tag{2.3}\]</div>
-<p>The noise depends on the thermal speed, not on the signal. The lid of our hard-sphere cavity moves at \(\mathrm{Ma}=0.055\), and with \(\gamma=5/3\) a 1 % error in velocity at the lid speed needs \(N_0M\approx2\times10^{6}\) samples per cell; at Mach 1 it needs about 6000. In the interior of the cavity the velocity is a fraction of the lid speed, which raises the requirement further. Errors in temperature and heat flux, whose signals scale like \(\mathrm{Ma}^2\) in such a flow, are worse still.</p>
-<h3>Deterministic errors</h3>
-<p>The cell size and the time step add errors of order \(\Delta x^2\) and \(\Delta t^2\) in transport coefficients when cells and steps are a fraction of the mean free path and of the collision time (Alexander, Garcia &amp; Alder 1998; Hadjiconstantinou 2000; Garcia &amp; Wagner 2000).</p>
+<div class="eq" id="e2-7">\[E_u=\frac{\sigma_u}{u}=\frac{1}{\sqrt{N_0M}}\,\frac{1}{\mathrm{Ma}\sqrt{\gamma}}\qquad\Longrightarrow\qquad N_0M=\frac{1}{E_u^2\,\gamma\,\mathrm{Ma}^2}\tag{2.7}\]</div>
+<p>The noise depends on the thermal speed, not on the signal. The lid of our hard-sphere cavity moves at \(\mathrm{Ma}=0.055\), and with \(\gamma=5/3\) a 1 % error in velocity at the lid speed needs \(N_0M\approx2\times10^{6}\) samples per cell; at Mach 1 it needs about 6000.</p>
+<h3>Deterministic errors and the accuracy conditions</h3>
+<p>Cells and steps that are a fraction of the mean free path \(\lambda\) and of the mean collision time add errors of order \(\Delta x^2\) and \(\Delta t^2\) to the transport coefficients (Alexander, Garcia &amp; Alder 1998; Hadjiconstantinou 2000; Garcia &amp; Wagner 2000). Bird’s ratio of mean collision separation to mean free path (SOF) is a useful check but not a sufficient one: a small SOF does not guarantee a correct solution without enough particles per cell, fine enough cells, and no repeated collisions. For the Bernoulli-trials family, with \(\Delta x\) normalised by \(\lambda\) and \(\Delta t\) by the mean collision time, the book recommends small \(\Delta x\) and \(\Delta t\) with</p>
+<div class="eq" id="e2-8">\[0.5\lt \frac{\Delta t}{\Delta x}\lt 1.5,\tag{2.8}\]</div>
+<p>a statistical analogue of the Courant condition \(c\,\Delta t/\Delta x\lt1\) with \(c\) the most probable speed, and the fraction of tested pairs with \(W_{ij}\gt1\) held near 1 %.</p>
 <h3>Low-noise variants</h3>
 <p>Deviational and variance-reduced particle methods simulate only the departure from a reference Maxwellian, so the noise scales with the signal instead of the thermal speed (Baker &amp; Hadjiconstantinou 2005; Homolle &amp; Hadjiconstantinou 2007). They are the particle answer to the low-Mach problem.</p>
 </section>
+
 <section id="algorithm"><span class="step-no">3 · Algorithm</span>
-<h2>Algorithm, step by step</h2>
-<p>Bird’s algorithm with the no-time-counter collision scheme (<a class="eqref" href="#e2-1">2.1</a>), as it is taught and used for steady flows: move, index, collide, sample, and average over many steps once the flow is stationary.</p>
+<h2>Bird’s algorithm, step by step</h2>
+<p>The baseline against which all our schemes are measured: Bird’s algorithm with the NTC collision scheme (<a class="eqref" href="#e2-3">2.3</a>)–(<a class="eqref" href="#e2-4">2.4</a>), as used for steady flows: move, index, collide, sample, and average over many steps once the flow is stationary. Our schemes replace only step 2.4.</p>
 <div class="algo">
 <p class="algo-t">Algorithm 5 · DSMC with NTC collisions (Bird)</p>
 <dl><dt>Input</dt><dd>Geometry and cells (smaller than the local mean free path); time step \(\Delta t\) (smaller than the mean collision time); the number \(F_N\) of real molecules per simulator particle; molecular model (hard spheres or VHS: reference diameter, \(\omega\)); wall and inflow conditions; numbers of transient and sampling steps.</dd>
 <dt>Output</dt><dd>Cell averages of \(n,\mathbf u,T\), stress and heat flux, and surface pressure, shear and heat flux; their statistical errors.</dd></dl>
 <ol>
-<li><b>Initialise.</b> Fill each cell with particles from the initial Maxwellian (positions uniform in the cell, velocities sampled from it); set \((\sigma_Tg)_{\max}\) in each cell to an estimate.</li>
+<li><b>Initialise.</b> Fill each cell with particles from the initial Maxwellian (positions uniform in the cell, velocities sampled from it); set \((\sigma g)_{\max}\) in each cell to an estimate.</li>
 <li><span class="kw">repeat</span> time steps:
 <ol>
 <li><b>Inflow.</b> At open boundaries, create the particles that enter during \(\Delta t\), with the flux-weighted Maxwellian of the free stream.</li>
 <li><b>Move.</b> \(\mathbf x_i\leftarrow\mathbf x_i+\boldsymbol\xi_i\Delta t\). A particle that hits a diffuse wall is re-emitted from the hit point with a velocity drawn from the wall Maxwellian weighted by the normal speed, and completes its step; at a specular wall its normal velocity is reversed. Particles that leave through open boundaries are removed. Record the momentum and energy given to each wall element.</li>
-<li><b>Index.</b> Sort the particles into cells (a counting sort, \(O(N_p)\)).</li>
-<li><b>Collide</b>, in each cell: the number of candidate pairs \(N_{\rm cand}\) by (<a class="eqref" href="#e2-1">2.1</a>), carrying the fractional remainder to the next step. For each candidate, pick two particles at random in the cell (or in the same subcell), compute \(g\) and accept with probability \(\sigma_Tg/(\sigma_Tg)_{\max}\); raise \((\sigma_Tg)_{\max}\) if it is exceeded. For an accepted pair, the post-collision velocities by (<a class="eqref" href="#e2-2">2.2</a>) with \(\mathbf e\) uniform on the sphere; internal energy by the Larsen–Borgnakke model or level-to-level probabilities.</li>
+<li><b>Index.</b> Sort the particles into cells, and into subcells if they are used (a counting sort, \(O(N_p)\)).</li>
+<li><b>Collide</b>, in each cell \(l\):
+<ol>
+<li>\(N_c\) by (<a class="eqref" href="#e2-3">2.3</a>), carrying the fractional remainder to the next step.</li>
+<li>Choose a pair \((i,j)\) at random in the cell (or in the same subcell).</li>
+<li>Accept it with probability (<a class="eqref" href="#e2-4">2.4</a>); raise \((\sigma g)_{\max}\) if \(\sigma_{ij}g_{ij}\) exceeds it.</li>
+<li>For an accepted pair, post-collision velocities by (<a class="eqref" href="#e2-6">2.6</a>); internal energy by the Larsen–Borgnakke model or level-to-level probabilities.</li>
+<li><span class="kw">until</span> \(N_c\) pairs have been examined.</li>
+</ol></li>
 <li><b>Sample</b> (once the flow is stationary): add, in each cell, the number of particles and the sums of \(\boldsymbol\xi\), \(\boldsymbol\xi\boldsymbol\xi\) and \(|\boldsymbol\xi|^2\boldsymbol\xi\); add the wall transfers.</li>
 </ol></li>
-<li><b>Steady state and stopping.</b> Start sampling when the total number of particles and the total energy stop drifting; stop when the number of samples \(M\) brings the statistical error below the target, estimated by (<a class="eqref" href="#e2-3">2.3</a>) or from the scatter of block averages.</li>
-<li><b>Output.</b> \(n=\langle N\rangle F_N/V_c\), \(\mathbf u=\langle\boldsymbol\xi\rangle\), \(T\) from \(\langle|\boldsymbol\xi-\mathbf u|^2\rangle\), stress and heat flux from the central moments; surface quantities from the accumulated wall transfers.</li>
+<li><b>Steady state and stopping.</b> Start sampling when the total number of particles and the total energy stop drifting; stop when the number of samples \(M\) brings the statistical error below the target, estimated by (<a class="eqref" href="#e2-7">2.7</a>) or from the scatter of block averages.</li>
+<li><b>Output.</b> \(n=\langle N\rangle F_N/V^{(l)}\), \(\mathbf u=\langle\boldsymbol\xi\rangle\), \(T\) from \(\langle|\boldsymbol\xi-\mathbf u|^2\rangle\), stress and heat flux from the central moments; surface quantities from the accumulated wall transfers.</li>
 </ol>
-<p class="cost"><b>Cost per step:</b> \(O(N_p)\) for move, index and collide (the accepted collisions per step are about \(N_p\nu\Delta t/2\)). <b>Steps:</b> transient plus sampling; the samples needed grow like \(\mathrm{Ma}^{-2}\) at low speed (<a class="eqref" href="#e2-3">2.3</a>), and \(N_p\) like \(\mathrm{Kn}^{-d}\) near the continuum. <b>Memory:</b> position, velocity and internal state of every particle, and a few sums per cell.</p>
+<p class="cost"><b>Cost per step:</b> \(O(N_p)\) for move, index and collide (the accepted collisions per step are about \(N_p\nu\Delta t/2\)). <b>Steps:</b> transient plus sampling; the samples needed grow like \(\mathrm{Ma}^{-2}\) at low speed (<a class="eqref" href="#e2-7">2.7</a>), and \(N_p\) like \(\mathrm{Kn}^{-d}\) near the continuum. <b>Memory:</b> position, velocity and internal state of every particle, and a few sums per cell.</p>
 </div>
+<p class="note">Localised variants of step 2.4.2 choose the second particle near the first: the nearest-neighbour or virtual-subcell scheme (LeBeau, Boyles &amp; Lumpkin 2003; Bird’s DS2V) minimises the collision separation but needs smaller time steps and at least about seven particles per cell; Macrossan’s (2010) near-neighbour search stops at the first particle within a pseudo-subcell. Subcells and transient adaptive subcells (TAS: Su et al. 2010) serve the same purpose.</p>
 </section>
-<section id="properties"><span class="step-no">4 · Properties</span>
+
+<section id="ours"><span class="step-no">4 · Our collision schemes</span>
+<h2>The Bernoulli-trials family and a Markovian NTC</h2>
+<p>All schemes below except NTC-Pre-Scan are Bernoulli-trials schemes: each examined pair is tested once in a step with an explicit Kac probability, so no pair collides twice in a step. They differ in how many pairs are examined, how the second particle is chosen, and the factor that corrects the probability for the pairs not examined. The time step must keep \(W_{ij}\le1\) for almost all pairs, as in (<a class="eqref" href="#e2-8">2.8</a>). Here \(N=N^{(l)}\) is the number of particles in the cell (or subcell), the particles are numbered \(1,\dots,N\) in a local list, and \(R_1,R_2\) are uniform random numbers in \((0,1)\).</p>
+<div class="scroll"><table class="txt"><thead><tr><th>Scheme</th><th>First particle \(i\)</th><th>Second particle \(j\)</th><th>Pairs per step</th><th>Collision probability \(W_{ij}\)</th><th>Paper</th></tr></thead><tbody>
+<tr><td>BT (Yanitskiy)</td><td>every \(i\)</td><td>every \(j\gt i\)</td><td>\(N(N-1)/2\)</td><td>\(\omega_{ij}\Delta t\)</td><td>Yanitskiy 1990</td></tr>
+<tr><td><a href="#sbt">SBT</a></td><td>\(1,\dots,N-1\) in order</td><td>random among the \(N-i\) after \(i\)</td><td>\(N-1\)</td><td>\((N-i)\,\omega_{ij}\Delta t\)</td><td>Stefanov 2011</td></tr>
+<tr><td><a href="#sbttas">SBT-TAS</a></td><td colspan="4">SBT inside transient adaptive subcells; dual subcell grid; subcell volume and time-step control</td><td>Amiri-Jaghargh et al. 2014; Goshayeshi et al. 2015a</td></tr>
+<tr><td><a href="#isbt">ISBT</a></td><td>in order of distance to a cell corner</td><td>as SBT</td><td>\(N-1\)</td><td>as SBT, tested against \(R_1\)</td><td>Goshayeshi et al. 2015b</td></tr>
+<tr><td><a href="#gbt">GBT</a></td><td>\(1,\dots,N_{\rm sel}\) after a random reordering</td><td>random among the \(N-i\) after \(i\)</td><td>\(N_{\rm sel}\)</td><td>\(k'k\,\omega_{ij}\Delta t\), eq. (<a class="eqref" href="#e4-5">4.5</a>)</td><td>Roohi et al. 2018</td></tr>
+<tr><td><a href="#hybrid">Hybrid NTC–GBT–SBT–TAS</a></td><td colspan="4">NTC, GBT or SBT chosen by the number of particles in the cell, on a TAS grid with local time steps</td><td>Stefanov, Roohi &amp; Shoja-Sani 2022</td></tr>
+<tr><td><a href="#ssbt">SSBT</a></td><td>\(1,\dots,N\) in order</td><td>random among all \(N\), \(j\ne i\)</td><td>\(N\)</td><td>\(\tfrac12(N-1)\,\omega_{ij}\Delta t\)</td><td>Taheri et al. 2022</td></tr>
+<tr><td><a href="#sgbt">SGBT</a></td><td>\(1,\dots,N_{\rm sel}\) after a random reordering</td><td>random among all, \(j\ne i\)</td><td>\(N_{\rm sel}\)</td><td>\(\dfrac{N(N-1)}{2N_{\rm sel}}\,\omega_{ij}\Delta t\)</td><td>Javani et al. 2024</td></tr>
+<tr><td><a href="#prescan">NTC-Pre-Scan</a></td><td colspan="2">random pairs, as NTC</td><td>\(N_c\) of (<a class="eqref" href="#e2-3">2.3</a>) with a fresh majorant</td><td>\(\sigma_{ij}g_{ij}/(\sigma g)_{\max}\)</td><td>Shoja-Sani et al. 2026</td></tr>
+<tr><td><a href="#taitas">TAI-TAS</a></td><td colspan="4">subcell grid refined where the time-averaged density is low, for SBT in unsteady flows</td><td>Roohi et al. 2026</td></tr>
+</tbody></table></div>
+
+<h3 id="sbt">4.1 Simplified Bernoulli trials (SBT) and SBT on dual grids</h3>
+<p><b>Idea.</b> Stefanov (2011) showed that for small \(\Delta t\) the inner product in (<a class="eqref" href="#e2-5">2.5</a>) can be replaced by one pair per row: for particle \(i\) one partner \(j\) is drawn from the \(k=N-i\) particles after it in the list, and its probability is multiplied by \(k\) to account for the pairs not drawn,</p>
+<div class="eq" id="e4-1">\[G_{\rm SBT}(\Delta t)=\prod_{i=1}^{N-1}\Big[\Big(1-\sum_{j=i+1}^{N}\frac1k\,k\,\omega_{ij}\Delta t\Big)I+\sum_{j=i+1}^{N}\frac1k\,k\,\omega_{ij}\Delta t\,T_{ij}\Big],\qquad k=N-i.\tag{4.1}\]</div>
+<p>Each pair keeps its Kac collision probability; the cost falls from \(N(N-1)/2\) tests to \(N-1\).</p>
+<div class="eq" id="e4-2">\[j=(i+1)+\operatorname{int}\!\big(k\,R_1\big),\qquad W_{ij}=\frac{(N-i)\,F_N\,\Delta t\,\sigma_{ij}g_{ij}}{V^{(l)}}\;\gt\;R_2\ \Rightarrow\ \text{collide}.\tag{4.2}\]</div>
+<div class="algo">
+<p class="algo-t">Algorithm 4.1 · SBT collision step in cell \(l\)</p>
+<ol>
+<li>Number the \(N\) particles of the cell locally, \(1,\dots,N\).</li>
+<li><span class="kw">for</span> \(i=1,\dots,N-1\):
+<ol>
+<li>\(k=N-i\); draw \(j=(i+1)+\operatorname{int}(kR_1)\).</li>
+<li>\(W_{ij}\) by (<a class="eqref" href="#e4-2">4.2</a>); if \(W_{ij}\gt R_2\), collide the pair by (<a class="eqref" href="#e2-6">2.6</a>).</li>
+<li>Count the pairs with \(W_{ij}\ge1\); if they are not rare, reduce \(\Delta t\) (or the cell size).</li>
+</ol></li>
+<li><b>Dual grid (optional).</b> Repeat the procedure on a grid displaced by \(\Delta x/2\) and \(\Delta y/2\) (\((N_{cx}+1)\times(N_{cy}+1)\) cells, boundary-cell volumes corrected), so that close particles separated by a cell face can also collide.</li>
+</ol>
+<p class="cost"><b>Cost:</b> \(N-1\) tests per cell and step, \(O(N_p)\) in all; no estimate of \((\sigma g)_{\max}\) is needed.</p>
+</div>
+<p><b>What it fixes.</b> No pair is tested twice within a step, so the repeated collisions that NTC produces with few particles per cell, and the velocity correlations they cause, are removed. A repeated collision of the same pair in successive steps has probability of order \(\Delta t^2\), below the \(O(\Delta t)\) splitting error. In NTC, by contrast, the acceptance probability (<a class="eqref" href="#e2-4">2.4</a>) of a twice-drawn pair does not fall with \(\Delta t\). In rarefied Fourier flow with 24,240 particles in all, SBT gives the converged wall heat flux (1512 W/m²) down to 0.5 particles per cell, while NTC falls below it at 5 particles per cell or fewer (Taheri, Roohi &amp; Stefanov 2017). On dual grids SBT computes low-Knudsen micro/nanoflows with a small number of particles per cell (Amiri-Jaghargh et al. 2013). <b>Papers:</b> Stefanov 2011a,b; Amiri-Jaghargh et al. 2013; Taheri et al. 2017; Roohi &amp; Stefanov 2016.</p>
+
+<h3 id="sbttas">4.2 SBT on transient adaptive subcells (SBT-TAS)</h3>
+<p><b>Idea.</b> The efficiency of SBT falls as the number of particles in a collision cell grows. Transient adaptive subcells, set at every step so that each holds only a few particles, keep it small, and SBT is run inside each subcell (Amiri-Jaghargh, Roohi, Stefanov, Nami &amp; Niazmand 2014). Unlike NTC-TAS, which searches neighbouring subcells for a partner when a subcell holds one particle, SBT-TAS splits the step into two halves and shifts the subcell grid for the second half, so that a lone particle finds a partner then. Because the SBT probability (<a class="eqref" href="#e4-2">4.2</a>) contains the volume, Goshayeshi, Roohi &amp; Stefanov (2015a) distribute the cell volume \(V_c\) equally over the \(N_{S,3}\) subcells that lie in the flow and contain at least one particle:</p>
+<div class="eq" id="e4-3a">\[W^{(l)}_{ij}=F_N\,\big(N^{(l)}-i\big)\,(\sigma g)_{ij}\,\frac{\Delta t}{V^{(l)}},\qquad V^{(l)}=\frac{V_c}{N_{S,3}}.\tag{4.3a}\]</div>
+<p>In shock and shock–shock interaction regions a subcell whose own mean collision time is shorter than the cell time step over-predicts collisions. They therefore control the subcell grid by the ratio of exceedances to collisions,</p>
+<div class="eq" id="e4-3b">\[CV=\frac{N_E}{N_C}\qquad(N_E:\ \text{tests with }W_{ij}\gt1,\quad N_C:\ \text{collisions}),\tag{4.3b}\]</div>
+<p>and limit the TAS refinement in each cell so that \(CV\) stays in a safe range (“SBT-TAS C.M.”).</p>
+<div class="algo">
+<p class="algo-t">Algorithm 4.2 · SBT-TAS collision step in cell \(l\)</p>
+<ol>
+<li>Divide the cell into rectangular transient subcells so that each holds a small number of particles; index the particles by subcell.</li>
+<li>Subcell volume by (<a class="eqref" href="#e4-3a">4.3a</a>): \(V_c\) shared equally by the in-flow subcells that contain particles.</li>
+<li><b>First half-step:</b> SBT (Algorithm 4.1) in every subcell with \(\Delta t/2\).</li>
+<li><b>Second half-step:</b> shift the subcell grid by half a subcell and repeat with \(\Delta t/2\).</li>
+<li>Accumulate \(N_E\) and \(N_C\); if \(CV\) of (<a class="eqref" href="#e4-3b">4.3b</a>) leaves the safe range, coarsen the subcell division of that cell.</li>
+</ol>
+</div>
+<p><b>What it fixes.</b> Collision separation is reduced without a nearest-neighbour search, and the cost stays low in cells with many particles. For the Mach 10 argon cylinder benchmark (12 in diameter, Kn 0.01, wall at 500 K) SBT-TAS reproduces the Mach number and SOF fields of the nearest-neighbour scheme of DS2V. <b>Papers:</b> Amiri-Jaghargh et al. 2014; Goshayeshi et al. 2015a.</p>
+
+<h3 id="isbt">4.3 Intelligent SBT (ISBT)</h3>
+<p><b>Idea.</b> Give SBT a sense of distance without a neighbour search (Goshayeshi, Roohi &amp; Stefanov 2015b). The particles are indexed in increasing distance \(\delta\) from a reference point placed at a randomly chosen corner of the cell or subcell, so that particles close in the list are close in space; and the acceptance test reuses the random number that chose the partner,</p>
+<div class="eq" id="e4-4">\[j=(i+1)+\operatorname{int}\!\big((N-i)\,R_1\big),\qquad W_{ij}\ge R_1\ \Rightarrow\ \text{collide},\tag{4.4}\]</div>
+<p>with \(W_{ij}\) from (<a class="eqref" href="#e4-2">4.2</a>). A near partner (small \(j-i\)) arises only from a small \(R_1\) and is accepted easily; a far one needs a large \(R_1\) and is accepted rarely: the selection behaves like a pseudo-circular subcell around particle \(i\).</p>
+<div class="algo">
+<p class="algo-t">Algorithm 4.3 · ISBT collision step in a cell or subcell</p>
+<ol>
+<li>Pick a corner of the cell at random; sort the particles by their distance to it, \(\delta_1\le\delta_2\le\dots\le\delta_N\).</li>
+<li><span class="kw">for</span> \(i=1,\dots,N-1\): draw \(R_1\), \(j\) by (<a class="eqref" href="#e4-4">4.4</a>); \(W_{ij}\) by (<a class="eqref" href="#e4-2">4.2</a>); collide if \(W_{ij}\ge R_1\).</li>
+<li>For strong shocks use cells elongated by a factor of two, with the time step reduced by about one third, to limit pairs indexed as neighbours across the diagonal; combine with TAS as in Algorithm 4.2.</li>
+</ol>
+</div>
+<p><b>What it fixes.</b> Closer pairs are preferred, as in nearest-neighbour schemes, at the cost of SBT. For Mach 15.6 nitrogen over a biconic, with separation, expansion and high- and low-density regions, ISBT-TAS follows the DS2V nearest-neighbour profiles and the experimental surface data. <b>Paper:</b> Goshayeshi et al. 2015b.</p>
+
+<h3 id="gbt">4.4 Generalized Bernoulli trials (GBT) and GBT-TAS</h3>
+<p><b>Idea.</b> With many particles per cell and a small \(\Delta t\), most SBT tests have a tiny \(W_{ij}\) and are wasted. GBT (Roohi, Stefanov, Shoja-Sani &amp; Ejraei 2018) examines only \(N_{\rm sel}\lt N-1\) rows, e.g. \(N_{\rm sel}=N/2\) or \(N/3\), comparable to the number examined by NTC, and raises the probability of each by the inverse of the probability of selecting those pairs. The correction follows from requiring that the \(N_{\rm sel}\) rows represent all \(C(N,2)\) pairs:</p>
+<div class="eq" id="e4-5">\[k'=\frac{C(N,2)}{C(N,2)-C(N-N_{\rm sel},2)}=\frac{N(N-1)}{N_{\rm sel}\,\big(2N-N_{\rm sel}-1\big)},\qquad W_{ij}=\frac{k'\,k\,F_N\,\Delta t\,\sigma_{ij}g_{ij}}{V^{(l)}},\quad k=N-i.\tag{4.5}\]</div>
+<p>An alternative correction that reduces to the ballot box for \(N_{\rm sel}=1\) and to SBT for \(N_{\rm sel}=N-1\) is \(k'k=C(N,2)\,(N_{\rm sel}+1-i)/C(N_{\rm sel}+1,2)\).</p>
+<div class="algo">
+<p class="algo-t">Algorithm 4.4 · GBT collision step in cell \(l\)</p>
+<ol>
+<li>Choose \(N_{\rm sel}\) as a fraction or function of \(N\). If \(N_{\rm sel}\ge N-1\), use SBT (Algorithm 4.1).</li>
+<li><b>Reorder:</b> choose \(N_{\rm sel}\) particles at random and swap them into positions \(1,\dots,N_{\rm sel}\) of the list.</li>
+<li><span class="kw">for</span> \(i=1,\dots,N_{\rm sel}\): \(j=(i+1)+\operatorname{int}((N-i)R_1)\); \(W_{ij}\) by (<a class="eqref" href="#e4-5">4.5</a>); collide if \(W_{ij}\gt R_2\).</li>
+<li>Keep \(W_{ij}\le1\) for almost all tested pairs by the choice of \(\Delta t\).</li>
+</ol>
+<p class="cost"><b>Cost:</b> \(N_{\rm sel}\) tests per cell and step.</p>
+</div>
+<p><b>What it fixes.</b> GBT keeps the Kac probabilities and the absence of repeated collisions of SBT, with the efficiency of NTC when cells hold many particles. In the cavity at Kn 0.1 and lid speed 1000 m/s its temperature field agrees with the nearest-neighbour solution for several \(N_{\rm sel}\). Shoja-Sani, Roohi &amp; Stefanov (2020) evaluated it on transient adaptive subcells (GBT-TAS). <b>Papers:</b> Roohi et al. 2018; Shoja-Sani et al. 2020.</p>
+
+<h3 id="hybrid">4.5 Hybrid NTC–GBT–SBT on transient adaptive subcells</h3>
+<p><b>Idea.</b> No single scheme is best for every particle count. On a coarse grid with \(N\ge15\)–20 particles per cell NTC is accurate and faster than SBT; GBT with a suitable \(N_{\rm sel}\) matches or beats NTC there; with few particles SBT keeps its accuracy. Stefanov, Roohi &amp; Shoja-Sani (2022) choose the scheme in each cell from the instantaneous number of particles and combine this with a pyramidal TAS grid covering each collision cell, with a local time step consistent with the subcell level, so that the accuracy is of order \(O(\Delta t,\Delta r)\) independently of the number of particles in the cells.</p>
+<div class="algo">
+<p class="algo-t">Algorithm 4.5 · Hybrid collision step</p>
+<ol>
+<li>In each cell, count \(N\). Many particles: NTC, or GBT with \(N_{\rm sel}\) comparable to the NTC number of pairs. Few particles: SBT.</li>
+<li>With TAS: divide the cell into subcells at a level set by its particle count, advance the collisions in sub-steps \(\Delta t/K\) consistent with that level, and apply the chosen scheme in each subcell.</li>
+</ol>
+</div>
+<p><b>What it fixes.</b> Uniform accuracy across a domain whose particle density varies by orders of magnitude. With one hundred times fewer particles (0.35 million on a 400×400 reference grid against 35 million on 800×800) the hybrid TAS solution agrees with NTC, DS2V nearest-neighbour and OpenFOAM reference solutions in temperature and binary collision rate. <b>Paper:</b> Stefanov et al. 2022.</p>
+
+<h3 id="ssbt">4.6 Symmetrized and simplified Bernoulli trials (SSBT)</h3>
+<p><b>Idea.</b> In SBT and GBT the second particle is drawn only from those after \(i\) in the list, so some pairs have no chance of being tested. Using the symmetry \(p_{ij}=p_{ji}\) of a binary collision, Taheri, Roohi &amp; Stefanov (2022) extend the operator to both triangles of the pair matrix:</p>
+<div class="eq" id="e4-6">\[G_{\rm SSBT}(\Delta t)=\prod_{i=1}^{N}\Big\{\Big[1-\sum_{j\ne i}\frac{1}{k'}\,\frac{k'}{2}\big(p_{ij}+p_{ji}\big)\Big]I+\sum_{j\ne i}\frac{1}{k'}\,\frac{k'}{2}\big(p_{ij}+p_{ji}\big)T_{ij}\Big\},\qquad k'=N-1,\tag{4.6}\]</div>
+<div class="eq" id="e4-7">\[j=\operatorname{int}(R_1N)+1\ (j\ne i),\qquad W_{ij}=\frac{(N-1)\,F_N\,\Delta t\,\sigma_{ij}g_{ij}}{2\,V^{(l)}}.\tag{4.7}\]</div>
+<div class="algo">
+<p class="algo-t">Algorithm 4.6 · SSBT collision step in cell \(l\)</p>
+<ol>
+<li>Number the particles \(1,\dots,N\); set an integer array \(I_p\) (one entry per particle) for duplicate checks.</li>
+<li><span class="kw">for</span> \(i=1,\dots,N\):
+<ol>
+<li>Draw \(j\) by (<a class="eqref" href="#e4-7">4.7</a>); if \(j=i\), draw again. For \(i=N\), if every earlier particle already has the last available partner, go to the next cell (prevents an endless loop).</li>
+<li>\(W_{ij}\) by (<a class="eqref" href="#e4-7">4.7</a>); if \(W_{ij}\gt R_2\): if \(I_p(i)=j\) and \(I_p(j)=i\) the pair has already collided in this step, reject it; otherwise collide it and set \(I_p(i)=j\), \(I_p(j)=i\).</li>
+</ol></li>
+</ol>
+<p class="cost"><b>Cost:</b> \(O(N)\) per cell; \(N\) tests.</p>
+</div>
+<p><b>What it fixes.</b> Every pair can be tested; the smaller probability factor (\(\tfrac12(N-1)\) instead of \(N-i\)) makes \(W_{ij}\gt1\) rarer than in SBT and GBT. In the micro-cavity test of the book SSBT reached the stopping criterion in 0.68 of the NTC CPU time with no exceedances (table below). <b>Paper:</b> Taheri et al. 2022.</p>
+
+<h3 id="sgbt">4.7 Symmetrized and generalized Bernoulli trials (SGBT)</h3>
+<p><b>Idea.</b> Apply the GBT reduction to SSBT (Javani, Roohi &amp; Stefanov 2024): only \(N_{\rm sel}\) first particles, partners drawn from the whole list, and a second correction \(k''\) from requiring that \(N_{\rm sel}\) rows represent all \(N\):</p>
+<div class="eq" id="e4-8">\[k''=\frac{N}{N_{\rm sel}},\qquad P_{ij}=\frac{k'k''}{2}\big(p_{ij}+p_{ji}\big),\qquad W_{ij}=\frac{N(N-1)\,F_N\,g_{ij}\sigma_{ij}\,\Delta t}{2\,N_{\rm sel}\,V^{(l)}}.\tag{4.8}\]</div>
+<div class="algo">
+<p class="algo-t">Algorithm 4.7 · SGBT collision step in cell \(l\)</p>
+<ol>
+<li><b>Reorder:</b> choose \(N_{\rm sel}\) particles at random and swap them into positions \(1,\dots,N_{\rm sel}\).</li>
+<li><span class="kw">for</span> \(i=1,\dots,N_{\rm sel}\):
+<ol>
+<li>\(j=\operatorname{int}\big(R_1(N-1)\big)+1\); if \(j=i\), draw again (with the same end-of-list test as SSBT).</li>
+<li>\(W_{ij}\) by (<a class="eqref" href="#e4-8">4.8</a>); if \(W_{ij}\gt R_2\) and the pair is not a duplicate (array \(I_p\) as in SSBT), collide it and record it.</li>
+</ol></li>
+</ol>
+</div>
+<p><b>What it fixes.</b> The cost of SSBT is cut to \(N_{\rm sel}\) tests, and the more uniform probability keeps the exceedance ratio below that of GBT for every \(N_{\rm sel}\). In normal shocks at Mach 2 (0.5 to 2 particles per cell) and Mach 30 the SGBT density and temperature profiles agree with NTC, and the symmetric selection lowers the statistical scatter. <b>Paper:</b> Javani et al. 2024.</p>
+<p>The book compares the schemes on a lid-driven micro-cavity (argon, Kn 0.01, lid 100 m/s, 200×200 cells, 10 particles per cell, stopped when the lid temperature is within a fixed tolerance of a long NTC run at 50 particles per cell). All schemes give the same velocity, temperature, circulation, vortex centre, slip and temperature jump from Kn 0.01 to 10; the cost differs:</p>
+<div class="scroll"><table><thead><tr><th>Scheme</th><th>CPU time / NTC</th><th>Tests with \(W\gt1\) (%)</th><th>Collisions / selections (%)</th><th>Samples / NTC</th></tr></thead><tbody>
+<tr><td>NTC</td><td>1</td><td>0</td><td>60.58</td><td>1.00</td></tr>
+<tr><td>SBT</td><td>1.10</td><td>3.24</td><td>35.50</td><td>1.02</td></tr>
+<tr><td>SSBT</td><td>0.68</td><td>0</td><td>31.56</td><td>0.64</td></tr>
+<tr><td>GBT (\(N_{\rm sel}=N-4\))</td><td>0.62</td><td>4.99</td><td>52.71</td><td>0.64</td></tr>
+<tr><td>SGBT (\(N_{\rm sel}=N-3\))</td><td>0.61</td><td>0.05</td><td>45.03</td><td>0.62</td></tr>
+</tbody></table></div>
+<p class="note">From Table 4.3 of Roohi, Akhlaghi &amp; Stefanov (2025); the book lists SGBT for \(N_{\rm sel}=N-2\) to \(N-8\).</p>
+
+<h3 id="prescan">4.8 NTC-Pre-Scan: a Markovian NTC</h3>
+<p><b>Idea.</b> Shoja-Sani, Roohi, Javani, Akhlaghi &amp; Stefanov (2026) show that standard NTC is not a Markov process: the majorant \((\sigma g)_{\max}\) in (<a class="eqref" href="#e2-3">2.3</a>) is set from a fixed initial estimate and carried from step to step, so the number of candidate pairs depends on the past rather than on the particles now in the cell. NTC-Pre-Scan removes this memory by sampling the particles present at the start of each collision step to obtain a local, current majorant; the fractional number of pairs is rounded probabilistically:</p>
+<div class="eq" id="e4-9">\[(\sigma g)^{(l)}_{\max}=\max_{\text{pre-scanned pairs}}\sigma_{ij}g_{ij},\qquad A_{\rm sel}=\frac{N(N-1)\,F_N\,(\sigma g)^{(l)}_{\max}\,\Delta t}{2V^{(l)}},\qquad N_c=\operatorname{int}\big(A_{\rm sel}+R\big).\tag{4.9}\]</div>
+<div class="algo">
+<p class="algo-t">Algorithm 4.8 · NTC-Pre-Scan collision step in cell \(l\)</p>
+<ol>
+<li><b>Pre-scan:</b> draw a number of random pairs, adapted to the particle count of the cell, and set \((\sigma g)_{\max}\) to the largest \(\sigma_{ij}g_{ij}\) found; discard the stored value.</li>
+<li>\(N_c\) by (<a class="eqref" href="#e4-9">4.9</a>), with probabilistic rounding instead of a carried remainder.</li>
+<li>NTC steps 2.4.2–2.4.5 of the algorithm above, with acceptance (<a class="eqref" href="#e2-4">2.4</a>).</li>
+</ol>
+</div>
+<p><b>What it fixes.</b> The collision frequency becomes conditioned only on the present state of the cell. In the paper’s relaxation tests standard NTC captures about half the collisions at an average of 0.01 particles per cell, with every test exceeding its stale majorant, while NTC-Pre-Scan keeps the collision-frequency ratio at 1. It does not remove repeated collisions, so the review recommends it where repeated collisions are not dominant; the pre-scan costs extra work, which is negligible when cells hold few particles. The same paper evaluates SBT, GBT, SSBT and SGBT side by side. <b>Paper:</b> Shoja-Sani et al. 2026.</p>
+
+<h3 id="taitas">4.9 Time-averaged inverse transient adaptive subcells (TAI-TAS)</h3>
+<p><b>Idea.</b> Standard TAS refines where particles are plentiful. In a shock tube or vacuum expansion the low-density regions run out of particles, and with NTC the subcells there must be removed. Because SBT keeps its accuracy with few particles, Roohi, Shoja-Sani, Goshayeshi &amp; Stefanov (2026) invert the rule: more subcells where the density is low, so that the rare collisions there are sharply localised. To keep the subcell pattern from following statistical fluctuations it is updated from time averages over blocks of \(M\) steps:</p>
+<div class="eq" id="e4-10">\[\langle N_c(i)\rangle=\frac1M\sum_{j=k}^{k+M-1}N_c(i,t_j),\qquad \text{rule}(i)=1-\frac{\langle N_c(i)\rangle}{\max_m\langle N_c(m)\rangle},\qquad N_{\rm sub}(i)=\max\!\Big(1,\min\big(N_{\rm sub,max},\lfloor1+(N_{\rm sub,max}-1)\,\text{rule}(i)\rfloor\big)\Big).\tag{4.10}\]</div>
+<div class="algo">
+<p class="algo-t">Algorithm 4.9 · TAI-TAS</p>
+<ol>
+<li>Choose the primary cells and \(\Delta t\) once, from the DSMC validity criteria.</li>
+<li><span class="kw">repeat</span> blocks of \(M\) steps: move, index, and collide with SBT (or the hybrid) in the current subcells; accumulate the particle count of each cell.</li>
+<li>At the end of the block, the new subcell numbers by (<a class="eqref" href="#e4-10">4.10</a>), used for the next block.</li>
+</ol>
+</div>
+<p><b>What it fixes.</b> Collision localisation in the low-density tails, expansion fronts and contact regions of unsteady flows, which control wave speeds and leakage but hold few particles. <b>Paper:</b> Roohi et al. 2026.</p>
+<p>The review (Roohi 2026) adds a structural test of the five schemes NN, SBT, GBT, SSBT and SGBT on the hypersonic argon cylinder: the bow-shock stand-off and density-gradient thickness nearly coincide, the stagnation-line profiles collapse in a shock-attached coordinate, and the residual differences form a low-dimensional mode concentrated in the shock layer and the stagnation region.</p>
+</section>
+
+<section id="generations"><span class="step-no">5 · Generations</span>
+<h2>From DSMC to the later generations</h2>
+<p>The collision schemes above are the first generation of our work. The later ones grew out of the questions they raised: what DSMC costs near the continuum, what in a DSMC solution is physics and what is the collision algorithm, and which parts of the kinetic step can be learned or solved without noise. The review (Roohi 2026) traces this path from DSMC to physics-aware neural operators.</p>
+<ol>
+<li><strong>Hybrid DSMC–Fokker–Planck.</strong> Near the continuum the collision step becomes stiff. Following the Fokker–Planck–DSMC coupling of Gorji &amp; Jenny (2015), Mahdavi &amp; Roohi (2020) couple DSMC with the Fokker–Planck particle model, which replaces discrete collisions by a drift–diffusion process in velocity space, and switch between them by the ratio of the local gradient-length Knudsen number to the global one,
+<div class="eq">\[\mathrm{Kn}_R=\frac{\mathrm{Kn}_{GL}}{\mathrm{Kn}},\qquad \mathrm{Kn}_{GL}=\max_{\phi\in\{U,T,p\}}\frac{\lambda\,|\nabla\phi|}{\phi},\]</div>
+DSMC where \(\mathrm{Kn}_R\) is large, FP elsewhere. In the cavity the hybrid reduces the CPU time of DSMC by more than twenty times in the slip regime and agrees with pure DSMC.</li>
+<li><strong>Learning on top of DSMC.</strong> DSMC solutions became the data for neural surrogates (Roohi &amp; Shoja-Sani 2026; Roohi, Shoja-Sani &amp; Ebrahimzadeh Azghadi 2026), and the collision step itself was learned: physics-constrained neural collision operators for hard-sphere surrogates and ab initio scattering angles (Roohi, Shoja-Sani &amp; Stefanov 2026). The review stresses what this demands: a collision is a stochastic map, so a learned operator must sample, conserve momentum and energy pair by pair, and keep the thermal fluctuations; deterministic regression cools the gas. The Fokker–Planck line led to a GPU-native neural surrogate inside the FP solver (Roohi 2026, <i>J. Comput. Phys.</i>).</li>
+<li><strong>Why the scheme matters for data.</strong> Because the collision algorithm is part of the data-generating process, the review asks that its choice, the subcells, cell size, time step and particles per cell be recorded with every DSMC dataset used for learning.</li>
+<li><strong>Deterministic solvers and Ray-PINN.</strong> The noise argument of (<a class="eqref" href="#e2-7">2.7</a>) is the reason the low-speed cavity on this site is solved deterministically: the <a href="../dvm/">DVM</a>, the <a href="../fast-spectral/">fast spectral</a>, <a href="../dg/">DGFS</a> and <a href="../projection/">projection</a> solvers, our <a href="../rayspec/">RaySpec</a>, and the network method <a href="../pinn/">Ray-PINN</a>, which gives a continuous, noise-free \(f\). DSMC stays as the independent check where its signal is far above its noise.</li>
+</ol>
+</section>
+
+<section id="properties"><span class="step-no">6 · Properties</span>
 <h2>Conservation, accuracy, cost and memory</h2>
 <div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>DSMC</th></tr></thead><tbody>
 <tr><td>Conservation</td><td>Mass, momentum and energy exact in every collision and in free flight; positivity automatic.</td></tr>
-<tr><td>Accuracy</td><td>Statistical error \(\propto(N_0M)^{-1/2}\); deterministic errors \(O(\Delta x^2,\Delta t^2)\) for cells and steps below the mean free path and the collision time; the particle number per cell must be large enough to avoid correlations.</td></tr>
-<tr><td>Cost</td><td>\(O(N_p)\) per step, with \(N_p\) the number of particles: no velocity grid, so no \(N^3\) factor and no velocity-space resolution problem. At small Kn the cells must be smaller than the mean free path, so \(N_p\) grows like \(\mathrm{Kn}^{-d}\) in \(d\) dimensions. At low Mach number the number of samples grows like \(\mathrm{Ma}^{-2}\).</td></tr>
-<tr><td>Memory</td><td>Position, velocity and internal state of each particle; small compared with a stored \(f\) on a fine velocity grid.</td></tr>
+<tr><td>Accuracy</td><td>Statistical error \(\propto(N_0M)^{-1/2}\); splitting error \(O(\Delta t,\Delta x)\), transport-coefficient errors \(O(\Delta x^2,\Delta t^2)\) for cells and steps below the mean free path and the collision time. With NTC the particle number per cell must be large enough to avoid repeated collisions; the Bernoulli-trials schemes keep their accuracy with few particles per cell when \(\Delta x\), \(\Delta t\) are small and satisfy (<a class="eqref" href="#e2-8">2.8</a>).</td></tr>
+<tr><td>Cost</td><td>\(O(N_p)\) per step for NTC, SBT, SSBT and the GBT family; \(O(N^2)\) per cell for full BT. No velocity grid, so no \(N^3\) factor. At small Kn the cells must be smaller than the mean free path, so \(N_p\) grows like \(\mathrm{Kn}^{-d}\) in \(d\) dimensions; schemes that work with few particles per cell lower the constant. At low Mach number the number of samples grows like \(\mathrm{Ma}^{-2}\).</td></tr>
+<tr><td>Memory</td><td>Position, velocity and internal state of each particle; small compared with a stored \(f\) on a fine velocity grid. SBT needs no majorant per cell.</td></tr>
 <tr><td>Time</td><td>Unsteady by construction; steady states by time averaging, unsteady ones by ensemble averaging over independent runs.</td></tr>
 </tbody></table></div>
 </section>
-<section id="strengths"><span class="step-no">5 · Strengths</span>
+
+<section id="strengths"><span class="step-no">7 · Strengths</span>
 <h2>Strengths</h2>
 <ul>
 <li>Physically transparent; complex molecular models, internal energy, chemistry and gas–surface interaction are added at the particle level.</li>
 <li>No velocity grid: cold beams, hot shock layers and strong non-equilibrium cost nothing extra.</li>
 <li>Exact conservation and positivity; robust in three dimensions and complex geometry.</li>
+<li>With Bernoulli-trials collision schemes, accurate with few particles per cell, which allows the fine cells that shocks, walls and microflows need.</li>
 <li>Mature, parallel open-source codes (SPARTA: Plimpton et al. 2019) and decades of validation; the reference method for hypersonic rarefied flow.</li>
 </ul>
 </section>
-<section id="weaknesses"><span class="step-no">6 · Weaknesses</span>
+
+<section id="weaknesses"><span class="step-no">8 · Weaknesses</span>
 <h2>Weaknesses</h2>
 <ul>
 <li>Statistical noise scales with the thermal speed, not with the signal: low-speed flows, such as the cavity at Mach 0.055, need millions of samples per cell, and small differences between two solutions are hard to measure.</li>
 <li>The distribution function itself is noisy and is available only as histograms of particles.</li>
 <li>Near the continuum, cells below the mean free path and steps below the collision time make it expensive.</li>
+<li>Results depend on the collision scheme at a level that matters for high-order moments: the choice of scheme, subcells and time step must be verified and reported, not assumed.</li>
 <li>A steady state needs long time averages; an unsteady flow needs many independent runs.</li>
 </ul>
 </section>
-<section id="here"><span class="step-no">7 · On this site</span>
+
+<section id="here"><span class="step-no">9 · On this site</span>
 <h2>Where we use it</h2>
 <ul>
 <li><strong>Cylinder, Mach 10, VHS argon.</strong> SPARTA reference solutions from Kn 0.25 to 0.002, against which the fast spectral, projection, DGFS and PINN solutions are measured (<a href="../../../boltzmann/#cylinder">Deterministic Boltzmann</a>, <a href="../../../cylinder/">Cylinder</a>).</li>
 <li><strong>Sphere.</strong> Axisymmetric hard-sphere SPARTA solutions (<a href="../../../sphere/">Sphere</a>).</li>
 <li><strong>Normal shocks.</strong> Our DSMC at Mach 3 to 20 against the published projection profiles, and in nitrogen at Mach 7.0 with the same level-to-level kernel as the deterministic solution (<a href="../../../boltzmann/#shock">shock</a>, <a href="../../../boltzmann/#n2shock">nitrogen shock</a>).</li>
-<li><strong>Cavity.</strong> Not used: at lid Mach 0.055 the noise argument above applies, and the references are deterministic (<a href="../rayspec/">RaySpec</a> and the <a href="../dvm/">DVM</a>).</li>
+<li><strong>Cavity.</strong> Not used: at lid Mach 0.055 the noise argument of (<a class="eqref" href="#e2-7">2.7</a>) applies, and the references are deterministic (<a href="../rayspec/">RaySpec</a> and the <a href="../dvm/">DVM</a>).</li>
 </ul>
 </section>
-<section id="refs"><span class="step-no">8 · References</span>
+
+<section id="refs"><span class="step-no">10 · References</span>
 <h2>Key references</h2>
+<h3>Our work on DSMC</h3>
+<ol class="refs">
+<li>E. Roohi, H. Akhlaghi and S. Stefanov, <i>Advances in Direct Simulation Monte Carlo: From Micro-Scale to Rarefied Flow Phenomena</i>, Springer Nature Singapore (2025), <a href="https://doi.org/10.1007/978-981-96-8200-3" target="_blank" rel="noopener">doi:10.1007/978-981-96-8200-3</a>. Chapter 3: the DSMC method; Chapter 4: recent advances in DSMC collision treatments.</li>
+<li>E. Roohi, From direct simulation Monte Carlo to physics-aware neural operators: a critical review of kinetic modeling for rarefied and hypersonic aerospace flows, <i>Prog. Aerosp. Sci.</i> 167, 101261 (2026), <a href="https://doi.org/10.1016/j.paerosci.2026.101261" target="_blank" rel="noopener">doi:10.1016/j.paerosci.2026.101261</a>.</li>
+<li>E. Roohi and S. Stefanov, Collision partner selection schemes in DSMC: from micro/nano flows to hypersonic flows, <i>Phys. Rep.</i> 656, 1–38 (2016), <a href="https://doi.org/10.1016/j.physrep.2016.08.002" target="_blank" rel="noopener">doi:10.1016/j.physrep.2016.08.002</a>.</li>
+<li>S. K. Stefanov, On DSMC calculations of rarefied gas flows with small number of particles in cells, <i>SIAM J. Sci. Comput.</i> 33, 677–702 (2011a).</li>
+<li>S. K. Stefanov, Particle Monte Carlo algorithms with small number of particles in grid cells, in <i>Numerical Methods and Applications</i>, Springer, 110–117 (2011b).</li>
+<li>A. Amiri-Jaghargh, E. Roohi, H. Niazmand and S. Stefanov, DSMC simulation of low Knudsen micro/nanoflows using small number of particles per cell, <i>J. Heat Transfer</i> 135, 101008 (2013).</li>
+<li>A. Amiri-Jaghargh, E. Roohi, S. Stefanov, H. Nami and H. Niazmand, DSMC simulation of micro/nano flows using SBT–TAS technique, <i>Comput. Fluids</i> 102, 266–276 (2014).</li>
+<li>B. Goshayeshi, E. Roohi and S. Stefanov, DSMC simulation of hypersonic flows using an improved SBT–TAS technique, <i>J. Comput. Phys.</i> 303, 28–44 (2015a).</li>
+<li>B. Goshayeshi, E. Roohi and S. Stefanov, A novel simplified Bernoulli trials collision scheme in the direct simulation Monte Carlo with intelligence over particle distances, <i>Phys. Fluids</i> 27, 107104 (2015b).</li>
+<li>E. Taheri, E. Roohi and S. Stefanov, On the convergence of the simplified Bernoulli trial collision scheme in rarefied Fourier flow, <i>Phys. Fluids</i> 29(6) (2017).</li>
+<li>E. Roohi, S. Stefanov, A. Shoja-Sani and H. Ejraei, A generalized form of the Bernoulli trial collision scheme in DSMC: derivation and evaluation, <i>J. Comput. Phys.</i> 354, 476–492 (2018).</li>
+<li>A. Shoja-Sani, E. Roohi and S. Stefanov, Evaluation of the generalized Bernoulli trial–transient adaptive subcell (GBT-TAS) collision scheme in treating rarefied gas flows, <i>Comput. Fluids</i> 213, 104740 (2020).</li>
+<li>S. Stefanov, E. Roohi and A. Shoja-Sani, A novel transient-adaptive subcell algorithm with a hybrid application of different collision techniques in direct simulation Monte Carlo (DSMC), <i>Phys. Fluids</i> 34(9) (2022).</li>
+<li>E. Taheri, E. Roohi and S. Stefanov, A symmetrized and simplified Bernoulli trial collision scheme in direct simulation Monte Carlo, <i>Phys. Fluids</i> 34(1) (2022).</li>
+<li>M. Javani, E. Roohi and S. Stefanov, Symmetrized generalized and simplified Bernoulli-trials collision schemes in DSMC, <i>Comput. Fluids</i> 272, 106188 (2024).</li>
+<li>A. Shoja-Sani, E. Roohi, M. Javani, H. Akhlaghi and S. Stefanov, Efficient collision algorithms in DSMC for rarefied gas dynamics: Markovian NTC-pre-scan and Bernoulli-trial schemes, <i>Vacuum</i> 247, 115138 (2026), <a href="https://doi.org/10.1016/j.vacuum.2026.115138" target="_blank" rel="noopener">doi:10.1016/j.vacuum.2026.115138</a>.</li>
+<li>E. Roohi, A. Shoja-Sani, B. Goshayeshi and S. Stefanov, A time-averaged inverse transient adaptive sub-cell strategy for DSMC applied to shock tube problem, <i>Vacuum</i> 244, 114824 (2026), <a href="https://doi.org/10.1016/j.vacuum.2025.114824" target="_blank" rel="noopener">doi:10.1016/j.vacuum.2025.114824</a>.</li>
+<li>S. K. Stefanov, On the basic concepts of the direct simulation Monte Carlo method, <i>Phys. Fluids</i> 31, 067104 (2019).</li>
+<li>A. Mahdavi and E. Roohi, A novel hybrid DSMC-Fokker Planck algorithm implemented to rarefied gas flows, <i>Vacuum</i> 181, 109736 (2020).</li>
+<li>A. Mohammadzadeh, E. Roohi, H. Niazmand, S. Stefanov and R. S. Myong, Thermal and second-law analysis of a micro- or nanocavity using direct-simulation Monte Carlo, <i>Phys. Rev. E</i> 85, 056310 (2012).</li>
+<li>H. Akhlaghi, E. Roohi and S. Stefanov, Ballistic and collisional flow contributions on anti-Fourier heat transfer in rarefied cavity flows, <i>Sci. Rep.</i> 8, 13533 (2018).</li>
+<li>E. Roohi, A. Shoja-Sani and S. Stefanov, Physics-constrained neural collision operators for hard sphere surrogates and ab initio angle prediction in direct simulation Monte Carlo, <i>Phys. Fluids</i> 38, 057123 (2026).</li>
+<li>E. Roohi and A. Shoja-Sani, Data-driven surrogate modeling of DSMC solutions using deep neural networks, <i>Aerosp. Sci. Technol.</i> 168, 110785 (2026).</li>
+<li>E. Roohi, A. Shoja-Sani and F. Ebrahimzadeh Azghadi, Neural networks for rarefied gas dynamics: relaxation problem, polyatomic shock waves, and hypersonic cylinder flow, <i>Phys. Fluids</i> 38, 057108 (2026).</li>
+<li>E. Roohi, Accelerating kinetic Fokker–Planck simulations via a GPU-native deep neural network surrogate: application to rarefied internal and hypersonic external flows, <i>J. Comput. Phys.</i> 566, 115261 (2026).</li>
+</ol>
+<p class="note">All our publications: <a href="../../../publications/">Publications</a>.</p>
+<h3>DSMC method and its errors</h3>
 <ol class="refs">
 <li>G. A. Bird, Approach to translational equilibrium in a rigid sphere gas, <i>Phys. Fluids</i> 6, 1518–1519 (1963).</li>
+<li>G. A. Bird, The perception of numerical methods in rarefied gas dynamics, in <i>Proc. 16th Int. Symp. Rarefied Gas Dynamics</i>, AIAA, 211 (1989).</li>
 <li>G. A. Bird, <i>Molecular Gas Dynamics and the Direct Simulation of Gas Flows</i>, Clarendon Press, Oxford (1994).</li>
+<li>V. Yanitskiy, Operator approach to direct simulation Monte Carlo theory in rarefied gas dynamics, in <i>Proc. 17th Int. Symp. Rarefied Gas Dynamics</i>, VCH, 770–777 (1990).</li>
 <li>W. Wagner, A convergence proof for Bird’s direct simulation Monte Carlo method for the Boltzmann equation, <i>J. Stat. Phys.</i> 66, 1011–1044 (1992).</li>
+<li>G. J. LeBeau, K. A. Boyles and F. E. Lumpkin, Virtual sub-cells for the direct simulation Monte Carlo method, AIAA Paper 2003-1031 (2003).</li>
+<li>M. N. Macrossan, Searching for a near neighbor particle in DSMC cells using pseudo-subcells, <i>J. Comput. Phys.</i> 229, 5857–5861 (2010).</li>
+<li>C. C. Su et al., Implementation of a transient adaptive sub-cell module for the parallel-DSMC code using unstructured grids, <i>Comput. Fluids</i> 39, 1136–1145 (2010).</li>
 <li>F. J. Alexander, A. L. Garcia and B. J. Alder, Cell size dependence of transport coefficients in stochastic particle algorithms, <i>Phys. Fluids</i> 10, 1540–1542 (1998).</li>
 <li>N. G. Hadjiconstantinou, Analysis of discretization in the direct simulation Monte Carlo, <i>Phys. Fluids</i> 12, 2634–2638 (2000).</li>
 <li>A. L. Garcia and W. Wagner, Time step truncation error in direct simulation Monte Carlo, <i>Phys. Fluids</i> 12, 2621–2633 (2000).</li>
 <li>N. G. Hadjiconstantinou, A. L. Garcia, M. Z. Bazant and G. He, Statistical error in particle simulations of hydrodynamic phenomena, <i>J. Comput. Phys.</i> 187, 274–297 (2003).</li>
 <li>L. L. Baker and N. G. Hadjiconstantinou, Variance reduction for Monte Carlo solutions of the Boltzmann equation, <i>Phys. Fluids</i> 17, 051703 (2005).</li>
 <li>T. M. M. Homolle and N. G. Hadjiconstantinou, A low-variance deviational simulation Monte Carlo for the Boltzmann equation, <i>J. Comput. Phys.</i> 226, 2341–2358 (2007).</li>
+<li>M. H. Gorji and P. Jenny, Fokker–Planck–DSMC algorithm for simulations of rarefied gas flows, <i>J. Comput. Phys.</i> 287, 110–129 (2015).</li>
 <li>S. J. Plimpton, S. G. Moore, A. Borner, A. K. Stagg, T. P. Koehler, J. R. Torczynski and M. A. Gallis, Direct simulation Monte Carlo on petaflop supercomputers and beyond, <i>Phys. Fluids</i> 31, 086101 (2019).</li>
 </ol>
 </section>
