@@ -2,6 +2,8 @@
 
 Version 1.1 (16 December 2026): δ = 10 added.
 
+Archived on Zenodo: [doi:10.5281/zenodo.25310432](https://doi.org/10.5281/zenodo.25310432) (version 1.1; all versions: 10.5281/zenodo.25310431). Please cite this DOI when using the data.
+
 Reference solutions of the **full nonlinear hard-sphere Boltzmann equation** for the rarefied lid-driven cavity,
 from two independent deterministic solvers, with a physics-informed neural network (PINN) solution and a scoring
 script. Part of [Boltzmann-SI](https://ehsan-roohi.github.io/Boltzmann-SI/).
