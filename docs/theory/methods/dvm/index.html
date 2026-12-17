@@ -68,13 +68,13 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 .idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
 </style>
 </head><body>
-<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../../theory/">Theory</a><a href="../../../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Discrete velocity method and finite-volume transport</p>
 <h1>Discrete velocity method and finite-volume transport</h1>
 <p class="lede">The workhorse of deterministic kinetic solvers: a fixed velocity grid, one advection equation per velocity, and any collision model. Used on this site for the cavity, cylinder, sphere and shock references.</p>
-<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/" aria-current="page">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a></nav>
-<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/" aria-current="page">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a><a href="../dsmc/">DSMC</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#algorithm">3 · Algorithm</a><a href="#properties">4 · Conservation, accuracy, cost</a><a href="#strengths">5 · Strengths</a><a href="#weaknesses">6 · Weaknesses</a><a href="#here">7 · On this site</a><a href="#refs">8 · References</a></nav>
 <section id="idea"><span class="step-no">1 · The idea</span>
 <h2>Replace the molecular velocity by a fixed set of discrete velocities</h2>
 <p class="idea">The continuous molecular velocity is replaced by a fixed set of discrete velocities, so the kinetic equation becomes a system of linear advection equations, one per velocity, coupled only through the collision term. Each advection equation is solved by an ordinary CFD scheme, here finite volumes, and every moment of \(f\) becomes a quadrature sum over the discrete velocities.</p>
@@ -84,27 +84,61 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <h2>Velocity grid, finite volumes, boundary condition and iteration</h2>
 <h3>Velocity discretisation</h3>
 <p>Choose nodes \(\boldsymbol\xi_k\) with weights \(w_k\), \(k=1,\dots,N_v\): a Cartesian cube of \(N^3\) nodes (spacing \(\Delta\xi\), \(w_k=\Delta\xi^3\)), a Gauss–Hermite set, or a polar set. Writing \(f_k(\mathbf x,t)=f(\mathbf x,\boldsymbol\xi_k,t)\),</p>
-<div class="eq">\[\frac{\partial f_k}{\partial t}+\boldsymbol\xi_k\cdot\nabla_{\mathbf x}f_k=Q_k[f],\qquad \rho=\sum_k w_kf_k,\quad \rho\mathbf u=\sum_k w_k\boldsymbol\xi_kf_k,\quad \tfrac32\rho RT=\sum_k w_k\tfrac12|\boldsymbol\xi_k-\mathbf u|^2f_k\]</div>
+<div class="eq" id="e2-1">\[\frac{\partial f_k}{\partial t}+\boldsymbol\xi_k\cdot\nabla_{\mathbf x}f_k=Q_k[f],\qquad \rho=\sum_k w_kf_k,\quad \rho\mathbf u=\sum_k w_k\boldsymbol\xi_kf_k,\quad \tfrac32\rho RT=\sum_k w_k\tfrac12|\boldsymbol\xi_k-\mathbf u|^2f_k\tag{2.1}\]</div>
 <h3>Finite-volume transport</h3>
 <p>Integrate over a cell \(i\) of volume \(V_i\) with faces \(j\) of area \(A_j\) and outward normal \(\mathbf n_j\). The face value is taken from the upwind side:</p>
-<div class="eq">\[\frac{d\bar f_{k,i}}{dt}+\frac{1}{V_i}\sum_{j}A_j\,(\boldsymbol\xi_k\cdot\mathbf n_j)\,\hat f_{k,j}=Q_k(\bar f_i),\qquad \hat f_{k,j}=\begin{cases}f^{\rm L}_{k,j}, &amp; \boldsymbol\xi_k\cdot\mathbf n_j\gt 0\\[2pt] f^{\rm R}_{k,j}, &amp; \boldsymbol\xi_k\cdot\mathbf n_j\lt 0\end{cases}\]</div>
+<div class="eq" id="e2-2">\[\frac{d\bar f_{k,i}}{dt}+\frac{1}{V_i}\sum_{j}A_j\,(\boldsymbol\xi_k\cdot\mathbf n_j)\,\hat f_{k,j}=Q_k(\bar f_i),\qquad \hat f_{k,j}=\begin{cases}f^{\rm L}_{k,j}, &amp; \boldsymbol\xi_k\cdot\mathbf n_j\gt 0\\[2pt] f^{\rm R}_{k,j}, &amp; \boldsymbol\xi_k\cdot\mathbf n_j\lt 0\end{cases}\tag{2.2}\]</div>
 <p>\(f^{\rm L},f^{\rm R}\) are the cell averages on the two sides (first order) or limited linear reconstructions (MUSCL, second order). On a diffuse wall at temperature \(T_w\) the molecules leaving the wall carry the wall Maxwellian, with a density \(\rho_w\) fixed by zero net mass flux:</p>
-<div class="eq">\[f_k=\rho_w M_w(\boldsymbol\xi_k)\ \ (\boldsymbol\xi_k\cdot\mathbf n\gt 0),\qquad \rho_w\!\!\sum_{\boldsymbol\xi_k\cdot\mathbf n\gt 0}\!\! w_k(\boldsymbol\xi_k\cdot\mathbf n)M_w(\boldsymbol\xi_k)=-\!\!\sum_{\boldsymbol\xi_k\cdot\mathbf n\lt 0}\!\! w_k(\boldsymbol\xi_k\cdot\mathbf n)f_k\]</div>
+<div class="eq" id="e2-3">\[f_k=\rho_w M_w(\boldsymbol\xi_k)\ \ (\boldsymbol\xi_k\cdot\mathbf n\gt 0),\qquad \rho_w\!\!\sum_{\boldsymbol\xi_k\cdot\mathbf n\gt 0}\!\! w_k(\boldsymbol\xi_k\cdot\mathbf n)M_w(\boldsymbol\xi_k)=-\!\!\sum_{\boldsymbol\xi_k\cdot\mathbf n\lt 0}\!\! w_k(\boldsymbol\xi_k\cdot\mathbf n)f_k\tag{2.3}\]</div>
 <h3>Collision term</h3>
 <p>For BGK, \(Q_k=\nu\,(\mathcal M_k-f_k)\). If \(\mathcal M_k\) is the <em>discrete</em> Maxwellian whose quadrature moments equal those of \(f\) (Mieussens 2000), mass, momentum and energy are conserved exactly on the grid. For the full Boltzmann equation \(Q_k\) is computed by the fast spectral or the projection method on the same nodes.</p>
 <h3>Steady state: source iteration</h3>
 <p>Write \(Q=G-\nu f\) (gain minus loss). Steady problems are usually solved by sweeping, for each velocity, through the cells in the upwind order with the gain and the collision frequency from the previous iterate:</p>
-<div class="eq">\[\boldsymbol\xi_k\cdot\nabla f_k^{(n+1)}+\nu_k^{(n)}f_k^{(n+1)}=G_k^{(n)}\]</div>
+<div class="eq" id="e2-4">\[\boldsymbol\xi_k\cdot\nabla f_k^{(n+1)}+\nu_k^{(n)}f_k^{(n+1)}=G_k^{(n)}\tag{2.4}\]</div>
 <p>Each sweep moves information by about one mean free path. In the near-continuum limit the error is damped by a factor close to one per sweep, and the number of sweeps grows roughly like \(\mathrm{Kn}^{-2}\); this is the classical slow convergence of source iteration in transport theory (Adams &amp; Larsen 2002).</p>
 <h3>Note: UGKS, DUGKS and GSIS</h3>
 <p><strong>Unified gas-kinetic schemes.</strong> UGKS (Xu &amp; Huang 2010) and DUGKS (Guo, Xu &amp; Wang 2013) keep the discrete velocities and finite volumes but change the face value. Instead of the upwind \(f\), they use the integral solution of the BGK equation along the characteristic over the time step \(h\):</p>
-<div class="eq">\[f(\mathbf x_j,t_n+h,\boldsymbol\xi)=e^{-h/\tau}f(\mathbf x_j-\boldsymbol\xi h,t_n,\boldsymbol\xi)+\int_{t_n}^{t_n+h}\frac{e^{-(t_n+h-t)/\tau}}{\tau}\,\mathcal M(\mathbf x_j-\boldsymbol\xi(t_n+h-t),t,\boldsymbol\xi)\,dt\]</div>
-<p>Collisions act during the flux evaluation, so the cell need not resolve the mean free path when the gas is near equilibrium (the schemes are asymptotic preserving). UGKS evaluates this expression over the full step; DUGKS uses a half step and the trapezoidal rule. It is the same integral form that <a href="../rayspec/">RaySpec</a> and our <a href="../pinn/">PINNs</a> use, but over one cell and one time step instead of along the whole ray to the wall.</p>
+<div class="eq" id="e2-5">\[f(\mathbf x_j,t_n+h,\boldsymbol\xi)=e^{-h/\tau}f(\mathbf x_j-\boldsymbol\xi h,t_n,\boldsymbol\xi)+\int_{t_n}^{t_n+h}\frac{e^{-(t_n+h-t)/\tau}}{\tau}\,\mathcal M(\mathbf x_j-\boldsymbol\xi(t_n+h-t),t,\boldsymbol\xi)\,dt\tag{2.5}\]</div>
+<p>Collisions act during the flux evaluation, so the cell need not resolve the mean free path when the gas is near equilibrium (the schemes are asymptotic preserving). UGKS evaluates this expression over the full step; DUGKS uses a half step and the trapezoidal rule. It is the same integral form that <a href="../rayspec/">RaySpec</a> and <a href="../pinn/">Ray-PINN</a> use, but over one cell and one time step instead of along the whole ray to the wall.</p>
 <p><strong>General synthetic iterative scheme.</strong> GSIS (Su et al. 2020; Zhu et al. 2021) solves, at every iteration, macroscopic synthetic equations together with the kinetic sweep:</p>
-<div class="eq">\[\nabla\!\cdot\!(\rho\mathbf u)=0,\quad \nabla\!\cdot\!(\rho\mathbf u\mathbf u+p\mathsf I+\boldsymbol\sigma)=0,\quad \nabla\!\cdot\!\big[(\rho E+p)\mathbf u+\boldsymbol\sigma\!\cdot\!\mathbf u+\mathbf q\big]=0,\qquad \boldsymbol\sigma=\boldsymbol\sigma_{\rm NS}+\mathrm{HoT}_\sigma[f],\ \ \mathbf q=\mathbf q_{\rm F}+\mathrm{HoT}_q[f]\]</div>
+<div class="eq" id="e2-6">\[\nabla\!\cdot\!(\rho\mathbf u)=0,\quad \nabla\!\cdot\!(\rho\mathbf u\mathbf u+p\mathsf I+\boldsymbol\sigma)=0,\quad \nabla\!\cdot\!\big[(\rho E+p)\mathbf u+\boldsymbol\sigma\!\cdot\!\mathbf u+\mathbf q\big]=0,\qquad \boldsymbol\sigma=\boldsymbol\sigma_{\rm NS}+\mathrm{HoT}_\sigma[f],\ \ \mathbf q=\mathbf q_{\rm F}+\mathrm{HoT}_q[f]\tag{2.6}\]</div>
 <p>Here \(E=\tfrac32RT+\tfrac12|\mathbf u|^2\), and \(\boldsymbol\sigma_{\rm NS}\), \(\mathbf q_{\rm F}\) are the Newton and Fourier laws. These laws carry information across the whole domain in one solve; the higher-order terms (HoT), the difference between the kinetic and the Navier–Stokes–Fourier stress and heat flux, are computed from the current \(f\). Steady solutions are then found in tens of iterations at any Knudsen number, against thousands for plain source iteration near the continuum. Earlier synthetic accelerations for the DVM are reviewed by Valougeorgis &amp; Naris (2003).</p>
 </section>
-<section id="properties"><span class="step-no">3 · Properties</span>
+<section id="algorithm"><span class="step-no">3 · Algorithm</span>
+<h2>Algorithm, step by step</h2>
+<p>The steady solver as it is usually built: upwind finite volumes (<a class="eqref" href="#e2-2">2.2</a>) swept in the upwind order for each velocity, with source iteration (<a class="eqref" href="#e2-4">2.4</a>) on the collision term. The time-marching form and the changes made by UGKS, DUGKS and GSIS follow.</p>
+<div class="algo">
+<p class="algo-t">Algorithm 1 · DVM, steady state by source iteration</p>
+<dl><dt>Input</dt><dd>A mesh of \(N_x\) cells (volumes \(V_i\), faces of area \(A_j\) and outward normal \(\mathbf n_j\)); wall temperatures and velocities; the rarefaction parameter (Kn or \(\delta\)), which fixes the collision frequency; a collision model; a tolerance \(\varepsilon\).</dd>
+<dt>Output</dt><dd>\(f_k\) in every cell; \(\rho,\mathbf u,T\) by (<a class="eqref" href="#e2-1">2.1</a>); stress \(p_{ij}=\sum_kw_kc_ic_jf_k\) and heat flux \(\mathbf q=\sum_kw_k\tfrac12|\mathbf c|^2\mathbf c\,f_k\), with \(\mathbf c=\boldsymbol\xi_k-\mathbf u\).</dd></dl>
+<ol>
+<li><b>Velocity set.</b> Choose \(\boldsymbol\xi_k,w_k\), \(k=1,\dots,N_v\): a cube of \(N^3\) nodes of spacing \(\Delta\xi\) (\(w_k=\Delta\xi^3\)) wide enough to hold the fastest and hottest gas in the domain, or a Gauss–Hermite or polar set. Check it by integrating Maxwellians of the expected \(\mathbf u\) and \(T\) with (<a class="eqref" href="#e2-1">2.1</a>).</li>
+<li><b>Initial state.</b> \(f_{k,i}=\mathcal M[\rho_0,\mathbf u_0,T_0](\boldsymbol\xi_k)\) in every cell.</li>
+<li><b>Sweep order.</b> For each \(k\), order the cells so that every cell comes after its upwind neighbours (those across faces with \(\boldsymbol\xi_k\cdot\mathbf n_j\lt0\)). On a structured grid this is a loop direction set by the signs of the components of \(\boldsymbol\xi_k\).</li>
+<li><span class="kw">repeat</span> for \(n=0,1,2,\dots\)
+<ol>
+<li><b>Moments</b> \(\rho_i,\mathbf u_i,T_i\) of \(f^{(n)}\) in every cell by (<a class="eqref" href="#e2-1">2.1</a>).</li>
+<li><b>Collision terms</b>, written \(Q=G-\nu f\). BGK: \(\nu_i=\nu(\rho_i,T_i)\) and \(G_{k,i}=\nu_i\mathcal M_{k,i}\), with \(\mathcal M\) the discrete Maxwellian whose quadrature moments equal those of \(f^{(n)}\) (five nonlinear equations per cell, solved by Newton’s method; Mieussens 2000). Full Boltzmann: \(G_{k,i}\) and \(\nu_{k,i}\) in every cell from the <a href="../fast-spectral/#algorithm">fast spectral</a> or the <a href="../projection/#algorithm">projection</a> algorithm on the same nodes.</li>
+<li><b>Walls.</b> At each wall face, \(\rho_w\) from the incident \(f\) by (<a class="eqref" href="#e2-3">2.3</a>); set \(f_k=\rho_wM_w(\boldsymbol\xi_k)\) for the velocities that leave the wall.</li>
+<li><b>Transport sweep.</b> For each \(k\), visit the cells in the order of step 3 and solve the first-order upwind form of (<a class="eqref" href="#e2-2">2.2</a>) with (<a class="eqref" href="#e2-4">2.4</a>): outflow faces (\(\boldsymbol\xi_k\cdot\mathbf n_j\gt0\)) take the cell’s own value, inflow faces the neighbour’s value, already updated in this sweep:
+<div class="eq">\[\Big(\nu_{k,i}^{(n)}V_i+\!\!\sum_{j:\,\boldsymbol\xi_k\cdot\mathbf n_j\gt0}\!\!A_j\,\boldsymbol\xi_k\!\cdot\!\mathbf n_j\Big)f^{(n+1)}_{k,i}=V_iG^{(n)}_{k,i}-\!\!\sum_{j:\,\boldsymbol\xi_k\cdot\mathbf n_j\lt0}\!\!A_j\,\boldsymbol\xi_k\!\cdot\!\mathbf n_j\,f^{(n+1)}_{k,\mathrm{nb}(j)}\]</div>
+Each cell costs one division; no matrix is inverted. For second order, a limited (MUSCL) correction of the face values is added on the right side as a deferred correction.</li>
+<li><b>Convergence test.</b> \(\varepsilon^{(n)}=\max_i\big(|\Delta\rho_i|,|\Delta\mathbf u_i|,|\Delta T_i|\big)\) between \(f^{(n)}\) and \(f^{(n+1)}\), in units of the reference speed (\(10^{-7}U\) in our cavity runs); stop when \(\varepsilon^{(n)}\lt\varepsilon\). This is a change per sweep, not an error: when the iteration converges slowly, a small change per sweep can hide a larger distance from the fixed point.</li>
+</ol></li>
+<li><b>Output</b> the moments; check convergence by refining the spatial mesh and the velocity set, one at a time.</li>
+</ol>
+<p class="cost"><b>Cost per sweep:</b> transport \(O(N_xN_v)\); collisions \(O(N_xN_v)\) per Newton step for BGK, \(O(N_x\,MN^3\log N)\) with the fast spectral method, \(O(N_xN_\nu)\) with projection. <b>Number of sweeps:</b> a few at large Kn, growing like \(\mathrm{Kn}^{-2}\) near the continuum, tens with GSIS. <b>Memory:</b> \(N_xN_v\) values of \(f\), plus \(G\) and \(\nu\) (another \(N_xN_v\) each) if they are stored rather than recomputed cell by cell.</p>
+</div>
+<div class="algo">
+<p class="algo-t">Variants of step 4</p>
+<ul>
+<li><b>Unsteady, explicit.</b> Replace the sweep by the explicit update of (<a class="eqref" href="#e2-2">2.2</a>), \(\bar f^{\,n+1}_{k,i}=\bar f^{\,n}_{k,i}-\frac{\Delta t}{V_i}\sum_jA_j(\boldsymbol\xi_k\cdot\mathbf n_j)\hat f^{\,n}_{k,j}+\Delta t\,Q_k(\bar f^{\,n}_i)\), with \(\Delta t\,\frac{1}{V_i}\sum_{j:\,\boldsymbol\xi_k\cdot\mathbf n_j\gt0}A_j\,\boldsymbol\xi_k\cdot\mathbf n_j\le1\) for all \(i,k\) (CFL) and \(\Delta t\) below the collision time unless the collision term is treated implicitly.</li>
+<li><b>UGKS and DUGKS.</b> The face value \(\hat f\) of (<a class="eqref" href="#e2-2">2.2</a>) is replaced by the integral solution (<a class="eqref" href="#e2-5">2.5</a>) over the step (UGKS: the whole step; DUGKS: half a step with the trapezoidal rule); the cell update keeps the finite-volume form, and the step need not resolve the collision time.</li>
+<li><b>GSIS.</b> After each sweep, compute \(\mathrm{HoT}_\sigma\) and \(\mathrm{HoT}_q\) from \(f^{(n+1)}\), solve the synthetic equations (<a class="eqref" href="#e2-6">2.6</a>) for \(\rho,\mathbf u,T\), and correct \(f^{(n+1)}\) by the change of the local Maxwellian between the moments of the sweep and those of the synthetic solution (Su et al. 2020). An iteration then costs one sweep plus one macroscopic solve with \(O(N_x)\) unknowns.</li>
+</ul>
+</div>
+</section>
+<section id="properties"><span class="step-no">4 · Properties</span>
 <h2>Conservation, accuracy, cost and memory</h2>
 <div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Discrete velocity method with finite volumes</th></tr></thead><tbody>
 <tr><td>Conservation</td><td>Finite volumes conserve each \(f_k\) between cells. BGK with the discrete Maxwellian conserves mass, momentum and energy exactly; with the full operator, conservation is that of the collision scheme. A truncated velocity domain loses the tails.</td></tr>
@@ -114,9 +148,9 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <tr><td>Cost</td><td>BGK: \(O(N_xN_v)\) per sweep. Full Boltzmann: add the collision cost per cell, \(O(MN^3\log N)\) with the fast spectral method. Number of sweeps: a few at large Kn, growing like \(\mathrm{Kn}^{-2}\) at small Kn without acceleration; tens with GSIS.</td></tr>
 <tr><td>Memory</td><td>\(N_xN_v\) values of \(f\); with \(N_v=N^3\) this is usually the limit in two and three space dimensions.</td></tr>
 </tbody></table></div>
-<figure class="md"><img src="../../fig/t_quad_schematic.png" alt="A Cartesian velocity grid whose cells straddle the jump of f, against a polar rule whose sectors end on the jump directions" loading="lazy"><figcaption>Velocity space at one point near a wall. Left: Cartesian cells straddle the jump of \(f\), so integrals converge only like \(1/N\). Right: a polar rule with sectors ending on the jump directions, as used by <a href="../rayspec/">RaySpec</a> and our <a href="../pinn/">PINNs</a>.</figcaption></figure>
+<figure class="md"><img src="../../fig/t_quad_schematic.png" alt="A Cartesian velocity grid whose cells straddle the jump of f, against a polar rule whose sectors end on the jump directions" loading="lazy"><figcaption>Velocity space at one point near a wall. Left: Cartesian cells straddle the jump of \(f\), so integrals converge only like \(1/N\). Right: a polar rule with sectors ending on the jump directions, as used by <a href="../rayspec/">RaySpec</a> and <a href="../pinn/">Ray-PINN</a>.</figcaption></figure>
 </section>
-<section id="strengths"><span class="step-no">4 · Strengths</span>
+<section id="strengths"><span class="step-no">5 · Strengths</span>
 <h2>Strengths</h2>
 <ul>
 <li>Simple, robust, and well understood; convergence is checked by refining the spatial and the velocity grid.</li>
@@ -126,7 +160,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>With synthetic acceleration (GSIS) or an asymptotic-preserving flux (UGKS, DUGKS) the method covers the continuum limit at reasonable cost.</li>
 </ul>
 </section>
-<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<section id="weaknesses"><span class="step-no">6 · Weaknesses</span>
 <h2>Weaknesses</h2>
 <ul>
 <li>One velocity grid for the whole domain must contain both a cold free-stream beam and the hot gas behind a shock; at Mach 10 our cylinder grid is a 144³ cube with the nodes kept inside a ball.</li>
@@ -136,7 +170,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>Memory \(N_xN_v\) grows quickly with dimension and Mach number.</li>
 </ul>
 </section>
-<section id="here"><span class="step-no">6 · On this site</span>
+<section id="here"><span class="step-no">7 · On this site</span>
 <h2>Where we use it</h2>
 <ul>
 <li><strong>Lid-driven cavity, hard spheres.</strong> Finite volumes with first-order upwind fluxes on wall-clustered grids (64² to 256² cells), the fast spectral hard-sphere operator on velocity cubes of 32³ to 96³, source iteration to \(10^{-7}U\): the <a href="../../../boltzmann/#cavity">Deterministic Boltzmann</a> and <a href="../../../cavity/">Cavity</a> pages. Away from the lid this DVM converges to our <a href="../rayspec/">RaySpec</a> solution as the grid is refined; under the lid its remaining difference falls as the velocity grid is refined.</li>
@@ -145,7 +179,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li><strong>Shocks.</strong> BGK, Shakhov and Rykov references on discrete velocity grids (<a href="../../../benchmark/">Benchmark</a>).</li>
 </ul>
 </section>
-<section id="refs"><span class="step-no">7 · References</span>
+<section id="refs"><span class="step-no">8 · References</span>
 <h2>Key references</h2>
 <ol class="refs">
 <li>J. E. Broadwell, Study of rarefied shear flow by the discrete velocity method, <i>J. Fluid Mech.</i> 19, 401–414 (1964).</li>

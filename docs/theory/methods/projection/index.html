@@ -68,13 +68,13 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 .idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
 </style>
 </head><body>
-<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../../theory/">Theory</a><a href="../../../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Conservative projection methods of Tcheremissine</p>
 <h1>Conservative projection methods of Tcheremissine</h1>
 <p class="lede">A discrete-ordinate evaluation of the full collision integral in which every single collision conserves mass, momentum and energy exactly and the Maxwellian is an exact equilibrium. Four methods of one family, used here for shocks, the nitrogen shock with rotational levels and the Mach 10 cylinder.</p>
-<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/" aria-current="page">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a></nav>
-<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/" aria-current="page">Conservative projection (Tcheremissine)</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a><a href="../dsmc/">DSMC</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#algorithm">3 · Algorithm</a><a href="#properties">4 · Conservation, accuracy, cost</a><a href="#strengths">5 · Strengths</a><a href="#weaknesses">6 · Weaknesses</a><a href="#here">7 · On this site</a><a href="#refs">8 · References</a></nav>
 <section id="idea"><span class="step-no">1 · The idea</span>
 <h2>Every collision conserves exactly on a uniform velocity grid</h2>
 <p class="idea">The collision integral is evaluated on a uniform velocity grid by a number-theoretic cubature over pairs of colliding nodes, and each post-collision velocity, which in general falls between nodes, is replaced by (projected onto) a pair of nodes with weights chosen so that every single collision conserves mass, momentum and energy exactly. An interpolation of the inverse-collision product makes the discrete Maxwellian an exact zero of the operator.</p>
@@ -87,28 +87,28 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <tr><td>C</td><td>Multipoint conservative projection</td><td>Dodulad &amp; Tcheremissine 2012; Dodulad et al. 2016</td><td>Projection on more than two nodes, for gas mixtures with a large mass ratio</td></tr>
 <tr><td>D</td><td>Projection method for polyatomic gases</td><td>Tcheremissine 2012</td><td>Generalised (Wang Chang–Uhlenbeck) equation with discrete internal energy levels; total energy conserved in every collision</td></tr>
 </tbody></table></div>
-<p class="status">A later development, discarding contributions below a threshold to accelerate the method, is in Tcheremissine (2023). Section 2 gives the common core and then each method.</p></div>
+<p class="status">A later development, discarding contributions below a threshold to accelerate the method, is in Tcheremissine (2023). Section 2 gives the common core and then each method; <a href="#algorithm">section 3</a> gives the algorithm of each, step by step.</p></div>
 </section>
 <section id="equations"><span class="step-no">2 · The equations</span>
 <h2>The eight-fold integral, the cubature, the projection and the four methods</h2>
 <h3>The collision integral as an eight-fold integral</h3>
 <p>With pre-collision velocities \(\boldsymbol\xi_\alpha,\boldsymbol\xi_\beta\), impact parameter \(b\) and azimuth \(\varepsilon\), and the post-collision velocities \(\boldsymbol\xi'_\alpha,\boldsymbol\xi'_\beta\) they determine, the symmetrised collision integral at a node \(\boldsymbol\xi_\gamma\) is</p>
-<div class="eq">\[J(\boldsymbol\xi_\gamma)=\frac14\int\!\!\int\!\!\int_0^{b_m}\!\!\int_0^{2\pi}\big[\delta(\boldsymbol\xi_\alpha-\boldsymbol\xi_\gamma)+\delta(\boldsymbol\xi_\beta-\boldsymbol\xi_\gamma)-\delta(\boldsymbol\xi'_\alpha-\boldsymbol\xi_\gamma)-\delta(\boldsymbol\xi'_\beta-\boldsymbol\xi_\gamma)\big]\big(f'_\alpha f'_\beta-f_\alpha f_\beta\big)\,g\,b\,db\,d\varepsilon\,d\boldsymbol\xi_\alpha\,d\boldsymbol\xi_\beta\]</div>
+<div class="eq" id="e2-1">\[J(\boldsymbol\xi_\gamma)=\frac14\int\!\!\int\!\!\int_0^{b_m}\!\!\int_0^{2\pi}\big[\delta(\boldsymbol\xi_\alpha-\boldsymbol\xi_\gamma)+\delta(\boldsymbol\xi_\beta-\boldsymbol\xi_\gamma)-\delta(\boldsymbol\xi'_\alpha-\boldsymbol\xi_\gamma)-\delta(\boldsymbol\xi'_\beta-\boldsymbol\xi_\gamma)\big]\big(f'_\alpha f'_\beta-f_\alpha f_\beta\big)\,g\,b\,db\,d\varepsilon\,d\boldsymbol\xi_\alpha\,d\boldsymbol\xi_\beta\tag{2.1}\]</div>
 <p>with \(g=|\boldsymbol\xi_\alpha-\boldsymbol\xi_\beta|\). The scattering law of the molecular model (hard spheres, VHS, Lennard-Jones) enters only through the map from \((\boldsymbol\xi_\alpha,\boldsymbol\xi_\beta,b,\varepsilon)\) to \((\boldsymbol\xi'_\alpha,\boldsymbol\xi'_\beta)\).</p>
 <h3>Number-theoretic cubature</h3>
 <p>The eight variables are sampled with a Korobov lattice of \(p\) points (\(p\) prime, \(a\) an optimal generator), shifted at random:</p>
-<div class="eq">\[\mathbf y_k=\Big(\Big\{\tfrac{k z_1}{p}\Big\},\dots,\Big\{\tfrac{k z_8}{p}\Big\}\Big),\qquad z_j=a^{\,j-1}\bmod p,\quad k=0,\dots,p-1\]</div>
+<div class="eq" id="e2-2">\[\mathbf y_k=\Big(\Big\{\tfrac{k z_1}{p}\Big\},\dots,\Big\{\tfrac{k z_8}{p}\Big\}\Big),\qquad z_j=a^{\,j-1}\bmod p,\quad k=0,\dots,p-1\tag{2.2}\]</div>
 <p>The first six coordinates select two grid nodes \(\alpha_\nu,\beta_\nu\) inside the velocity domain, the last two \(b_\nu\) and \(\varepsilon_\nu\). For smooth periodic integrands such lattices converge faster than random sampling (Korobov 1992); their accuracy deteriorates when the integrand is not smooth (Alekseenko &amp; Josyula 2014). The geometry of each point, its nodes and post-collision velocities, does not depend on \(f\) and is shared by all spatial cells.</p>
 <h3>Projection</h3>
 <p>Let \(\lambda\) be the node nearest to \(\boldsymbol\xi'_\alpha\), \(\mu=\alpha+\beta-\lambda\), and \(s\) the shift to a vertex of the cell containing \(\boldsymbol\xi'_\alpha\). The delta functions at the off-grid post-collision velocities are replaced by</p>
-<div class="eq">\[\delta(\boldsymbol\xi'_\alpha-\boldsymbol\xi_\gamma)\to(1-r_\nu)\,\delta_{\lambda\gamma}+r_\nu\,\delta_{\lambda+s,\gamma},\qquad \delta(\boldsymbol\xi'_\beta-\boldsymbol\xi_\gamma)\to(1-r_\nu)\,\delta_{\mu\gamma}+r_\nu\,\delta_{\mu-s,\gamma}\]</div>
-<div class="eq">\[r_\nu=\frac{E_0-E_1}{E_2-E_1},\qquad E_0=\xi_\alpha^2+\xi_\beta^2,\quad E_1=\xi_\lambda^2+\xi_\mu^2,\quad E_2=\xi_{\lambda+s}^2+\xi_{\mu-s}^2\]</div>
+<div class="eq" id="e2-3">\[\delta(\boldsymbol\xi'_\alpha-\boldsymbol\xi_\gamma)\to(1-r_\nu)\,\delta_{\lambda\gamma}+r_\nu\,\delta_{\lambda+s,\gamma},\qquad \delta(\boldsymbol\xi'_\beta-\boldsymbol\xi_\gamma)\to(1-r_\nu)\,\delta_{\mu\gamma}+r_\nu\,\delta_{\mu-s,\gamma}\tag{2.3}\]</div>
+<div class="eq" id="e2-4">\[r_\nu=\frac{E_0-E_1}{E_2-E_1},\qquad E_0=\xi_\alpha^2+\xi_\beta^2,\quad E_1=\xi_\lambda^2+\xi_\mu^2,\quad E_2=\xi_{\lambda+s}^2+\xi_{\mu-s}^2\tag{2.4}\]</div>
 <p>On a uniform grid \(\boldsymbol\xi_\lambda+\boldsymbol\xi_\mu=\boldsymbol\xi_{\lambda+s}+\boldsymbol\xi_{\mu-s}=\boldsymbol\xi_\alpha+\boldsymbol\xi_\beta\), so momentum is conserved; \(r_\nu\) makes the energy exact. Mass is conserved because four nodes gain what two lose.</p>
 <h3>Interpolation and the discrete operator</h3>
 <p>The inverse-collision product is interpolated in the same proportion, geometrically:</p>
-<div class="eq">\[f'_\alpha f'_\beta\approx(f_\lambda f_\mu)^{1-r_\nu}\,(f_{\lambda+s}f_{\mu-s})^{r_\nu}\]</div>
+<div class="eq" id="e2-5">\[f'_\alpha f'_\beta\approx(f_\lambda f_\mu)^{1-r_\nu}\,(f_{\lambda+s}f_{\mu-s})^{r_\nu}\tag{2.5}\]</div>
 <p>For a discrete Maxwellian \(\ln f\) is a linear combination of \(1,\boldsymbol\xi,|\boldsymbol\xi|^2\), and the right side equals \(f_\alpha f_\beta\) exactly, so the discrete collision integral of a Maxwellian is zero. Each cubature point \(\nu\) then changes six values of \(f\) in a relaxation step of length \(\tau\):</p>
-<div class="eq">\[\begin{aligned}\Delta_\nu&amp;=\big[f_\alpha f_\beta-(f_\lambda f_\mu)^{1-r_\nu}(f_{\lambda+s}f_{\mu-s})^{r_\nu}\big]\,g_\nu\\ f_\alpha,\ f_\beta&amp;\;\leftarrow\;f-\tau B\Delta_\nu\\ f_\lambda,\ f_\mu&amp;\;\leftarrow\;f+(1-r_\nu)\,\tau B\Delta_\nu\\ f_{\lambda+s},\ f_{\mu-s}&amp;\;\leftarrow\;f+r_\nu\,\tau B\Delta_\nu\end{aligned}\]</div>
+<div class="eq" id="e2-6">\[\begin{aligned}\Delta_\nu&amp;=\big[f_\alpha f_\beta-(f_\lambda f_\mu)^{1-r_\nu}(f_{\lambda+s}f_{\mu-s})^{r_\nu}\big]\,g_\nu\\ f_\alpha,\ f_\beta&amp;\;\leftarrow\;f-\tau B\Delta_\nu\\ f_\lambda,\ f_\mu&amp;\;\leftarrow\;f+(1-r_\nu)\,\tau B\Delta_\nu\\ f_{\lambda+s},\ f_{\mu-s}&amp;\;\leftarrow\;f+r_\nu\,\tau B\Delta_\nu\end{aligned}\tag{2.6}\]</div>
 <p>\(B\) collects the volume of the velocity domain, the number of nodes and of points, and the cross-section. Every point conserves mass, momentum and energy by itself, so any subset of points, in any order, is conservative.</p>
 <p><strong>Positivity.</strong> The time step and the number of points must be chosen so that no node loses more than it holds; the condition involves the product of the step and the largest values of \(f\). If a node would still become negative, the points that drain it are recomputed with a symmetric projection, in which each node loses in proportion to its own \(f\) (still conservative, but the Maxwellian is then a zero only to \(O(\Delta\xi)\)), and rejected if that is not enough (Tcheremissine 2023).</p>
 <h3>Transport and time</h3>
@@ -116,7 +116,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 
 <h3>A · Conservative splitting method (Aristov &amp; Tcheremissine 1980)</h3>
 <p>The first member of the family. The inhomogeneous kinetic operator is split into free transport and a spatially homogeneous collision step (Aristov &amp; Tcheremissine 1976), and the method is built so that mass, momentum and energy are conserved at every step (1980). Aristov’s monograph (2001) describes a conservative correction of this kind, which multiplies \(f\) by a polynomial in the collision invariants (his Eqs. 5.10–5.13, quoted on our <a href="../../sone/#aristov">Sone</a> page),</p>
-<div class="eq">\[f\;\leftarrow\;f\,\big(1+a_0+\mathbf a\cdot\boldsymbol\xi+a_4|\boldsymbol\xi|^2\big),\]</div>
+<div class="eq" id="e2-7">\[f\;\leftarrow\;f\,\big(1+a_0+\mathbf a\cdot\boldsymbol\xi+a_4|\boldsymbol\xi|^2\big),\tag{2.7}\]</div>
 <p>with the five coefficients fixed by conservation of mass, momentum and energy. <span class="tag ok">established</span> splitting and conservation; <span class="tag open">not checked by us</span> how the 1980 paper evaluates the collision integral (the monograph’s chapter on direct methods cites Korobov’s number-theoretic work), as we have read only the bibliographic record and later summaries.</p>
 
 <h3>B · Conservative projection method (two-point), with projection–interpolation</h3>
@@ -127,10 +127,77 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 
 <h3>D · Polyatomic gases: discrete internal levels (Tcheremissine 2012)</h3>
 <p>Molecules in internal level \(i\) (energy \(e_i\), degeneracy or width \(q_i\)) have their own distribution \(f_i\), and collisions move molecules between levels:</p>
-<div class="eq">\[\frac{\partial f_i}{\partial t}+\boldsymbol\xi\cdot\nabla f_i=J_i,\qquad J_i=\sum_{j,k,l}\int\!\!\int\Big[\frac{q_iq_j}{q_kq_l}f_k(\boldsymbol\xi')f_l(\boldsymbol\xi'_1)-f_i(\boldsymbol\xi)f_j(\boldsymbol\xi_1)\Big]g\,\sigma_{ij}^{kl}\,d\Omega\,d\boldsymbol\xi_1,\qquad \tfrac{m}{4}g^2+e_i+e_j=\tfrac{m}{4}g'^2+e_k+e_l\]</div>
+<div class="eq" id="e2-8">\[\frac{\partial f_i}{\partial t}+\boldsymbol\xi\cdot\nabla f_i=J_i,\qquad J_i=\sum_{j,k,l}\int\!\!\int\Big[\frac{q_iq_j}{q_kq_l}f_k(\boldsymbol\xi')f_l(\boldsymbol\xi'_1)-f_i(\boldsymbol\xi)f_j(\boldsymbol\xi_1)\Big]g\,\sigma_{ij}^{kl}\,d\Omega\,d\boldsymbol\xi_1,\qquad \tfrac{m}{4}g^2+e_i+e_j=\tfrac{m}{4}g'^2+e_k+e_l\tag{2.8}\]</div>
 <p>The relative speed after a collision depends on the level transition, and the projection conserves the total, translational plus internal, energy. The paper also proposes approximate models that reduce the cost of rotational–translational relaxation. <span class="tag ok">established</span></p>
 </section>
-<section id="properties"><span class="step-no">3 · Properties</span>
+<section id="algorithm"><span class="step-no">3 · Algorithm</span>
+<h2>Algorithm, step by step, for each of the four methods</h2>
+<p>All four methods march in time with transport and collisions split, and differ in the collision step. Each method has its own step list. Method B, the two-point projection with interpolation, is given in full, and C and D are written as changes to it; A, the oldest, works differently. The descriptions follow §2 and the references below; where the page marks a detail as not checked by us, the algorithm does too.</p>
+<div class="algo">
+<p class="algo-t">Common frame · one time step, all four methods</p>
+<ol>
+<li><b>Transport</b> \(\mathcal A(\tau/2)\): for every velocity node (and level or species), a second-order explicit conservative finite-volume step of the free-transport equation (as (2.2) of the <a href="../dvm/#e2-2">DVM page</a>, with limited reconstruction).</li>
+<li><b>Collisions</b> \(\mathcal C(\tau)\): in every cell, the spatially homogeneous relaxation by the method’s own collision step (A, B, C or D below).</li>
+<li><b>Transport</b> \(\mathcal A(\tau/2)\) again, so that \(f^{n+1}=\mathcal A(\tau/2)\,\mathcal C(\tau)\,\mathcal A(\tau/2)\,f^n\) (Tcheremissine 2006).</li>
+<li><b>Stop</b> at the final time (unsteady), or, for a steady state reached by relaxation in time, when the change of the macroscopic fields per step falls below a tolerance.</li>
+</ol>
+</div>
+
+<div class="algo">
+<p class="algo-t">Method A · conservative splitting (Aristov &amp; Tcheremissine 1976, 1980)</p>
+<ol>
+<li><b>Transport</b> step over \(\tau\) for every velocity node (the splitting of the inhomogeneous operator, 1976).</li>
+<li><b>Collision integral</b> \(J\) in every cell, and the relaxation \(f^\ast=f+\tau J\). <span class="tag open">not checked by us</span> how the 1980 paper evaluates \(J\) (see §2).</li>
+<li><b>Conservative correction</b> by (<a class="eqref" href="#e2-7">2.7</a>): \(f\leftarrow f^\ast(1+a_0+\mathbf a\cdot\boldsymbol\xi+a_4|\boldsymbol\xi|^2)\), with the five coefficients from the \(5\times5\) linear system that makes the mass, momentum and energy of the corrected \(f\) equal to those before the collision step (its matrix contains moments of \(f^\ast\) up to fourth order).</li>
+<li><b>Repeat</b> steps 1–3 to the final time or to a steady state.</li>
+</ol>
+<p class="diff"><b>Differs from B:</b> conservation is restored once per cell and step by a global correction of \(f\), not built into every collision; the discrete Maxwellian is not made an exact zero of the operator. <b>Cost:</b> that of evaluating \(J\), plus \(O(N_v)\) per cell for the correction.</p>
+</div>
+
+<div class="algo">
+<p class="algo-t">Method B · two-point conservative projection with interpolation (collision step)</p>
+<dl><dt>Input</dt><dd>A uniform velocity grid of \(N_v\) nodes (spacing \(\Delta\xi\)) inside the velocity domain; the scattering law of the molecular model; a Korobov lattice of \(p\) points (generator \(a\)); the step \(\tau\); \(f\) in every cell after the transport half step.</dd>
+<dt>Output</dt><dd>\(f\) after the collision step, with mass, momentum and energy unchanged in every cell to round-off.</dd></dl>
+<ol>
+<li><b>Cubature points.</b> Draw a new random shift and form the lattice (<a class="eqref" href="#e2-2">2.2</a>). For each point \(\nu\), the first six coordinates select the nodes \(\alpha_\nu,\beta_\nu\) inside the velocity domain, the last two the impact parameter \(b_\nu\in[0,b_m]\) and the azimuth \(\varepsilon_\nu\in[0,2\pi)\).</li>
+<li><b>Collision geometry</b>, independent of \(f\) and computed once per step for all cells: \(g_\nu=|\boldsymbol\xi_\alpha-\boldsymbol\xi_\beta|\); the post-collision velocities \(\boldsymbol\xi'_\alpha,\boldsymbol\xi'_\beta\) from the scattering law (deflection angle of the potential for \(b_\nu,g_\nu\)); points whose post-collision velocities fall outside the velocity domain are not used.</li>
+<li><b>Projection</b> by (<a class="eqref" href="#e2-3">2.3</a>)–(<a class="eqref" href="#e2-4">2.4</a>): \(\lambda\) the node nearest to \(\boldsymbol\xi'_\alpha\), \(\mu=\alpha+\beta-\lambda\), \(s\) the shift to a vertex of the cell that contains \(\boldsymbol\xi'_\alpha\), and \(r_\nu=(E_0-E_1)/(E_2-E_1)\). Store \((\alpha,\beta,\lambda,\mu,s,r_\nu,g_\nu)\) in one table shared by all cells.</li>
+<li><span class="kw">for each</span> cell, <span class="kw">for each</span> point \(\nu\):
+<ol>
+<li>interpolate the inverse product by (<a class="eqref" href="#e2-5">2.5</a>), \((f_\lambda f_\mu)^{1-r_\nu}(f_{\lambda+s}f_{\mu-s})^{r_\nu}\), and form \(\Delta_\nu\) by (<a class="eqref" href="#e2-6">2.6</a>);</li>
+<li>update the six values: \(f_\alpha,f_\beta\) lose \(\tau B\Delta_\nu\); \(f_\lambda,f_\mu\) gain \((1-r_\nu)\tau B\Delta_\nu\); \(f_{\lambda+s},f_{\mu-s}\) gain \(r_\nu\tau B\Delta_\nu\). Each point conserves mass, momentum and energy by itself, so the order of the points does not matter.</li>
+<li><b>Positivity.</b> If a value would become negative, recompute the points that drain it with the symmetric projection (each node loses in proportion to its own \(f\)), and reject them if that is not enough. Choose \(\tau\) and \(p\) so that this is rare.</li>
+</ol></li>
+</ol>
+<p class="diff"><b>Earlier forms of B.</b> Step 4.1 without the interpolation (<a class="eqref" href="#e2-5">2.5</a>) is the pure projection of 1997–1998: conservative, but a Maxwellian is stationary only to \(O(\Delta\xi)\). The 1998 paper also gives a partially conservative evaluation (density and momentum only), built on cubic cells around the nodes. Popov &amp; Tcheremissine (1999) generalised step 2 to arbitrary central potentials.</p>
+<p class="cost"><b>Cost per time step:</b> geometry \(O(N_\nu)\) once for all cells; collisions \(O(N_\nu)\) per cell, \(O(N_xN_\nu)\) in all; transport \(O(N_xN_v)\). <b>Memory:</b> \(N_xN_v\) values of \(f\) and one table of \(O(N_\nu)\) points.</p>
+</div>
+
+<div class="algo">
+<p class="algo-t">Method C · multipoint conservative projection for mixtures (Dodulad &amp; Tcheremissine 2012)</p>
+<ol>
+<li><b>Transport</b> half steps as in the common frame, for the distribution \(f_s\) of every species \(s\) on the common velocity grid.</li>
+<li><b>Cubature points</b> as in B.1, each assigned to a pair of species \((s,r)\) with masses \(m_s,m_r\) and its cross-section.</li>
+<li><b>Geometry</b> as in B.2, for the two-body problem with masses \(m_s\ne m_r\).</li>
+<li><b>Projection.</b> The conditions are mass of each species, \(m_s\boldsymbol\xi_\lambda+m_r\boldsymbol\xi_\mu=m_s\boldsymbol\xi_\alpha+m_r\boldsymbol\xi_\beta\) and energy. For a small mass difference use the two-point projection of B.3; for a large one, distribute each post-collision velocity over more than two nodes, with weights fixed by the conservation laws.</li>
+<li><b>Update</b> as in B.4, each point changing \(f_s\) and \(f_r\) at all the nodes of its stencil.</li>
+</ol>
+<p class="diff"><b>Differs from B:</b> one distribution per species, mass-weighted momentum conservation, and a larger stencil per point when the mass ratio is far from one (Dodulad et al. 2016 use two-point projection for a simple gas and small mass differences, multipoint for large ones). <b>Cost:</b> \(O(N_\nu)\) per cell, times the stencil size; memory \(n_sN_xN_v\) for \(n_s\) species.</p>
+</div>
+
+<div class="algo">
+<p class="algo-t">Method D · polyatomic gases with discrete internal levels (Tcheremissine 2012)</p>
+<ol>
+<li><b>Transport</b> half steps for the distribution \(f_i\) of every internal level \(i\) (energy \(e_i\), degeneracy \(q_i\)), \(L\) levels in all: the kinetic equations of (<a class="eqref" href="#e2-8">2.8</a>).</li>
+<li><b>Cubature points</b> as in B.1, each also assigned a level transition \((i,j)\to(k,l)\) with its cross-section \(\sigma_{ij}^{kl}\).</li>
+<li><b>Geometry.</b> The relative speed after the collision follows from the energy balance in (<a class="eqref" href="#e2-8">2.8</a>), \(\tfrac m4g'^2=\tfrac m4g^2+e_i+e_j-e_k-e_l\); if \(g'^2\lt0\) the transition is closed for this point. Post-collision velocities as in B.2, with \(g'\) in place of \(g\).</li>
+<li><b>Projection</b> as in B.3, with \(r_\nu\) fixed by the total, translational plus internal, energy: \(E_0=\xi_\alpha^2+\xi_\beta^2+\tfrac2m(e_i+e_j-e_k-e_l)\).</li>
+<li><b>Update</b> as in B.4: \(f_i\) at \(\alpha\) and \(f_j\) at \(\beta\) lose, \(f_k\) and \(f_l\) at the projected nodes gain, with the factor \(q_iq_j/(q_kq_l)\) of (<a class="eqref" href="#e2-8">2.8</a>) in the inverse product.</li>
+</ol>
+<p class="diff"><b>Differs from B:</b> \(L\) distributions per cell and inelastic collisions; the projection conserves the total energy in every collision. The paper also proposes approximate models that reduce the cost of rotational–translational relaxation. <b>Cost:</b> \(O(N_\nu)\) per cell, with enough points to sample the transitions; memory \(LN_xN_v\) (60 rotational levels in our nitrogen shock).</p>
+</div>
+</section>
+<section id="properties"><span class="step-no">4 · Properties</span>
 <h2>Conservation, accuracy, cost and memory</h2>
 <div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Conservative projection method</th></tr></thead><tbody>
 <tr><td>Conservation</td><td>Mass, momentum and energy exact for every cubature point, hence for the whole operator; the discrete Maxwellian is an exact equilibrium (with the interpolation); positivity kept by the step condition and by modifying or rejecting offending points.</td></tr>
@@ -140,7 +207,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <tr><td>Hardware</td><td>Ported to GPUs by Kloss, Shuvalov &amp; Tcheremissine (2010); our PyTorch implementation runs the nitrogen shock on eight GPUs at \(3.9\times10^9\) cell-points per second.</td></tr>
 </tbody></table></div>
 </section>
-<section id="strengths"><span class="step-no">4 · Strengths</span>
+<section id="strengths"><span class="step-no">5 · Strengths</span>
 <h2>Strengths</h2>
 <ul>
 <li>Exact conservation and an exact discrete equilibrium, without any correction step.</li>
@@ -150,7 +217,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>One point table serves all cells, which makes the collision step efficient on GPUs.</li>
 </ul>
 </section>
-<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<section id="weaknesses"><span class="step-no">6 · Weaknesses</span>
 <h2>Weaknesses</h2>
 <ul>
 <li>The two-point method needs a uniform velocity grid; strong shocks and cold beams then need many nodes (329,764 in our cylinder runs).</li>
@@ -160,7 +227,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>Most of the method’s literature is in Russian journals and their translations, with few public codes.</li>
 </ul>
 </section>
-<section id="here"><span class="step-no">6 · On this site</span>
+<section id="here"><span class="step-no">7 · On this site</span>
 <h2>Where we use it</h2>
 <ul>
 <li><strong>Normal shock, hard spheres.</strong> The published conservative-projection profiles of Dodulad &amp; Tcheremissine (2013) at Mach 3, 8 and 20 are our reference tables; at Mach 10 the deterministic data, including \(f\) at four stations, are unpublished projection solutions (Tcheremissine, private communication, 2026): <a href="../../../boltzmann/#shock">Deterministic Boltzmann, shock</a>.</li>
@@ -169,7 +236,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li><strong>Cavity at \(\delta\) = 1.</strong> An independent check of the hard-sphere result (<a href="../../../boltzmann/#solvers">table of solvers</a>).</li>
 </ul>
 </section>
-<section id="refs"><span class="step-no">7 · References</span>
+<section id="refs"><span class="step-no">8 · References</span>
 <h2>Key references</h2>
 <ol class="refs">
 <li>V. V. Aristov and F. G. Tcheremissine, Splitting of the inhomogeneous kinetic operator of the Boltzmann equation, <i>Dokl. Akad. Nauk SSSR</i> 231(1), 49–52 (1976), in Russian.</li>

@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Theory of the kinetic physics-informed neural networks of Boltzmann-SI: a characteristics-based representation of the distribution function, training without solution data, and the aim of a parametric surrogate.">
+<meta name="description" content="Ray-PINN, the kinetic physics-informed neural network of Boltzmann-SI: a characteristics-based representation of the distribution function, the training algorithm step by step, training without solution data, and the aim of a parametric surrogate.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/theory/methods/pinn/">
-<title>Kinetic PINN | Boltzmann-SI</title>
+<title>Ray-PINN | Boltzmann-SI</title>
 <style>
 :root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#841737;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
@@ -68,13 +68,13 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 .idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
 </style>
 </head><body>
-<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../../theory/">Theory</a><a href="../../../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
-<p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Kinetic PINN: a network for the distribution function</p>
+<p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Ray-PINN: a kinetic network for the distribution function</p>
 <h1>Ray-PINN: a kinetic network for the distribution function</h1>
 <p class="lede">Ray-PINN is our name for the kinetic PINN of this site (the network counterpart of <a href="../rayspec/">RaySpec</a>). Our physics-informed networks represent \(f\) itself, built on the integral form along characteristics and trained by the kinetic equation alone. Per case today; a parametric surrogate is the aim.</p>
-<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/" aria-current="page">Ray-PINN (ours)</a></nav>
-<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/" aria-current="page">Ray-PINN (ours)</a><a href="../dsmc/">DSMC</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#algorithm">3 · Algorithm</a><a href="#properties">4 · Conservation, accuracy, cost</a><a href="#strengths">5 · Strengths</a><a href="#weaknesses">6 · Weaknesses</a><a href="#here">7 · On this site</a><a href="#refs">8 · References</a></nav>
 <section id="idea"><span class="step-no">1 · The idea</span>
 <h2>A network for f, built on the integral form along characteristics</h2>
 <p class="idea">The distribution function is a neural network of position and molecular velocity, written in the shape of the integral solution along characteristics: the wall or free-stream emission and its attenuation are exact by construction, and the network supplies only a smooth, positive correction for the molecules produced by collisions. It is trained by the residual of the kinetic equation, with conservation and boundary penalties, and uses no solution data.</p>
@@ -84,7 +84,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <h2>Representation, quadrature, residual and training</h2>
 <h3>Representation of \(f\)</h3>
 <p>Along the ray from a point back to the boundary, the integral form suggests</p>
-<div class="eq">\[f_\theta(\mathbf x,\boldsymbol\xi)=f_b\,E+(1-E)\,B(\mathbf x,\boldsymbol\xi)\,e^{N_\theta(\mathbf x,\boldsymbol\xi)},\qquad E=e^{-\tau}\]</div>
+<div class="eq" id="e2-1">\[f_\theta(\mathbf x,\boldsymbol\xi)=f_b\,E+(1-E)\,B(\mathbf x,\boldsymbol\xi)\,e^{N_\theta(\mathbf x,\boldsymbol\xi)},\qquad E=e^{-\tau}\tag{2.1}\]</div>
 <p>\(f_b\) is the boundary distribution at the end of the ray (the diffuse wall Maxwellian \(\rho_wM_w\), or the free stream), \(E\) the attenuation, \(B\) a known envelope and \(N_\theta\) the network. On the wall \(E=1\) and the boundary condition holds exactly; the jumps of \(f\) across the corner or tangent directions, the cold free-stream beam and the free-molecular limit are all in the formula, and the exponential keeps \(f\) positive. The three problems on this site use three versions:</p>
 <div class="scroll"><table class="txt"><thead><tr><th></th><th>Normal shock (1-D)</th><th>Lid-driven cavity (2-D)</th><th>Mach 10 cylinder (2-D)</th></tr></thead><tbody>
 <tr><td>Formula</td><td>\([(1-s)M_1+sM_2]\,(1+g\sinh N_\theta)\), after Mott-Smith (1951)</td><td>\(f_wE+(1-E)M_0e^{N_\theta}\)</td><td>\(f_bE+(1-E)Be^{N_\theta}\)</td></tr>
@@ -93,19 +93,54 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 </tbody></table></div>
 <h3>Velocity quadrature</h3>
 <p>Moments and collision terms are integrals of a discontinuous \(f\). At each training station a polar rule is built whose sector edges lie on the jump directions, so each piece is smooth and converges spectrally; the panel breaks are jittered at every redraw so that the network cannot fit the quadrature:</p>
-<div class="eq">\[\int\varphi f\,d\boldsymbol\xi\approx\sum_i w_i\,\varphi(\boldsymbol\xi_i)\,f(\mathbf x,\boldsymbol\xi_i),\qquad w_i=2\,w^\theta_i\,w^c_i\,c_i\,w^z_i\]</div>
+<div class="eq" id="e2-2">\[\int\varphi f\,d\boldsymbol\xi\approx\sum_i w_i\,\varphi(\boldsymbol\xi_i)\,f(\mathbf x,\boldsymbol\xi_i),\qquad w_i=2\,w^\theta_i\,w^c_i\,c_i\,w^z_i\tag{2.2}\]</div>
 <p>On a Cartesian \(32^3\) grid the cavity integrals had errors of 2 to 200 per cent. The collision term \(Q(f,f)\) is the <a href="../fast-spectral/">fast spectral</a> operator (hard spheres, VHS) or a model (BGK, Shakhov, Rykov), evaluated on the values of the network at the nodes.</p>
 <h3>Residual and loss (cavity)</h3>
-<div class="eq">\[R_{ji}=\boldsymbol\xi_i\cdot\nabla f(\mathbf x_j,\boldsymbol\xi_i)-Q(f,f)(\mathbf x_j,\boldsymbol\xi_i),\qquad J=J_{\rm kin}+J_{\rm cons}+10\,J_{\rm wall}+10\,J_{\rm line}+10\,J_{\rm mass}\]</div>
+<div class="eq" id="e2-3">\[R_{ji}=\boldsymbol\xi_i\cdot\nabla f(\mathbf x_j,\boldsymbol\xi_i)-Q(f,f)(\mathbf x_j,\boldsymbol\xi_i),\qquad J=J_{\rm kin}+J_{\rm cons}+10\,J_{\rm wall}+10\,J_{\rm line}+10\,J_{\rm mass}\tag{2.3}\]</div>
 <p>\(J_{\rm kin}\) is the weighted mean square of \(R\); \(J_{\rm cons}\) asks that the mass, momentum and energy moments of \(\boldsymbol\xi\cdot\nabla f\) vanish, as those of \(Q\) do; \(J_{\rm wall}\) and \(J_{\rm line}\) ask for zero net mass flux through each wall and through eight lines across the cavity; \(J_{\rm mass}\) fixes the total mass. The derivative \(\boldsymbol\xi\cdot\nabla f\) is computed exactly, by carrying the directional derivative forward through the layers with the layer values (forward-mode differentiation), so it never differentiates across a jump.</p>
 <h3>Optimisation</h3>
 <p>The cavity starts from a BGK network trained with Adam, or from a converged neighbouring case, and continues with a self-scaled Broyden quasi-Newton method with a dense inverse Hessian and a strong-Wolfe line search; the stations are redrawn every 200 iterations. For the cylinder, residual descent found degenerate states, so training is a fitted fixed-point iteration: the network is refitted at every loop to</p>
-<div class="eq">\[\mathcal K[f]=f_b\,E[\nu]+\int_0^{s_b}\frac{\nu S}{c}\,e^{-\tau}\,dl,\qquad S=\frac{G[f]}{\nu[f]}\]</div>
+<div class="eq" id="e2-4">\[\mathcal K[f]=f_b\,E[\nu]+\int_0^{s_b}\frac{\nu S}{c}\,e^{-\tau}\,dl,\qquad S=\frac{G[f]}{\nu[f]}\tag{2.4}\]</div>
 <p>the same map that <a href="../rayspec/">RaySpec</a> iterates on a grid.</p>
 </section>
-<section id="properties"><span class="step-no">3 · Properties</span>
+<section id="algorithm"><span class="step-no">3 · Algorithm</span>
+<h2>Algorithm, step by step</h2>
+<p>Training of the cavity network, as in the cavity paper: a BGK network is first trained with Adam and a quasi-Newton stage, then the hard-sphere network is trained in quasi-Newton stages on stations that are redrawn every segment. The variants for the cylinder and the shock follow.</p>
+<div class="algo">
+<p class="algo-t">Algorithm 7 · Ray-PINN, lid-driven cavity</p>
+<dl><dt>Input</dt><dd>Rarefaction parameter \(\delta\), lid speed and profile; the network \(N_\theta\) of (<a class="eqref" href="#e2-1">2.1</a>): 22 position, 3 velocity and 10 backward-ray features, one input layer and three hidden layers of width 48 (\(\tanh\)), with a wall network (two hidden layers of width 24) for \(\rho_w\), 10,232 parameters in double precision; training rule \((16,5,14)\), 35,840 nodes per station; fast spectral cube \(32^3\) with 32 directions.</dd>
+<dt>Output</dt><dd>The parameters \(\theta\); \(f\) at any \((\mathbf x,\boldsymbol\xi)\) by evaluating (<a class="eqref" href="#e2-1">2.1</a>), and moments on any velocity rule (e.g. \((24,8,20)\)).</dd></dl>
+<ol>
+<li><b>Start-up.</b> Either a BGK network: 2000 Adam steps on stations redrawn at every step, learning rate decaying geometrically from \(10^{-3}\) to \(10^{-5}\), gradient norm clipped at 5, then one quasi-Newton stage with the BGK collision term; or a trained network of a neighbouring case.</li>
+<li><span class="kw">for each</span> stage (3000–5000 iterations), <span class="kw">for each</span> segment of 200 iterations:
+<ol>
+<li><b>Draw</b> 448 interior stations (half of them towards the walls), 128 in the lid layer \(0.85\lt y\lt1\), 16 on each wall, and eight flux lines (32 Gauss points each); jitter the panels of the polar rule; reset the inverse Hessian, \(\mathsf H\leftarrow\mathsf I\).</li>
+<li><b>Geometry</b>, at each station: the polar nodes in the four corner sectors (<a class="eqref" href="#e2-2">2.2</a>) and their backward rays (wall, foot position, length), fixed for the segment.</li>
+<li><span class="kw">for each</span> iteration:
+<ol>
+<li>\(f\) at all nodes by (<a class="eqref" href="#e2-1">2.1</a>), and \(\boldsymbol\xi\cdot\nabla f\) exactly by forward-mode tangents along the characteristic;</li>
+<li>\(Q(f,f)\) at the nodes by the <a href="../fast-spectral/#algorithm">fast spectral method</a> on the \(32^3\) cube;</li>
+<li>residual \(R\) and objective \(J\) by (<a class="eqref" href="#e2-3">2.3</a>); \(\nabla_\theta J\) by reverse mode, station by station;</li>
+<li>direction \(\mathbf d=-\mathsf H\nabla J\); strong-Wolfe line search (\(c_1=10^{-4}\), \(c_2=0.9\), at most 40 evaluations);</li>
+<li>\(\theta\leftarrow\theta+\alpha\mathbf d\); update \(\mathsf H\) by the self-scaled Broyden formula (Urban, Stefanou &amp; Pons 2025). If no step is accepted or the update is rejected, keep \(\theta\) and reset \(\mathsf H\); end the stage at the sixth consecutive failure.</li>
+</ol></li>
+</ol></li>
+<li><b>Final stages at \(\delta\) = 10</b> (as stated in the paper): the well-balanced, projected collision operator; 896 interior stations, 32 per wall, segments of 400 iterations; in the exact-wall stage \(\rho_w\) at 48 nodes per wall is solved from zero net mass flux at every evaluation of \(J\), and the objective is differentiated through that solve; the final stage adds the heat-flux term \(J_q\).</li>
+<li><b>Stopping.</b> A stage ends after its fixed number of segments. The value of \(J\) is not an error estimate, so there is no tolerance on it: the error is measured afterwards against RaySpec and the DVM.</li>
+</ol>
+<p class="cost"><b>Cost per iteration:</b> dominated by the collision integral at 640 stations of 35,840 nodes, \(O(N_{\rm st}\,MN^3\log N)\) plus the non-uniform Fourier sums; the network adds \(O(N_{\rm st}N_vP)\) for the forward, tangent and reverse passes (\(P\) parameters) for every evaluation in the line search; the dense quasi-Newton update \(O(P^2)\). Measured: 6–17 h per stage on one GPU (40 h on the rule \((24,8,20)\)). <b>Memory:</b> the dense inverse Hessian, \(P^2\) values (0.8 GB), and the activations of one batch of stations; the trained solution itself is \(P=10{,}232\) numbers.</p>
+</div>
+<div class="algo">
+<p class="algo-t">Variants for the other problems (see the table in §2)</p>
+<ul>
+<li><b>Mach 10 cylinder: fitted fixed point.</b> Residual descent found degenerate states, so each loop evaluates the map \(\mathcal K[f]\) of (<a class="eqref" href="#e2-4">2.4</a>) with the current network (gain and collision frequency from \(f\), attenuation \(E[\nu]\) with the learned \(\nu\), updated every loop) and refits the network to it; the loop is the iteration that <a href="../rayspec/#algorithm">RaySpec</a> performs on a grid.</li>
+<li><b>Normal shock.</b> The Mott-Smith form of the table in §2, trained on the residual and the constancy of the fluxes, with Adam and then a quasi-Newton method.</li>
+</ul>
+</div>
+</section>
+<section id="properties"><span class="step-no">4 · Properties</span>
 <h2>Conservation, accuracy, cost and memory</h2>
-<div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Kinetic PINN (this site)</th></tr></thead><tbody>
+<div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Ray-PINN (this site)</th></tr></thead><tbody>
 <tr><td>Conservation</td><td>By penalty, not exact: mass, momentum and energy enter the loss; boundary conditions and positivity are exact by construction.</td></tr>
 <tr><td>Accuracy</td><td>No a priori order of convergence, and the loss is not an error estimate: errors are measured afterwards against independent solvers. Cavity at \(\delta\) = 1: rms differences of \(2\)–\(9\times10^{-4}U\) from RaySpec, smaller than those of a 128² DVM (<a href="../rayspec/#strengths">table</a>); cylinder: loads within 0.2 % of DSMC at Kn 0.25.</td></tr>
 <tr><td>Cost</td><td>Hours per case: in the cavity 5 to 17 GPU-hours (3000 to 5000 quasi-Newton iterations), against minutes for a deterministic solver of the same case.</td></tr>
@@ -114,7 +149,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <tr><td>Parametric</td><td>Not yet: one network per case; a new case starts from a neighbouring network.</td></tr>
 </tbody></table></div>
 </section>
-<section id="strengths"><span class="step-no">4 · Strengths</span>
+<section id="strengths"><span class="step-no">5 · Strengths</span>
 <h2>Strengths</h2>
 <ul>
 <li>A continuous, noise-free \(f(\mathbf x,\boldsymbol\xi)\): any position and velocity, and every moment (stress, heat flux, fourth-order moments) from the same function.</li>
@@ -124,7 +159,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>The natural route to a parametric surrogate: Mach number, Knudsen number and shape can become inputs of the same network.</li>
 </ul>
 </section>
-<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<section id="weaknesses"><span class="step-no">6 · Weaknesses</span>
 <h2>Weaknesses</h2>
 <ul>
 <li>Slow per case: hours of training against minutes for <a href="../rayspec/">RaySpec</a> on the same cavity.</li>
@@ -135,7 +170,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>Not yet parametric: the surrogate is the aim, not the present state.</li>
 </ul>
 </section>
-<section id="here"><span class="step-no">6 · On this site</span>
+<section id="here"><span class="step-no">7 · On this site</span>
 <h2>Where we use it</h2>
 <ul>
 <li><a href="../../../shocks/">Shocks</a>: hard-sphere Boltzmann from Mach 3 to 30, BGK, Shakhov and nitrogen (Rykov) models.</li>
@@ -145,7 +180,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>How the networks work: <a href="../../../theory/#pinn">Theory, Part III</a> and <a href="../../../method/">Method</a>.</li>
 </ul>
 </section>
-<section id="refs"><span class="step-no">7 · References</span>
+<section id="refs"><span class="step-no">8 · References</span>
 <h2>Key references</h2>
 <ol class="refs">
 <li>M. Raissi, P. Perdikaris and G. E. Karniadakis, Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations, <i>J. Comput. Phys.</i> 378, 686–707 (2019).</li>

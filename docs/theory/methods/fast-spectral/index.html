@@ -68,13 +68,13 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 .idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
 </style>
 </head><body>
-<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../../theory/">Theory</a><a href="../../../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Fast spectral method for the collision integral</p>
 <h1>Fast spectral method for the collision integral</h1>
 <p class="lede">The full Boltzmann collision operator in \(O(MN^3\log N)\) operations per point, by Fourier series and FFTs. It evaluates collisions only and is paired with a transport scheme; on this site it is inside the DVM, RaySpec, the PINN losses and DGFS.</p>
-<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/" aria-current="page">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a></nav>
-<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/" aria-current="page">Fast spectral method</a><a href="../dg/">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a><a href="../dsmc/">DSMC</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#algorithm">3 · Algorithm</a><a href="#properties">4 · Conservation, accuracy, cost</a><a href="#strengths">5 · Strengths</a><a href="#weaknesses">6 · Weaknesses</a><a href="#here">7 · On this site</a><a href="#refs">8 · References</a></nav>
 <section id="idea"><span class="step-no">1 · The idea</span>
 <h2>Compute the collision integral as a few convolutions, by FFT</h2>
 <p class="idea">The distribution is expanded in a truncated Fourier series on a periodic box in velocity space, and the collision operator becomes a sum over pairs of Fourier modes. Written in Carleman's form, the kernel of that sum separates into products, so the operator reduces to a sum of \(M\) convolutions that the FFT computes in \(O(MN^3\log N)\) operations instead of \(O(N^6)\).</p>
@@ -84,28 +84,59 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <h2>Fourier–Galerkin approximation and the fast algorithm</h2>
 <h3>Truncation and periodisation</h3>
 <p>Assume \(f\) is (essentially) supported in a ball \(B_S\). Truncate the relative velocity, put \(f\) on the periodic box \([-L,L]^3\), and expand</p>
-<div class="eq">\[f_N(\boldsymbol\xi)=\sum_{|k_i|\le N/2}\hat f_{\mathbf k}\,e^{i\frac{\pi}{L}\mathbf k\cdot\boldsymbol\xi}\]</div>
+<div class="eq" id="e2-1">\[f_N(\boldsymbol\xi)=\sum_{|k_i|\le N/2}\hat f_{\mathbf k}\,e^{i\frac{\pi}{L}\mathbf k\cdot\boldsymbol\xi}\tag{2.1}\]</div>
 <p>The box must be large enough that the truncated operator does not alias: Pareschi &amp; Russo (2000) and Mouhot &amp; Pareschi (2006) take \(L\ge(3+\sqrt2)S/2\), with the Carleman variables truncated at \(R=\sqrt2\,S\).</p>
 <h3>Carleman form and the Galerkin sum</h3>
 <p>With \(\mathbf x\) and \(\mathbf y\) the two orthogonal pieces of the velocity change, the operator reads</p>
-<div class="eq">\[Q(f,f)(\boldsymbol\xi)=\int_{B_R}\!\int_{B_R}\tilde B(\mathbf x,\mathbf y)\,\delta(\mathbf x\cdot\mathbf y)\,\big[f(\boldsymbol\xi+\mathbf y)f(\boldsymbol\xi+\mathbf x)-f(\boldsymbol\xi+\mathbf x+\mathbf y)f(\boldsymbol\xi)\big]\,d\mathbf x\,d\mathbf y\]</div>
+<div class="eq" id="e2-2">\[Q(f,f)(\boldsymbol\xi)=\int_{B_R}\!\int_{B_R}\tilde B(\mathbf x,\mathbf y)\,\delta(\mathbf x\cdot\mathbf y)\,\big[f(\boldsymbol\xi+\mathbf y)f(\boldsymbol\xi+\mathbf x)-f(\boldsymbol\xi+\mathbf x+\mathbf y)f(\boldsymbol\xi)\big]\,d\mathbf x\,d\mathbf y\tag{2.2}\]</div>
 <p>Projecting on the Fourier modes gives a quadratic sum with a weight \(\hat\beta\) that does not depend on \(f\):</p>
-<div class="eq">\[\hat Q_{\mathbf k}=\sum_{\mathbf l+\mathbf m=\mathbf k}\hat\beta(\mathbf l,\mathbf m)\,\hat f_{\mathbf l}\hat f_{\mathbf m},\qquad \hat\beta(\mathbf l,\mathbf m)=\int_{B_R}\!\int_{B_R}\tilde B\,\delta(\mathbf x\cdot\mathbf y)\Big[e^{i\frac{\pi}{L}(\mathbf l\cdot\mathbf x+\mathbf m\cdot\mathbf y)}-e^{i\frac{\pi}{L}\mathbf m\cdot(\mathbf x+\mathbf y)}\Big]\,d\mathbf x\,d\mathbf y\]</div>
+<div class="eq" id="e2-3">\[\hat Q_{\mathbf k}=\sum_{\mathbf l+\mathbf m=\mathbf k}\hat\beta(\mathbf l,\mathbf m)\,\hat f_{\mathbf l}\hat f_{\mathbf m},\qquad \hat\beta(\mathbf l,\mathbf m)=\int_{B_R}\!\int_{B_R}\tilde B\,\delta(\mathbf x\cdot\mathbf y)\Big[e^{i\frac{\pi}{L}(\mathbf l\cdot\mathbf x+\mathbf m\cdot\mathbf y)}-e^{i\frac{\pi}{L}\mathbf m\cdot(\mathbf x+\mathbf y)}\Big]\,d\mathbf x\,d\mathbf y\tag{2.3}\]</div>
 <p>Evaluated directly, the sum costs \(O(N^6)\) per spatial point; this is the classical spectral method (Pareschi &amp; Russo 2000; with Maxwell molecules, Bobylev &amp; Rjasanow 1997).</p>
 <h3>Separation of the kernel</h3>
 <p>For hard spheres in three dimensions \(\tilde B\) is a constant. In spherical coordinates \(\mathbf x=\rho\mathbf e\), \(\mathbf y=\rho'\mathbf e'\), the gain part of \(\hat\beta\) becomes</p>
-<div class="eq">\[\hat\beta^{+}(\mathbf l,\mathbf m)=\frac{\tilde B}{4}\int_{S^2}\!\int_{S^2}\delta(\mathbf e\cdot\mathbf e')\,\phi_R(\mathbf l\cdot\mathbf e)\,\phi_R(\mathbf m\cdot\mathbf e')\,d\mathbf e\,d\mathbf e',\qquad \phi_R(s)=\int_{-R}^{R}|\rho|\,e^{i\frac{\pi}{L}\rho s}\,d\rho\]</div>
+<div class="eq" id="e2-4">\[\hat\beta^{+}(\mathbf l,\mathbf m)=\frac{\tilde B}{4}\int_{S^2}\!\int_{S^2}\delta(\mathbf e\cdot\mathbf e')\,\phi_R(\mathbf l\cdot\mathbf e)\,\phi_R(\mathbf m\cdot\mathbf e')\,d\mathbf e\,d\mathbf e',\qquad \phi_R(s)=\int_{-R}^{R}|\rho|\,e^{i\frac{\pi}{L}\rho s}\,d\rho\tag{2.4}\]</div>
 <p>A quadrature over the directions \(\mathbf e_p\) and over the great circle \(\mathbf e'_{pq}\perp\mathbf e_p\), \(M\) points in all, turns it into a sum of products, and each product into a convolution:</p>
-<div class="eq">\[\hat Q^{+}_{\mathbf k}\approx\sum_{p,q}w_{pq}\sum_{\mathbf l+\mathbf m=\mathbf k}\big[\phi_R(\mathbf l\cdot\mathbf e_p)\hat f_{\mathbf l}\big]\big[\phi_R(\mathbf m\cdot\mathbf e'_{pq})\hat f_{\mathbf m}\big]\]</div>
+<div class="eq" id="e2-5">\[\hat Q^{+}_{\mathbf k}\approx\sum_{p,q}w_{pq}\sum_{\mathbf l+\mathbf m=\mathbf k}\big[\phi_R(\mathbf l\cdot\mathbf e_p)\hat f_{\mathbf l}\big]\big[\phi_R(\mathbf m\cdot\mathbf e'_{pq})\hat f_{\mathbf m}\big]\tag{2.5}\]</div>
 <p>Each convolution is a pointwise product in velocity space, computed with two inverse FFTs. The loss part depends on \(\mathbf m\) alone: it is \(\nu(\boldsymbol\xi)f(\boldsymbol\xi)\), with the collision frequency \(\nu\) one more convolution. The total cost is \(O(MN^3\log N)\) per spatial point (Mouhot &amp; Pareschi 2006).</p>
 <h3>Other kernels</h3>
 <p>For variable hard spheres and other power-law kernels \(\tilde B\) is not constant. Wu et al. (2013) extended the fast method to such kernels, including soft potentials, and applied it to micro-flows (Wu, Reese &amp; Zhang 2014). Gamba, Haack, Hauck &amp; Hu (2017) gave a fast algorithm for general kernels, including angle-dependent ones, at \(O(MN^4\log N)\). Gas mixtures were treated by Wu et al. (2015).</p>
 <h3>Conservation and equilibrium</h3>
 <p>The Fourier–Galerkin operator conserves mass but conserves momentum and energy only to spectral accuracy, and a Maxwellian is not an exact zero of it. Two standard repairs:</p>
-<div class="eq">\[\tilde{\mathbf Q}=\mathbf Q-\mathsf C^{T}(\mathsf C\mathsf C^{T})^{-1}\mathsf C\,\mathbf Q,\quad \mathsf C=\big[w_k(1,\boldsymbol\xi_k,|\boldsymbol\xi_k|^2)\big]_{5\times N_v};\qquad Q_{\rm wb}(f)=Q(f)-Q(\mathcal M[f])\]</div>
+<div class="eq" id="e2-6">\[\tilde{\mathbf Q}=\mathbf Q-\mathsf C^{T}(\mathsf C\mathsf C^{T})^{-1}\mathsf C\,\mathbf Q,\quad \mathsf C=\big[w_k(1,\boldsymbol\xi_k,|\boldsymbol\xi_k|^2)\big]_{5\times N_v};\qquad Q_{\rm wb}(f)=Q(f)-Q(\mathcal M[f])\tag{2.6}\]</div>
 <p>The first is the smallest change of the discrete operator that restores the five conservation laws (a Lagrange-multiplier correction, Gamba &amp; Tharkabhushanam 2009). The second, the well-balanced or steady-state-preserving form, subtracts the operator applied to the local Maxwellian, so that equilibrium is preserved exactly (Filbet, Pareschi &amp; Rey 2015); RaySpec uses this form.</p>
 </section>
-<section id="properties"><span class="step-no">3 · Properties</span>
+<section id="algorithm"><span class="step-no">3 · Algorithm</span>
+<h2>Algorithm, step by step</h2>
+<p>The fast spectral method is a subroutine: given \(f\) on the velocity grid at one point in space, it returns the gain \(G\), the collision frequency \(\nu\) and \(Q=G-\nu f\). The transport scheme (<a href="../dvm/#algorithm">DVM</a>, <a href="../dg/#algorithm">DGFS</a>, <a href="../rayspec/#algorithm">RaySpec</a>, the <a href="../pinn/#algorithm">Ray-PINN</a> loss) calls it at every point and every iteration or stage, in large batches on a GPU. The weights that do not depend on \(f\) are computed once.</p>
+<div class="algo">
+<p class="algo-t">Algorithm 2a · Precomputation, once per run</p>
+<dl><dt>Input</dt><dd>The support radius \(S\) of \(f\); the number of modes \(N\) per direction; the kernel \(\tilde B\) (a constant for hard spheres); the direction quadrature, \(M\) pairs.</dd>
+<dt>Output</dt><dd>The velocity grid, the direction weights and the kernel factors.</dd></dl>
+<ol>
+<li><b>Box and truncation.</b> \(R\) and \(L\) as in §2 (\(R=\sqrt2\,S\), \(L\ge(3+\sqrt2)S/2\), so that the truncated operator does not alias). Uniform nodes \(\boldsymbol\xi_{\mathbf j}\) on \([-L,L)^3\), \(N\) per direction, and modes \(\mathbf k\in\{-N/2,\dots,N/2-1\}^3\) of (<a class="eqref" href="#e2-1">2.1</a>).</li>
+<li><b>Directions.</b> \(M_1\) unit vectors \(\mathbf e_p\) on the half-sphere and, for each, \(M_2\) unit vectors \(\mathbf e'_{pq}\) on the great circle orthogonal to it, with weights \(w_{pq}\); \(M=M_1M_2\) (\(32=4\times8\) in our solvers).</li>
+<li><b>Kernel factors.</b> For every pair \((p,q)\) and every mode, \(\alpha_{pq}(\mathbf l)=\phi_R(\mathbf l\cdot\mathbf e_p)\) and \(\alpha'_{pq}(\mathbf m)=\phi_R(\mathbf m\cdot\mathbf e'_{pq})\) from (<a class="eqref" href="#e2-4">2.4</a>), and the loss weight \(\hat\beta^-(\mathbf m)\), the part of \(\hat\beta\) in (<a class="eqref" href="#e2-3">2.3</a>) that depends on \(\mathbf m\) alone. \(\phi_R\) is a one-dimensional integral, evaluated once.</li>
+</ol>
+<p class="cost"><b>Cost and memory:</b> \(O(MN^3)\) to form and to store the factors (or recompute them on the fly to save memory).</p>
+</div>
+<div class="algo">
+<p class="algo-t">Algorithm 2b · One evaluation of the collision operator at one point</p>
+<dl><dt>Input</dt><dd>\(f(\boldsymbol\xi_{\mathbf j})\) on the \(N^3\) grid.</dd>
+<dt>Output</dt><dd>\(G\), \(\nu\) and \(Q=G-\nu f\) on the same grid (or the corrected or well-balanced forms).</dd></dl>
+<ol>
+<li><b>Fourier coefficients.</b> \(\hat f=\mathrm{FFT}(f)\), the coefficients of (<a class="eqref" href="#e2-1">2.1</a>).</li>
+<li><b>Gain</b>, by (<a class="eqref" href="#e2-5">2.5</a>). Set \(G=0\); <span class="kw">for each</span> pair \((p,q)\):
+\(a=\mathrm{IFFT}(\alpha_{pq}\odot\hat f)\), \(b=\mathrm{IFFT}(\alpha'_{pq}\odot\hat f)\), \(G\leftarrow G+w_{pq}\,a\odot b\). The convolution over \(\mathbf l+\mathbf m=\mathbf k\) is a pointwise product in velocity space, so each pair costs two inverse FFTs.</li>
+<li><b>Loss.</b> \(\nu=\mathrm{IFFT}(\hat\beta^-\odot\hat f)\), one more convolution; \(Q=G-\nu f\) (real parts).</li>
+<li><b>Conservation or equilibrium</b>, by (<a class="eqref" href="#e2-6">2.6</a>), one of:
+<ul><li>projection: \(\boldsymbol\lambda=(\mathsf C\mathsf C^{T})^{-1}\mathsf C\,\mathbf Q\) (a \(5\times5\) solve), \(\tilde{\mathbf Q}=\mathbf Q-\mathsf C^{T}\boldsymbol\lambda\), which restores mass, momentum and energy on the nodes;</li>
+<li>well-balanced form: compute the moments of \(f\), sample the Maxwellian \(\mathcal M[f]\) on the grid, repeat steps 1–3 for it and return \(Q(f)-Q(\mathcal M[f])\), so that \(Q=0\) exactly for \(f=\mathcal M\); this doubles the cost.</li></ul></li>
+<li><b>Return</b> \(G\), \(\nu\), \(Q\) to the transport scheme.</li>
+</ol>
+<p class="cost"><b>Cost per point:</b> \(2M+2\) FFTs of size \(N^3\), i.e. \(O(MN^3\log N)\) (against \(O(N^6)\) for the direct sum (<a class="eqref" href="#e2-3">2.3</a>)); called \(N_x\) times per iteration by a DVM or RaySpec, \(N_eN_p\) times per stage by DGFS. <b>Memory:</b> \(O(N^3)\) working storage per point in the batch, plus the factors of Algorithm 2a. <b>Check:</b> \(f\) must be negligible outside \(B_S\); otherwise the box is too small and the operator aliases.</p>
+</div>
+</section>
+<section id="properties"><span class="step-no">4 · Properties</span>
 <h2>Conservation, accuracy, cost and memory</h2>
 <div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>Fast spectral method (collision only)</th></tr></thead><tbody>
 <tr><td>Conservation</td><td>Mass exact; momentum and energy to spectral accuracy, made exact by a correction on the velocity nodes. Equilibrium exact only in the well-balanced form. Positivity not guaranteed.</td></tr>
@@ -115,7 +146,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <tr><td>Hardware</td><td>Dominated by batched FFTs: well suited to GPUs, in single or double precision.</td></tr>
 </tbody></table></div>
 </section>
-<section id="strengths"><span class="step-no">4 · Strengths</span>
+<section id="strengths"><span class="step-no">5 · Strengths</span>
 <h2>Strengths</h2>
 <ul>
 <li>The full Boltzmann operator for hard spheres, VHS and general kernels, at a cost not far above a model equation.</li>
@@ -124,7 +155,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>Runs at the speed of the FFT on a GPU.</li>
 </ul>
 </section>
-<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<section id="weaknesses"><span class="step-no">6 · Weaknesses</span>
 <h2>Weaknesses</h2>
 <ul>
 <li>One periodic box must contain the whole distribution: at high Mach numbers a cold beam and a hot gas need a large \(N\) (144³ for our Mach 10 cylinder).</li>
@@ -134,16 +165,16 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>Memory of \(N_x\times N^3\) values when it is used with a discrete velocity grid.</li>
 </ul>
 </section>
-<section id="here"><span class="step-no">6 · On this site</span>
+<section id="here"><span class="step-no">7 · On this site</span>
 <h2>Where we use it</h2>
 <ul>
 <li><strong>Cylinder, Mach 10, VHS argon.</strong> Fast spectral collisions on a 144³ cube, with mass, momentum and energy conserved on the nodes, on a body-fitted polar grid. Against DSMC: drag +0.03 % and heat load +0.17 % at Kn 0.25; drag within 0.2 % down to Kn 0.01, where the heat load is 2 % high because the same velocity grid resolves the thinner shock layer less well (<a href="../../../boltzmann/#cylinder">Kn 0.25</a>, <a href="../../../boltzmann/#cylinder-kn">Kn 0.25 to 0.002</a>).</li>
 <li><strong>Cavity, hard spheres.</strong> The collision operator of the DVM reference (<a href="../../../boltzmann/#cavity">Deterministic Boltzmann</a>) and of <a href="../rayspec/">RaySpec</a>, in the well-balanced form.</li>
-<li><strong>Networks.</strong> The collision term in the loss of the hard-sphere cavity and shock PINNs, and in the fixed point of the Boltzmann cylinder network (<a href="../pinn/">Kinetic PINN</a>).</li>
+<li><strong>Networks.</strong> The collision term in the loss of the hard-sphere cavity and shock PINNs, and in the fixed point of the Boltzmann cylinder network (<a href="../pinn/">Ray-PINN</a>).</li>
 <li><strong>Shocks.</strong> Fast spectral solutions from Mach 3 to 50 in the <a href="../../../benchmark/">Benchmark</a>; in velocity space it is also the collision part of <a href="../dg/">DGFS</a>.</li>
 </ul>
 </section>
-<section id="refs"><span class="step-no">7 · References</span>
+<section id="refs"><span class="step-no">8 · References</span>
 <h2>Key references</h2>
 <ol class="refs">
 <li>A. V. Bobylev and S. Rjasanow, Difference scheme for the Boltzmann equation based on the Fast Fourier Transform, <i>Eur. J. Mech. B/Fluids</i> 16, 293–306 (1997).</li>

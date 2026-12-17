@@ -68,13 +68,13 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 .idea{font:400 1.08rem/1.6 Georgia,serif;max-width:78ch;border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:6px 0 12px}
 </style>
 </head><body>
-<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><a href="../../../theory/" aria-current="page">Theory</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<header><a href="../../../" aria-label="Boltzmann-SI home"><img src="../../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../../">Home</a><a href="../../../method/">Method</a><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../../theory/">Theory</a><a href="../../../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../../shocks/">Shocks</a><a href="../../../cavity/">Cavity</a><a href="../../../cylinder/">Cylinder</a><a href="../../../sphere/">Sphere</a><a href="../../../cold-to-hot/">Cold to hot</a><a href="../../../boltzmann/">Deterministic Boltzmann</a><a href="../../../moments/">Moment methods</a></span></span><a href="../../../benchmark/">Benchmark</a><a href="../../../publications/">Publications</a><a href="../../../presentations/">Presentations</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../../collaboration/">Research Collaboration Opportunities</a><a href="../../../support/">Computing Resources &amp; Acknowledgments</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <p class="crumbs"><a href="../../../theory/">Theory</a> › <a href="../">Methods in theory</a> › Discontinuous Galerkin and the DG fast spectral method</p>
 <h1>Discontinuous Galerkin and the DG fast spectral method</h1>
 <p class="lede">High-order polynomials inside elements, upwind fluxes between them, and the fast spectral collision operator in velocity: DGFS. Used on this site for independent solutions of the Mach 10 cylinder and the normal shock.</p>
-<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/" aria-current="page">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../dsmc/">DSMC</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a></nav>
-<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#properties">3 · Conservation, accuracy, cost</a><a href="#strengths">4 · Strengths</a><a href="#weaknesses">5 · Weaknesses</a><a href="#here">6 · On this site</a><a href="#refs">7 · References</a></nav>
+<nav class="mnav" aria-label="Methods in theory"><a href="../">Overview</a><a href="../dvm/">Discrete velocity / finite volumes</a><a href="../fast-spectral/">Fast spectral method</a><a href="../dg/" aria-current="page">Discontinuous Galerkin, DGFS</a><a href="../projection/">Conservative projection (Tcheremissine)</a><a href="../rayspec/">RaySpec (ours)</a><a href="../pinn/">Ray-PINN (ours)</a><a href="../dsmc/">DSMC</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#idea">1 · Idea</a><a href="#equations">2 · Equations</a><a href="#algorithm">3 · Algorithm</a><a href="#properties">4 · Conservation, accuracy, cost</a><a href="#strengths">5 · Strengths</a><a href="#weaknesses">6 · Weaknesses</a><a href="#here">7 · On this site</a><a href="#refs">8 · References</a></nav>
 <section id="idea"><span class="step-no">1 · The idea</span>
 <h2>Polynomials inside elements, upwind fluxes between them</h2>
 <p class="idea">Inside each spatial element the distribution is a polynomial of degree \(p\), and elements communicate only through upwind fluxes on their faces, which gives order \(p+1\) on unstructured meshes with a compact stencil. The discontinuous Galerkin fast spectral method (DGFS) of Jaiswal, Alexeenko &amp; Hu (2019) combines this discretisation in physical space with the <a href="../fast-spectral/">fast spectral</a> collision operator in velocity space, for general collision kernels, on GPUs.</p>
@@ -84,16 +84,46 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <h2>Weak form, numerical flux and time stepping</h2>
 <h3>DG in physical space</h3>
 <p>On an element \(K\) the solution for each velocity node \(\boldsymbol\xi_k\) is a polynomial, \(f_h(\mathbf x,\boldsymbol\xi_k,t)=\sum_{j=1}^{N_p}f_{k,j}(t)\,\varphi_j(\mathbf x)\), with \(\varphi_j\) a basis of degree \(p\) (\(N_p=(p+1)(p+2)/2\) on triangles). Multiplying by a test function \(\varphi_i\) and integrating by parts once:</p>
-<div class="eq">\[\int_K\frac{\partial f_h}{\partial t}\varphi_i\,d\mathbf x-\int_K f_h\,\boldsymbol\xi_k\!\cdot\!\nabla\varphi_i\,d\mathbf x+\oint_{\partial K}(\boldsymbol\xi_k\!\cdot\!\mathbf n)\,\hat f\,\varphi_i\,dS=\int_K Q(f_h,f_h)\,\varphi_i\,d\mathbf x,\qquad \hat f=\begin{cases}f_h^{\rm in}, &amp; \boldsymbol\xi_k\cdot\mathbf n\gt 0\\[2pt] f_h^{\rm out}, &amp; \boldsymbol\xi_k\cdot\mathbf n\lt 0\end{cases}\]</div>
+<div class="eq" id="e2-1">\[\int_K\frac{\partial f_h}{\partial t}\varphi_i\,d\mathbf x-\int_K f_h\,\boldsymbol\xi_k\!\cdot\!\nabla\varphi_i\,d\mathbf x+\oint_{\partial K}(\boldsymbol\xi_k\!\cdot\!\mathbf n)\,\hat f\,\varphi_i\,dS=\int_K Q(f_h,f_h)\,\varphi_i\,d\mathbf x,\qquad \hat f=\begin{cases}f_h^{\rm in}, &amp; \boldsymbol\xi_k\cdot\mathbf n\gt 0\\[2pt] f_h^{\rm out}, &amp; \boldsymbol\xi_k\cdot\mathbf n\lt 0\end{cases}\tag{2.1}\]</div>
 <p>With a nodal basis this gives, per element and velocity, a small dense system \(\mathsf M\,\dot{\mathbf f}=\mathsf S\,\mathbf f-\text{(face terms)}+\mathsf M\,\mathbf Q\), where \(\mathsf M\) and \(\mathsf S\) are the mass and stiffness matrices and the collision term is evaluated at the solution nodes. Time is advanced by explicit strong-stability-preserving Runge–Kutta schemes (Cockburn &amp; Shu 2001), with a step limited by \(\Delta t\lesssim h/[(2p+1)\,|\boldsymbol\xi|_{\max}]\) and, for explicit collisions, by the collision time.</p>
 <h3>DGFS</h3>
 <p>In DGFS the velocity space is the uniform Fourier grid of the fast spectral method, and at every solution node of every element the collision term is</p>
-<div class="eq">\[Q(f_h,f_h)(\mathbf x_j,\cdot)\;=\;\text{fast spectral operator applied to }f_h(\mathbf x_j,\cdot)\ \text{on the }N^3\text{ cube},\qquad O(MN^3\log N)\ \text{each}\]</div>
+<div class="eq" id="e2-2">\[Q(f_h,f_h)(\mathbf x_j,\cdot)\;=\;\text{fast spectral operator applied to }f_h(\mathbf x_j,\cdot)\ \text{on the }N^3\text{ cube},\qquad O(MN^3\log N)\ \text{each}\tag{2.2}\]</div>
 <p>with the general-kernel decomposition (Gamba et al. 2017) for VHS and other potentials. The method was verified against the analytical Bobylev–Krook–Wu solution of the homogeneous problem and extended to gas mixtures (Jaiswal, Alexeenko &amp; Hu 2019a, b).</p>
 <h3>DG in velocity space</h3>
 <p>If \(f\) is piecewise polynomial on velocity cells, the collision integral becomes a bilinear form with a precomputed kernel, \(Q_i=\sum_{j,l}A_{ijl}\,f_jf_l\). The element edges can be placed on known features of \(f\), and the order raised locally; the price is the size of \(A\) and the cost of its evaluation (Alekseenko &amp; Josyula 2014).</p>
 </section>
-<section id="properties"><span class="step-no">3 · Properties</span>
+<section id="algorithm"><span class="step-no">3 · Algorithm</span>
+<h2>Algorithm, step by step</h2>
+<p>DGFS marches the semi-discrete system obtained from the weak form (<a class="eqref" href="#e2-1">2.1</a>) in time with an explicit strong-stability-preserving Runge–Kutta scheme; the collision term at every solution node is one call of the <a href="../fast-spectral/#algorithm">fast spectral algorithm</a> (<a class="eqref" href="#e2-2">2.2</a>). Steady states are reached by marching until the solution stops changing.</p>
+<div class="algo">
+<p class="algo-t">Algorithm 3 · DGFS, explicit time marching</p>
+<dl><dt>Input</dt><dd>A mesh of \(N_e\) elements; the degree \(p\) (\(N_p\) nodes per element); the Fourier velocity grid of \(N^3\) nodes with the precomputed fast spectral factors; wall and inflow data; an SSP Runge–Kutta scheme; a final time, or a tolerance for a steady state.</dd>
+<dt>Output</dt><dd>\(f_h\) at every solution node; moments at every node by sums over the velocity grid; wall fluxes from the face traces.</dd></dl>
+<ol>
+<li><b>Element matrices</b>, once: mass \(\mathsf M_{ij}=\int_K\varphi_i\varphi_j\,d\mathbf x\), stiffness \(\mathsf S^{d}_{ij}=\int_K\varphi_j\,\partial_d\varphi_i\,d\mathbf x\) for each direction \(d\), and face matrices for the surface integrals (for straight-sided elements, one reference set and the Jacobians).</li>
+<li><b>Initial state.</b> \(f_h\) at the nodes from a Maxwellian (or a previous solution).</li>
+<li><span class="kw">repeat</span> time steps \(n=0,1,2,\dots\)
+<ol>
+<li><b>Time step</b> from \(\Delta t\lesssim h/[(2p+1)\,|\boldsymbol\xi|_{\max}]\) and, with explicit collisions, a fraction of the collision time.</li>
+<li><span class="kw">for each</span> Runge–Kutta stage, evaluate the right side \(\mathcal L(f)\) for all elements and all velocity nodes:
+<ol>
+<li><b>Face fluxes.</b> Traces \(f_h^{\rm in}\), \(f_h^{\rm out}\) at the face quadrature points; upwind value \(\hat f\) of (<a class="eqref" href="#e2-1">2.1</a>). On a diffuse wall the outside state is \(\rho_wM_w\) for the velocities that enter the gas, with \(\rho_w\) from zero net mass flux computed with the inside trace (as in (2.3) of the <a href="../dvm/#e2-3">DVM page</a>).</li>
+<li><b>Volume term</b> \(\sum_d\xi_{k,d}\,\mathsf S^{d}\mathbf f_k\) for each velocity \(\boldsymbol\xi_k\): a batched dense matrix product.</li>
+<li><b>Collisions</b> by (<a class="eqref" href="#e2-2">2.2</a>): at each of the \(N_eN_p\) nodes, \(Q\) on its \(N^3\) values by the fast spectral algorithm, with the conservation correction.</li>
+<li><b>Assemble</b> \(\mathcal L(f)=\mathsf M^{-1}\big[\sum_d\xi_{k,d}\mathsf S^{d}\mathbf f_k-(\text{face terms})\big]+\mathbf Q\).</li>
+</ol></li>
+<li><b>Update</b>, e.g. third-order SSP Runge–Kutta (Shu–Osher form):
+<div class="eq">\[f^{(1)}=f^n+\Delta t\,\mathcal L(f^n),\quad f^{(2)}=\tfrac34f^n+\tfrac14\big[f^{(1)}+\Delta t\,\mathcal L(f^{(1)})\big],\quad f^{n+1}=\tfrac13f^n+\tfrac23\big[f^{(2)}+\Delta t\,\mathcal L(f^{(2)})\big]\]</div></li>
+<li><b>Limiter</b>, where \(f\) jumps in \(\mathbf x\) inside an element (shocks): limit the polynomial in the flagged elements to suppress oscillations.</li>
+<li><b>Stop</b> at the final time (unsteady), or when the change of \(\rho,\mathbf u,T\) per unit time falls below the tolerance (steady).</li>
+</ol></li>
+</ol>
+<p class="cost"><b>Cost per stage:</b> transport \(O(N_eN_p^2N^3)\) (dense element matrices applied to \(N^3\) velocity vectors); collisions \(O(N_eN_p\,MN^3\log N)\), which dominates. <b>Steps:</b> the final time divided by \(\Delta t\propto h/(2p+1)\); to a steady state, many steps, growing with the size of the domain in mean free paths and the collision stiffness. <b>Memory:</b> \(N_eN_pN^3\) values per Runge–Kutta register (two or three registers).</p>
+<p class="diff"><b>DG in velocity space</b> (Alekseenko &amp; Josyula 2014) changes step 3.2.3: on velocity elements with \(K\) unknowns in all, \(Q_i=\sum_{j,l}A_{ijl}f_jf_l\) with the tensor \(A\) precomputed once; evaluated directly as a dense tensor, this costs \(O(K^3)\) per spatial point.</p>
+</div>
+</section>
+<section id="properties"><span class="step-no">4 · Properties</span>
 <h2>Conservation, accuracy, cost and memory</h2>
 <div class="scroll"><table class="txt"><thead><tr><th>Property</th><th>DGFS (DG in space, fast spectral in velocity)</th></tr></thead><tbody>
 <tr><td>Conservation</td><td>The DG transport is conservative element by element; the collision term conserves as the fast spectral operator does (exactly after a correction).</td></tr>
@@ -102,7 +132,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <tr><td>Memory</td><td>\(N_eN_pN^3\) values of \(f\).</td></tr>
 </tbody></table></div>
 </section>
-<section id="strengths"><span class="step-no">4 · Strengths</span>
+<section id="strengths"><span class="step-no">5 · Strengths</span>
 <h2>Strengths</h2>
 <ul>
 <li>High order on unstructured meshes; fewer spatial unknowns than a first-order finite-volume scheme for the same accuracy in smooth regions.</li>
@@ -111,7 +141,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>Unsteady flows are natural; the scheme is explicit.</li>
 </ul>
 </section>
-<section id="weaknesses"><span class="step-no">5 · Weaknesses</span>
+<section id="weaknesses"><span class="step-no">6 · Weaknesses</span>
 <h2>Weaknesses</h2>
 <ul>
 <li>Explicit time marching to a steady state can take many steps, and small Knudsen numbers make the collision term stiff.</li>
@@ -120,7 +150,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 <li>Memory \(N_eN_pN^3\) is larger than for a finite-volume scheme on the same mesh.</li>
 </ul>
 </section>
-<section id="here"><span class="step-no">6 · On this site</span>
+<section id="here"><span class="step-no">7 · On this site</span>
 <h2>Where we use it</h2>
 <ul>
 <li><strong>Cylinder, Mach 10, Kn 0.25, VHS argon.</strong> A DGFS solution with 352 elements of order 2 and 80 velocity points per direction, compared with DSMC, the fast spectral and the projection solutions in the deterministic mode of the <a href="../../../benchmark/">Benchmark</a>.</li>
@@ -128,7 +158,7 @@ table.cmp{min-width:1180px}table.cmp td,table.cmp th{font-size:.84rem;padding:7p
 </ul>
 <p class="note">The physical meaning of the results is on the <a href="../../../boltzmann/">Deterministic Boltzmann</a> page.</p>
 </section>
-<section id="refs"><span class="step-no">7 · References</span>
+<section id="refs"><span class="step-no">8 · References</span>
 <h2>Key references</h2>
 <ol class="refs">
 <li>B. Cockburn and C.-W. Shu, Runge–Kutta discontinuous Galerkin methods for convection-dominated problems, <i>J. Sci. Comput.</i> 16, 173–261 (2001).</li>
