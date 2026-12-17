@@ -527,7 +527,7 @@ and \(\boldsymbol v\) that can be evaluated anywhere.</p>
 <tr><td>How the coupling is solved</td><td>Iteration or time marching on the grid</td><td>Training: the whole \(f\) is fitted at once (cavity), or an outer iteration with a refitted network (cylinder)</td></tr>
 <tr><td>Output</td><td>Values on the grid in \(\boldsymbol x\) and \(\boldsymbol v\)</td><td>A compact function of \((\boldsymbol x,\boldsymbol v)\)</td></tr>
 <tr><td>Theory alongside</td><td>Systematic asymptotic theory (Knudsen layer, S layer, ghost effects)</td><td>Uses their results to design the formula and to test it</td></tr>
-<tr><td>Accuracy</td><td>Benchmark quality, with grid convergence studies</td><td>Moments within about 0.3% of the lid speed against a deterministic reference; the amplitude of the corner jumps is not yet validated independently</td></tr>
+<tr><td>Accuracy</td><td>Benchmark quality, with grid convergence studies</td><td>Moments up to the heat flux within 0.0009&nbsp;U rms of RaySpec for the slow lid and 0.0023&nbsp;U for the fast lids; the corner jumps are placed exactly, but their amplitudes are not exact (<a href="../../cavity/#jumps">cavity, corner jumps</a>)</td></tr>
 </tbody>
 </table></div>
 
