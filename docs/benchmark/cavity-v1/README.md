@@ -33,7 +33,7 @@ script. Part of [Boltzmann-SI](https://ehsan-roohi.github.io/Boltzmann-SI/).
    and their Richardson extrapolation). Away from the lid the DVM converges to the primary reference
    (rms ρ difference 1.3, 0.8, 0.6·10⁻³ U for 128², 192², 256²; 3·10⁻⁴ U extrapolated); under the lid the DVM
    difference falls as its velocity grid is refined (5.2→2.8·10⁻³ U for N = 48→96).
-3. **PINN**: Boltzmann PINN of the JFM paper (same integral decomposition, network for the collision part).
+3. **Ray-PINN**: the network solution of the JFM paper (same decomposition along characteristics: analytic wall term plus a network for the remainder, trained on the Boltzmann residual alone). In `data/` and `leaderboard.json` its key is `pinn` / `PINN`.
 
 ## Files
 `data/<case>.h5`:
@@ -59,23 +59,23 @@ relative L2 and L∞ errors per quantity, and the relative L1 error of ∫ f dv_
 | Case | Method | ρ | u_x | u_y | T | σ_xy | q_x | q_y | f (L1 %) |
 |---|---|---|---|---|---|---|---|---|---|
 | δ = 0.1 | RaySpec, coarse (49², 32³) | 0.0004 | 0.0003 | 0.0002 | 0.0001 | 0.0002 | 0.0001 | 0.0001 | – |
-| | PINN | 0.0004 | 0.0004 | 0.0005 | 0.0000 | 0.0003 | 0.0002 | 0.0003 | 0.05 |
+| | Ray-PINN | 0.0004 | 0.0004 | 0.0005 | 0.0000 | 0.0003 | 0.0002 | 0.0003 | 0.05 |
 | | DVM 128² | 0.0020 | 0.0020 | 0.0016 | 0.0007 | 0.0025 | 0.0012 | 0.0005 | 0.10 |
 | δ = 1 | RaySpec, coarse (49², 32³) | 0.0004 | 0.0003 | 0.0002 | 0.0001 | 0.0002 | 0.0001 | 0.0001 | – |
-| | PINN | 0.0009 | 0.0008 | 0.0008 | 0.0002 | 0.0006 | 0.0005 | 0.0005 | 0.06 |
+| | Ray-PINN | 0.0009 | 0.0008 | 0.0008 | 0.0002 | 0.0006 | 0.0005 | 0.0005 | 0.06 |
 | | DVM 128² | 0.0017 | 0.0019 | 0.0017 | 0.0005 | 0.0023 | 0.0009 | 0.0003 | 0.07 |
 | δ = 10 | RaySpec, coarse (49², 32³) | 0.0004 | 0.0005 | 0.0004 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | – |
-| | PINN | 0.0007 | 0.0003 | 0.0003 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.04 |
+| | Ray-PINN | 0.0007 | 0.0003 | 0.0003 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.04 |
 | | DVM, extrapolated (256², 128²; 64³) | 0.0005 | 0.0003 | 0.0003 | 0.0001 | 0.0001 | 0.0002 | 0.0001 | 0.05 |
-| δ = 1, Ma 0.55 | PINN | 0.0014 | 0.0009 | 0.0007 | 0.0005 | 0.0008 | 0.0009 | 0.0004 | 0.30 |
+| δ = 1, Ma 0.55 | Ray-PINN | 0.0014 | 0.0009 | 0.0007 | 0.0005 | 0.0008 | 0.0009 | 0.0004 | 0.30 |
 | | DVM 128² | 0.0017 | 0.0019 | 0.0016 | 0.0006 | 0.0024 | 0.0010 | 0.0005 | 0.43 |
-| δ = 1, Ma 1.1 | PINN | 0.0023 | 0.0011 | 0.0012 | 0.0010 | 0.0014 | 0.0014 | 0.0007 | see note |
+| δ = 1, Ma 1.1 | Ray-PINN | 0.0023 | 0.0011 | 0.0012 | 0.0010 | 0.0014 | 0.0014 | 0.0007 | see note |
 | | DVM 128² | 0.0019 | 0.0020 | 0.0015 | 0.0009 | 0.0027 | 0.0018 | 0.0011 | 0.87 |
 
 At δ = 10 the PINN is the paper's final network continued with a 48³ collision cube, and the DVM is the Richardson extrapolation of 256² and 128² cells (64³ velocities).
 
-Note: the stored PINN distribution function of the Ma 1.1 case is not consistent with the PINN's own moments
-(its integral at the centre gives density 12.9 instead of 10); it is being regenerated and is not scored.
+Note: the stored Ray-PINN distribution function of the Ma 1.1 case is not consistent with the network's own moments
+(its integral at the centre gives density 12.9 instead of 10); it is not scored, and the paper does not compare it either.
 
 ## Licence and citation
 Data: CC BY 4.0. Code (`score.py`): MIT. Please cite the Boltzmann-SI website and the JFM paper on the Boltzmann PINN
