@@ -1,0 +1,19 @@
+# Thermal creep at Kn = 10: data
+
+Data behind https://ehsan-roohi.github.io/Boltzmann-SI/thermal-creep/
+
+Geometry: channel of gap h = 1 um and length 5 h between two 10 h x 10 h reservoirs.
+Reservoir 1: T1 = 300 K, p1 = 696.749675 Pa. Reservoir 2: T2 = 1.21 T1, p2 = 0.88 p1.
+Hard spheres, Kn = 10 at reservoir 1. D5: diffuse channel walls with linear wall temperature. S3: specular channel walls.
+
+Mass flow per unit depth is divided by rho1 * h * sqrt(2 R T1), with sqrt(2 R T1) = 353.4764643646427 m/s.
+DSMC reference values: D5 0.019035596, S3 0.047721797.
+
+| File | Content |
+|---|---|
+| mass_flow_runs.csv | Every deterministic run: r (mesh has 65 r^2 upper-half cells), N (N^3 velocity points), angular rule, velocity cutoff, cell-average mass flow, mean face flux, difference of the cell average from DSMC, iterations, run time on one laptop GPU. The two series were run with different batch settings, so their times are not comparable. |
+| D5_boltzmann_fields.csv, S3_boltzmann_fields.csv | Cell centres x, y and sizes dx, dy in units of h (upper half, y from the centreline; channel at 10 < x < 15), then n, ux, uy, uz, T, p in units of n1, sqrt(2 R T1), T1, p1. D5: r = 6, N = 56, 3x6. S3: r = 4, N = 56, 3x6. |
+| D5_dsmc_channel.dat, S3_dsmc_channel.dat | DSMC time-averaged fields in the 100 x 20 channel cells, SI units; columns are listed in the file header. x and y start at the lower left of reservoir 1. |
+| dsmc_block_means.csv | DSMC mass flow averaged over consecutive blocks of 1,000 time steps. |
+| *_axial_*.csv | Pressure and axial velocity averaged across the gap, against distance from the channel inlet. |
+| *_midsection_*.csv | Axial velocity across the gap, averaged over 2.25 <= x/h <= 2.75. |

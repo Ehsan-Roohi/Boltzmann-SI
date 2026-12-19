@@ -12,6 +12,7 @@ Research led by Ehsan Roohi (University of Massachusetts Amherst) on physics-inf
 | Rarefied lid-driven cavity | [cavity](https://ehsan-roohi.github.io/Boltzmann-SI/cavity/) | BGK and hard-sphere Boltzmann, Kn 0.09 to 8.9, no field data; f jumps exactly across the corner characteristics |
 | Hypersonic cylinder | [cylinder](https://ehsan-roohi.github.io/Boltzmann-SI/cylinder/) | Mach 10, Kn 0.25, full Boltzmann (VHS): drag, stagnation pressure, heat flux and heat load within 0.2 % of DSMC |
 | Sphere | [sphere](https://ehsan-roohi.github.io/Boltzmann-SI/sphere/) | Shakhov model, axisymmetric, Mach 1 to 10 against DSMC |
+| Thermal creep | [thermal-creep](https://ehsan-roohi.github.io/Boltzmann-SI/thermal-creep/) | Short channel between two reservoirs at Kn = 10: deterministic hard-sphere Boltzmann mass flow within 0.4 % of DSMC, with a measured error budget and open data |
 | Cold-to-hot heat transfer | [cold-to-hot](https://ehsan-roohi.github.io/Boltzmann-SI/cold-to-hot/) | Which terms of the heat-flux balance carry heat up the temperature gradient in a cavity, a shock and around a cylinder |
 
 The site is the static folder `docs/` (GitHub Pages). The earlier Boltzmann-AI site redirects here. Course materials are in [FlowMLLab](https://github.com/Ehsan-Roohi/FlowMLLab).

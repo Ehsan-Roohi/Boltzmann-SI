@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Thermal creep through a short channel between two reservoirs at Kn = 10: deterministic hard-sphere Boltzmann solution against DSMC, with a measured error budget and open data.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/thermal-creep/">
+<title>Thermal Creep at Kn = 10 | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;gap:clamp(16px,3vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:70ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+p{line-height:1.6;max-width:72ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:90ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+figure svg{display:block;width:100%;min-width:620px;height:auto}
+h3.nn{font:500 clamp(1.15rem,1.7vw,1.45rem)/1.2 Georgia,serif;margin:28px 0 10px}table.nnt caption{caption-side:top;text-align:left;font:600 .95rem Georgia,serif;color:var(--ink);padding:4px 0 6px}table.nnt td:first-child{width:9.5em}table.nnt2 th,table.nnt2 td{text-align:left}ul.nnl{max-width:80ch;padding-left:20px;margin:6px 0 12px}ul.nnl li{line-height:1.6;margin:0 0 6px}code{font-size:.86em}
+table.notation{width:100%;min-width:640px}table.notation th,table.notation td{text-align:left;vertical-align:top;line-height:1.45}table.notation td:first-child{white-space:nowrap;font-family:Georgia,serif}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../assets/support-nav.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,4vw,56px);align-items:center;margin-bottom:clamp(18px,3vw,34px)}
+.hero h1{margin-top:clamp(18px,2.4vw,36px)}.hero .lede{margin-bottom:16px}
+.hero figure{margin:0;padding:0;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(29,40,43,.10)}.hero figure img{min-width:0;aspect-ratio:8/5;object-fit:cover}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin:6px 0 4px}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--wine);border-radius:4px;padding:14px 16px 12px}
+.kpi b{display:block;font:500 clamp(1.5rem,2.4vw,2.1rem)/1.05 Georgia,serif;letter-spacing:-.02em;color:var(--wine);font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--muted);font-size:.86rem;line-height:1.4;margin-top:6px}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--wine);border-radius:4px;padding:14px 18px;margin:14px 0;max-width:86ch}.note p{margin:0;max-width:none}
+td.c,th.c{text-align:left}tr.hl td{background:#f7f1f3;font-weight:600}
+.dl{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px 16px}
+.dl li{background:#fff;border:1px solid var(--line);border-radius:4px;padding:11px 14px;font-size:.9rem;line-height:1.45}
+.dl a{color:var(--wine);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.dl a:hover{text-decoration:underline}.dl small{display:block;color:var(--muted);margin-top:3px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></span></span><a href="../benchmark/">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<div class="hero"><div>
+<h1>Thermal creep through a short channel at Kn = 10</h1>
+<p class="lede">A wall whose temperature rises along a channel pulls a rarefied gas towards its hot end. Here the gas is a hard-sphere gas, the channel is five gaps long, and it joins two reservoirs whose temperature ratio is 1.21 and pressure ratio 0.88. A deterministic solution of the full Boltzmann equation is compared with DSMC for diffuse and for specular channel walls. After the velocity grid, the angular rule and the spatial mesh are each taken to their limit, the two mass flows differ by 0.4 %, which is inside their combined uncertainty. December 2026.</p>
+<nav class="toc" aria-label="On this page"><a href="#problem">0 · Problem</a><a href="#method">1 · Method</a><a href="#massflow">2 · Mass flow</a><a href="#budget">3 · Error budget</a><a href="#fields">4 · Flow field</a><a href="#checks">5 · Checks and limits</a><a href="#data">6 · Data</a></nav>
+</div>
+<figure><img src="fig/tc_hero.jpg" alt="Gas speed and streamlines through the channel between the two reservoirs, diffuse walls, Kn = 10"></figure></div>
+
+<div class="kpis">
+<div class="kpi"><b>+0.4 %</b><span>diffuse walls: extrapolated Boltzmann mass flow against DSMC (DSMC standard error 0.27 %)</span></div>
+<div class="kpi"><b>−0.4 %</b><span>specular walls: Boltzmann against DSMC (DSMC standard error 0.85 %)</span></div>
+<div class="kpi"><b>3</b><span>discretisation errors measured one by one: velocity grid, angular rule, spatial mesh</span></div>
+<div class="kpi"><b>23</b><span>deterministic runs, all listed with their settings in the open data below</span></div>
+</div>
+
+<section id="problem"><span class="step-no">0 · The problem</span>
+<h2>What is solved</h2>
+<p>A plane channel of gap h = 1 µm and length L = 5 h joins two square reservoirs of side 10 h. Reservoir 1 is at \(T_1\) = 300 K and \(p_1\) = 696.75 Pa, which sets the Knudsen number \(\mathrm{Kn} = \lambda_1/h = 10\) for hard spheres. Reservoir 2 is hotter and at lower pressure: \(T_2/T_1\) = 1.21 and \(p_2/p_1\) = 0.88. Only the two outer ends are open. All reservoir walls reflect diffusely at the temperature of their reservoir.</p>
+<p>Two channel walls are studied. In case <strong>D5</strong> the channel walls reflect diffusely and their temperature rises linearly from \(T_1\) to \(T_2\); this is the thermal-creep case. In case <strong>S3</strong> the channel walls reflect specularly, so they exert no tangential force and exchange no heat, and the flow is set by the two reservoirs alone. The gas flows from the cold, high-pressure reservoir to the hot, low-pressure one in both cases.</p>
+<figure><img src="fig/tc_setup.png" alt="Geometry: two 10 h by 10 h reservoirs joined by a channel of gap h and length 5 h, with the temperatures and pressures of the reservoirs" loading="lazy"><figcaption>Geometry and conditions, to scale. Dashed lines: open ends, where the incoming gas is a Maxwellian at the reservoir state. The flow is two-dimensional and symmetric about the centreline, so the deterministic solver computes the upper half.</figcaption></figure>
+<p>The quantity compared is the mass flow per unit depth through the channel, made dimensionless as</p>
+<p class="eq">\[\dot m = \frac{1}{\rho_1\,h\,\sqrt{2RT_1}}\;\frac{1}{L}\int_0^L\!\!\int_{-h/2}^{h/2}\rho\,u_x\,\mathrm{d}y\,\mathrm{d}x ,\]</p>
+<p>that is, the average over the channel of the axial mass flux. In steady state the flux through every cross-section is the same, so averaging over the length changes nothing in the exact solution and reduces the noise of the DSMC value.</p>
+</section>
+
+<section id="method"><span class="step-no">1 · Method</span>
+<h2>Deterministic Boltzmann solver and DSMC</h2>
+<ul class="nnl">
+<li><strong>Deterministic solver.</strong> The steady hard-sphere Boltzmann equation on a uniform grid of N³ velocity points (grid parameter L = 5.5 in units of \(\sqrt{2RT_1}\)). The collision integral is evaluated with the <a href="../theory/methods/rayspec/">RaySpec</a> fast spectral operator, with an angular rule of 3 × 6, 6 × 12 or 9 × 18 directions. Transport is first-order upwind finite volume on a mesh of 65 r² cells in the upper half (5 r cells along the channel, r cells across the half gap), r = 2, 4, 6 and 8. The steady state is reached by fixed-point iteration with Anderson mixing, to a relative change of 10<sup>−8</sup> in the moments, on one GPU.</li>
+<li><strong>DSMC.</strong> Hard spheres, no-time-counter collisions, 500 × 200 cells over the whole domain (100 × 20 in the channel), time step 4 ps. The mass flow is averaged over 680,000 steps for D5 and 180,000 steps for S3 after the start-up transient.</li>
+<li><strong>Uncertainty of DSMC.</strong> Successive DSMC samples are correlated, so the standard error is computed from the means of blocks of 1,000 steps with their measured autocorrelation time (about 2.5 blocks for D5 and 20 blocks for S3). This gives 0.27 % for D5 and 0.85 % for S3.</li>
+</ul>
+</section>
+
+<section id="massflow"><span class="step-no">2 · Physical result</span>
+<h2>Mass flow through the channel</h2>
+<div class="scroll"><table>
+<thead><tr><th>Case</th><th>DSMC</th><th>DSMC standard error</th><th>Boltzmann, extrapolated</th><th>Estimated uncertainty</th><th>Difference</th></tr></thead>
+<tbody>
+<tr class="hl"><td>D5 · diffuse channel walls</td><td>0.019036</td><td>0.27 %</td><td>0.01912</td><td>0.2 %</td><td>+0.4 %</td></tr>
+<tr class="hl"><td>S3 · specular channel walls</td><td>0.047722</td><td>0.85 %</td><td>0.04755</td><td>0.3 %</td><td>−0.4 %</td></tr>
+</tbody></table></div>
+<p class="muted">The Boltzmann values are limits in the velocity grid, the angular rule and the spatial mesh, obtained by correcting for each of the three separately (section 3). No single run was made at all three limits together.</p>
+<p>With specular channel walls the gas keeps its axial momentum at every wall collision, and the mass flow is 2.5 times that of the diffuse channel. With diffuse walls the gas is driven by the wall-temperature gradient and by the pressure difference, and held back by wall friction.</p>
+<p><strong>Relaxation models on the same mesh.</strong> On the same r = 4 mesh and with the same transport scheme, but with the collision term replaced by a relaxation model and a velocity quadrature fine enough to be converged, the diffuse case gives 0.018868 (BGK), 0.019181 (Shakhov) and 0.019321 (ES-BGK). The hard-sphere Boltzmann value on that mesh, with the velocity grid and angular rule at their limits, is 0.01923. The Shakhov model is the closest of the three, 0.3 % below the Boltzmann value; BGK is 1.9 % below and ES-BGK 0.5 % above.</p>
+</section>
+
+<section id="budget"><span class="step-no">3 · Numerical accuracy</span>
+<h2>Where the error comes from</h2>
+<p>A single run on a moderate grid can agree with DSMC for the wrong reason. The run with r = 4, 56³ velocities and the 3 × 6 rule is 0.48 % below DSMC, but that figure is the sum of three errors of different sign. Each was measured by refining one parameter with the others fixed.</p>
+<figure><img src="fig/tc_massflow.png" alt="Four panels: mass flow against the velocity grid, against the spatial mesh, against the angular rule, and the resulting error budget relative to DSMC" loading="lazy"><figcaption><strong>a</strong> Mass flow against 1/N²: the error of the uniform velocity grid is of second order, and the grid with 56³ points is still 2.1 % below the limit. <strong>b</strong> Spatial mesh: the cell average changes by 0.8 % from r = 2 to r = 6, while the flux through the cell faces starts 17 % higher and falls towards the same limit. <strong>c</strong> Angular rule of the collision operator: 3 × 6 directions give a flow 0.6 to 0.7 % too high; 6 × 12 and 9 × 18 agree to 0.05 %. <strong>d</strong> The three corrections applied in turn to the r = 4, 56³, 3 × 6 run. Grey band: DSMC ± 2 standard errors.</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>Source of error, case D5</th><th>How it was measured</th><th>Effect on the r = 4, 56³, 3 × 6 run</th></tr></thead>
+<tbody>
+<tr><td>Velocity grid</td><td class="c">N = 24, 40, 56, 72 at r = 4; observed order 2.2</td><td>−2.1 %</td></tr>
+<tr><td>Angular rule</td><td class="c">3 × 6, 6 × 12, 9 × 18 at r = 2; 6 × 12 repeated at r = 4</td><td>+0.6 %</td></tr>
+<tr><td>Spatial mesh</td><td class="c">r = 2, 4, 6 at 40³ and at 56³; quadratic fit in 1/r</td><td>+0.6 %</td></tr>
+<tr><td>Velocity cutoff</td><td class="c">L = 5.5 against 6.875 at equal spacing</td><td>+0.003 %</td></tr>
+<tr class="hl"><td>Sum</td><td class="c"></td><td>−0.9 %</td></tr>
+</tbody></table></div>
+<p>The three errors are close to additive: the step from r = 2 to r = 4 changes the mass flow by 0.58 to 0.65 % for the 40³ and 56³ velocity grids and for both angular rules tested there (on the coarse 24³ grid the change is 1.3 %). Removing them moves the Boltzmann value from 0.48 % below DSMC to 0.4 % above it.</p>
+<div class="note"><p><strong>Cell average and face flux.</strong> The first-order scheme gives two discrete mass flows: the average of \(\rho u_x\) over the cells and the upwind flux through the cell faces. On the r = 4 mesh they differ by 9 %. The difference is not a conservation error: the face flux is the same through every cross-section to 1 part in 10<sup>5</sup>. It is the first-order truncation error of the upwind reconstruction, it falls as 1/r, and both quantities tend to the same limit. The cell average converges far faster and is the quantity reported here.</p></div>
+<p><strong>Specular case.</strong> The same three tests were made for S3 on fewer grids. The angular rule changes the flow by 0.66 %, as in D5. The spatial mesh converges at first order only (r = 2, 4, 8), and the 9 × 18 rule was not run; the estimated uncertainty of the extrapolated value is therefore larger, 0.3 %.</p>
+</section>
+
+<section id="fields"><span class="step-no">4 · Flow field</span>
+<h2>Pressure, velocity and temperature</h2>
+<figure><img src="fig/tc_domain_D5.png" alt="Temperature, pressure and speed with streamlines over the whole domain, diffuse channel walls" loading="lazy"><figcaption>Case D5, deterministic Boltzmann solution (r = 6, 56³). At Kn = 10 the molecules cross the channel almost without collisions, so almost all of the change in temperature and pressure takes place inside the channel and within about one gap of its two ends. The speed is 7 to 9 m/s in the channel, about 2 % of the thermal speed.</figcaption></figure>
+<figure><img src="fig/tc_channel.png" alt="Axial velocity, pressure and temperature in the channel for both cases: Boltzmann solution in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Inside the channel. Upper half of each panel: Boltzmann (D5: r = 6, 56³; S3: r = 4, 56³). Lower half: DSMC on its 100 × 20 cells, unsmoothed. With diffuse walls the velocity falls towards the wall; with specular walls it is uniform across the gap. The colour range of the S3 panels is narrow (the velocity varies by 6 % along the channel), which makes the statistical scatter of DSMC visible.</figcaption></figure>
+<figure><img src="fig/tc_profiles.png" alt="Gap-averaged pressure and axial velocity along the channel and the velocity profile across the mid-channel section, Boltzmann lines and DSMC symbols, for both cases" loading="lazy"><figcaption>Profiles. Left and centre: pressure and axial velocity averaged across the gap. Right: axial velocity across the gap, averaged over 2.25 ≤ x/h ≤ 2.75. Lines: Boltzmann; circles: DSMC averaged onto bins of 0.25 h along the channel. In S3 the DSMC pressure falls about 1 Pa (0.2 %) below the Boltzmann solution in the second half of the channel; the S3 DSMC run is the shorter of the two and its mass flow was still drifting when it ended (section 5).</figcaption></figure>
+<figure><img src="fig/tc_domain_S3.png" alt="Temperature, pressure and speed with streamlines over the whole domain, specular channel walls" loading="lazy"><figcaption>Case S3, deterministic Boltzmann solution (r = 4, 56³). The specular channel does not heat the gas, so the temperature changes from \(T_1\) to \(T_2\) by mixing of the two molecular streams, and the jets leaving the channel reach further into the reservoirs. The speed in the channel is about 20 m/s.</figcaption></figure>
+</section>
+
+<section id="checks"><span class="step-no">5 · Checks and limits</span>
+<h2>How the results were checked, and what is still open</h2>
+<ul class="nnl">
+<li><strong>Collision operator.</strong> The discrete operator conserves mass, momentum and energy to 10<sup>−17</sup> and leaves a Maxwellian unchanged to 10<sup>−14</sup>. Its relaxation rate of the shear stress equals the hard-sphere value to 0.1–0.4 %. The rate for the heat flux is 4 to 10 % too high with L = 5.5 and correct to 0.5 % with L = 7; widening the grid nevertheless changes the mass flow by only 0.003 %, because at Kn = 10 the collisions are a small correction.</li>
+<li><strong>Normalisation.</strong> The collision frequency was rederived from the hard-sphere cross-section and the definition of Kn, and agrees with the code.</li>
+<li><strong>Half-range fluxes.</strong> A uniform velocity grid integrates the wall fluxes with the midpoint rule, whose error is of second order in the spacing: 1.0 % of the one-sided flux for 32³ points and 0.3 % for 56³. This is the origin of the slow convergence in panel a.</li>
+<li><strong>Iteration.</strong> Every run reached the tolerance; the mass flow changes by less than 10<sup>−9</sup> in the last iteration.</li>
+<li><strong>DSMC code.</strong> Injection at the open ends, wall collisions, removal of molecules and the mass-flow sampling were read line by line; no error was found. The mass flows rebuilt from the published fields equal the archived values to 10<sup>−12</sup>.</li>
+<li><strong>Cost.</strong> One deterministic run with r = 4 and 56³ velocities takes 8 minutes (3 × 6) to 28 minutes (6 × 12) on one laptop GPU and uses 17 GB; r = 6 with 56³ takes 17 minutes and 37 GB. The DSMC runs took 56 hours (D5) and 14 hours (S3) on 16 CPU cores, interrupted attempts included. The two methods were not run to the same accuracy, so these times are not a speed-up figure.</li>
+</ul>
+<p><strong>Still open.</strong> The limits above come from separate corrections; a single run at 6 × 12 directions on fine velocity and spatial grids has not been made. The DSMC mass flow of S3 drifts downward by about 4 % over its 180,000 steps, more than its statistical error, so S3 needs a longer DSMC run before its agreement can be called settled. The D5 mass flow also drifts, by about −2 % over its 680,000 steps; the standard error of 0.27 % assumes a stationary run, and if that drift is real the converged DSMC value is lower and the difference from the Boltzmann solution larger than 0.4 %. One DSMC run with one random seed was made for each case.</p>
+</section>
+
+<section id="data"><span class="step-no">6 · Open data</span>
+<h2>Data behind this page</h2>
+<p>All files are plain text. Lengths are in units of h, with x measured from the left end of reservoir 1 in the field files (the channel is 10 &lt; x/h &lt; 15) and from the channel inlet in the profile files. Boltzmann fields are dimensionless: density by \(\rho_1\), velocity by \(\sqrt{2RT_1}\) = 353.48 m/s, temperature by \(T_1\), pressure by \(p_1\). DSMC files are in SI units.</p>
+<ul class="dl">
+<li><a href="data/mass_flow_runs.csv">mass_flow_runs.csv</a><small>All 23 deterministic runs: mesh, velocity grid, angular rule, cell-average and face mass flow, iterations, run time.</small></li>
+<li><a href="data/D5_boltzmann_fields.csv">D5_boltzmann_fields.csv</a><small>Boltzmann, D5, r = 6, 56³: n, u, T, p in each of the 2,340 upper-half cells.</small></li>
+<li><a href="data/S3_boltzmann_fields.csv">S3_boltzmann_fields.csv</a><small>Boltzmann, S3, r = 4, 56³: the same in 1,040 cells.</small></li>
+<li><a href="data/D5_dsmc_channel.dat">D5_dsmc_channel.dat</a><small>DSMC, D5: velocity, temperature, pressure and density in the 100 × 20 channel cells.</small></li>
+<li><a href="data/S3_dsmc_channel.dat">S3_dsmc_channel.dat</a><small>DSMC, S3: the same.</small></li>
+<li><a href="data/dsmc_block_means.csv">dsmc_block_means.csv</a><small>DSMC mass flow in blocks of 1,000 steps, both cases; the source of the standard errors.</small></li>
+<li><a href="data/D5_axial_boltzmann.csv">D5_axial_*.csv</a> · <a href="data/S3_axial_boltzmann.csv">S3_axial_*.csv</a><small>Gap-averaged pressure and velocity along the channel (<a href="data/D5_axial_dsmc.csv">D5 DSMC</a>, <a href="data/S3_axial_dsmc.csv">S3 DSMC</a>).</small></li>
+<li><a href="data/D5_midsection_boltzmann.csv">D5_midsection_*.csv</a> · <a href="data/S3_midsection_boltzmann.csv">S3_midsection_*.csv</a><small>Velocity across the mid-channel section (<a href="data/D5_midsection_dsmc.csv">D5 DSMC</a>, <a href="data/S3_midsection_dsmc.csv">S3 DSMC</a>).</small></li>
+</ul>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
