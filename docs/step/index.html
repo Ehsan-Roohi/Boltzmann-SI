@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rarefied flow over a backward-facing step in Boltzmann-SI: DSMC, the full Boltzmann equation, the Shakhov model and the R13 and R26 moment equations compared at Kn 0.01, and the vortex that forms on the upper wall at lower Knudsen numbers.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/step/">
+<title>Backward-Facing Step | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.pubs{list-style:none;margin:14px 0 0;padding:0;max-width:96ch}
+.pubs li{padding:14px 0 14px 18px;border-bottom:1px solid #e4e9e7;position:relative}
+.pubs li:last-child{border-bottom:0}
+.pubs li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pubs .t{display:block;font-weight:650;line-height:1.4;font-size:1rem;margin-bottom:4px}
+.pubs .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}.pubs .t a:hover{color:var(--wine);text-decoration-color:var(--wine)}
+.pubs .a,.pubs .v{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.pubs .a strong{color:var(--ink);font-weight:650}
+.pubs .v i{color:var(--ink)}
+.pubs .s{color:var(--wine);font-weight:550}
+.chips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{display:inline-block;font:600 .66rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:#eef2f1;color:var(--muted)}
+.chip.ml{background:#f3e6ea;color:var(--wine)}.chip.shock{background:#e7eef7;color:#2b5d94}.chip.cavity{background:#e4efe7;color:#256b3a}.chip.cyl{background:#fbeee2;color:#9a4a12}.chip.kin{background:#efecf5;color:#5a4a86}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}.pubs li{padding-left:14px}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../assets/support-nav.css">
+<style>
+main figure{max-width:975px;margin:20px 0 12px;border:1px solid var(--line);background:#fff;padding:clamp(8px,1.4vw,18px);border-radius:3px}
+main figure img{display:block;width:100%;height:auto}main figure a{display:block}
+figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px}figcaption b{color:var(--wine)}
+.scroll{overflow-x:auto;max-width:975px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:600px;margin:10px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem}th{color:var(--muted);font-weight:600}
+td:first-child,th:first-child{text-align:left}ul.plain{line-height:1.6;max-width:76ch;padding-left:1.2em}ul.plain li{margin-bottom:6px}
+a.go{color:var(--wine);font-weight:600}
+</style>
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../step/" aria-current="page">Backward-facing step</a><a href="../radiometer/">Crookes radiometer</a></span></span><a href="../benchmark/">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<h1>Backward-facing step</h1>
+<p class="lede">Pressure-driven rarefied flow over a backward-facing step, with the geometry and pressure ratio of <a href="https://doi.org/10.1063/5.0090362" target="_blank" rel="noopener">Mahdavi et al. (2022)</a>. We solve it with DSMC, the full Boltzmann equation, the Shakhov model and the regularised 13- and 26-moment equations (R13, R26): at Kn = 0.01 to rank the models against DSMC, and at lower Knudsen numbers to follow the bubble behind the step and a second vortex that forms on the upper wall.</p>
+
+<section id="case" aria-labelledby="case-h"><h2 id="case-h">The case</h2>
+<p>A channel of height H has a step 0.5H high over its first 1.5H. The channel is 5H long; the low-Knudsen-number runs use 10H. The inlet pressure is twice the outlet pressure, and all walls are diffuse at the temperature T<sub>w</sub>. The gas is monatomic with the variable-hard-sphere viscosity law μ ∝ T<sup>0.74</sup>, and the Knudsen number is based on H.</p>
+<ul class="plain">
+<li><strong>DSMC</strong>: SPARTA, resolved, with the same monatomic gas.</li>
+<li><strong>Full Boltzmann</strong> (ours): 32³ discrete velocities, the fast spectral collision operator for VHS molecules on a 48³ cube, and GSIS acceleration. It converges to a residual of 10<sup>−7</sup> in 58 iterations on the fine mesh (20 790 cells); a mesh with half the cells changes the mass flow by 0.1 %.</li>
+<li><strong>Shakhov model</strong> (ours): the same discrete-velocity solver and acceleration, 11 098 cells.</li>
+<li><strong>R13 and R26</strong> (ours): finite volumes with 32 cells per step height (16 or 32 on the 10H channel). The solvers are described on the <a href="../moments/">Moment methods</a> page.</li>
+</ul></section>
+
+<section id="kn001" aria-labelledby="kn001-h"><h2 id="kn001-h">Five solutions at Kn = 0.01</h2>
+<p>The full Boltzmann and Shakhov solutions differ by only 0.5 % in mass flow, yet both carry 3–4 % less gas than DSMC. The collision model is therefore not the cause, and neither is the mesh. Near the inlet the DSMC gas is up to 2 % warmer than the wall, which no deterministic solution shows. We suspect the DSMC inlet boundary and are testing it.</p>
+<p>The full Boltzmann solution is closest to DSMC in the heat flux q<sub>x</sub>. The Shakhov model corrects only the Prandtl number: it matches the velocity and stress as well, but not the heat flux. R26 has the smallest mass-flow error and is closest to DSMC in the temperature next to the walls, closer even than the full Boltzmann solution. Because the full Boltzmann solution should be the most accurate, we do not read this as an advantage of R26 until the DSMC inlet heating is explained. R13 carries 9 % too little gas and has twice the heat-flux error of R26.</p>
+<div class="scroll"><table>
+<thead><tr><th>Difference from DSMC</th><th>Full Boltzmann</th><th>Shakhov</th><th>R26</th><th>R13</th></tr></thead>
+<tbody>
+<tr><td>Mass flow (DSMC 0.1994)</td><td>−3.7 %</td><td>−3.2 %</td><td>+1.7 %</td><td>−9.0 %</td></tr>
+<tr><td>u, whole field</td><td>2.6 %</td><td>2.1 %</td><td>2.6 %</td><td>7.4 %</td></tr>
+<tr><td>T − T<sub>w</sub>, whole field</td><td>17 %</td><td>16 %</td><td>14 %</td><td>20 %</td></tr>
+<tr><td>T − T<sub>w</sub>, within 0.06H of a wall</td><td>65 %</td><td>60 %</td><td>34 %</td><td>81 %</td></tr>
+<tr><td>q<sub>x</sub>, whole field</td><td>15 %</td><td>21 %</td><td>19 %</td><td>38 %</td></tr>
+<tr><td>σ<sub>xy</sub>, whole field</td><td>2.2 %</td><td>2.2 %</td><td>5.6 %</td><td>8.3 %</td></tr>
+<tr><td>Reattachment behind the step (DSMC 2.20H)</td><td>2.16H</td><td>2.17H</td><td>2.19H</td><td>2.13H</td></tr>
+</tbody></table></div>
+<p class="muted" style="font-size:.9rem">Mass flow ∫ρu dy at x = 0.15H. Fields: relative r.m.s. difference, area-weighted over 0.15H &lt; x &lt; 4.85H, with DSMC averaged over 5 × 5 of its cells; DSMC cells cut by the step faces are left out. Next to the walls T − T<sub>w</sub> is small, so its relative error is large for every model and depends on the mesh (65 % on the fine Boltzmann mesh, 58 % on the coarser one). Reattachment: where u changes sign at y = 0.02H.</p>
+<figure><a href="step-temperature-kn001.png" aria-label="Open full-size figure. Temperature maps with heat-flux lines at Kn 0.01 from DSMC, the full Boltzmann solution and R26."><img src="step-temperature-kn001.png" loading="lazy" alt="Temperature maps with heat-flux lines at Kn 0.01 from DSMC, the full Boltzmann solution and R26."></a><figcaption><b>Temperature and heat-flux lines, Kn = 0.01.</b> (a) DSMC, (b) full Boltzmann, (c) R26. The warm region near the inlet in (a) comes from the DSMC inlet boundary.</figcaption></figure>
+<figure><a href="step-profiles-kn001.png" aria-label="Open full-size figure. Profiles of velocity, temperature and heat flux at two stations for DSMC, full Boltzmann, Shakhov, R26 and R13."><img src="step-profiles-kn001.png" loading="lazy" alt="Profiles of velocity, temperature and heat flux at two stations for DSMC, full Boltzmann, Shakhov, R26 and R13."></a><figcaption><b>Profiles at x = 2.5H (top) and 4.2H (bottom), Kn = 0.01.</b> DSMC (black), full Boltzmann (red), Shakhov (green), R26 (blue, dashed) and R13 (orange, dotted).</figcaption></figure>
+<p>All the Kn = 0.01 fields, with the pointwise error of each solution against DSMC, are in the <a class="go" href="../benchmark/">Benchmark</a>: choose <em>Deterministic Boltzmann against DSMC and DVM</em>, then <em>Backward-facing step</em>.</p>
+</section>
+
+<section id="separation" aria-labelledby="sep-h"><h2 id="sep-h">The bubble behind the step</h2>
+<p>As the Knudsen number falls the gas moves faster and the bubble behind the step grows. Its reattachment point near the lower wall moves from x ≈ 2.2H at Kn = 0.01 to 3.1H at Kn = 0.004, where DSMC and R26 agree, and to 4.0H (DSMC) and 3.7H (R26) at Kn = 0.002. The mass flow of R26 exceeds that of DSMC by 1.7 % at Kn = 0.01, 11 % at Kn = 0.004 and 15 % at Kn = 0.002.</p>
+<figure><a href="step-velocity-dsmc-r26.png" aria-label="Open full-size figure. Velocity maps with streamlines from DSMC and R26 at Knudsen numbers 0.01, 0.004 and 0.002."><img src="step-velocity-dsmc-r26.png" loading="lazy" alt="Velocity maps with streamlines from DSMC and R26 at Knudsen numbers 0.01, 0.004 and 0.002."></a><figcaption><b>Velocity u and streamlines on the 5H channel.</b> DSMC and R26 at Kn = 0.01 (a, b), 0.004 (c, d) and 0.002 (e, f). The dashed line bounds each vortex; blue marks reverse flow.</figcaption></figure>
+</section>
+
+<section id="upper-vortex" aria-labelledby="up-h"><h2 id="up-h">A second vortex on the upper wall</h2>
+<p>Below Kn ≈ 0.002 the jet leaving the step turns towards the lower wall and a second, weaker vortex forms on the upper wall. On the 5H channel it reaches the outlet, so we follow it on a 10H channel. In R26 the reverse flow along the upper wall is barely there at Kn = 0.002 (3.99H &lt; x &lt; 4.37H at y = 0.98H) and spans 2.73H to 6.95H at Kn = 0.001. At Kn = 0.0005, computed with 16 cells per step height, it extends from x ≈ 2.6H to 8.7H and the reverse velocity reaches 0.17 (RT<sub>w</sub>)<sup>1/2</sup>. Between Kn = 0.0008 and 0.00125, meshes with 16 and 32 cells per step height agree to about 5 %.</p>
+<p>An upper-wall vortex also appeared in our earlier DSMC runs of this geometry, and R26 on the same 5H channel places its start at about the same point, x ≈ 3H at Kn = 0.001. Its size and strength at Kn ≤ 0.001 still need an independent check by resolved DSMC or by the full Boltzmann solver on the long channel. At these Knudsen numbers the jet is supersonic; for Kn ≤ 0.001 it is still supersonic at the outlet of the 10H channel.</p>
+<figure><a href="step-upper-vortex-10h.png" aria-label="Open full-size figure. R26 velocity maps with streamlines on the 10H channel for Knudsen numbers from 0.002 to 0.0005, showing the upper-wall vortex."><img src="step-upper-vortex-10h.png" loading="lazy" alt="R26 velocity maps with streamlines on the 10H channel for Knudsen numbers from 0.002 to 0.0005, showing the upper-wall vortex."></a><figcaption><b>The upper-wall vortex in R26, 10H channel.</b> Velocity u and streamlines from Kn = 0.002 (a) to 0.0005 (e); k is the number of cells per step height. Blue marks reverse flow; the dashed line bounds each vortex.</figcaption></figure>
+<figure><a href="step-upper-wall-velocity.png" aria-label="Open full-size figure. Slip velocity on the upper wall and velocity at y = 0.98H against x for several Knudsen numbers."><img src="step-upper-wall-velocity.png" loading="lazy" alt="Slip velocity on the upper wall and velocity at y = 0.98H against x for several Knudsen numbers."></a><figcaption><b>Velocity along the upper wall, R26 on 10H.</b> (a) Slip velocity on the wall; (b) u at y = 0.98H. Solid lines: 32 cells per step height; dashed: 16. The dotted line marks the step edge.</figcaption></figure>
+<figure><a href="step-mach-10h.png" aria-label="Open full-size figure. Mach number maps with the sonic line on the 10H channel at Knudsen numbers 0.002, 0.001 and 0.0005."><img src="step-mach-10h.png" loading="lazy" alt="Mach number maps with the sonic line on the 10H channel at Knudsen numbers 0.002, 0.001 and 0.0005."></a><figcaption><b>Mach number, R26 on 10H.</b> Kn = 0.002 (a), 0.001 (b) and 0.0005 (c). The magenta line is the sonic line, Ma = 1.</figcaption></figure>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
