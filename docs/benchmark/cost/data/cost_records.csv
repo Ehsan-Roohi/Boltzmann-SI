@@ -1,0 +1,16 @@
+flow,case,method,discretisation,hardware,wall_time,notes
+"Cylinder, argon VHS omega=0.81, Mach 10",Kn=0.25,"fast spectral, finite volume","60x64 cells, 144^3",1 NVIDIA A100 80 GB,2.0 h,"plus 1.2 h on 24 CPU cores for the BGK start; ended by the two-hour limit, stored solution is iteration 85"
+"Cylinder, argon VHS omega=0.81, Mach 10",Kn=0.1,"fast spectral, finite volume",192^3,1 NVIDIA H100 80 GB,1.8 h,includes the BGK start
+"Cylinder, argon VHS omega=0.81, Mach 10",Kn=0.05,"fast spectral, finite volume",192^3,1 NVIDIA H200,1.7 h,includes the BGK start; two consecutive jobs
+"Cylinder, argon VHS omega=0.81, Mach 10","Kn=0.01, first grid","fast spectral, finite volume","105x48 cells, 160^3",1 NVIDIA A100 80 GB,4.5 h,two consecutive jobs
+"Cylinder, argon VHS omega=0.81, Mach 10","Kn=0.01, second grid","fast spectral, finite volume","148x64 cells, 160^3",1 NVIDIA H200,1.4 h,
+"Cylinder, argon VHS omega=0.81, Mach 10",Kn=0.25,DSMC (SPARTA),"306,250 cells, 15.4 million particles, 20,000 + 100,000 steps","64 CPU cores, AMD EPYC 7H12",1.7 h,standard error of Cd about 0.02 %
+"Cylinder, argon VHS omega=0.81, Mach 10",Kn=0.1,DSMC (SPARTA),"1,225,000 cells, 48.0 million particles, 25,000 + 50,000 steps","64 CPU cores, AMD EPYC 7H12",5.4 h,standard error of Cd 0.017 %
+"Cylinder, argon VHS omega=0.81, Mach 10",Kn=0.05,DSMC (SPARTA),"1,531,072 cells, 35.4 million particles, 40,000 + 60,000 steps","64 CPU cores, AMD EPYC 7H12",5.3 h,standard error of Cd 0.032 %
+"Cylinder, argon VHS omega=0.81, Mach 10",Kn=0.01,DSMC (SPARTA),"4,254,142 cells, 63.6 million particles, 50,000 + 80,000 steps","64 CPU cores, Intel Xeon 8352Y",9.2 h,"interrupted and resumed: 2.1 h from the run notes and log, 7.1 h from the job accounting; standard error of Cd 0.025 %"
+"Sphere, hard spheres, Mach 1-10","delta=0.1, finest grid","fast spectral, finite volume",96^2,"1 NVIDIA GH200, up to 59 GB",9-29 min,"range over Mach number, iteration loop only; before the correction of the heat-flux relaxation"
+"Sphere, hard spheres, Mach 1-10","delta=0.1, all three grids","fast spectral, finite volume",,1 NVIDIA GH200,15-47 min,"range over Mach number, iteration loop only; before the correction of the heat-flux relaxation"
+"Sphere, hard spheres, Mach 1-10","delta=1, finest grid","fast spectral, finite volume",96^2,"1 NVIDIA GH200, up to 59 GB",0.5-1.1 h,"range over Mach number, iteration loop only; before the correction of the heat-flux relaxation"
+"Sphere, hard spheres, Mach 1-10","delta=1, all three grids","fast spectral, finite volume",,1 NVIDIA GH200,0.9-2.0 h,"range over Mach number, iteration loop only; before the correction of the heat-flux relaxation"
+"Sphere, hard spheres, Mach 1-10","delta=10, finest grid","fast spectral, finite volume",144^2,"1 NVIDIA GH200, up to 59 GB",2.6-16 h,"range over Mach number, iteration loop only; before the correction of the heat-flux relaxation; Mach 1, 2 and 5 only"
+"Sphere, hard spheres, Mach 1-10","delta=10, all three grids","fast spectral, finite volume",,1 NVIDIA GH200,5-25 h,"range over Mach number, iteration loop only; before the correction of the heat-flux relaxation; Mach 1, 2 and 5 only"
