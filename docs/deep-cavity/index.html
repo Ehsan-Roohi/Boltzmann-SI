@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ehsan Roohi and Christopher J. McDevitt compare physics-informed networks with CFD in 2D and 3D deep lid-driven cavities, from the lid to the weakest eddies.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/deep-cavity/">
+<title>Deep Cavity PINNs in 2D and 3D | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;gap:clamp(16px,3vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:70ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+p{line-height:1.6;max-width:72ch;margin:0 0 12px}.muted{color:var(--muted)}
+figure{margin:14px 0 0;overflow-x:auto;border:1px solid var(--line);background:#fff;padding:8px;border-radius:3px}
+figure img{display:block;width:100%;min-width:620px;height:auto}figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px;max-width:90ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px;margin:8px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.schematic svg{display:block;width:100%;max-width:900px;min-width:560px;height:auto}
+table.notation{min-width:640px;width:100%;max-width:1000px}table.notation th,table.notation td{text-align:left;vertical-align:top;line-height:1.45}table.notation td:first-child{white-space:nowrap;font-family:Georgia,"Times New Roman",serif}table.notation td:last-child{color:var(--muted)}
+table.nn{min-width:680px;width:100%;max-width:1100px}table.nn th,table.nn td{text-align:left;vertical-align:top;line-height:1.45}table.nn td.num,table.nn th.num{text-align:right;white-space:nowrap}table.nn td:first-child{white-space:nowrap}
+#network h3{font:500 1.25rem/1.3 Georgia,serif;margin:26px 0 8px}#network code{font-size:.88em;white-space:nowrap}.nnlist{max-width:80ch;padding-left:20px;margin:0 0 12px}.nnlist li{line-height:1.6;margin-bottom:6px}
+#network .schematic svg{max-width:1000px;min-width:640px}
+.notation-tbody-head td{font-weight:600;color:var(--wine)!important;padding-top:16px;font-family:inherit!important}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('main').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});});</script>
+<style>.eq,.scroll,.katex-display{position:relative}td .katex{white-space:nowrap}.eq .katex{font-size:1.12em}.eq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}span.eq{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}span.eq .katex{font-size:1em}</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../assets/support-nav.css">
+<style>
+main .byline{color:var(--wine);margin:18px 0;font-size:1rem}
+.jump,.choice{display:flex;flex-wrap:wrap;gap:12px 24px;margin:18px 0 24px;color:var(--wine)}
+.jump a,.choice a{font-weight:600;text-underline-offset:5px}
+.choice a[aria-current=true]{background:var(--wine);color:white}
+.choice a{padding:8px 14px;border:1px solid var(--wine);text-decoration:none;border-radius:3px}
+main figure{max-width:975px;margin:20px 0 12px;padding:clamp(8px,1.4vw,18px)}
+main figure img{min-width:0;width:100%;height:auto}
+main figure a{display:block} main figcaption{max-width:none}
+main figcaption b{color:var(--wine)}
+main a:focus-visible{outline-offset:2px}
+main section{scroll-margin:18px}
+main table{width:100%;max-width:825px}
+main th,main td{padding:9px 12px}
+main .scroll{margin:16px 0}
+main .minor{font-size:.92rem;color:var(--muted)}
+</style></head>
+<body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/" aria-current="page">Deep cavity PINNs</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></span></span><a href="../benchmark/">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<h1>How deep can a physics-informed network see?</h1>
+<p class="byline"><strong>Ehsan Roohi</strong> · University of Massachusetts Amherst<br><strong>Christopher J. McDevitt</strong> · University of Florida</p>
+<p class="lede">In a deep lid-driven cavity, the sliding lid sets the fluid in motion. Each successive eddy turns in the opposite direction and carries far less motion. Can a physics-informed neural network (PINN) find the weakest eddy and predict how fast it turns?</p>
+<p>We solve the steady incompressible Navier–Stokes equations. The two-dimensional tests probe how the network enforces the wall conditions. The preliminary three-dimensional results show what changes when fluid can move across the span.</p>
+<div class="jump"><a href="#two">2D · Wall conditions</a><a href="#depth">2D · Ten widths deep</a><a href="#three">3D · PINN and OpenFOAM</a><a href="#midplane">Compare midplanes</a></div>
+<section id="two"><h2>2D · What changes when the walls move farther apart?</h2>
+<p>Let <i>W</i> be the cavity width, <i>D</i> its depth and <i>U</i> the lid speed. We vary the Reynolds number Re = <i>UW</i>/ν, where ν is the kinematic viscosity. The lid velocity tapers smoothly to zero at the corners. The network learns from the governing equations and boundary conditions. We use CFD solutions to check its predictions after training.</p>
+<figure><a href="depth-five.png" aria-label="Open full-size figure. Four streamline overlays in cavities five widths deep, at Re 100, 250, 500 and 1000."><img src="depth-five.png" loading="lazy" alt="Four streamline overlays in cavities five widths deep, at Re 100, 250, 500 and 1000."></a><figcaption><b>Five widths deep.</b> Solid black curves show spectral/<i>hp</i> CFD and dashed orange curves show the PINN. The spacing of the drawn lines does not measure speed. Select any figure to enlarge it.</figcaption></figure>
+<h3>Why the boundary factor matters</h3>
+<p>To impose the wall conditions exactly, we multiply the network correction by a factor that vanishes at the walls. With the usual polynomial, the factor near the lid shrinks as the cavity gets deeper. We instead use a factor that depends on distance to each wall on a fixed local scale and supply those distances to the network. Rescaling the polynomial by <i>D/W</i> also restores accuracy in the tests. This points to the scale of the factor near the lid.</p>
+<div class="scroll" tabindex="0"><table>
+<caption>Interior velocity error at D/W = 5 · normalized RMS error (%) against spectral/<i>hp</i> CFD</caption>
+<thead><tr><th scope="col">Re</th><th scope="col">Original training</th><th scope="col">Polynomial, matched training</th><th scope="col">Wall-local PINN</th></tr></thead>
+<tbody><tr><th scope="row">100</th><td>7.6</td><td>0.07</td><td>0.10</td></tr><tr><th scope="row">250</th><td>6.7</td><td>0.56</td><td>0.065</td></tr><tr><th scope="row">500</th><td>7.9</td><td>2.6</td><td>0.072</td></tr><tr><th scope="row">1000</th><td>5.1</td><td>Diverged</td><td>0.081</td></tr></tbody></table></div>
+<p class="minor">The interior excludes a strip of width 0.02W at each wall. The matched polynomial run uses the same training points and schedule as the wall-local run. At Re = 1000, the wall-local velocity error is 0.081% in the interior and 2.8% in the floor region.</p></section>
+<section id="depth"><h2>2D · Finding an eddy and measuring its strength</h2>
+<p>At <i>D/W</i> = 10 the speed spans roughly sixteen orders of magnitude. Below the upper eddies, each successive eddy is about 1.40 widths tall and about 360 times weaker than the preceding one. The pattern follows Moffatt’s Stokes solution for a channel.</p>
+<figure><a href="depth-ten.png" aria-label="Open full-size figure. Streamfunction contours and horizontal RMS speed versus height for four Reynolds numbers in the ten-width cavity."><img src="depth-ten.png" loading="lazy" alt="Streamfunction contours and horizontal RMS speed versus height for four Reynolds numbers in the ten-width cavity."></a><figcaption><b>Ten widths deep.</b> At left, black finite-volume contours and orange dashed PINN contours. At right, lines show finite-volume speeds and circles show PINN predictions. Round-off affects the full-domain finite-volume result in the lowest width.</figcaption></figure>
+<p>The dividing streamlines lie within 0.02<i>W</i> of the reference positions, yet the PINN underestimates the speed near the floor by about a fifth. At Re = 1000 and a height of 0.35<i>W</i> above the floor, the horizontal RMS speed divided by <i>U</i> is 2.03 × 10<sup>−17</sup> for the PINN and 2.61 × 10<sup>−17</sup> for a rescaled finite-volume calculation of the lower region.</p></section>
+<section id="three"><h2>3D · Where does fluid move across the span?</h2>
+<p class="minor">Preliminary results · D/W = 5 · Re = 100 and 250</p>
+<p>The midplane alone can conceal three-dimensional motion. Follow a streamline in the left pair of plots. Its color changes as the fluid travels across the span. In the right pair, the spanwise velocity reverses sign across the midplane, where symmetry makes that component vanish.</p>
+<figure><a href="spanwise.png" aria-label="Open full-size figure. PINN and OpenFOAM streamlines colored by spanwise position and signed spanwise velocity fraction at Re 250."><img src="spanwise.png" loading="lazy" alt="PINN and OpenFOAM streamlines colored by spanwise position and signed spanwise velocity fraction at Re 250."></a><figcaption><b>Re = 250.</b> Both solutions use the same streamline seeds. The right panels show the spanwise velocity divided by speed at z = 0.1, 0.5 and 0.9. The OpenFOAM mesh has 96 × 339 × 96 cells.</figcaption></figure>
+<h3 id="midplane">Compare the midplane at two Reynolds numbers</h3>
+<div class="choice" aria-label="Midplane comparisons"><a href="#r100">Re = 100</a><a href="#r250">Re = 250</a></div>
+<p>The four pairs show speed, pressure, spanwise vorticity and in-plane streamlines. Each pair puts the PINN on the left and OpenFOAM on the right. Both calculations show four eddies, including the one nearest the floor. Agreement in eddy count alone does not establish local accuracy.</p>
+<div id="r100"><figure><a href="midplane-100.png" aria-label="Open full-size figure. Midplane fields for PINN and OpenFOAM at Reynolds number 100."><img src="midplane-100.png" loading="lazy" alt="Midplane fields for PINN and OpenFOAM at Reynolds number 100."></a><figcaption><b>Re = 100 · z = 0.5.</b> The direction field in the last pair makes the weak lower eddies visible.</figcaption></figure></div><div id="r250"><figure><a href="midplane-250.png" aria-label="Open full-size figure. Midplane fields for PINN and OpenFOAM at Reynolds number 250."><img src="midplane-250.png" loading="lazy" alt="Midplane fields for PINN and OpenFOAM at Reynolds number 250."></a><figcaption><b>Re = 250 · z = 0.5.</b> Speed drops by about nine orders of magnitude from the lid to the floor.</figcaption></figure></div>
+</section>
+<section><h2>Research notes</h2>
+<p>The 2D results come from our manuscript <i>Wall-local boundary constraints in physics-informed neural networks for deep lid-driven cavity flow</i>. The 3D comparisons are a separate study in progress, shown here as of 19 December 2026.</p>
+<p class="minor">Computing resources for the 2D study came from UMass Amherst Unity and University of Florida Research Computing. C. J. McDevitt acknowledges U.S. Department of Energy support under award DE-SC0024634.</p>
+<p>For the molecular velocity distribution in a rarefied gas, see the <a href="../cavity/">RaySpec and Ray-PINN cavity study</a>.</p>
+</section>
+<script>
+(function(){
+ const links=Array.from(document.querySelectorAll('.choice a'));
+ function select(key){
+   links.forEach(a=>{const on=a.hash===key; a.setAttribute('aria-current',String(on));document.getElementById(a.hash.slice(1)).hidden=!on;});
+ }
+ links.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();select(a.hash);history.replaceState(null,'',a.hash);}));
+ select(location.hash==='#r100'?'#r100':'#r250');
+})();
+</script>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
