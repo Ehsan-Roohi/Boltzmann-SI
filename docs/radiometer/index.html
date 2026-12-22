@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Why a Crookes radiometer can reverse after the lamp goes out. Video observations and DSMC torque calculations for a four-vane rotor.">
+<meta name="description" content="Why a Crookes radiometer can reverse after the lamp goes out. MIE 402 video, free-molecular theory, 3D DSMC and a deterministic Boltzmann solution.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/radiometer/">
 <title>Crookes Radiometer | Boltzmann-SI</title>
 <style>
@@ -39,6 +39,25 @@ nav[aria-label="Main"] a{white-space:nowrap}
 @media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
 .bar{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:18px 0 10px;max-width:76ch}.bar span{background:var(--wine)}.bar span+span{background:#49758c}.bar span:last-child{background:#bfad88}
 .cases{max-width:760px;margin:18px 0}.case{display:grid;grid-template-columns:88px 1fr 124px;align-items:center;gap:12px;padding:9px 0;font-variant-numeric:tabular-nums}.axis{position:relative;background:linear-gradient(90deg,transparent 39.8%,#59676d 39.8% 40.2%,transparent 40.2%);height:30px}.axis b{position:absolute;top:6px;height:18px;background:var(--wine)}.axis b.neg{background:#356782}.case span:last-child{text-align:right}.case:first-child{font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--line)}@media(max-width:520px){.case{grid-template-columns:70px 1fr 98px;font-size:.82rem;gap:5px}}
+.eyetag{color:var(--wine);font-size:.79rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.jump,.resources{display:flex;flex-wrap:wrap;gap:10px 22px;line-height:1.55;margin:18px 0 25px}
+.jump a,.resources a,main a{color:var(--wine);text-underline-offset:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,58px);align-items:start;margin-top:20px}
+main figure{margin:0}main video{display:block;width:100%;height:auto;max-height:65vh;background:#15232b;border-radius:6px}
+main figcaption,.note{color:var(--muted);font-size:.92rem;line-height:1.55;margin:10px 0}
+main h3{font-size:1.1rem;margin:0 0 10px}main h2{margin-bottom:16px}
+.panel{background:#edf2f2;border-radius:8px;padding:clamp(14px,2vw,26px)}
+.panel p:last-child{margin-bottom:0}
+.eq{font:1.28rem Georgia,serif;margin:14px 0 18px}
+main table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+main td,main th{padding:10px 4px;text-align:right;border-bottom:1px solid #bdcbcb}
+main th:first-child,main td:first-child{text-align:left}
+main caption{font-weight:bold;text-align:left;line-height:1.45;padding:0 0 12px}
+.slope{display:grid;grid-template-columns:1fr 3.2em;align-items:center;gap:10px;margin:7px 0 15px;font-variant-numeric:tabular-nums}
+.slope i{display:block;background:#356782;height:12px}.slope i.ac{background:var(--wine)}
+.slope span{text-align:right}
+.pair .cases{margin-top:0}.pair .case{grid-template-columns:56px 1fr 112px;gap:7px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}.panel{max-width:100%}main table{font-size:.85rem}.pair .case{grid-template-columns:52px 1fr 94px;font-size:.82rem}}
 </style>
 <link rel="stylesheet" href="../assets/method.css">
 <style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
@@ -52,27 +71,69 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../radiometer/" aria-current="page">Crookes radiometer</a></span></span><a href="../benchmark/">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <h1>Why does a Crookes radiometer reverse?</h1>
-<p class="lede">Under a lamp, the rotor spins with the black faces trailing. Switch the lamp off and the rotor sometimes stops, then turns backwards. What changes the direction of the torque?</p>
-<p class="muted">Yuyuan Zhang, Nazila Emamdoost and Ehsan Roohi · University of Massachusetts Amherst · Research in progress</p>
-<section><h2>What the camera recorded</h2>
-<p>We reviewed 65 lamp-off videos frame by frame. In 39 recordings (60%), the rotor reversed. In 24, it stopped without a visible reversal before the recording ended. Two recordings were inconclusive.</p>
+<p class="lede">Switch off the lamp and the rotor coasts to a stop. Sometimes it starts turning backwards. The gas can already be pushing it backwards while the vanes are still moving forwards.</p>
+<p class="muted">Yuyuan Zhang, Nazila Emamdoost and Ehsan Roohi · University of Massachusetts Amherst</p>
+<div class="jump"><a href="#experiments">01 Experiments</a><a href="#theory">02 Kinetic theory</a><a href="#dsmc">03 3D DSMC</a><a href="#boltzmann">04 Boltzmann solution</a></div>
+<section id="experiments"><p class="eyetag">01 · Experiments and high-speed imaging</p>
+<h2>Watch two rotors change direction</h2>
+<div class="pair"><figure>
+<video controls muted playsinline preload="none" poster="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-paired-lamp-reversal.jpg" aria-label="Two radiometers after lamp-off, with the reversal times described below"><source src="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-paired-lamp-reversal.mp4" type="video/mp4"><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#nov20-3046">Watch the paired experiment</a></video>
+<figcaption>In this MIE 402 recording, the tall rotor reverses about 25 seconds after lamp-off. The green-base rotor takes about 70 seconds. <a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#nov20-3046">View the full recording and stills</a>.</figcaption>
+</figure><div>
+<h3>What happened in 65 recordings?</h3>
+<p>Frame-by-frame analysis identified a reversal in 39 recordings (60%). In 24 the rotor stopped with no visible reversal before recording ended. Two were inconclusive.</p>
 <div class="bar" aria-hidden="true"><span style="flex:39"></span><span style="flex:24"></span><span style="flex:2"></span></div>
-<p><strong style="color:var(--wine)">39 reversed</strong> &nbsp;·&nbsp; <strong style="color:#356782">24 stopped</strong> &nbsp;·&nbsp; 2 inconclusive</p>
-<p>Coast-down tests help separate mechanical drag from the torque exerted by the gas. Heating and cooling the glass independently also lets us change the temperature difference between the rotor and the bulb.</p></section>
-<section><h2>Two effects compete on each vane</h2>
-<p>Molecules leaving a hotter face transfer more momentum to the vane. Even when the two faces have the same temperature, they can exchange energy with the gas at different rates. That second contribution depends on how warm the vanes are relative to the glass and on the difference in thermal accommodation between the surfaces.</p>
-<p>As the rotor cools, the two contributions can oppose each other. The rotor reverses only if the opposing torque can overcome friction after the rotor stops.</p></section>
-<section><h2>How much cooling cancels the torque?</h2>
-<p>In these three-dimensional direct simulation Monte Carlo (DSMC) calculations, nitrogen surrounds the four vanes at 0.30 Pa. The glass stays at 296 K and the mean vane temperature at 326 K. Only the difference between the black and bare face temperatures changes.</p>
-<div class="cases"><div class="case"><span>ΔT (K)</span><span>← Reverse &nbsp; · &nbsp; Forward →</span><span>Torque (nN·m)</span></div>
+<p class="note"><strong style="color:var(--wine)">39 reversed</strong> · <strong style="color:#356782">24 stopped</strong> · 2 inconclusive</p>
+<p>In separate tests on bulb A4, coast-down measurements gave a drag time of 19–20 s. After 2–6 minutes of light, the speed records indicate a backward thermal torque within 20 s of switch-off. At peak reverse speed, accounting for pivot friction gives a torque about 1.5–3% of the lamp-on value.</p>
+</div></div>
+<div class="resources"><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html"><strong>MIE 402 · Lab 6: Radiometer ↗</strong></a><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#controlled-runs">Protocol and run sheet</a><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#thermal-images">Thermal images</a></div>
+<p class="note">MIE 402 students recorded many of the videos in Fall 2026. The counts are preliminary. The draft calls for additional human checks of a subset of the recordings.</p></section>
+<section id="theory"><p class="eyetag">02 · Free-molecular theory and the first collision</p>
+<h2>Two temperature differences drive the rotor</h2>
+<div class="pair"><div><h3>From the walls to the vanes</h3>
+<p>In the free-molecular limit, molecules travel between surfaces without colliding with one another. In a closed bulb the glass sends molecules back to the rotor. We determine the outgoing molecular flux from the incoming flux at each surface.</p>
+<p>The first-collision correction includes the change in wall emission caused by collisions along those paths. For the plate studied by Taguchi and Aoki (2012), holding wall emission fixed would give the wrong sign for the correction.</p></div>
+<div class="panel"><h3>How the contributions combine</h3>
+<p class="eq">τ ≈ S<sub>f</sub> (T<sub>b</sub> − T<sub>s</sub>) + S<sub>α</sub> (T̄<sub>v</sub> − T<sub>w</sub>)</p>
+<p><strong>Face term.</strong> The black and bare faces differ in temperature. The warmer face transfers more momentum to the gas.</p>
+<p><strong>Accommodation term.</strong> Even at equal face temperatures, the surfaces can exchange energy differently with the gas. This contribution depends on the mean vane temperature relative to the glass.</p>
+<p class="note">The sensitivities depend on pressure and surface properties. S<sub>α</sub> includes the accommodation contrast and vanishes for identical accommodation.</p></div></div></section>
+<section id="dsmc"><p class="eyetag">03 · Three-dimensional DSMC</p><h2>When do the two torques cancel?</h2>
+<div class="pair"><div><h3>Nitrogen in a closed bulb</h3>
+<p>In this direct simulation Monte Carlo sweep, the pressure is 0.30 Pa, the glass is at 296 K and the mean vane temperature is 326 K. At equal face temperatures the rotor still experiences a forward torque. When the bare face is 4 K warmer, the net torque is consistent with zero.</p>
+<p>Two independent DSMC codes agree within 0.1% for the same validation case. The pressure difference extends across the vane and grows towards its tip, where the longer lever arm increases the torque.</p></div>
+<figure><div class="cases"><div class="case"><span>ΔT (K)</span><span>← Reverse &nbsp; · &nbsp; Forward →</span><span>Torque (nN·m)</span></div>
 <div class="case"><span>+20</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;width:48%"></b></div><span>48.0 ± 0.5</span></div>
 <div class="case"><span>+4</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;width:15.8%"></b></div><span>15.8 ± 0.5</span></div>
 <div class="case"><span>0</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;width:7.9%"></b></div><span>7.9 ± 0.6</span></div>
-<div class="case"><span>-4</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;width:0.34%"></b></div><span>0.34 ± 0.54</span></div>
-<div class="case"><span>-20</span><div class="axis" aria-hidden="true"><b class="neg" style="left:7.399999999999999%;width:32.6%"></b></div><span>-32.6 ± 0.6</span></div></div>
+<div class="case"><span>-4</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;min-width:1px;width:0.34%"></b></div><span>0.34 ± 0.54</span></div>
+<div class="case"><span>-20</span><div class="axis" aria-hidden="true"><b class="neg" style="left:7.4%;width:32.6%"></b></div><span>-32.6 ± 0.6</span></div></div>
 <p class="muted">ΔT = black face temperature minus bare face temperature. Positive torque means the black faces trail. The accommodation coefficients are 1.00 and 0.85, respectively. Uncertainties are sampling standard errors.</p>
-<p>At equal face temperatures the gas still drives the rotor forward. When the bare face is 4 K warmer, the computed torque is consistent with zero. The crossover depends on the prescribed temperatures and surface properties. The videos measure rotation and cannot determine the two face temperatures independently.</p></section>
-<section><h2>Manuscript in preparation</h2><p><i>Competing thermal torques and torque reversal in a closed Crookes radiometer</i>. Preliminary results from the 15 December 2026 draft, table 9 and the lamp-off video survey.</p><p><a href="../publications/#radiometer">Publication record</a> · <a href="../thermal-creep/">Thermal creep in a short channel</a></p></section>
+<figcaption>Five simulated cases from table 9. The temperatures are prescribed inputs.</figcaption></figure></div>
+<div class="pair"><div><h3>Under illumination</h3><p>The inferred steady face difference is 7–10 K. For the conditions modelled, it supplies 60–70% of the lamp-on torque. The two contributions are comparable near a 5 K difference.</p></div>
+<div><h3>What remains uncertain?</h3><p>The vane temperatures were not measured directly. External heating and cooling rule out an explanation based solely on accommodation contrast with uniform glass. The measurements cannot yet distinguish transient face heating from a nonuniform glass temperature.</p></div></div></section>
+<section id="boltzmann"><p class="eyetag">04 · Deterministic Boltzmann solution</p>
+<h2>Which torque weakens faster as collisions increase?</h2>
+<p>We solve the steady nonlinear hard-sphere Boltzmann equation in a two-dimensional mid-plane section through the four vanes. This simplified monatomic gas lets us isolate the two mechanisms across the transition regime. The three-dimensional nitrogen calculations above address the experimental rotor.</p>
+<div class="pair"><figure class="panel"><h3>Initial loss of torque</h3>
+<p class="note">For small a/λ, the fraction of torque remaining is approximately 1 − c₁ a/λ. Here a is the vane length and λ the mean free path. A larger c₁ means faster loss.</p>
+2D section · face<div class="slope"><i aria-hidden="true" class="" style="width:30.0%"></i><span>0.15</span></div>
+2D section · accommodation<div class="slope"><i aria-hidden="true" class="ac" style="width:86.0%"></i><span>0.43</span></div>
+3D rotor · face<div class="slope"><i aria-hidden="true" class="" style="width:34.8%"></i><span>0.174</span></div>
+3D rotor · accommodation<div class="slope"><i aria-hidden="true" class="ac" style="width:69.2%"></i><span>0.346</span></div>
+<figcaption>The accommodation contribution weakens about three times faster in the section and twice as fast in the 3D calculation. The bare-face accommodation coefficients are 0.90 and 0.85, respectively.</figcaption></figure>
+<div><table><caption>Mid-plane section · torque magnitude |τ|/(pa²), case A</caption><thead><tr><th scope="col">δ</th><th scope="col">Boltzmann</th><th scope="col">2D DSMC</th></tr></thead><tbody>
+<tr><th scope="row">0.1</th><td>0.01954</td><td>0.01928 ± 0.00013</td></tr>
+<tr><th scope="row">0.3</th><td>0.01843</td><td>0.01850 ± 0.00014</td></tr>
+<tr><th scope="row">1</th><td>0.01482</td><td>0.01514 ± 0.00013</td></tr>
+<tr><th scope="row">3</th><td>0.00817</td><td>0.00830 ± 0.00014</td></tr></tbody></table>
+<p class="note">p is gas pressure and a/λ = 1.108δ. Case A uses black, bare and glass temperatures of 364, 354 and 299 K. DSMC uncertainties come from ten sampling blocks.</p>
+<p>Across eight comparisons, including the four shown, the largest difference is 1.6% of the <em>free-molecular torque of case A</em>. The angular momentum balance closes to within 1% through a/λ ≈ 3.3.</p></div></div>
+<h3 style="margin-top:24px">Do the two contributions still add up?</h3>
+<p>Yes. In the section, weighting the face term by the mean accommodation coefficient and adding the accommodation term reproduces the combined torque within 0.3% through a/λ ≈ 3.3. The accommodation torque falls to half its free-molecular value at a/λ ≈ 1.6–1.7. The face torque reaches that point near 3.1.</p></section>
+<section id="manuscript"><p class="eyetag">Manuscript in preparation</p><h2>Competing thermal torques and torque reversal in a closed Crookes radiometer</h2>
+<p class="muted">Preliminary results from the 18 December 2026 draft · Sections 3–11, tables 9–13 and figure 19.</p>
+<p><a href="../publications/#radiometer">Publication record</a> · <a href="../boltzmann/">Deterministic Boltzmann methods</a> · <a href="../thermal-creep/">Thermal creep</a></p></section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
 </body></html>
