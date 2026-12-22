@@ -82,7 +82,7 @@ main .minor{font-size:.92rem;color:var(--muted)}
 <div class="scroll" tabindex="0"><table>
 <caption>Interior velocity error at D/W = 5 · normalized RMS error (%) against spectral/<i>hp</i> CFD</caption>
 <thead><tr><th scope="col">Re</th><th scope="col">Original training</th><th scope="col">Polynomial, matched training</th><th scope="col">Wall-local PINN</th></tr></thead>
-<tbody><tr><th scope="row">100</th><td>7.6</td><td>0.07</td><td>0.10</td></tr><tr><th scope="row">250</th><td>6.7</td><td>0.56</td><td>0.065</td></tr><tr><th scope="row">500</th><td>7.9</td><td>2.6</td><td>0.072</td></tr><tr><th scope="row">1000</th><td>5.1</td><td>Diverged</td><td>0.081</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">100</th><td>7.6</td><td>0.07</td><td>0.10</td></tr><tr><th scope="row">250</th><td>6.7</td><td>0.56</td><td>0.065</td></tr><tr><th scope="row">500</th><td>7.8</td><td>2.6</td><td>0.072</td></tr><tr><th scope="row">1000</th><td>5.1</td><td>Diverged</td><td>0.081</td></tr></tbody></table></div>
 <p class="minor">The interior excludes a strip of width 0.02W at each wall. The matched polynomial run uses the same training points and schedule as the wall-local run. At Re = 1000, the wall-local velocity error is 0.081% in the interior and 2.8% in the floor region.</p></section>
 <section id="depth"><h2>2D · Finding an eddy and measuring its strength</h2>
 <p>At <i>D/W</i> = 10 the speed spans roughly sixteen orders of magnitude. Below the upper eddies, each successive eddy is about 1.40 widths tall and about 360 times weaker than the preceding one. The pattern follows Moffatt’s Stokes solution for a channel.</p>
@@ -100,9 +100,9 @@ main .minor{font-size:.92rem;color:var(--muted)}
 <div id="r100"><figure><a href="midplane-100.png" aria-label="Open full-size figure. Midplane fields for PINN and OpenFOAM at Reynolds number 100."><img src="midplane-100.png" loading="lazy" alt="Midplane fields for PINN and OpenFOAM at Reynolds number 100."></a><figcaption><b>Re = 100 · z = 0.5.</b> The direction field in the last pair makes the weak lower eddies visible.</figcaption></figure></div><div id="r250"><figure><a href="midplane-250.png" aria-label="Open full-size figure. Midplane fields for PINN and OpenFOAM at Reynolds number 250."><img src="midplane-250.png" loading="lazy" alt="Midplane fields for PINN and OpenFOAM at Reynolds number 250."></a><figcaption><b>Re = 250 · z = 0.5.</b> Speed drops by about nine orders of magnitude from the lid to the floor.</figcaption></figure></div>
 </section>
 <section><h2>Research notes</h2>
-<p>The 2D results come from our manuscript <i>Wall-local boundary constraints in physics-informed neural networks for deep lid-driven cavity flow</i>. The 3D comparisons are a separate study in progress, shown here as of 19 December 2026.</p>
+<p>The 2D and 3D results belong to one manuscript, <i>Hard-constrained physics-informed neural networks for deep lid-driven cavities</i>. It also covers the three-dimensional cavity at Re = 500 and a lid-driven wedge. An earlier version with the 2D results is on arXiv: <a href="https://arxiv.org/abs/2610.38814" target="_blank" rel="noopener">arXiv:2610.38814</a>.</p>
 <p>The code is on GitHub: <a href="https://github.com/Ehsan-Roohi/Cavity/tree/main/deep_cavity_pinn" target="_blank" rel="noopener">github.com/Ehsan-Roohi/Cavity/deep_cavity_pinn</a>. It covers the two-dimensional cavity, the three-dimensional cavity and the lid-driven wedge.</p>
-<p class="minor">Computing resources for the 2D study came from UMass Amherst Unity and University of Florida Research Computing. C. J. McDevitt acknowledges U.S. Department of Energy support under award DE-SC0024634.</p>
+<p class="minor">Computing resources came from HiPerGator at the University of Florida, the Unity Research Computing Platform and the AI Computing Resource (AICR). Tests of the 3D training used TACC Vista through the NAIRR Pilot (NAIRR260731). C. J. McDevitt acknowledges U.S. Department of Energy support under award DE-SC0024634.</p>
 <p>For the molecular velocity distribution in a rarefied gas, see the <a href="../cavity/">RaySpec and Ray-PINN cavity study</a>.</p>
 </section>
 <script>
