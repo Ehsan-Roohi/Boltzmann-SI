@@ -12,6 +12,7 @@ DSMC reference values: D5 0.019035596, S3 0.047721797.
 | File | Content |
 |---|---|
 | mass_flow_runs.csv | Every deterministic run: r (mesh has 65 r^2 upper-half cells), N (N^3 velocity points), angular rule, velocity cutoff, cell-average mass flow, mean face flux, difference of the cell average from DSMC, iterations, run time on one laptop GPU. The two series were run with different batch settings, so their times are not comparable. |
+| low_memory_run.csv | Case D5, r = 4, N = 56, 3x6, solved with the earlier solver on the laptop GPU and with its low-memory version on six CPU cores of the same laptop. Same mesh, scheme and stopping rule. Memory in units of 10^9 bytes; for the CPU run it is that of the whole process. |
 | D5_boltzmann_fields.csv, S3_boltzmann_fields.csv | Cell centres x, y and sizes dx, dy in units of h (upper half, y from the centreline; channel at 10 < x < 15), then n, ux, uy, uz, T, p in units of n1, sqrt(2 R T1), T1, p1. D5: r = 6, N = 56, 3x6. S3: r = 4, N = 56, 3x6. |
 | D5_dsmc_channel.dat, S3_dsmc_channel.dat | DSMC time-averaged fields in the 100 x 20 channel cells, SI units; columns are listed in the file header. x and y start at the lower left of reservoir 1. |
 | dsmc_block_means.csv | DSMC mass flow averaged over consecutive blocks of 1,000 time steps. |
