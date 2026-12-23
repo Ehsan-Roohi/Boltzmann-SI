@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What turns the light mill? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about the Crookes radiometer: in a molecular simulation without any light, the wheel still turns. The gas that is left in the bulb pushes it.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/light-mill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="What turns the light mill? | Visualizing Kinetic Theory">
+<meta property="og:description" content="A light mill runs in a simulation that contains no light at all. Follow the molecules that turn the wheel. A 2 min 13 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/light-mill/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/light-mill/light-mill.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A light mill on a table in a sunbeam: a glass bulb with four small vanes, black on one side and bright on the other.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<style>
+header{padding-top:12px}
+main{padding-top:clamp(24px,3.5vw,46px);padding-bottom:44px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:Baskerville,Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.1}
+h1{font-size:clamp(2.2rem,4.5vw,3.85rem);text-wrap:balance}
+h2{font-size:clamp(1.65rem,2.6vw,2.35rem)}
+.introduction{font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.55;color:var(--muted);margin:12px 0 clamp(20px,2.2vw,32px);max-width:71ch}
+.screening{display:grid;grid-template-columns:minmax(0,2.32fr) minmax(282px,1fr);gap:clamp(22px,3vw,42px);align-items:start}
+.player{position:relative;overflow:hidden;border-radius:7px;isolation:isolate;background:#05121d}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+video:focus-visible,.play:focus-visible{outline-color:white;outline-offset:-4px}
+.play{position:absolute;inset:0;width:100%;display:grid;place-items:center;border:0;background:none}
+.play[hidden]{display:none}
+.play svg{width:clamp(48px,5vw,74px);height:auto;display:block;border-radius:50%;color:white;background:rgba(6,23,34,.78);border:2px solid #fff;box-shadow:0 4px 14px #00111e44}
+.play:hover svg{background:var(--wine)}
+.meta{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;justify-content:space-between;padding:12px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
+main a{color:var(--wine);font-weight:600;text-decoration-thickness:1px}
+main a:hover{text-decoration-thickness:2px}
+#download{padding:0;border:0;background:transparent;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:.22em}
+#download:disabled{opacity:.7;cursor:progress}
+#status:not(:empty){color:var(--wine);font-size:.94rem;margin-top:12px}
+.episode{color:var(--wine);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:2px 0 10px}
+.chapter-title{margin:20px 0 8px;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.095em}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chapters li{border-bottom:1px solid var(--line)}
+.jump{display:flex;gap:11px;text-align:left;width:100%;align-items:baseline;border:0;background:none;padding:clamp(9px,.95vw,14px) 5px;font-size:.94rem;line-height:1.35}
+.stamp{flex:none;width:3.05em;font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;color:var(--wine)}
+.jump:hover,.jump[aria-current]{background:#f6edf0;color:var(--wine)}
+.jump[aria-current]{box-shadow:inset 3px 0 var(--wine);font-weight:600}
+.jump[aria-current] .stamp{padding-left:4px}
+.followup{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:clamp(18px,4vw,55px);margin-top:36px;border-top:1px solid var(--line);padding:30px 0}
+.followup p{font-size:1.02rem;line-height:1.65;max-width:70ch}
+.links{display:flex;gap:10px 25px;flex-wrap:wrap;margin-top:14px;font-size:.95rem}
+details{border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:18px 0;color:var(--wine)}
+.transcript{max-width:77ch;line-height:1.65;padding-bottom:8px}
+.transcript p{margin:0 0 16px}
+.transcript button{border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.2em}
+footer{flex-wrap:wrap}
+@media(max-width:950px){
+  .screening,.followup{grid-template-columns:1fr}
+  .chapters ol{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .chapter-title{margin-top:14px}
+  .followup{margin-top:25px;gap:10px;padding:24px 0}
+}
+@media(max-width:675px){
+  .chapters ol{display:block}
+  .jump{min-height:44px;padding-block:12px}
+  .meta{font-size:.81rem}
+  .play svg{width:45px}
+  .links,footer{flex-direction:column}
+  nav[aria-label="Main"]{font-size:.86rem}
+  .dd-menu a{white-space:normal!important}
+  .dd-menu{min-width:min(244px,90vw)}
+}
+@media(max-width:410px){.dd-menu{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em}}
+@media print{.play,nav,.chapters ol{display:none}}
+.crumb{font-size:.95rem;margin-bottom:10px}
+.followup p+p{margin-top:14px}
+.sources{border:0;display:grid;gap:10px;font-size:.98rem;line-height:1.55;max-width:75ch}
+</style>
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory</a></p>
+  <h1 id="film-title">What turns the light mill?</h1>
+  <p class="introduction">It has no motor, but in the sun it spins. Follow the few molecules that are left in the bulb and see what really pushes the vanes.</p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="light-mill.jpg" aria-labelledby="film-title">
+          <source src="light-mill.mp4" type="video/mp4">
+          <track kind="captions" src="light-mill.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="light-mill.fa.vtt" srclang="fa" label="فارسی">
+          <a href="light-mill.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play What turns the light mill?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="light-mill.mp4" download>Download MP4 (24 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 03 &nbsp;·&nbsp; 2 min 13 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a chapter</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>What turns this little wheel?</button></li>
+        <li><button class="jump" type="button" data-seconds="8.2"><span class="stamp">0:08</span>Does light push it?</button></li>
+        <li><button class="jump" type="button" data-seconds="24.4"><span class="stamp">0:24</span>Almost empty</button></li>
+        <li><button class="jump" type="button" data-seconds="41.9"><span class="stamp">0:41</span>A light mill in the computer</button></li>
+        <li><button class="jump" type="button" data-seconds="74.6"><span class="stamp">1:14</span>How strong is the push?</button></li>
+        <li><button class="jump" type="button" data-seconds="81.7"><span class="stamp">1:21</span>Crookes, 1876: the glass turns</button></li>
+        <li><button class="jump" type="button" data-seconds="99.8"><span class="stamp">1:39</span>How much gas?</button></li>
+        <li><button class="jump" type="button" data-seconds="122.8"><span class="stamp">2:02</span>The gas turns the wheel</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The light mill in the computer is a direct simulation Monte Carlo (DSMC) run of the whole bulb with 400,000 simulated molecules. It contains no light: the black sides are held at 60&nbsp;°C and everything else at 20&nbsp;°C, and the wheel turns as the simulated kicks tell it. One in 500 of these molecules is drawn.</p>
+      <p>The push of light is theory: the power of full sunlight divided by the speed of light, and twice that for a perfect mirror. The light mill on the table, the waves of light and the floating bulb of William Crookes are illustrations.</p>
+      <p>In a real light mill the two sides differ by about 10 degrees or less. The simulated wheel is about 3,000 times lighter than a real one, so that it reaches its speed within milliseconds. This changes how fast it starts, not the push.</p>
+      <div class="links"><a href="../../radiometer/">Crookes radiometer: experiments and simulations &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>W. Crookes, <i>Experiments with the radiometer, I</i>, Nature 15, 224–227 (1877). <a href="https://doi.org/10.1038/015224a0">doi.org/10.1038/015224a0</a></li>
+      <li>A. Schuster, <i>On the nature of the force producing the motion of a body exposed to rays of heat and light</i>, Phil. Trans. R. Soc. 166 (1876). <a href="https://doi.org/10.1098/rstl.1876.0027">doi.org/10.1098/rstl.1876.0027</a></li>
+      <li>N. Selden et al., <i>Area and edge effects in radiometric forces</i>, Phys. Rev. E 79, 041201 (2009). <a href="https://doi.org/10.1103/PhysRevE.79.041201">doi.org/10.1103/PhysRevE.79.041201</a></li>
+      <li>E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025), chapter 6. Further reading; the film uses no figure of the book. <a href="https://doi.org/10.1007/978-981-96-8200-3">doi.org/10.1007/978-981-96-8200-3</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> What turns this little wheel? It has no motor. But put it in the sun, and it spins.</p>
+      <p><button type="button" class="stamp" data-seconds="8.2" aria-label="Play from 0:08">0:08</button> Is the light pushing it? Light does push. And it pushes a mirror twice as hard as a black surface. So light would drive the bright sides away from the lamp. But the real wheel turns the other way. The black sides run away.</p>
+      <p><button type="button" class="stamp" data-seconds="24.4" aria-label="Play from 0:24">0:24</button> The bulb is not quite empty. Of every 100,000 molecules of air, about one is still inside. Light warms the black sides a little more than the bright ones. And on average, a molecule leaves a warm wall faster. It kicks harder.</p>
+      <p><button type="button" class="stamp" data-seconds="41.9" aria-label="Play from 0:41">0:41</button> So we built a light mill in the computer. It has no light at all. We only keep the black sides warm, at 60 degrees. Everything else stays at 20. Every single kick is random. But the black sides get 2% more push. Here, time runs 10,000 times slower. Now let it run faster. The wheel starts by itself, with the black sides behind. Just like a real one.</p>
+      <p><button type="button" class="stamp" data-seconds="74.6" aria-label="Play from 1:14">1:14</button> One degree of difference is enough. Then the gas pushes more than 80 times harder than sunlight.</p>
+      <p><button type="button" class="stamp" data-seconds="81.7" aria-label="Play from 1:21">1:21</button> In 1876, William Crookes floated a light mill in water, with four candles around it. He stopped the wheel with a magnet. And the glass began to turn, the other way. The gas pushes on both: on the wheel, and on the glass.</p>
+      <p><button type="button" class="stamp" data-seconds="99.8" aria-label="Play from 1:39">1:39</button> So would more gas push harder? Only up to a point. In thicker gas, the warm side gets fewer kicks than the cold side. But they are harder. In the middle of a vane, the push cancels out. Only near the edges, the warm side still wins. So the best bulb is almost empty, but not quite.</p>
+      <p><button type="button" class="stamp" data-seconds="122.8" aria-label="Play from 2:02">2:02</button> The light only brings the heat. The gas turns the wheel.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>
