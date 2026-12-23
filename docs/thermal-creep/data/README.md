@@ -18,3 +18,5 @@ DSMC reference values: D5 0.019035596, S3 0.047721797.
 | dsmc_block_means.csv | DSMC mass flow averaged over consecutive blocks of 1,000 time steps. |
 | *_axial_*.csv | Pressure and axial velocity averaged across the gap, against distance from the channel inlet. |
 | *_midsection_*.csv | Axial velocity across the gap, averaged over 2.25 <= x/h <= 2.75. |
+| shakhov_all_kn.csv | Section 5. Shakhov model, six cases (S1, S2, S3 specular; D4, D3, D5 diffuse; T2/T1 and p2/p1 in the file), Kn = 1 to 30, p1 = 6967.49675/Kn Pa. Dimensionless mass flow of the particle solution, deterministic cell-average mass flow on meshes r = 4, 8, 16 (half-range Gauss-Legendre quadrature, 40 nodes per half-range, cutoff 6.5), first-order mesh limit 2 C(16) - C(8), and its difference from the particle value in percent. |
+| hard_sphere_all_kn.csv | Section 5. Hard spheres, 13 conditions. DSMC mass flow, deterministic Boltzmann estimate (one r = 4 run plus the corrections named in the last column, each measured separately), difference in percent. |

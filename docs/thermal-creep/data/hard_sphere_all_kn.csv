@@ -1,0 +1,14 @@
+case,walls,T2_over_T1,p2_over_p1,Kn,dsmc,deterministic_estimate,difference_pct,corrections
+S1,specular,1.96,1.12,1,0.00455292,0.004609,1.23,mesh + velocity grid + angular rule
+S1,specular,1.96,1.12,5,0.0320158,0.032344,1.02,mesh + velocity grid
+S1,specular,1.96,1.12,15,0.0429431,0.042986,0.10,mesh + velocity grid + angular rule
+S1,specular,1.96,1.12,30,0.0472068,0.047480,0.58,mesh + velocity grid + angular rule
+S2,specular,0.16,0.32,1,0.198188,0.194011,-2.11,mesh + velocity grid
+S2,specular,0.16,0.32,5,0.123527,0.122673,-0.69,mesh + velocity grid
+S2,specular,0.16,0.32,15,0.0873277,0.085567,-2.02,mesh only
+S2,specular,0.16,0.32,30,0.0734432,0.072610,-1.13,mesh + velocity grid + angular rule
+S3,specular,1.21,0.88,15,0.0486776,0.048736,0.12,mesh + velocity grid + angular rule
+S3,specular,1.21,0.88,30,0.0505451,0.050378,-0.33,mesh + velocity grid + angular rule
+D3,diffuse,0.16,0.32,1,0.0582309,0.057583,-1.11,mesh + velocity grid
+D4,diffuse,1.96,1.12,1,0.00898778,0.009007,0.21,mesh + velocity grid
+D5,diffuse,1.21,0.88,5,0.0184633,0.018436,-0.15,mesh + velocity grid
