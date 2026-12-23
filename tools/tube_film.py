@@ -87,7 +87,7 @@ def overlay():
         c.set(yticks=(), xticks=tk)
         c.tick_params(top=False, length=5, labelsize=22, pad=5)
         c.set_title(s, fontsize=25, loc="left", pad=6)
-        if k == 0:                                      # a few values between t = 0.27 and 0.5 are above the scale
+        if k == 0:                                      # next to the end wall the gas is above the scale between t = 0.215 and 0.505 (at most 3.6)
             c.add_patch(plt.Polygon([(1, 0), (1, 1), (1.022, 0.5)], transform=c.transAxes, clip_on=False, fc=CM(1.0), ec="k", lw=1.3))
     fig.text(ZOOM[0] / W, 1 - 92 / H, "Viscous shock tube, Re = 50", fontsize=39, va="baseline")
     fig.text(ZOOM[0] / W, 1 - 132 / H, "nitrogen, density ratio 100", fontsize=26, va="baseline", color="#6a6d74")
