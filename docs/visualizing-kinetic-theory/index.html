@@ -96,6 +96,16 @@ footer{flex-wrap:wrap}
 }
 @media(max-width:410px){.dd-menu{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em}}
 @media print{.play,nav,.chapters ol{display:none}}
+/* more films */
+.films{margin-top:36px;border-top:1px solid var(--line);padding:28px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(20px,2.6vw,34px);margin-top:18px}
+main .card{display:block;text-decoration:none;color:var(--ink);font-weight:400;line-height:1.5}
+.card img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:12px}
+.card .episode{display:block;margin:0 0 5px}
+.card strong{display:block;font-family:Baskerville,Georgia,serif;font-weight:500;font-size:1.42rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+main .card:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.card span:last-child{color:var(--muted)}
+/* end */
 </style>
 </head>
 <body>
@@ -137,6 +147,14 @@ footer{flex-wrap:wrap}
       </ol>
     </div>
   </section>
+  <!-- more films: written by make_pages.py -->
+  <section class="films" aria-labelledby="more-films">
+    <h2 id="more-films">More films</h2>
+    <div class="cards">
+      <a class="card" href="heat-pump/"><img src="heat-pump/heat-pump.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 02 · 2 min 47 s</span><strong>Can heat alone pump air?</strong><span>One narrow channel between ice water and boiling water. No fan, no piston, and still the pressure climbs.</span></a>
+    </div>
+  </section>
+  <!-- end of more films -->
   <section class="followup" aria-labelledby="prediction">
     <h2 id="prediction">One speed, then many</h2>
     <div>
