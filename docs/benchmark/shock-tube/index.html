@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Viscous shock tube at Re = 50 with the full Boltzmann equation for nitrogen: the lambda shock and the vortices in the lower corner, the departure from equilibrium, a comparison with a gas-kinetic solution, and two independent one-dimensional solutions.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/benchmark/shock-tube/">
+<title>Viscous Shock Tube | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+.pubs{list-style:none;margin:14px 0 0;padding:0;max-width:96ch}
+.pubs li{padding:14px 0 14px 18px;border-bottom:1px solid #e4e9e7;position:relative}
+.pubs li:last-child{border-bottom:0}
+.pubs li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pubs .t{display:block;font-weight:650;line-height:1.4;font-size:1rem;margin-bottom:4px}
+.pubs .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}.pubs .t a:hover{color:var(--wine);text-decoration-color:var(--wine)}
+.pubs .a,.pubs .v{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.pubs .a strong{color:var(--ink);font-weight:650}
+.pubs .v i{color:var(--ink)}
+.pubs .s{color:var(--wine);font-weight:550}
+.chips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{display:inline-block;font:600 .66rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:#eef2f1;color:var(--muted)}
+.chip.ml{background:#f3e6ea;color:var(--wine)}.chip.shock{background:#e7eef7;color:#2b5d94}.chip.cavity{background:#e4efe7;color:#256b3a}.chip.cyl{background:#fbeee2;color:#9a4a12}.chip.kin{background:#efecf5;color:#5a4a86}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}.pubs li{padding-left:14px}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../../assets/method.css">
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<style>
+main figure{max-width:975px;margin:20px 0 12px;border:1px solid var(--line);background:#fff;padding:clamp(8px,1.4vw,18px);border-radius:3px}
+main figure img{display:block;width:100%;height:auto}main figure a{display:block}
+figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px}figcaption b{color:var(--wine)}
+.scroll{overflow-x:auto;max-width:975px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:600px;margin:10px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem}th{color:var(--muted);font-weight:600}
+td:first-child,th:first-child{text-align:left}ul.plain{line-height:1.6;max-width:76ch;padding-left:1.2em}ul.plain li{margin-bottom:6px}
+a.go{color:var(--wine);font-weight:600}
+</style>
+</head><body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/" aria-current="page">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<h1>Viscous shock tube</h1>
+<p class="lede">A diaphragm separates dense nitrogen on the left of a closed tube from thin nitrogen on the right. When it is removed, a shock runs to the right, is reflected by the end wall and meets the boundary layer that has formed behind it. We compute this at Re = 50 with the full Boltzmann equation, in two dimensions and, to check the method, in one. All fields can be explored in the <a href="../#tube">interactive benchmark</a>.</p>
+<figure><a href="tube-density.png"><picture><source type="image/webp" srcset="tube-density.webp"><img src="tube-density.png" width="2406" height="1174" alt="Density in the lower half of the shock tube at t = 1 with streamlines in the lower right corner" loading="eager"></picture></a>
+<figcaption><b>Density at t = 1.</b> The computed lower half of the tube; y = 0.5L is the line of symmetry. Streamlines are drawn only in the lower corner.</figcaption></figure>
+
+<section id="case" aria-labelledby="case-h"><h2 id="case-h">The case</h2>
+<p>This is the viscous shock tube of <a href="https://doi.org/10.1016/j.compfluid.2008.06.008" target="_blank" rel="noopener">Daru and Tenaud (2009)</a>, at a low Reynolds number studied by <a href="https://doi.org/10.1017/jfm.2026.11797" target="_blank" rel="noopener">Zhang and Xu (2026)</a>. The tube is L long and L high. At t = 0 the gas is at rest at the temperature T<sub>0</sub>, with density 120ρ<sub>0</sub> for x &lt; L/2 and 1.2ρ<sub>0</sub> for x &gt; L/2.</p>
+<ul class="plain">
+<li><strong>Equation</strong>: the full Boltzmann equation for nitrogen with rotational energy, in the collision model of <a href="https://doi.org/10.1017/jfm.2014.632" target="_blank" rel="noopener">Wu et al. (2015)</a>, with viscosity μ ∝ T<sup>0.74</sup>. Re = ρ<sub>0</sub>cL/μ<sub>0</sub>, where c is the speed of sound and μ<sub>0</sub> the viscosity at T<sub>0</sub>.</li>
+<li><strong>Two dimensions</strong>: 350 × 175 cells and 60³ velocities, with the fast spectral collision operator. The walls are diffuse and adiabatic. Over the run the mass is conserved to 5 × 10<sup>−14</sup> and the energy to 9 × 10<sup>−12</sup>.</li>
+<li><strong>One dimension</strong>: the same gas without side walls, 60³ velocities, specular end walls, with two different schemes on 1400 and 2800 cells.</li>
+<li><strong>Units</strong>: lengths in L, time in L/c, velocities in c, density in ρ<sub>0</sub>, temperature in T<sub>0</sub>, stress in ρ<sub>0</sub>c² and heat flux in ρ<sub>0</sub>c³.</li>
+</ul></section>
+
+<section id="corner" aria-labelledby="corner-h"><h2 id="corner-h">The lower corner</h2>
+<p>At t = 1 the reflected shock is at x = 0.60. The slow gas in the boundary layer cannot pass through it and separates from the wall, and the shock splits into two legs that meet at the triple point, y = 0.11. This is the λ-shock. Behind it the gas along the wall flows backwards from x = 0.91 to 0.49, at up to 1.0c, and turns clockwise around (0.79, 0.065). A smaller vortex next to the end wall turns the other way around (0.95, 0.056). The highest density, 118ρ<sub>0</sub>, lies between the two vortices.</p>
+<figure><a href="tube-vortex.png"><picture><source type="image/webp" srcset="tube-vortex.webp"><img src="tube-vortex.png" width="2419" height="1820" alt="Density with streamlines, and the density gradient with labels for the parts of the lambda shock" loading="lazy"></picture></a>
+<figcaption><b>The corner at t = 1.</b> (a) Density and streamlines. (b) Magnitude of the density gradient, dark where it is large, as in a schlieren picture.</figcaption></figure></section>
+
+<section id="times" aria-labelledby="times-h"><h2 id="times-h">How the flow develops</h2>
+<p>The incident shock reaches the end wall at about t = 0.2. The reflected shock runs back at 0.54c on average between t = 0.5 and 1, into gas whose density rises from 17ρ<sub>0</sub> at t = 0.4 to 40ρ<sub>0</sub> at t = 1. The first vortex is already there at t = 0.4 and follows the shock. The second appears in the corner between t = 0.6 and 0.8.</p>
+<figure><a href="tube-density-times.png"><picture><source type="image/webp" srcset="tube-density-times.webp"><img src="tube-density-times.png" width="2359" height="2178" alt="Six maps of the density between t = 0.2 and t = 1" loading="lazy"></picture></a>
+<figcaption><b>Density at six times.</b> The black lines are 8ρ<sub>0</sub> apart.</figcaption></figure></section>
+
+<section id="nonequilibrium" aria-labelledby="noneq-h"><h2 id="noneq-h">Departure from equilibrium</h2>
+<p>The walls are adiabatic, so the gas that the shock has heated stays hot: 2.0T<sub>0</sub> at the lower wall under the recirculation and 2.2T<sub>0</sub> at the end wall. The translational and rotational temperatures differ noticeably only inside the shocks; to the right of x = 0.65 the difference is below 0.005T<sub>0</sub>. The stress and the heat flux are large in the layer that separates the recirculation from the outer flow, and at the wall.</p>
+<figure><a href="tube-nonequilibrium.png"><picture><source type="image/webp" srcset="tube-nonequilibrium.webp"><img src="tube-nonequilibrium.png" width="2776" height="1259" alt="Translational temperature, difference of translational and rotational temperature, shear stress and heat flux at t = 1" loading="lazy"></picture></a>
+<figcaption><b>The corner at t = 1.</b> (a) Translational temperature. (b) Translational minus rotational temperature. (c) Shear stress. (d) Heat flux in y, translational and rotational. Triangles on the colour bars mark values beyond the scale. In (c) and (d) the cells next to a wall show the value of their neighbour.</figcaption></figure></section>
+
+<section id="ugks" aria-labelledby="ugks-h"><h2 id="ugks-h">Against a gas-kinetic solution</h2>
+<p>Zhang and Xu solved the same case with the unified gas-kinetic scheme (UGKS) on 700 × 700 cells, with a constant viscosity. The mean absolute difference between the two densities on the lower wall is 5.4 % (x > 0.4). Our peak is lower and closer to the end wall: 107ρ<sub>0</sub> at x = 0.913, against 115ρ<sub>0</sub> at 0.897. The structure is the same.</p>
+<figure><a href="tube-wall-density.png"><picture><source type="image/webp" srcset="tube-wall-density.webp"><img src="tube-wall-density.png" width="2135" height="1095" alt="Density along the lower wall at t = 1, full Boltzmann and UGKS" loading="lazy"></picture></a>
+<figcaption><b>Density on the lower wall at t = 1.</b> The UGKS curve was read from figure 12 of Zhang and Xu (2026).</figcaption></figure>
+<p>Our flow is the more viscous of the two in two ways. Our viscosity grows with temperature; in the layer between the shock and the corner it is on average 15 % above their constant value. And a numerical error, described next, raises the friction at our walls. How much of the difference each of them explains has not been measured yet.</p></section>
+
+<section id="preliminary" aria-labelledby="prelim-h"><h2 id="prelim-h">What is still preliminary</h2>
+<ul class="plain">
+<li><strong>Friction at the walls is too high.</strong> The two-dimensional solver took the distribution function as constant across the cell next to a wall. In a test with the conditions behind the shock this raises the friction by 10 to 34 % at this cell size, most in a young boundary layer. A corrected treatment is being tested. Until the tube has been recomputed with it, the wall quantities should not be used as reference values. The stresses and heat fluxes of the cells next to a wall are left out of the stored data.</li>
+<li><strong>The main shock is not resolved in two dimensions.</strong> It is spread over about three cells and is 2.3 times as thick as in the one-dimensional solution on 2800 cells, so the temperature difference and the stress inside it are not converged.</li>
+<li><strong>There is one grid so far.</strong> The error of the 350 × 175 cells has not been measured on a finer two-dimensional grid.</li>
+</ul></section>
+
+<section id="one" aria-labelledby="one-h"><h2 id="one-h">One dimension, two solutions</h2>
+<p>Without side walls the shocks can be resolved. The one-dimensional tube was solved with a characteristic-integral scheme, which couples transport and collisions along the paths of the molecules, on 2800 cells and with an explicit second-order Runge–Kutta scheme on 1400 cells. The two-dimensional solver extends the first of these. Averaged over the tube, their densities, velocities and temperatures differ by less than 0.1 % and their heat fluxes by less than 2 %. Both use the same velocity grid and collision operator, so the comparison tests the cells and the time stepping, not the velocity grid.</p>
+<figure><a href="tube-waterfall.png"><picture><source type="image/webp" srcset="tube-waterfall.webp"><img src="tube-waterfall.png" width="2173" height="1484" alt="Forty-one density profiles of the one-dimensional tube, stacked in time" loading="lazy"></picture></a>
+<figcaption><b>Density in the one-dimensional tube, every 0.025 in time.</b> Each profile is drawn above its own time t. The gas expands from the diaphragm at x = 0.5, the shock is reflected at x = 1 and runs back. Runge–Kutta scheme, 4000 cells, 48³ velocities.</figcaption></figure>
+<figure><a href="tube-one-dimensional.png"><picture><source type="image/webp" srcset="tube-one-dimensional.webp"><img src="tube-one-dimensional.png" width="2815" height="1882" alt="Density, velocity, temperature and heat flux of the one-dimensional tube at four times, two solutions" loading="lazy"></picture></a>
+<figcaption><b>The two solutions at four times.</b> (a) Density, (b) velocity, (c) translational temperature, (d) heat flux. Lines: characteristic-integral scheme, 2800 cells. Circles: Runge–Kutta, 1400 cells, every 28th cell.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Mean difference</th><th>t = 0.175</th><th>t = 0.4</th><th>t = 0.6</th><th>t = 1.0</th></tr></thead><tbody>
+<tr><td>Density</td><td>0.02 %</td><td>0.02 %</td><td>0.02 %</td><td>0.01 %</td></tr>
+<tr><td>Velocity</td><td>0.06 %</td><td>0.03 %</td><td>0.02 %</td><td>0.04 %</td></tr>
+<tr><td>Temperatures</td><td>0.05 %</td><td>0.03 %</td><td>0.02 %</td><td>0.01 %</td></tr>
+<tr><td>Heat flux q<sub>x</sub></td><td>0.37 %</td><td>1.06 %</td><td>1.26 %</td><td>1.75 %</td></tr>
+<tr><td>Stress σ<sub>xx</sub></td><td>0.63 %</td><td>1.55 %</td><td>1.92 %</td><td>2.92 %</td></tr>
+</tbody></table></div>
+<p class="muted">Sum of the absolute differences over the tube, divided by the sum of the absolute values, after averaging both solutions over 1400 cells.</p></section>
+
+<section id="data" aria-labelledby="data-h"><h2 id="data-h">Data</h2>
+<p>The <a class="go" href="../#tube">interactive benchmark</a> holds the two-dimensional fields at t = 0.2, 0.4, 0.6, 0.8 and 1.0 on all cells, and both one-dimensional solutions at four times. The files are plain JSON, for example <a href="../data/tube_2d_t100.json">tube_2d_t100.json</a> and <a href="../data/tube_1d_t100.json">tube_1d_t100.json</a>. There is no DSMC and no PINN solution of this case yet.</p></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
