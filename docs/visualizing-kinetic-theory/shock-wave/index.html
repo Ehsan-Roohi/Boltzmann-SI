@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How thick is a shock wave? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about the inside of a shock wave: follow single atoms of argon through the wave and see why it is only a few free flights thick.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/shock-wave/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="How thick is a shock wave? | Visualizing Kinetic Theory">
+<meta property="og:description" content="Follow a single atom through a shock wave and count its hits. Then see why the wave is thinner than a hair near the ground and half a meter thick at the edge of space. A 2 min 56 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/shock-wave/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/shock-wave/shock-wave.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A plane that flies faster than sound through a cloud of small dots, the molecules of the air. The shock wave starts at its nose as two slanted orange lines.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<style>
+header{padding-top:12px}
+main{padding-top:clamp(24px,3.5vw,46px);padding-bottom:44px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:Baskerville,Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.1}
+h1{font-size:clamp(2.2rem,4.5vw,3.85rem);text-wrap:balance}
+h2{font-size:clamp(1.65rem,2.6vw,2.35rem)}
+.introduction{font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.55;color:var(--muted);margin:12px 0 clamp(20px,2.2vw,32px);max-width:71ch}
+.screening{display:grid;grid-template-columns:minmax(0,2.32fr) minmax(282px,1fr);gap:clamp(22px,3vw,42px);align-items:start}
+.player{position:relative;overflow:hidden;border-radius:7px;isolation:isolate;background:#05121d}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+video:focus-visible,.play:focus-visible{outline-color:white;outline-offset:-4px}
+.play{position:absolute;inset:0;width:100%;display:grid;place-items:center;border:0;background:none}
+.play[hidden]{display:none}
+.play svg{width:clamp(48px,5vw,74px);height:auto;display:block;border-radius:50%;color:white;background:rgba(6,23,34,.78);border:2px solid #fff;box-shadow:0 4px 14px #00111e44}
+.play:hover svg{background:var(--wine)}
+.meta{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;justify-content:space-between;padding:12px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
+main a{color:var(--wine);font-weight:600;text-decoration-thickness:1px}
+main a:hover{text-decoration-thickness:2px}
+#download{padding:0;border:0;background:transparent;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:.22em}
+#download:disabled{opacity:.7;cursor:progress}
+#status:not(:empty){color:var(--wine);font-size:.94rem;margin-top:12px}
+.episode{color:var(--wine);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:2px 0 10px}
+.chapter-title{margin:20px 0 8px;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.095em}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chapters li{border-bottom:1px solid var(--line)}
+.jump{display:flex;gap:11px;text-align:left;width:100%;align-items:baseline;border:0;background:none;padding:clamp(9px,.95vw,14px) 5px;font-size:.94rem;line-height:1.35}
+.stamp{flex:none;width:3.05em;font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;color:var(--wine)}
+.jump:hover,.jump[aria-current]{background:#f6edf0;color:var(--wine)}
+.jump[aria-current]{box-shadow:inset 3px 0 var(--wine);font-weight:600}
+.jump[aria-current] .stamp{padding-left:4px}
+.followup{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:clamp(18px,4vw,55px);margin-top:36px;border-top:1px solid var(--line);padding:30px 0}
+.followup p{font-size:1.02rem;line-height:1.65;max-width:70ch}
+.links{display:flex;gap:10px 25px;flex-wrap:wrap;margin-top:14px;font-size:.95rem}
+details{border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:18px 0;color:var(--wine)}
+.transcript{max-width:77ch;line-height:1.65;padding-bottom:8px}
+.transcript p{margin:0 0 16px}
+.transcript button{border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.2em}
+footer{flex-wrap:wrap}
+@media(max-width:950px){
+  .screening,.followup{grid-template-columns:1fr}
+  .chapters ol{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .chapter-title{margin-top:14px}
+  .followup{margin-top:25px;gap:10px;padding:24px 0}
+}
+@media(max-width:675px){
+  .chapters ol{display:block}
+  .jump{min-height:44px;padding-block:12px}
+  .meta{font-size:.81rem}
+  .play svg{width:45px}
+  .links,footer{flex-direction:column}
+  nav[aria-label="Main"]{font-size:.86rem}
+  .dd-menu a{white-space:normal!important}
+  .dd-menu{min-width:min(244px,90vw)}
+}
+@media(max-width:410px){.dd-menu{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em}}
+@media print{.play,nav,.chapters ol{display:none}}
+.crumb{font-size:.95rem;margin-bottom:10px}
+.followup p+p{margin-top:14px}
+.sources{border:0;display:grid;gap:10px;font-size:.98rem;line-height:1.55;max-width:75ch}
+</style>
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory</a></p>
+  <h1 id="film-title">How thick is a shock wave?</h1>
+  <p class="introduction">A shock wave squeezes and heats the air almost at once. But not quite at once. Follow single atoms through the wave, count their hits, and see how thick it really is.</p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="shock-wave.jpg" aria-labelledby="film-title">
+          <source src="shock-wave.mp4" type="video/mp4">
+          <track kind="captions" src="shock-wave.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="shock-wave.fa.vtt" srclang="fa" label="فارسی">
+          <a href="shock-wave.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play How thick is a shock wave?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="shock-wave.mp4" download>Download MP4 (31 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 07 &nbsp;·&nbsp; 2 min 56 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a chapter</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>How thick is the wall?</button></li>
+        <li><button class="jump" type="button" data-seconds="14.5"><span class="stamp">0:14</span>A strong wave</button></li>
+        <li><button class="jump" type="button" data-seconds="34"><span class="stamp">0:33</span>Riding along with one atom</button></li>
+        <li><button class="jump" type="button" data-seconds="67.3"><span class="stamp">1:07</span>Two gases in one place</button></li>
+        <li><button class="jump" type="button" data-seconds="104.6"><span class="stamp">1:44</span>Measured</button></li>
+        <li><button class="jump" type="button" data-seconds="120"><span class="stamp">1:59</span>Never thinner than four free flights</button></li>
+        <li><button class="jump" type="button" data-seconds="132.7"><span class="stamp">2:12</span>From the ground to space</button></li>
+        <li><button class="jump" type="button" data-seconds="159.2"><span class="stamp">2:39</span>A wall or a cloud</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The atoms are a direct simulation Monte Carlo (DSMC) run of argon at 20&nbsp;°C and normal pressure, with a wave at 8 times the speed of sound. One in 20 simulated atoms is drawn. The way of the atom that the film follows, and every hit, is recorded from this run.</p>
+      <p>The points in the chart were measured by H. Alsmeyer in 1976 with a beam of electrons. Nothing was shifted to make the curves agree. The curve of the usual equations is our own solution of the Navier-Stokes equations with the same viscosity. “Thickness” is the usual measure: the steepest straight line through the rise of the density.</p>
+      <p>For air near the ground and high up, the film takes as many free flights as in argon, so these lengths are estimates. The plane, the hair, the capsule and the flow around it are illustrations.</p>
+      <div class="links"><a href="../../shocks/">Kinetic shock waves to Mach 30 and beyond &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>H. Alsmeyer, <i>Density profiles in argon and nitrogen shock waves measured by the absorption of an electron beam</i>, J. Fluid Mech. 74, 497–513 (1976). <a href="https://doi.org/10.1017/S0022112076001912">doi.org/10.1017/S0022112076001912</a></li>
+      <li>M. H. L. Reddy, S. K. Dadzie, <i>Effects of molecular diffusivity on shock wave structures in monatomic gases</i> (2021). The measured points were read from its figures. <a href="https://arxiv.org/abs/2106.16092">arxiv.org/abs/2106.16092</a></li>
+      <li><i>U.S. Standard Atmosphere, 1976</i>: the air at different heights. <a href="https://ntrs.nasa.gov/citations/19770009539">ntrs.nasa.gov/citations/19770009539</a></li>
+      <li>E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025), chapter 10. Further reading; the film uses no figure of the book. <a href="https://doi.org/10.1007/978-981-96-8200-3">doi.org/10.1007/978-981-96-8200-3</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> This plane flies faster than sound. The air ahead gets no warning. It runs into a wall: a shock wave. In this wall, the air is squeezed and heated. But how thick is the wall?</p>
+      <p><button type="button" class="stamp" data-seconds="14.5" aria-label="Play from 0:14">0:14</button> Let us watch a strong one. The blue dots are atoms of argon, cool and calm. Here comes the wave, eight times as fast as sound. Behind it, the gas is almost four times as dense, and hotter than the surface of the Sun.</p>
+      <p><button type="button" class="stamp" data-seconds="34" aria-label="Play from 0:33">0:33</button> Now we ride along. The wave stands still, and the cold gas rushes in. Follow one atom. It flies straight on. It knows nothing yet. A first hit. A second. A third. Now it belongs to the hot gas. On average, an atom is hit about a dozen times inside the wall. That changes everything. So the wall is thin. It is less than five free flights of the cold gas.</p>
+      <p><button type="button" class="stamp" data-seconds="67.3" aria-label="Play from 1:07">1:07</button> What is it like inside the wall? Half warm? Let us count how many atoms have which speed. Ahead of the wave, there is one sharp peak. Behind it, there is a wide, low hill. That is what hot gas looks like. And inside the wall, there are both. The peak has not moved. It has only become smaller. So no atom gets warm little by little. It is cold until it is hit. Here, two gases share one place. How hot is it? One number cannot tell.</p>
+      <p><button type="button" class="stamp" data-seconds="104.6" aria-label="Play from 1:44">1:44</button> Is this true? Walls like this have been measured, with a beam of electrons. The points lie on our curve. The usual equations of air flow do not know single atoms. They make the wall only about half as thick.</p>
+      <p><button type="button" class="stamp" data-seconds="120" aria-label="Play from 1:59">1:59</button> Weak waves have thick walls. Stronger waves have thinner ones, but only up to a point. No wall is thinner than about four free flights. The atoms need their hits.</p>
+      <p><button type="button" class="stamp" data-seconds="132.7" aria-label="Play from 2:12">2:12</button> In the air near the ground, that is about a quarter of a micrometer. A hair is almost 300 times thicker. But high up, the air is thin, and the free flights are long. At 40 kilometers, the wall is as thick as a hair. At 100 kilometers, it is half a meter thick. A spacecraft that comes home hits no wall there. It flies into something like a cloud.</p>
+      <p><button type="button" class="stamp" data-seconds="159.2" aria-label="Play from 2:39">2:39</button> So how thick is a shock wave? Just thick enough for a dozen hits. Where free flights are short, it is a wall. Where they are long, it is a cloud.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>
