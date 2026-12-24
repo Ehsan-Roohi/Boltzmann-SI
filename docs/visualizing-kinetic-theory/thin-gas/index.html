@@ -36,77 +36,15 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
 <style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 <link rel="stylesheet" href="../../assets/support-nav.css">
-<style>
-header{padding-top:12px}
-main{padding-top:clamp(24px,3.5vw,46px);padding-bottom:44px}
-h1,h2,h3,p,figure{margin:0}
-h1,h2{font-family:Baskerville,Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.1}
-h1{font-size:clamp(2.2rem,4.5vw,3.85rem);text-wrap:balance}
-h2{font-size:clamp(1.65rem,2.6vw,2.35rem)}
-.introduction{font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.55;color:var(--muted);margin:12px 0 clamp(20px,2.2vw,32px);max-width:71ch}
-.screening{display:grid;grid-template-columns:minmax(0,2.32fr) minmax(282px,1fr);gap:clamp(22px,3vw,42px);align-items:start}
-.player{position:relative;overflow:hidden;border-radius:7px;isolation:isolate;background:#05121d}
-video{display:block;width:100%;height:auto;aspect-ratio:16/9}
-button{cursor:pointer;font:inherit;color:inherit}
-button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
-video:focus-visible,.play:focus-visible{outline-color:white;outline-offset:-4px}
-.play{position:absolute;inset:0;width:100%;display:grid;place-items:center;border:0;background:none}
-.play[hidden]{display:none}
-.play svg{width:clamp(48px,5vw,74px);height:auto;display:block;border-radius:50%;color:white;background:rgba(6,23,34,.78);border:2px solid #fff;box-shadow:0 4px 14px #00111e44}
-.play:hover svg{background:var(--wine)}
-.meta{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;justify-content:space-between;padding:12px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
-main a{color:var(--wine);font-weight:600;text-decoration-thickness:1px}
-main a:hover{text-decoration-thickness:2px}
-#download{padding:0;border:0;background:transparent;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:.22em}
-#download:disabled{opacity:.7;cursor:progress}
-#status:not(:empty){color:var(--wine);font-size:.94rem;margin-top:12px}
-.episode{color:var(--wine);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:2px 0 10px}
-.chapter-title{margin:20px 0 8px;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.095em}
-ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.chapters li{border-bottom:1px solid var(--line)}
-.jump{display:flex;gap:11px;text-align:left;width:100%;align-items:baseline;border:0;background:none;padding:clamp(9px,.95vw,14px) 5px;font-size:.94rem;line-height:1.35}
-.stamp{flex:none;width:3.05em;font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;color:var(--wine)}
-.jump:hover,.jump[aria-current]{background:#f6edf0;color:var(--wine)}
-.jump[aria-current]{box-shadow:inset 3px 0 var(--wine);font-weight:600}
-.jump[aria-current] .stamp{padding-left:4px}
-.followup{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:clamp(18px,4vw,55px);margin-top:36px;border-top:1px solid var(--line);padding:30px 0}
-.followup p{font-size:1.02rem;line-height:1.65;max-width:70ch}
-.links{display:flex;gap:10px 25px;flex-wrap:wrap;margin-top:14px;font-size:.95rem}
-details{border-block:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;padding:18px 0;color:var(--wine)}
-.transcript{max-width:77ch;line-height:1.65;padding-bottom:8px}
-.transcript p{margin:0 0 16px}
-.transcript button{border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.2em}
-footer{flex-wrap:wrap}
-@media(max-width:950px){
-  .screening,.followup{grid-template-columns:1fr}
-  .chapters ol{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
-  .chapter-title{margin-top:14px}
-  .followup{margin-top:25px;gap:10px;padding:24px 0}
-}
-@media(max-width:675px){
-  .chapters ol{display:block}
-  .jump{min-height:44px;padding-block:12px}
-  .meta{font-size:.81rem}
-  .play svg{width:45px}
-  .links,footer{flex-direction:column}
-  nav[aria-label="Main"]{font-size:.86rem}
-  .dd-menu a{white-space:normal!important}
-  .dd-menu{min-width:min(244px,90vw)}
-}
-@media(max-width:410px){.dd-menu{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em}}
-@media print{.play,nav,.chapters ol{display:none}}
-.crumb{font-size:.95rem;margin-bottom:10px}
-.followup p+p{margin-top:14px}
-.sources{border:0;display:grid;gap:10px;font-size:.98rem;line-height:1.55;max-width:75ch}
-</style>
+<link rel="stylesheet" href="../films.css">
 </head>
 <body>
 <header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
-  <p class="crumb"><a href="../">Visualizing Kinetic Theory</a></p>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
   <h1 id="film-title">Does thin gas flow faster?</h1>
   <p class="introduction">Take most of the gas out of a narrow channel and give the rest the same push. First the flow gets slower, and then faster again. Follow single molecules and see why.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 1: Introduction to Micro- and Nano-Flows</a><a href="#book">Chapter 5: Rarefied Pressure-Driven Flow</a></p>
   <section class="screening" aria-labelledby="film-title">
     <figure>
       <div class="player">
@@ -128,7 +66,7 @@ footer{flex-wrap:wrap}
     </figure>
     <div class="chapters">
       <p class="episode">Film 05 &nbsp;·&nbsp; 2 min 33 s</p>
-      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a chapter</h2>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
       <ol aria-labelledby="chapters">
         <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>Three channels, one push</button></li>
         <li><button class="jump" type="button" data-seconds="9.5"><span class="stamp">0:09</span>Thick, middle, thin</button></li>
@@ -141,7 +79,15 @@ footer{flex-wrap:wrap}
       </ol>
     </div>
   </section>
-  <section class="followup" aria-labelledby="simulated">
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 1: Introduction to Micro- and Nano-Flows.</strong> Section 1.7.2 introduces the Knudsen minimum: as the gas gets thinner, the flow through a channel first drops and then grows again. <a href="https://doi.org/10.1007/978-981-96-8200-3_1">Chapter 1 at Springer &rarr;</a></p>
+      <p><strong>Chapter 5: Rarefied Pressure-Driven Flow.</strong> The whole chapter is about gas that is pushed through a channel. Section 5.5 gives the flow for thick gas, thin gas and everything between. <a href="https://doi.org/10.1007/978-981-96-8200-3_5">Chapter 5 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
     <h2 id="simulated">What is simulated</h2>
     <div>
       <p>The gas in the three channels is a direct simulation Monte Carlo (DSMC) run: nitrogen between two rough walls, 10 micrometers apart, with the same small push on every molecule. The speeds, the paths and the times away from the walls are results of the simulation. Only a few of the molecules are drawn, and in the thin gas a larger share of them.</p>
@@ -156,7 +102,6 @@ footer{flex-wrap:wrap}
       <li>M. Knudsen, <i>Die Gesetze der Molekularströmung und der inneren Reibungsströmung der Gase durch Röhren</i>, Ann. Phys. 333, 75–130 (1909). <a href="https://doi.org/10.1002/andp.19093330106">doi.org/10.1002/andp.19093330106</a></li>
       <li>W. Gaede, <i>Die äußere Reibung der Gase</i>, Ann. Phys. 346, 289–336 (1913). <a href="https://doi.org/10.1002/andp.19133460706">doi.org/10.1002/andp.19133460706</a></li>
       <li>F. Sharipov, V. Seleznev, <i>Data on internal rarefied gas flows</i>, J. Phys. Chem. Ref. Data 27, 657 (1998). <a href="https://doi.org/10.1063/1.556019">doi.org/10.1063/1.556019</a></li>
-      <li>E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025), chapter 1. Further reading; the film uses no figure of the book. <a href="https://doi.org/10.1007/978-981-96-8200-3">doi.org/10.1007/978-981-96-8200-3</a></li>
     </ol>
   </section>
   <details>

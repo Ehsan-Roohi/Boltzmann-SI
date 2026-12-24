@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visualizing Kinetic Theory | Boltzmann-SI</title>
-<meta name="description" content="Why doesn’t air hurt? A short film about Maxwell, Boltzmann and molecular collisions, from a room in Amherst to a 30-nanometre cube beside your skin.">
+<meta name="description" content="Seven short films. Each one asks a simple question about gases and answers it by following single molecules. Every film belongs to a chapter of the book Advances in Direct Simulation Monte Carlo.">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boltzmann Super Intelligence">
-<meta property="og:title" content="Why doesn’t air hurt? | Visualizing Kinetic Theory">
-<meta property="og:description" content="Watch 65,536 nitrogen particles approach the Maxwell distribution and see how molecular impacts become pressure. A 2 min 46 s film with English and Persian captions.">
+<meta property="og:title" content="Visualizing Kinetic Theory | Boltzmann-SI">
+<meta property="og:description" content="Why doesn’t air hurt? Can heat alone pump air? What turns the light mill? Short films with simulated molecules, with English and Persian captions.">
 <meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/">
 <meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/air-on-your-skin.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Air molecules coloured by speed surround a reader sitting by a window.">
+<meta property="og:image:alt" content="Air molecules colored by speed surround a reader sitting by a window.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
@@ -36,152 +36,40 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
 <style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 <link rel="stylesheet" href="../assets/support-nav.css">
-<style>
-header{padding-top:12px}
-main{padding-top:clamp(24px,3.5vw,46px);padding-bottom:44px}
-h1,h2,h3,p,figure{margin:0}
-h1,h2{font-family:Baskerville,Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.1}
-h1{font-size:clamp(2.2rem,4.5vw,3.85rem);text-wrap:balance}
-h2{font-size:clamp(1.65rem,2.6vw,2.35rem)}
-.introduction{font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.55;color:var(--muted);margin:12px 0 clamp(20px,2.2vw,32px);max-width:71ch}
-.screening{display:grid;grid-template-columns:minmax(0,2.32fr) minmax(282px,1fr);gap:clamp(22px,3vw,42px);align-items:start}
-.player{position:relative;overflow:hidden;border-radius:7px;isolation:isolate;background:#05121d}
-video{display:block;width:100%;height:auto;aspect-ratio:16/9}
-button{cursor:pointer;font:inherit;color:inherit}
-button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
-video:focus-visible,.play:focus-visible{outline-color:white;outline-offset:-4px}
-.play{position:absolute;inset:0;width:100%;display:grid;place-items:center;border:0;background:none}
-.play[hidden]{display:none}
-.play svg{width:clamp(48px,5vw,74px);height:auto;display:block;border-radius:50%;color:white;background:rgba(6,23,34,.78);border:2px solid #fff;box-shadow:0 4px 14px #00111e44}
-.play:hover svg{background:var(--wine)}
-.meta{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;justify-content:space-between;padding:12px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
-main a{color:var(--wine);font-weight:600;text-decoration-thickness:1px}
-main a:hover{text-decoration-thickness:2px}
-#download{padding:0;border:0;background:transparent;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:.22em}
-#download:disabled{opacity:.7;cursor:progress}
-#status:not(:empty){color:var(--wine);font-size:.94rem;margin-top:12px}
-.episode{color:var(--wine);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:2px 0 10px}
-.chapter-title{margin:20px 0 8px;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.095em}
-ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.chapters li{border-bottom:1px solid var(--line)}
-.jump{display:flex;gap:11px;text-align:left;width:100%;align-items:baseline;border:0;background:none;padding:clamp(9px,.95vw,14px) 5px;font-size:.94rem;line-height:1.35}
-.stamp{flex:none;width:3.05em;font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;color:var(--wine)}
-.jump:hover,.jump[aria-current]{background:#f6edf0;color:var(--wine)}
-.jump[aria-current]{box-shadow:inset 3px 0 var(--wine);font-weight:600}
-.jump[aria-current] .stamp{padding-left:4px}
-.followup{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:clamp(18px,4vw,55px);margin-top:36px;border-top:1px solid var(--line);padding:30px 0}
-.followup p{font-size:1.02rem;line-height:1.65;max-width:70ch}
-.links{display:flex;gap:10px 25px;flex-wrap:wrap;margin-top:14px;font-size:.95rem}
-details{border-block:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;padding:18px 0;color:var(--wine)}
-.transcript{max-width:77ch;line-height:1.65;padding-bottom:8px}
-.transcript p{margin:0 0 16px}
-.transcript button{border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.2em}
-footer{flex-wrap:wrap}
-@media(max-width:950px){
-  .screening,.followup{grid-template-columns:1fr}
-  .chapters ol{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
-  .chapter-title{margin-top:14px}
-  .followup{margin-top:25px;gap:10px;padding:24px 0}
-}
-@media(max-width:675px){
-  .chapters ol{display:block}
-  .jump{min-height:44px;padding-block:12px}
-  .meta{font-size:.81rem}
-  .play svg{width:45px}
-  .links,footer{flex-direction:column}
-  nav[aria-label="Main"]{font-size:.86rem}
-  .dd-menu a{white-space:normal!important}
-  .dd-menu{min-width:min(244px,90vw)}
-}
-@media(max-width:410px){.dd-menu{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em}}
-@media print{.play,nav,.chapters ol{display:none}}
-/* more films */
-.films{margin-top:36px;border-top:1px solid var(--line);padding:28px 0 8px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(20px,2.6vw,34px);margin-top:18px}
-main .card{display:block;text-decoration:none;color:var(--ink);font-weight:400;line-height:1.5}
-.card img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:12px}
-.card .episode{display:block;margin:0 0 5px}
-.card strong{display:block;font-family:Baskerville,Georgia,serif;font-weight:500;font-size:1.42rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
-main .card:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.card span:last-child{color:var(--muted)}
-/* end */
-</style>
+<link rel="stylesheet" href="films.css">
 </head>
 <body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/" aria-current="page">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Cavity</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../step/">Backward-facing step</a></span></span><a href="../benchmark/">Benchmark</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
   <h1>Visualizing Kinetic Theory</h1>
-  <p class="introduction">Even in a quiet room, molecules race in every direction. Follow them from a room in Amherst to a patch of skin just 30 nanometres across.</p>
-  <section class="screening" aria-labelledby="film-title" id="air-on-your-skin">
-    <figure>
-      <div class="player">
-        <video id="air" width="1920" height="1080" controls playsinline preload="none" poster="air-on-your-skin.jpg" aria-labelledby="film-title">
-          <track kind="captions" src="air.en.vtt" srclang="en" label="English">
-          <track kind="subtitles" src="air.fa.vtt" srclang="fa" label="فارسی">
-          <a href="film/air.m3u8">Open the video stream</a>
-        </video>
-        <button type="button" class="play" hidden aria-label="Play Why doesn’t air hurt?">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
-        </button>
-      </div>
-      <figcaption class="meta">
-        <span>English narration · English and Persian subtitles</span>
-        <button type="button" id="download">Download MP4 (46.7 MB)</button>
-      </figcaption>
-      <p id="status" role="status"></p>
-      <noscript><a href="film/air.m3u8">Open the HLS stream</a> or read the transcript below.</noscript>
-    </figure>
-    <div class="chapters">
-      <p class="episode">Film 01 &nbsp;·&nbsp; 2 min 46 s</p>
-      <h2 id="film-title">Why doesn’t air hurt?</h2>
-      <h3 class="chapter-title" id="chapters">Jump to a chapter</h3>
-      <ol aria-labelledby="chapters">
-        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The air on your skin</button></li>
-        <li><button class="jump" type="button" data-seconds="10"><span class="stamp">0:10</span>Maxwell and Boltzmann</button></li>
-        <li><button class="jump" type="button" data-seconds="39"><span class="stamp">0:39</span>Let the molecules collide</button></li>
-        <li><button class="jump" type="button" data-seconds="70"><span class="stamp">1:10</span>All the air in one corner</button></li>
-        <li><button class="jump" type="button" data-seconds="90"><span class="stamp">1:30</span>Why collisions come in pairs</button></li>
-        <li><button class="jump" type="button" data-seconds="100"><span class="stamp">1:40</span>A close look at your cheek</button></li>
-        <li><button class="jump" type="button" data-seconds="128"><span class="stamp">2:08</span>From impacts to pressure</button></li>
-      </ol>
-    </div>
+  <p class="introduction">Seven short films. Each one asks a simple question about gases and answers it by following single molecules. Every film belongs to a chapter of the book <a href="https://doi.org/10.1007/978-981-96-8200-3"><i>Advances in Direct Simulation Monte Carlo</i></a> by E. Roohi, H. Akhlaghi and S. Stefanov (Springer, 2025).</p>
+  <div class="cards">
+    <a class="card" id="air-on-your-skin" href="air-on-your-skin/"><img src="air-on-your-skin.jpg" width="1600" height="900" alt=""><span class="episode">Film 01 · 2 min 46 s</span><strong>Why doesn’t air hurt?</strong><span class="about">Even in a quiet room, molecules hit your skin all the time. Follow them down to a patch of skin just 30 nanometers wide.</span><span class="inbook"><b>Book chapter 2</b>A Brief Review of Kinetic Theory</span></a>
+    <a class="card" id="heat-pump" href="heat-pump/"><img src="heat-pump/heat-pump.jpg" width="1600" height="900" alt=""><span class="episode">Film 02 · 2 min 47 s</span><strong>Can heat alone pump air?</strong><span class="about">One narrow channel between ice water and boiling water. No fan, no piston, and still the pressure climbs.</span><span class="inbook"><b>Book chapter 6</b>Thermally Driven Micro- and Nano-Flows</span></a>
+    <a class="card" id="light-mill" href="light-mill/"><img src="light-mill/light-mill.jpg" width="1600" height="900" alt=""><span class="episode">Film 03 · 2 min 13 s</span><strong>What turns the light mill?</strong><span class="about">It has no motor, but in the sun it spins. Light does push, only not nearly enough.</span><span class="inbook"><b>Book chapter 6</b>Thermally Driven Micro- and Nano-Flows</span></a>
+    <a class="card" id="air-at-the-wall" href="air-at-the-wall/"><img src="air-at-the-wall/air-at-the-wall.jpg" width="1600" height="900" alt=""><span class="episode">Film 04 · 2 min 17 s</span><strong>Does air stick to a wall?</strong><span class="about">A fan makes wind all day, and still there is dust on its blades. What happens to the wind at a surface?</span><span class="inbook"><b>Book chapter 7</b>Rarefied Couette Flow, Fourier Flow, and Cavity Flow</span></a>
+    <a class="card" id="thin-gas" href="thin-gas/"><img src="thin-gas/thin-gas.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 05 · 2 min 33 s</span><strong>Does thin gas flow faster?</strong><span class="about">Three narrow channels, the same push, but not the same amount of gas. In which one does it flow fastest?</span><span class="inbook"><b>Book chapters 1 and 5</b>Introduction to Micro- and Nano-Flows<br>Rarefied Pressure-Driven Flow</span></a>
+    <a class="card" id="dice" href="dice/"><img src="dice/dice.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 06 · 2 min 56 s</span><strong>Can dice tell how air flows?</strong><span class="about">Billions of molecules, but the computer follows only a few and rolls dice for their collisions. Can the result be right?</span><span class="inbook"><b>Book chapters 3 and 4</b>Direct Simulation Monte Carlo Method<br>Recent Advances in DSMC Collision Treatments</span></a>
+    <a class="card" id="shock-wave" href="shock-wave/"><img src="shock-wave/shock-wave.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 07 · 2 min 56 s</span><strong>How thick is a shock wave?</strong><span class="about">Ride along with one atom into a shock wave. It is cold until it is hit, and about a dozen hits later it belongs to the hot gas.</span><span class="inbook"><b>Book chapter 10</b>Shock Wave Over a Cylinder in Rarefied Gas Flows</span></a>
+  </div>
+  <section class="bychapter" aria-labelledby="by-chapter">
+    <h2 id="by-chapter">Films by book chapter</h2>
+    <p>Reading the book? These are the films that go with its chapters.</p>
+    <table>
+      <thead><tr><th scope="col">Chapter of the book</th><th scope="col">Film</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="n">1</span>Introduction to Micro- and Nano-Flows</th><td><a href="thin-gas/">05 · Does thin gas flow faster?</a></td></tr>
+        <tr><th scope="row"><span class="n">2</span>A Brief Review of Kinetic Theory</th><td><a href="air-on-your-skin/">01 · Why doesn’t air hurt?</a></td></tr>
+        <tr><th scope="row"><span class="n">3</span>Direct Simulation Monte Carlo Method</th><td><a href="dice/">06 · Can dice tell how air flows?</a></td></tr>
+        <tr><th scope="row"><span class="n">4</span>Recent Advances in DSMC Collision Treatments</th><td><a href="dice/">06 · Can dice tell how air flows?</a></td></tr>
+        <tr><th scope="row"><span class="n">5</span>Rarefied Pressure-Driven Flow</th><td><a href="thin-gas/">05 · Does thin gas flow faster?</a></td></tr>
+        <tr><th scope="row"><span class="n">6</span>Thermally Driven Micro- and Nano-Flows</th><td><a href="heat-pump/">02 · Can heat alone pump air?</a><a href="light-mill/">03 · What turns the light mill?</a></td></tr>
+        <tr><th scope="row"><span class="n">7</span>Rarefied Couette Flow, Fourier Flow, and Cavity Flow</th><td><a href="air-at-the-wall/">04 · Does air stick to a wall?</a></td></tr>
+        <tr><th scope="row"><span class="n">10</span>Shock Wave Over a Cylinder in Rarefied Gas Flows</th><td><a href="shock-wave/">07 · How thick is a shock wave?</a></td></tr>
+      </tbody>
+    </table>
   </section>
-  <!-- more films: written by make_pages.py -->
-  <section class="films" aria-labelledby="more-films">
-    <h2 id="more-films">More films</h2>
-    <div class="cards">
-      <a class="card" href="heat-pump/"><img src="heat-pump/heat-pump.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 02 · 2 min 47 s</span><strong>Can heat alone pump air?</strong><span>One narrow channel between ice water and boiling water. No fan, no piston, and still the pressure climbs.</span></a>
-      <a class="card" href="light-mill/"><img src="light-mill/light-mill.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 03 · 2 min 13 s</span><strong>What turns the light mill?</strong><span>It has no motor, but in the sun it spins. Light does push, only not nearly enough.</span></a>
-      <a class="card" href="air-at-the-wall/"><img src="air-at-the-wall/air-at-the-wall.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 04 · 2 min 17 s</span><strong>Does air stick to a wall?</strong><span>A fan makes wind all day, and still there is dust on its blades. What happens to the wind at a surface?</span></a>
-      <a class="card" href="thin-gas/"><img src="thin-gas/thin-gas.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 05 · 2 min 33 s</span><strong>Does thin gas flow faster?</strong><span>Three narrow channels, the same push, but not the same amount of gas. In which one does it flow fastest?</span></a>
-      <a class="card" href="dice/"><img src="dice/dice.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 06 · 2 min 56 s</span><strong>Can dice tell how air flows?</strong><span>Billions of molecules, but the computer follows only a few and rolls dice for their collisions. Can the result be right?</span></a>
-      <a class="card" href="shock-wave/"><img src="shock-wave/shock-wave.jpg" width="1600" height="900" loading="lazy" alt=""><span class="episode">Film 07 · 2 min 56 s</span><strong>How thick is a shock wave?</strong><span>Ride along with one atom into a shock wave. It is cold until it is hit, and about a dozen hits later it belongs to the hot gas.</span></a>
-    </div>
-  </section>
-  <!-- end of more films -->
-  <section class="followup" aria-labelledby="prediction">
-    <h2 id="prediction">One speed, then many</h2>
-    <div>
-      <p>All 65,536 simulated nitrogen particles start at 511 m/s in random directions. Each elastic collision conserves the pair’s kinetic energy, yet either particle can speed up or slow down. After about eleven collisions per particle, the fractions in the different speed ranges approach Maxwell’s prediction.</p>
-      <div class="links"><a href="../theory/#equilibrium">The Maxwell distribution &rarr;</a><a href="../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
-    </div>
-  </section>
-  <details>
-    <summary>Read the English transcript</summary>
-    <div class="transcript">
-      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Air keeps hitting your skin. Why doesn't it hurt? In Amherst, it's 68 °F indoors. Local pressure is about 100.3 kPa.</p>
-      <p><button type="button" class="stamp" data-seconds="10" aria-label="Play from 0:10">0:10</button> In 1860, James Clerk Maxwell asked how fast gas molecules move. He assumed no preferred direction and independent velocity components. That gave him the spread of speeds at equilibrium. In 1867, Maxwell looked at collisions. At equilibrium, each kind of collision is as common as its reverse. In 1872, Ludwig Boltzmann went further. What if the gas starts out of balance? His equation tracks gains and losses at each velocity.</p>
-      <p><button type="button" class="stamp" data-seconds="39" aria-label="Play from 0:39">0:39</button> 65,536 nitrogen particles. 511 meters per second, in random directions. Now let the particles collide in pairs. See the colors change? Each pair shares energy. Some particles slow down. Others speed up. The total energy stays the same. After nearly 11 collisions per particle, the fractions approach Maxwell's prediction. We never told the molecules to follow Maxwell’s distribution. We simply let them collide.</p>
-      <p><button type="button" class="stamp" data-seconds="70" aria-label="Play from 1:10">1:10</button> Back in our room, air is a mixture. Each gas has its own spread of speeds. Blue dots are slower. Orange dots are faster. As hard spheres, the molecules fill just 0.066% of the room. Imagine fitting them into 0.3% of the room. That leaves 99.7% empty.</p>
-      <p><button type="button" class="stamp" data-seconds="90" aria-label="Play from 1:30">1:30</button> Molecules are small compared with the gaps between them. When two meet, a third rarely joins in. Here, oxygen slows down and nitrogen speeds up.</p>
-      <p><button type="button" class="stamp" data-seconds="100" aria-label="Play from 1:40">1:40</button> Let's zoom in on the air next to your cheek. This cube is just 30 nanometers wide. It holds 669 molecules. Follow the gold trail of one oxygen molecule. As it bounces, it gives the skin a tiny push. Now watch the bottom of the cube. Each flash marks another molecule hitting the skin.</p>
-      <p><button type="button" class="stamp" data-seconds="128" aria-label="Play from 2:08">2:08</button> How many hits per second, per unit area? Multiply the number of molecules per cubic meter by their mean speed, then divide by four. 1,323 hits, against a prediction of 1,293. Each impact transfers momentum to your skin. Together, these tiny pushes create pressure. Air pushes on each square centimeter with about 10 newtons of force. Your tissues and fluids push back, nearly balancing that force. Even in a quiet room, the molecules around you never stop moving.</p>
-    </div>
-  </details>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
-<script src="vendor/hls.light.min.js"></script>
-<script src="player.js"></script>
 </body>
 </html>

@@ -5,7 +5,9 @@
   const jumps = [...document.querySelectorAll('.jump')];
   const download = document.getElementById('download');
   const message = document.getElementById('status');
-  const source = 'film/air.m3u8';
+  // the film lies next to this script, so the page can be in any folder
+  const folder = new URL('film/', document.currentScript.src).href;
+  const source = folder + 'air.m3u8';
   let hls, started = false, pending = null, fileURL, useFile = false;
 
   // The HLS VOD contains a single fMP4 stream. Its initialization section
@@ -25,7 +27,7 @@
     async function worker() {
       while (cursor < parts.length) {
         const i = cursor++;
-        chunks[i] = await (await read('film/' + parts[i])).blob();
+        chunks[i] = await (await read(folder + parts[i])).blob();
       }
     }
     await Promise.all([worker(), worker(), worker(), worker()]);
