@@ -12,7 +12,7 @@
 <meta property="og:title" content="Why doesn’t air hurt? | Visualizing Kinetic Theory">
 <meta property="og:description" content="Watch 65,536 nitrogen particles approach the Maxwell distribution and see how molecular impacts become pressure. A 2 min 46 s film with English and Persian captions.">
 <meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/air-on-your-skin/">
-<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/air-on-your-skin.jpg">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/air-on-your-skin/air-on-your-skin.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Air molecules colored by speed surround a reader sitting by a window.">
@@ -48,10 +48,11 @@ nav[aria-label="Main"] a{white-space:nowrap}
   <section class="screening" aria-labelledby="film-title">
     <figure>
       <div class="player">
-        <video id="air" width="1920" height="1080" controls playsinline preload="none" poster="../air-on-your-skin.jpg" aria-labelledby="film-title">
-          <track kind="captions" src="../air.en.vtt" srclang="en" label="English">
-          <track kind="subtitles" src="../air.fa.vtt" srclang="fa" label="فارسی">
-          <a href="../film/air.m3u8">Open the video stream</a>
+        <video width="1920" height="1080" controls playsinline preload="none" poster="air-on-your-skin.jpg" aria-labelledby="film-title">
+          <source src="air-on-your-skin.mp4" type="video/mp4">
+          <track kind="captions" src="air-on-your-skin.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="air-on-your-skin.fa.vtt" srclang="fa" label="فارسی">
+          <a href="air-on-your-skin.mp4">Download the film (MP4)</a>
         </video>
         <button type="button" class="play" hidden aria-label="Play Why doesn’t air hurt?">
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
@@ -59,7 +60,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
       </div>
       <figcaption class="meta">
         <span>English narration · English and Persian subtitles</span>
-        <button type="button" id="download">Download MP4 (46.7 MB)</button>
+        <a href="air-on-your-skin.mp4" download>Download MP4 (20 MB)</a>
       </figcaption>
       <p id="status" role="status"></p>
     </figure>
@@ -68,12 +69,12 @@ nav[aria-label="Main"] a{white-space:nowrap}
       <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
       <ol aria-labelledby="chapters">
         <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The air on your skin</button></li>
-        <li><button class="jump" type="button" data-seconds="10"><span class="stamp">0:10</span>Maxwell and Boltzmann</button></li>
-        <li><button class="jump" type="button" data-seconds="39"><span class="stamp">0:39</span>Let the molecules collide</button></li>
-        <li><button class="jump" type="button" data-seconds="70"><span class="stamp">1:10</span>All the air in one corner</button></li>
-        <li><button class="jump" type="button" data-seconds="90"><span class="stamp">1:30</span>Why collisions come in pairs</button></li>
-        <li><button class="jump" type="button" data-seconds="100"><span class="stamp">1:40</span>A close look at your cheek</button></li>
-        <li><button class="jump" type="button" data-seconds="128"><span class="stamp">2:08</span>From impacts to pressure</button></li>
+        <li><button class="jump" type="button" data-seconds="10.1"><span class="stamp">0:10</span>Maxwell and Boltzmann</button></li>
+        <li><button class="jump" type="button" data-seconds="39.1"><span class="stamp">0:39</span>Let the molecules collide</button></li>
+        <li><button class="jump" type="button" data-seconds="70.1"><span class="stamp">1:10</span>All the air in one corner</button></li>
+        <li><button class="jump" type="button" data-seconds="90.1"><span class="stamp">1:30</span>Why collisions come in pairs</button></li>
+        <li><button class="jump" type="button" data-seconds="100.1"><span class="stamp">1:40</span>A close look at your cheek</button></li>
+        <li><button class="jump" type="button" data-seconds="128.1"><span class="stamp">2:08</span>From impacts to pressure</button></li>
       </ol>
     </div>
   </section>
@@ -104,17 +105,16 @@ nav[aria-label="Main"] a{white-space:nowrap}
     <summary>Read the English transcript</summary>
     <div class="transcript">
       <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Air keeps hitting your skin. Why doesn't it hurt? In Amherst, it's 68 °F indoors. Local pressure is about 100.3 kPa.</p>
-      <p><button type="button" class="stamp" data-seconds="10" aria-label="Play from 0:10">0:10</button> In 1860, James Clerk Maxwell asked how fast gas molecules move. He assumed no preferred direction and independent velocity components. That gave him the spread of speeds at equilibrium. In 1867, Maxwell looked at collisions. At equilibrium, each kind of collision is as common as its reverse. In 1872, Ludwig Boltzmann went further. What if the gas starts out of balance? His equation tracks gains and losses at each velocity.</p>
-      <p><button type="button" class="stamp" data-seconds="39" aria-label="Play from 0:39">0:39</button> 65,536 nitrogen particles. 511 meters per second, in random directions. Now let the particles collide in pairs. See the colors change? Each pair shares energy. Some particles slow down. Others speed up. The total energy stays the same. After nearly 11 collisions per particle, the fractions approach Maxwell's prediction. We never told the molecules to follow Maxwell’s distribution. We simply let them collide.</p>
-      <p><button type="button" class="stamp" data-seconds="70" aria-label="Play from 1:10">1:10</button> Back in our room, air is a mixture. Each gas has its own spread of speeds. Blue dots are slower. Orange dots are faster. As hard spheres, the molecules fill just 0.066% of the room. Imagine fitting them into 0.3% of the room. That leaves 99.7% empty.</p>
-      <p><button type="button" class="stamp" data-seconds="90" aria-label="Play from 1:30">1:30</button> Molecules are small compared with the gaps between them. When two meet, a third rarely joins in. Here, oxygen slows down and nitrogen speeds up.</p>
-      <p><button type="button" class="stamp" data-seconds="100" aria-label="Play from 1:40">1:40</button> Let's zoom in on the air next to your cheek. This cube is just 30 nanometers wide. It holds 669 molecules. Follow the gold trail of one oxygen molecule. As it bounces, it gives the skin a tiny push. Now watch the bottom of the cube. Each flash marks another molecule hitting the skin.</p>
-      <p><button type="button" class="stamp" data-seconds="128" aria-label="Play from 2:08">2:08</button> How many hits per second, per unit area? Multiply the number of molecules per cubic meter by their mean speed, then divide by four. 1,323 hits, against a prediction of 1,293. Each impact transfers momentum to your skin. Together, these tiny pushes create pressure. Air pushes on each square centimeter with about 10 newtons of force. Your tissues and fluids push back, nearly balancing that force. Even in a quiet room, the molecules around you never stop moving.</p>
+      <p><button type="button" class="stamp" data-seconds="10.1" aria-label="Play from 0:10">0:10</button> In 1860, James Clerk Maxwell asked how fast gas molecules move. He assumed no preferred direction and independent velocity components. That gave him the spread of speeds at equilibrium. In 1867, Maxwell looked at collisions. At equilibrium, each kind of collision is as common as its reverse. In 1872, Ludwig Boltzmann went further. What if the gas starts out of balance? His equation tracks gains and losses at each velocity.</p>
+      <p><button type="button" class="stamp" data-seconds="39.1" aria-label="Play from 0:39">0:39</button> 65,536 nitrogen particles. 511 meters per second, in random directions. Now let the particles collide in pairs. See the colors change? Each pair shares energy. Some particles slow down. Others speed up. The total energy stays the same. After nearly 11 collisions per particle, the fractions approach Maxwell's prediction. We never told the molecules to follow Maxwell’s distribution. We simply let them collide.</p>
+      <p><button type="button" class="stamp" data-seconds="70.1" aria-label="Play from 1:10">1:10</button> Back in our room, air is a mixture. Each gas has its own spread of speeds. Blue dots are slower. Orange dots are faster. As hard spheres, the molecules fill just 0.066% of the room. Imagine fitting them into 0.3% of the room. That leaves 99.7% empty.</p>
+      <p><button type="button" class="stamp" data-seconds="90.1" aria-label="Play from 1:30">1:30</button> Molecules are small compared with the gaps between them. When two meet, a third rarely joins in. Here, oxygen slows down and nitrogen speeds up.</p>
+      <p><button type="button" class="stamp" data-seconds="100.1" aria-label="Play from 1:40">1:40</button> Let's zoom in on the air next to your cheek. This cube is just 30 nanometers wide. It holds 669 molecules. Follow the gold trail of one oxygen molecule. As it bounces, it gives the skin a tiny push. Now watch the bottom of the cube. Each flash marks another molecule hitting the skin.</p>
+      <p><button type="button" class="stamp" data-seconds="128.1" aria-label="Play from 2:08">2:08</button> How many hits per second, per unit area? Multiply the number of molecules per cubic meter by their mean speed, then divide by four. 1,323 hits, against a prediction of 1,293. Each impact transfers momentum to your skin. Together, these tiny pushes create pressure. Air pushes on each square centimeter with about 10 newtons of force. Your tissues and fluids push back, nearly balancing that force. Even in a quiet room, the molecules around you never stop moving.</p>
     </div>
   </details>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
-<script src="../vendor/hls.light.min.js"></script>
-<script src="../player.js"></script>
+<script src="../film-page.js"></script>
 </body>
 </html>
