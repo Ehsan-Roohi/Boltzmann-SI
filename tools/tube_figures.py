@@ -1,7 +1,7 @@
 """Figures of docs/benchmark/shock-tube/ (viscous shock tube, Re = 50, nitrogen, full Boltzmann equation).
 
 Usage: python tools/tube_figures.py <results folder> <output folder> [figure names]
-The results folder is the one described in tube_cases.py (plus 2d/moments_t0.3000.npz and Re50/moments_t*.npz); units as there.
+The results folder is the one described in tube_cases.py (plus 2d/moments_t0.3000.npz, Re50/moments_t*.npz and grid/wall_t1.npz); units as there.
 """
 import os
 import sys
@@ -191,6 +191,20 @@ def wall():
     save(fig, "tube-wall-density")
 
 
+def grid():
+    """Density on the lower wall at t = 1 with the kinetic model: walls, cells and viscosity law changed one after the other."""
+    o, p, m = load(1.0), np.load(os.path.join(root, "re50_350_vista", "paper_fig12.npz"))["UGKS_Re50"], np.load(os.path.join(root, "grid", "wall_t1.npz"))
+    p = p[np.argsort(p[:, 0], kind="stable")]
+    fig, ax = plt.subplots(figsize=(10.6, 5.8), constrained_layout=True)
+    ax.plot(o["x"], 1.5 * o["rho"][:, 0] - 0.5 * o["rho"][:, 1], color="#0072B2", lw=2.6, label="full Boltzmann, 350 \u00d7 175 cells")
+    ax.plot(m["x_w700"], m["w700"], color="#009E73", lw=2.4, label="model, corrected walls, 700 \u00d7 350 cells")
+    ax.plot(m["x_w700c"], m["w700c"], color="#CC79A7", lw=2.4, label="the same with constant viscosity")
+    ax.plot(p[:, 0], p[:, 1], color="#D55E00", lw=2.2, ls=(0, (6, 3)), label="UGKS, Zhang and Xu (2026)")
+    ax.set(xlim=(0.4, 1), ylim=(30, 130), xlabel="$x/L$", ylabel=r"$\rho/\rho_0$ on the lower wall")
+    ax.legend(loc="upper left", fontsize=15)
+    save(fig, "tube-grid-study")
+
+
 def line():
     """One-dimensional tube: two independent solutions at four times."""
     T, col = ("0.1750", "0.4000", "0.6000", "1.0000"), ("#0072B2", "#009E73", "#D55E00", "#CC79A7")
@@ -217,5 +231,5 @@ def line():
 
 if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
-    for f in sys.argv[3:] or ("hero", "vortex", "times", "noneq", "wall", "waterfall", "line"):
+    for f in sys.argv[3:] or ("hero", "vortex", "times", "noneq", "wall", "grid", "waterfall", "line"):
         globals()[f]()
