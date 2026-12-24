@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does warm air always rise? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about rolls of air between a hot floor and a cold ceiling: simulated molecules show when warm air rises, and when it stays where it is.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/warm-air/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="Does warm air always rise? | Visualizing Kinetic Theory">
+<meta property="og:description" content="Between a hot floor and a cold ceiling, the air begins to turn by itself. Take half of the molecules away, and the rolls die. Why? A 2 min 28 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/warm-air/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/warm-air/warm-air.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A hot-air balloon with orange, yellow and white stripes over pale blue and green hills.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">Does warm air always rise?</h1>
+  <p class="introduction">Warm air carries a balloon. But between a hot floor and a cold ceiling, it often does not move at all. See when warm air rises, when it stays, and why a sweater and a Mars rover need it to stay.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 9: Rayleigh–Bénard Flow of a Rarefied Gas</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="warm-air.jpg" aria-labelledby="film-title">
+          <source src="warm-air.mp4" type="video/mp4">
+          <track kind="captions" src="warm-air.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="warm-air.fa.vtt" srclang="fa" label="فارسی">
+          <a href="warm-air.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play Does warm air always rise?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="warm-air.mp4" download>Download MP4 (14 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 10 &nbsp;·&nbsp; 2 min 28 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="7.3"><span class="stamp">0:07</span>A hot floor and a cold ceiling</button></li>
+        <li><button class="jump" type="button" data-seconds="28.4"><span class="stamp">0:28</span>Rolls</button></li>
+        <li><button class="jump" type="button" data-seconds="44.7"><span class="stamp">0:44</span>Half of the molecules</button></li>
+        <li><button class="jump" type="button" data-seconds="58.4"><span class="stamp">0:58</span>Why: a hot bubble</button></li>
+        <li><button class="jump" type="button" data-seconds="74.3"><span class="stamp">1:14</span>An island of turning air</button></li>
+        <li><button class="jump" type="button" data-seconds="101.4"><span class="stamp">1:41</span>At home</button></li>
+        <li><button class="jump" type="button" data-seconds="116"><span class="stamp">1:55</span>On Mars</button></li>
+        <li><button class="jump" type="button" data-seconds="132.2"><span class="stamp">2:12</span>Only in a crowd</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 9: Rayleigh–Bénard Flow of a Rarefied Gas.</strong> Section 9.2 asks the same question as the film: with which gravity, and with which free path, does a gas between a hot floor and a cold ceiling turn over? The zone of rolls that it finds is the island of the film, there for a larger difference of temperatures. Section 9.4 follows the heat that the rolls carry. <a href="https://doi.org/10.1007/978-981-96-8200-3_9">Chapter 9 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The layer of air is a direct simulation Monte Carlo (DSMC) run written for this film: 4.5 million simulated molecules between a hot floor and a cold ceiling, with gravity. Nothing pushes the air. The rolls grow out of the random motion of the molecules, as fast as the theory says to within 5 percent. The color is a mark that every molecule carries: orange after a hit on the floor, blue after a hit on the ceiling. Two molecules that hit each other go on with the mean of both.</p>
+      <p>A real layer of air has far more molecules than a computer can follow. The simulated one has the same balance of weight and friction (the same Rayleigh number) as a real gap of 1.2 centimeters at sea level. The hot bubbles and the 35 layers of the map are simulations too; the orange line around the island is the theory of a smooth gas.</p>
+      <p>The thickness of still air at home and on Mars is calculated from the properties of real air and of carbon dioxide, for two level plates with the warm one below. The balloon, the sweater and the rover are drawn. A NASA paper from 2011 describes how gaps full of still Martian gas keep the rover Curiosity warm.</p>
+      <div class="links"><a href="../heat-pump/">Film 02: Can heat alone pump air? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>A. Manela, I. Frankel, <i>On the Rayleigh–Bénard problem in the continuum limit</i>, Physics of Fluids 17, 036101 (2005): when rolls grow in a gas; the simulation was tested against its numbers. <a href="https://doi.org/10.1063/1.1861876">doi.org/10.1063/1.1861876</a></li>
+      <li>A. Manela, I. Frankel, <i>On the Rayleigh–Bénard problem in the continuum limit: Effects of temperature differences and model of interaction</i>, Physics of Fluids 17, 118105 (2005). <a href="https://doi.org/10.1063/1.2136127">doi.org/10.1063/1.2136127</a></li>
+      <li>P. Bhandari, P. Karlmann, K. Anderson, K. Novak, <i>CO<sub>2</sub> Insulation for Thermal Control of the Mars Science Laboratory</i> (2011). <a href="https://ntrs.nasa.gov/citations/20120013533">ntrs.nasa.gov/citations/20120013533</a></li>
+      <li>NASA, <i>Mars Fact Sheet</i>: the air on Mars. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Warm air rises. It carries this balloon. But does warm air always rise?</p>
+      <p><button type="button" class="stamp" data-seconds="7.3" aria-label="Play from 0:07">0:07</button> Here is a layer of air, seen from the side. The floor is as hot as a stove plate. The ceiling is as cold as a freezer. Orange molecules were heated by the floor. Blue ones were cooled by the ceiling. Nobody tells them where to go. They only fly, fall, and hit each other.</p>
+      <p><button type="button" class="stamp" data-seconds="28.4" aria-label="Play from 0:28">0:28</button> Now we let time run faster. Look: the air begins to turn. Warm air goes up. At the ceiling it gets cold, and sinks again. These rolls carry two thirds more heat than air that stands still.</p>
+      <p><button type="button" class="stamp" data-seconds="44.7" aria-label="Play from 0:44">0:44</button> Now we take away half of the molecules. The same floor, the same ceiling, the same gravity. The rolls get weaker, and die. The warm air no longer rises.</p>
+      <p><button type="button" class="stamp" data-seconds="58.4" aria-label="Play from 0:58">0:58</button> Why? Look at a bubble of hot air. In thick air, it keeps its heat long enough to rise. In air ten times thinner, every molecule flies ten times farther. The bubble loses its heat before it can rise.</p>
+      <p><button type="button" class="stamp" data-seconds="74.3" aria-label="Play from 1:14">1:14</button> Would stronger gravity help? We tried 35 layers. To the right, gravity gets stronger. Upward, the air gets thinner. The air turns only on this island. Too little gravity, and nothing moves. Too much, and rising air cools so fast that it sinks back. And when a molecule flies farther than two percent of the height, no gravity can help.</p>
+      <p><button type="button" class="stamp" data-seconds="101.4" aria-label="Play from 1:41">1:41</button> At home, small gaps do the same. With ten degrees of difference, a layer of air thinner than one centimeter stands still. A warm sweater is full of such gaps. Still air keeps you warm.</p>
+      <p><button type="button" class="stamp" data-seconds="116" aria-label="Play from 1:55">1:55</button> On Mars, the air is more than 50 times thinner. A layer of six centimeters stands still, even with a hundred degrees of difference. NASA uses this: gaps full of still Martian air help to keep the rover Curiosity warm.</p>
+      <p><button type="button" class="stamp" data-seconds="132.2" aria-label="Play from 2:12">2:12</button> So does warm air always rise? No. It rises only in a crowd, where molecules hit each other so often that the heat stays together.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>
