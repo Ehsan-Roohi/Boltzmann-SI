@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>boltzmannFoam | Hard-sphere Boltzmann solver for OpenFOAM | Boltzmann-SI</title>
+<meta name="description" content="Compare boltzmannFoam with DSMC in six hard-sphere cases. Inspect surface forces, heat transfer, run logs and convergence, and download version 0.10.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/">
+<link rel="icon" href="../assets/icon.svg">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/case_F.png">
+<style>
+:root{color-scheme:light;--wine:#840028;--muted:#52636a;--ink:#1d282b;--paper:#fcfcf9;--line:#ced7d4;--blue:#165694;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}
+body,figure,h1,h2,h3,p{margin:0}
+html{scroll-padding-top:16px}
+a{color:var(--wine);text-underline-offset:.22em}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #076695;outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding-top:11px;border-bottom:1px solid var(--line)}
+header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}
+header img.umass{width:auto;height:clamp(34px,4.25vw,52px);margin-left:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(14px,1.6vw,26px);font-size:.95rem;font-weight:550}
+header nav{order:3;flex-basis:100%;padding:6px 0 12px}
+nav a{color:inherit;text-decoration:none}nav a[aria-current]{color:var(--wine);font-weight:700}
+nav a:hover{text-decoration:underline}
+h1,h2{font-family:Georgia,Baskerville,serif;line-height:1.06;letter-spacing:-.04em;font-weight:500}
+h1{font-size:clamp(2.25rem,5.45vw,4.75rem)}
+h2{font-size:clamp(1.8rem,3.3vw,2.9rem)}
+h3{font-size:1.16rem;line-height:1.3}
+p{font-size:1rem;line-height:1.6;color:var(--muted)}
+.eyebrow{font-size:.77rem;letter-spacing:.115em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:12px}
+section{padding:clamp(28px,3.7vw,50px) 0;border-bottom:1px solid var(--line)}
+.opening{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(22px,4vw,56px)}
+.opening .lede{margin:18px 0 0;max-width:48ch;font-size:clamp(1rem,1.3vw,1.15rem)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 17px}
+.btn{display:inline-block;border-radius:999px;padding:11px 19px;font-weight:650;font-size:.96rem;text-decoration:none;border:1.5px solid var(--wine)}
+.btn:hover{background:#f7edf0}.btn.fill{background:var(--wine);color:white}.btn.fill:hover{background:#61001d}
+.fine,figcaption{font-size:.88rem;line-height:1.5;color:var(--muted)}
+figcaption{margin-top:8px}
+img{display:block;width:100%;height:auto}
+.frame{display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:6px}
+.frame:hover{border-color:var(--wine)}
+.opening .frame{box-shadow:0 6px 20px #1d282b0b}
+.links{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.93rem;font-weight:600}
+.sectionhead,.panelhead{display:flex;gap:20px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.intro{max-width:82ch;margin:14px 0 20px}
+.case-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:22px}
+.case-nav a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);background:white;border-radius:5px;font-size:.94rem;font-weight:600;line-height:1.25}
+.case-nav b{font:1.5rem Georgia,serif;color:var(--wine)}
+.case-nav a:hover{border-color:var(--wine);text-decoration:none}
+.case-nav [aria-current]{color:white;background:var(--wine);border-color:var(--wine)}
+.case-nav [aria-current] b{color:white}
+.case{padding-top:24px}
+.case+.case:not([hidden]){margin-top:16px}
+.case[hidden]+.case{margin-top:0}
+.panelhead{margin-bottom:14px;gap:9px}
+.panelhead a,.sectionhead a,.more{font-size:.94rem;font-weight:600}
+.casegrid{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(16px,2.6vw,34px);align-items:start}
+aside{padding-top:4px}
+aside p{font-size:.96rem}
+aside .key{font:normal clamp(1.65rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.028em;color:var(--ink);margin:0 0 13px}
+aside p+p{margin-top:13px}
+.status{border-top:1px solid var(--line);padding-top:12px;font-size:.9rem}
+.status strong{color:var(--ink)}
+.warn{color:var(--wine)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 13px;align-items:center}
+.filters button{background:white;color:var(--ink);border-radius:18px;border:1px solid var(--line);padding:8px 16px;cursor:pointer;font:600 .9rem "Segoe UI",Arial,sans-serif}
+.filters button[aria-pressed=true]{color:var(--wine);background:#f9eff2;border-color:var(--wine)}
+.filters[hidden]{display:none}
+#count{font-size:.86rem;color:var(--muted);margin-left:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.4}
+th,td{padding:10px 9px;border-bottom:1px solid #dce2e1;text-align:right;font-size:.95rem}
+thead th{font-size:.82rem;color:var(--muted);background:#f2f5f3}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+tbody tr:hover{background:#f5f4ef}
+tbody th{font-weight:600}
+tbody td:last-child{font-weight:650}
+.bar{position:relative;height:13px;background:linear-gradient(to right,transparent 49.6%,#97aaa9 49.6%,#97aaa9 50.4%,transparent 50.4%);min-width:98px}
+.bar i{position:absolute;top:3px;height:7px;border-radius:1px;background:var(--blue)}
+.bar i.neg{background:var(--wine)}
+.note{margin-top:14px;max-width:96ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px)}
+.two h3,.two p{margin-bottom:10px}
+h2+p{margin-top:16px}
+pre{border:1px solid var(--line);background:#f0f4f2;border-radius:5px;padding:16px;overflow:auto;line-height:1.7;font-size:.9rem}
+code{font: .94em Consolas,monospace;overflow-wrap:anywhere}pre code{line-height:inherit}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+@media(max-width:1000px){.case-nav{grid-template-columns:repeat(3,1fr)}.opening{grid-template-columns:1fr 1fr}.casegrid{grid-template-columns:1.55fr 1fr}th,td{font-size:.88rem;padding:9px 6px}.graphic{display:none}}
+@media(max-width:780px){.opening,.casegrid,.two{grid-template-columns:1fr}.opening .lede{max-width:62ch}h1{font-size:clamp(2.15rem,9vw,3.45rem)}nav{font-size:.88rem}.sectionhead{gap:9px}.casegrid{gap:12px}aside p+p{margin-top:9px}}
+@media(max-width:655px){table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}tbody tr:not([hidden]){display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;border-top:1px solid var(--line);padding:12px 0}tbody tr[hidden]{display:none}tbody th,tbody td{border:0;padding:0;text-align:left;font-size:.91rem}tbody th{grid-column:1/4}tbody td:nth-child(2){grid-column:1/4;margin:-3px 0 2px;color:var(--muted)}tbody td:nth-child(n+3)::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted);font-weight:400;margin-bottom:2px}.case-nav{grid-template-columns:1fr 1fr}.case-nav a{font-size:.88rem;padding:10px}.filters button{padding:7px 12px}#count{margin-left:0}.filters{gap:5px}.btn{font-size:.9rem;padding:10px 14px}}
+@media print{.case[hidden],.case{display:block!important;break-inside:avoid}.case-nav,.filters,.actions,header nav{display:none}tbody tr[hidden]{display:table-row}}
+
+.status strong.warn{color:var(--wine)}
+.bar{width:100%}
+thead th.graphic{text-align:center}
+aside sub{font-size:.7em}
+.case-nav b{flex-shrink:0}
+@media(max-width:720px){header .dd .dd-menu{position:fixed;left:12px;right:12px;top:auto;max-height:62vh;overflow:auto}header .dd-menu a{white-space:normal}}
+@media(max-width:380px){header img{width:175px}header img.umass{height:29px}tbody td:nth-child(3)::before{font-size:.68rem}.case-nav a{font-size:.82rem;padding:8px}nav{gap:8px 11px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<link rel="stylesheet" href="../assets/support-nav.css">
+</head>
+<body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/">Deep cavity PINNs</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../step/">Backward-facing step</a><a href="../radiometer/">Crookes radiometer</a></span></span><a href="../benchmark/">Benchmark</a><a href="./" aria-current="page">boltzmannFoam</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<section class="opening">
+<div>
+<p class="eyebrow">OpenFOAM v1912 · Solver v0.10</p>
+<h1>boltzmannFoam</h1>
+<p class="lede">A deterministic solver for rarefied gas flow on three-dimensional OpenFOAM meshes. It solves the hard-sphere Boltzmann equation for the molecular velocity distribution in each cell, using the CPU.</p>
+<div class="actions"><a class="btn fill" href="#cases">Explore six cases ↓</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10">Source on GitHub ↗</a></div>
+<div class="links"><a href="#loads">Forces and heat</a><a href="#install">Install</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.10.zip">Download ZIP</a></div>
+</div>
+<figure><a class="frame" href="studio.png"><img width="2160" height="1350" src="studio.png" alt="boltzmannStudio displaying surface heat flux and a Mach number slice for a satellite"></a><figcaption>boltzmannStudio · Satellite at Mach 3.8 and Kn = 0.05. The browser interface shows the surface heat flux and a slice through the flow.</figcaption></figure>
+</section>
+<section id="cases" aria-labelledby="cases-title">
+<p class="eyebrow">Benchmarks A–F</p>
+<div class="sectionhead"><h2 id="cases-title">How closely does the solver match DSMC?</h2></div>
+<p class="intro">These tests use the geometries of Scanlon, Roohi, White, Darbandi and Reese (<i>Computers &amp; Fluids</i> 39, 2010, p. 2078). Both solvers use hard spheres with translational energy only. The table uses direct simulation Monte Carlo (DSMC) results from SPARTA for this gas model. Some figures also show the original variable hard sphere (VHS) results for context.</p>
+<nav class="case-nav" aria-label="Select a benchmark"><a href="#case-a"><b>A</b> Relaxation</a><a href="#case-b"><b>B</b> Flat plate</a><a href="#case-c"><b>C</b> Varying inflow</a><a href="#case-d"><b>D</b> Cylinder</a><a href="#case-e"><b>E</b> Corner</a><a href="#case-f"><b>F</b> 3D cylinder</a></nav>
+<article class="case" id="case-a" aria-labelledby="case-a-title">
+<div class="panelhead"><h3 id="case-a-title">A · Relaxation of two argon beams</h3><a href="case_A.png">Full-size figure ↗</a></div>
+<div class="casegrid">
+<figure><a class="frame" href="case_A.png"><img width="1734" height="697" src="case_A.png" alt="Argon speed distribution at 3 ns and early evolution of normalized directional temperatures"></a><figcaption>The speed distribution at 3 ns is compared with a 273 K Maxwellian. The right panel shows the early relaxation of the directional temperatures.</figcaption></figure>
+<aside><p class="key">Within 0.0012 in T<sub>x</sub>/T</p><p>The two beams start at ±413 m/s. Collisions redistribute energy between directions. The release reports this bound on the absolute difference from a four-million-particle DSMC simulation over 3 ns.</p><p class="status"><strong>Transient run</strong> · 300 steps of 10 ps on 40 cells. The archive provides the plot and the reported bound. It omits the numerical DSMC time series.</p><p class="more"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs/caseA">Run files</a></p></aside>
+</div></article><article class="case" id="case-b" aria-labelledby="case-b-title">
+<div class="panelhead"><h3 id="case-b-title">B · Drag and heat transfer on a flat plate</h3><a href="case_B.png">Full-size figure ↗</a></div>
+<div class="casegrid">
+<figure><a class="frame" href="case_B.png"><img loading="lazy" width="1938" height="1224" src="case_B.png" alt="Flat-plate flow and surface profiles compared with DSMC"></a><figcaption>The figure shows a separate 10 mm boltzmannFoam mesh and includes dsmcFoam profiles. The integrated loads use the finer 5 mm solver mesh and a SPARTA reference.</figcaption></figure>
+<aside><p class="key">Drag differs by +0.795%</p><p>Integrating the shear stress over the plate gives 2.909 mN with boltzmannFoam and 2.886 mN with DSMC. Heat transfer differs by +0.425%.</p><p class="status"><strong>Converged</strong> · 52 steps on 24,000 cells with 3,832 velocity nodes.</p><p class="more"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs/caseB_5mm">Run files</a></p></aside>
+</div></article><article class="case" id="case-c" aria-labelledby="case-c-title">
+<div class="panelhead"><h3 id="case-c-title">C · Flat plate in a nonuniform stream</h3><a href="case_C.png">Full-size figure ↗</a></div>
+<div class="casegrid">
+<figure><a class="frame" href="case_C.png"><img loading="lazy" width="1938" height="1122" src="case_C.png" alt="Nonuniform inflow over a plate, with comparison to DSMC"></a><figcaption>The inflow varies across the domain, and the net heat reaching the plate is small.</figcaption></figure>
+<aside><p class="key">Heat differs by +11.963%</p><p>Net heat is the small difference between shear work and heat conducted away from the wall. The two predictions are 0.1651 and 0.1475 mW. This is the largest relative difference in the table. Drag differs by +0.331%.</p><p class="status"><strong>Converged</strong> · 69 steps on 4,292 cells with 24,520 velocity nodes.</p><p class="more"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs/caseC">Run files</a></p></aside>
+</div></article><article class="case" id="case-d" aria-labelledby="case-d-title">
+<div class="panelhead"><h3 id="case-d-title">D · Mach 10 argon flow past a cylinder</h3><a href="case_D.png">Full-size figure ↗</a></div>
+<div class="casegrid">
+<figure><a class="frame" href="case_D.png"><img loading="lazy" width="1938" height="1258" src="case_D.png" alt="Cylinder results for rarefied argon flow compared with the DSMC reference"></a><figcaption>Drag and heat are reported per unit cylinder length. The two runs use different Knudsen numbers.</figcaption></figure>
+<aside><p class="key">Drag differs by −0.130% at Kn = 0.25</p><p>At Kn = 0.25, heat differs by −0.376%. At Kn = 0.01 the heat difference grows to −5.975%. The DSMC cells near the cold wall are coarser than the local mean free path. A refined full-cylinder reference is still needed.</p><p class="status"><strong>Kn = 0.25</strong> · Converged after 143 steps on 3,072 cells.<br><strong class="warn">Kn = 0.01</strong> · Reached the 300-step limit on 5,760 cells before convergence.</p><p class="more"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs/caseD_Kn0.25">Run at Kn = 0.25</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs/caseD_Kn0.01">Run at Kn = 0.01</a></p></aside>
+</div></article><article class="case" id="case-e" aria-labelledby="case-e-title">
+<div class="panelhead"><h3 id="case-e-title">E · Two walls meeting at a right angle</h3><a href="case_E.png">Full-size figure ↗</a></div>
+<div class="casegrid">
+<figure><a class="frame" href="case_E.png"><img loading="lazy" width="1938" height="1224" src="case_E.png" alt="Right-angle corner flow and comparison with DSMC"></a><figcaption>The table gives the forces and heat transfer on one wall of the corner.</figcaption></figure>
+<aside><p class="key">Normal force differs by +0.487%</p><p>On one wall, the solver predicts 81.86 mN of normal force and DSMC predicts 81.46 mN. The differences in drag and heat are +1.276% and +1.520%, respectively.</p><p class="status"><strong>Converged</strong> · 48 steps on 21,312 cells with 8,552 velocity nodes.</p><p class="more"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs/caseE">Run files</a></p></aside>
+</div></article><article class="case" id="case-f" aria-labelledby="case-f-title">
+<div class="panelhead"><h3 id="case-f-title">F · Three-dimensional flat-nosed cylinder</h3><a href="case_F.png">Full-size figure ↗</a></div>
+<div class="casegrid">
+<figure><a class="frame" href="case_F.png"><img loading="lazy" width="1938" height="1292" src="case_F.png" alt="Overlaid boltzmannFoam and DSMC flow fields around a three-dimensional flat-nosed cylinder"></a><figcaption>The upper panels overlay boltzmannFoam contours on axisymmetric SPARTA fields. The lower panels compare circumferentially averaged 3D predictions with DSMC.</figcaption></figure>
+<aside><p class="key">Nose drag differs by −0.286%</p><p>The nose receives 1.888 W in boltzmannFoam and 1.870 W in DSMC. Differences are larger on the cylindrical side, at +2.474% in drag and +3.617% in heat.</p><p class="status"><strong class="warn">Stopped manually</strong> · After 147 steps, the residual was 0.016, above the original tolerance of 0.01. The snappyHexMesh grid has 25,326 cells and 6,488 velocity nodes.</p><p class="more"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs/caseF">Run files</a></p></aside>
+</div></article>
+</section>
+<section id="loads" aria-labelledby="load-title">
+<p class="eyebrow">Cases B–F · Integrated surface loads</p>
+<div class="sectionhead"><h2 id="load-title">Forces and heat transfer</h2><a href="loads.csv" download>Download all 16 loads (CSV) ↓</a></div>
+<p class="intro">The signed difference is 100 × (boltzmannFoam − DSMC) / DSMC. Positive values mean the solver predicts a larger load. The CSV includes the sampling error of each DSMC mean.</p>
+<p class="fine"><strong class="warn">* Unconverged runs.</strong> Case D at Kn = 0.01 reached its step limit. Case F was stopped manually.</p>
+<div class="filters" hidden><button type="button" data-group="all">All</button><button type="button" data-group="force">Forces</button><button type="button" data-group="heat">Heat</button><span id="count" aria-live="polite"></span></div>
+<table aria-label="Integrated loads and differences from DSMC">
+<thead><tr><th scope="col">Case</th><th scope="col">Quantity</th><th scope="col">boltzmannFoam</th><th scope="col">DSMC</th><th class="graphic" aria-hidden="true">−12.5% &nbsp; · &nbsp; 0 &nbsp; · &nbsp; +12.5%</th><th scope="col">Difference</th></tr></thead>
+<tbody><tr data-group="force"><th scope="row"><a href="#case-b">B · Flat plate</a></th><td>Drag (mN)</td>
+<td data-label="boltzmannFoam">2.909233</td><td data-label="DSMC">2.88629</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:3.180%"></i></div></td>
+<td data-label="Difference">+0.795%</td></tr><tr data-group="heat"><th scope="row"><a href="#case-b">B · Flat plate</a></th><td>Heat (W)</td>
+<td data-label="boltzmannFoam">1.68355</td><td data-label="DSMC">1.676431</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:1.700%"></i></div></td>
+<td data-label="Difference">+0.425%</td></tr><tr data-group="force"><th scope="row"><a href="#case-c">C · Varying inflow</a></th><td>Drag (μN)</td>
+<td data-label="boltzmannFoam">5.834506</td><td data-label="DSMC">5.815236</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:1.324%"></i></div></td>
+<td data-label="Difference">+0.331%</td></tr><tr data-group="force"><th scope="row"><a href="#case-c">C · Varying inflow</a></th><td>Normal force (μN)</td>
+<td data-label="boltzmannFoam">12.06843</td><td data-label="DSMC">12.08008</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="neg" style="right:50%;width:0.388%"></i></div></td>
+<td data-label="Difference">−0.097%</td></tr><tr data-group="heat"><th scope="row"><a href="#case-c">C · Varying inflow</a></th><td>Heat (mW)</td>
+<td data-label="boltzmannFoam">0.1651162</td><td data-label="DSMC">0.1474738</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:47.852%"></i></div></td>
+<td data-label="Difference">+11.963%</td></tr><tr data-group="force"><th scope="row"><a href="#case-d">D · Kn = 0.25</a></th><td>Drag (N/m)</td>
+<td data-label="boltzmannFoam">0.9581226</td><td data-label="DSMC">0.9593708</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="neg" style="right:50%;width:0.520%"></i></div></td>
+<td data-label="Difference">−0.130%</td></tr><tr data-group="heat"><th scope="row"><a href="#case-d">D · Kn = 0.25</a></th><td>Heat (W/m)</td>
+<td data-label="boltzmannFoam">673.3829</td><td data-label="DSMC">675.9221</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="neg" style="right:50%;width:1.504%"></i></div></td>
+<td data-label="Difference">−0.376%</td></tr><tr data-group="force"><th scope="row"><a href="#case-d">D · Kn = 0.01 <span class="warn" aria-label="Unconverged">*</span></a></th><td>Drag (N/m)</td>
+<td data-label="boltzmannFoam">19.31647</td><td data-label="DSMC">19.36935</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="neg" style="right:50%;width:1.092%"></i></div></td>
+<td data-label="Difference">−0.273%</td></tr><tr data-group="heat"><th scope="row"><a href="#case-d">D · Kn = 0.01 <span class="warn" aria-label="Unconverged">*</span></a></th><td>Heat (W/m)</td>
+<td data-label="boltzmannFoam">4026.601</td><td data-label="DSMC">4282.465</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="neg" style="right:50%;width:23.900%"></i></div></td>
+<td data-label="Difference">−5.975%</td></tr><tr data-group="force"><th scope="row"><a href="#case-e">E · One wall</a></th><td>Drag (mN)</td>
+<td data-label="boltzmannFoam">46.35353</td><td data-label="DSMC">45.76936</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:5.104%"></i></div></td>
+<td data-label="Difference">+1.276%</td></tr><tr data-group="force"><th scope="row"><a href="#case-e">E · One wall</a></th><td>Normal force (mN)</td>
+<td data-label="boltzmannFoam">81.85925</td><td data-label="DSMC">81.46212</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:1.948%"></i></div></td>
+<td data-label="Difference">+0.487%</td></tr><tr data-group="heat"><th scope="row"><a href="#case-e">E · One wall</a></th><td>Heat (W)</td>
+<td data-label="boltzmannFoam">37.97096</td><td data-label="DSMC">37.40257</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:6.080%"></i></div></td>
+<td data-label="Difference">+1.520%</td></tr><tr data-group="force"><th scope="row"><a href="#case-f">F · 3D cylinder <span class="warn" aria-label="Unconverged">*</span></a></th><td>Nose drag (mN)</td>
+<td data-label="boltzmannFoam">17.2748</td><td data-label="DSMC">17.32435</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="neg" style="right:50%;width:1.144%"></i></div></td>
+<td data-label="Difference">−0.286%</td></tr><tr data-group="heat"><th scope="row"><a href="#case-f">F · 3D cylinder <span class="warn" aria-label="Unconverged">*</span></a></th><td>Nose heat (W)</td>
+<td data-label="boltzmannFoam">1.88813</td><td data-label="DSMC">1.869869</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:3.908%"></i></div></td>
+<td data-label="Difference">+0.977%</td></tr><tr data-group="force"><th scope="row"><a href="#case-f">F · 3D cylinder <span class="warn" aria-label="Unconverged">*</span></a></th><td>Side drag (mN)</td>
+<td data-label="boltzmannFoam">2.599657</td><td data-label="DSMC">2.536895</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:9.896%"></i></div></td>
+<td data-label="Difference">+2.474%</td></tr><tr data-group="heat"><th scope="row"><a href="#case-f">F · 3D cylinder <span class="warn" aria-label="Unconverged">*</span></a></th><td>Side heat (W)</td>
+<td data-label="boltzmannFoam">0.9116966</td><td data-label="DSMC">0.8798691</td>
+<td class="graphic" aria-hidden="true"><div class="bar"><i class="pos" style="left:50%;width:14.468%"></i></div></td>
+<td data-label="Difference">+3.617%</td></tr></tbody></table>
+<p class="fine note">The values and percentages are reproduced from the release CSV. Rounding can affect the last digit. Each boltzmannFoam load was checked by integrating the archived surface fluxes over the corresponding faces, including symmetry and depth factors.</p>
+</section>
+<section class="two">
+<div>
+<h3>Collision models and run history</h3>
+<p>The benchmarks use <code>HardSphere</code>, the fast spectral evaluation of the Boltzmann collision integral. The alternative <code>CarlemanHardSphere</code> kernel uses pairs of discrete velocities.</p>
+<p>The solver handles a single gas without reactions or internal modes. When the velocity grid cannot resolve a cold incoming beam, it uses the Shakhov model for collisions within the beam.</p>
+<p>Runs A–E predate the final change in v0.10 to the handling of cells that repeatedly switch collision treatment. The figures and loads describe the archived runs.</p>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs">Run logs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/references">DSMC data</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.10/CHANGES.md">Change history</a></div>
+</div>
+<div id="install">
+<h3>Run boltzmannFoam</h3>
+<p>On Ubuntu 24.04, including WSL, install the tagged release from a terminal.</p>
+<pre><code>git clone --branch v0.10 --depth 1 \
+  https://github.com/Ehsan-Roohi/boltzmannFoam.git
+cd boltzmannFoam
+./install.sh</code></pre>
+<p>In a new terminal, launch <code>boltzmannStudio</code> or try a cylinder from the command line.</p>
+<pre><code>boltzmannRun cylinder --mach 10 --kn 0.25 --wall 500</code></pre>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.10/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.10/CITATION.cff">Cite the software</a></div>
+</div>
+</section>
+<section><p class="fine">Developed by <a href="../">Ehsan Roohi</a>, University of Massachusetts Amherst, with assistance from Claude and Codex. Software released under GPL-3.0-or-later.</p></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<script>(() => {
+  const links = [...document.querySelectorAll('.case-nav a')];
+  const panels = [...document.querySelectorAll('article.case')];
+  const nav = document.querySelector('.case-nav');
+  function switchCase(hash) {
+    const current = panels.find(p => '#' + p.id === hash) || panels[0];
+    panels.forEach(p => {p.hidden = p !== current});
+    links.forEach(a => {
+      if (a.hash === '#' + current.id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  links.forEach(a => a.addEventListener('click',e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    switchCase(a.hash);
+    if (location.hash !== a.hash) history.replaceState(null, '', a.hash);
+  }));
+  const sync = () => {
+    if (links.some(a => a.hash === location.hash)) {
+      switchCase(location.hash);
+      requestAnimationFrame(() => nav.scrollIntoView({block: 'start'}));
+    }
+  };
+  switchCase(location.hash);
+  addEventListener('load',sync);
+  addEventListener('hashchange',sync);
+  const filters = document.querySelector('.filters');
+  const buttons = [...filters.querySelectorAll('button')];
+  const rows = [...document.querySelectorAll('#loads tbody tr')];
+  filters.hidden = false;
+  function show(group) {
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.group === group)));
+    rows.forEach(r => r.hidden = group !== 'all' && r.dataset.group !== group);
+    document.getElementById('count').textContent = rows.filter(r=>!r.hidden).length + ' of ' + rows.length + ' loads';
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.group)));
+  show('all');
+  document.addEventListener('keydown',e => {
+    if(e.key!=='Escape') return;
+    const item = document.activeElement.closest('.dd');
+    if(!item) return;
+    item.classList.remove('open');
+    item.querySelector('button').setAttribute('aria-expanded','false');
+    document.activeElement.blur();
+  });
+})();</script>
+</body></html>
