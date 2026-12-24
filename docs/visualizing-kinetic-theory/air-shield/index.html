@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can air be a shield? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about the heat shield of a spaceship: simulated molecules show how the air that the ship has stopped protects it from the air that follows.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/air-shield/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="Can air be a shield? | Visualizing Kinetic Theory">
+<meta property="og:description" content="A capsule falls through the air at 7.6 kilometers per second. Follow single molecules and see why most of the heat never reaches it. A 2 min 30 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/air-shield/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/air-shield/air-shield.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A capsule with a wide, blunt front flies over the edge of the Earth. Glowing orange air surrounds its front and trails behind it.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">Can air be a shield?</h1>
+  <p class="introduction">A spaceship comes home with a huge amount of energy, and it does not burn up. Ride along through thicker and thicker air, and see how a wide, blunt ship builds a cushion that passes on the push but not the heat.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 10: Shock Wave Over a Cylinder in Rarefied Gas Flows</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="air-shield.jpg" aria-labelledby="film-title">
+          <source src="air-shield.mp4" type="video/mp4">
+          <track kind="captions" src="air-shield.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="air-shield.fa.vtt" srclang="fa" label="فارسی">
+          <a href="air-shield.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play Can air be a shield?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="air-shield.mp4" download>Download MP4 (19 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 08 &nbsp;·&nbsp; 2 min 30 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>A spaceship comes home</button></li>
+        <li><button class="jump" type="button" data-seconds="17.3"><span class="stamp">0:17</span>One by one</button></li>
+        <li><button class="jump" type="button" data-seconds="43.5"><span class="stamp">0:43</span>In the way</button></li>
+        <li><button class="jump" type="button" data-seconds="55.4"><span class="stamp">0:55</span>A cushion of air</button></li>
+        <li><button class="jump" type="button" data-seconds="80.4"><span class="stamp">1:20</span>The more air, the better</button></li>
+        <li><button class="jump" type="button" data-seconds="93.7"><span class="stamp">1:33</span>Push and heat</button></li>
+        <li><button class="jump" type="button" data-seconds="104.7"><span class="stamp">1:44</span>Blunt or pointed?</button></li>
+        <li><button class="jump" type="button" data-seconds="116.2"><span class="stamp">1:56</span>A grain of sand</button></li>
+        <li><button class="jump" type="button" data-seconds="134.7"><span class="stamp">2:14</span>Air is a shield</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 10: Shock Wave Over a Cylinder in Rarefied Gas Flows.</strong> Sections 10.4 to 10.6 are about a cylinder in a fast stream of thin gas. It is a blunt body like the ship in the film, and the shock wave in front of it moves outward when the gas gets thinner. <a href="https://doi.org/10.1007/978-981-96-8200-3_10">Chapter 10 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The molecules around the ships and the grain are direct simulation Monte Carlo (DSMC) runs written for this film: nitrogen with the density of the air at that height, at 7.6 kilometers per second (30 for the grain). Only a small part of the simulated molecules is drawn. The way of every molecule that the film follows, and each of its hits, is recorded from these runs.</p>
+      <p>The simulated molecules can spin but do not break apart, and every molecule leaves the shield with the temperature of the shield. In real air many molecules break apart at this speed. This takes up energy, so even less heat reaches the ship: published simulations of the same capsule at 95 kilometers find about 37% less.</p>
+      <p>Below 90 kilometers the film uses an engineering formula for the middle of the shield. The numbers for 60 kilometers and for the whole way down are estimates for a capsule of 9.3 tons without lift; the light of the glowing air is not included. The pointed ship is a simple cone of the same width. Ship, Earth, glowing air, shooting star and parachutes are drawn.</p>
+      <div class="links"><a href="../shock-wave/">Film 07: How thick is a shock wave? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>R. C. Palharini, J. L. F. Azevedo, D. Vera Sepúlveda, <i>Rarefied reactive gas flows over simple and complex geometries using an open-source DSMC solver</i>, Aerospace 12(8), 651 (2025). <a href="https://doi.org/10.3390/aerospace12080651">doi.org/10.3390/aerospace12080651</a></li>
+      <li>K. Sutton, R. A. Graves, <i>A general stagnation-point convective-heating equation for arbitrary gas mixtures</i>, NASA TR R-376 (1971). <a href="https://ntrs.nasa.gov/citations/19720003329">ntrs.nasa.gov/citations/19720003329</a></li>
+      <li>H. J. Allen, A. J. Eggers, <i>A study of the motion and aerodynamic heating of ballistic missiles entering the earth’s atmosphere at high supersonic speeds</i>, NACA Report 1381 (1958): why a blunt ship stays cooler. <a href="https://ntrs.nasa.gov/citations/19930091020">ntrs.nasa.gov/citations/19930091020</a></li>
+      <li><i>U.S. Standard Atmosphere, 1976</i>: the air at different heights. <a href="https://ntrs.nasa.gov/citations/19770009539">ntrs.nasa.gov/citations/19770009539</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> A spaceship comes home. It flies more than seven kilometers in one second. Each kilogram of it carries as much energy as seven kilograms of TNT. All of this has to go before it lands. So why does the ship not burn up?</p>
+      <p><button type="button" class="stamp" data-seconds="17.3" aria-label="Play from 0:17">0:17</button> Let us ride along. The ship stands still, and the air rushes in. At 150 kilometers, the molecules hit the shield one by one. Orange means full of energy. Blue means almost empty. A molecule comes in orange and leaves blue. Nearly all of its energy stays in the ship. But the air is so thin here that sunlight brings more heat.</p>
+      <p><button type="button" class="stamp" data-seconds="43.5" aria-label="Play from 0:43">0:43</button> At 120 kilometers, there is ten times as much air. The molecules that bounced off are now in the way. New ones often hit them, and not the ship.</p>
+      <p><button type="button" class="stamp" data-seconds="55.4" aria-label="Play from 0:55">0:55</button> At 95 kilometers, they pile up. The ship pushes a cushion of air. Look closer. Right at the shield, the molecules are blue. They keep the orange ones away. Follow one molecule. It is hit again and again, and swept around the ship. It never touches it. Less than a fifth of the energy gets through.</p>
+      <p><button type="button" class="stamp" data-seconds="80.4" aria-label="Play from 1:20">1:20</button> The more air, the better the shield. At 60 kilometers, less than one percent gets through. Without the cushion, the shield would get almost as much heat as the surface of the Sun gives off.</p>
+      <p><button type="button" class="stamp" data-seconds="93.7" aria-label="Play from 1:33">1:33</button> But the push gets through. The cushion passes on the push, but not the heat. That is just what a ship needs: strong brakes, and little heat.</p>
+      <p><button type="button" class="stamp" data-seconds="104.7" aria-label="Play from 1:44">1:44</button> This is why a capsule is blunt. A pointed ship slips through the air and brakes much less. For the same braking, it takes almost three times as much heat.</p>
+      <p><button type="button" class="stamp" data-seconds="116.2" aria-label="Play from 1:56">1:56</button> And a grain of sand? It is much too small for a cushion. Up here, a molecule flies a few centimeters before it meets another. So every molecule hits the grain at full force. It glows, and it is gone. We call it a shooting star.</p>
+      <p><button type="button" class="stamp" data-seconds="134.7" aria-label="Play from 2:14">2:14</button> So can air be a shield? For a wide, blunt ship, yes. More than 99 percent of the energy stays in the air.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>
