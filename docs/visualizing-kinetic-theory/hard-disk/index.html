@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What flies lower than anything else? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about the head of a hard disk: it flies about 5 nanometers above the spinning disk, carried by simulated molecules of air.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/hard-disk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="What flies lower than anything else? | Visualizing Kinetic Theory">
+<meta property="og:description" content="The head of a hard disk flies only about 5 nanometers above the spinning disk. What carries it? Only air. Look into the gap and watch the molecules do it. A 2 min 25 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/hard-disk/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/hard-disk/hard-disk.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The head of a hard disk on its arm above the spinning disk. A round window shows the narrow gap between head and disk, 5 nanometers high.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">What flies lower than anything else?</h1>
+  <p class="introduction">Every computer with a hard disk hides a tiny flyer. Its head is shorter than one millimeter and flies about 5 nanometers above the spinning disk. Look into this gap, and see why the air in it does not behave like a film of oil.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 1: Introduction to Micro- and Nano-Flows</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="hard-disk.jpg" aria-labelledby="film-title">
+          <source src="hard-disk.mp4" type="video/mp4">
+          <track kind="captions" src="hard-disk.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="hard-disk.fa.vtt" srclang="fa" label="فارسی">
+          <a href="hard-disk.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play What flies lower than anything else?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="hard-disk.mp4" download>Download MP4 (8 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 17 &nbsp;·&nbsp; 2 min 25 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="13.4"><span class="stamp">0:13</span>As long as an airliner</button></li>
+        <li><button class="jump" type="button" data-seconds="22.5"><span class="stamp">0:22</span>The gap</button></li>
+        <li><button class="jump" type="button" data-seconds="44.5"><span class="stamp">0:44</span>What lifts it</button></li>
+        <li><button class="jump" type="button" data-seconds="59.2"><span class="stamp">0:59</span>1.4 grams</button></li>
+        <li><button class="jump" type="button" data-seconds="71.5"><span class="stamp">1:11</span>Not an oil film</button></li>
+        <li><button class="jump" type="button" data-seconds="93.9"><span class="stamp">1:33</span>Ghosts</button></li>
+        <li><button class="jump" type="button" data-seconds="107.3"><span class="stamp">1:47</span>Thin air</button></li>
+        <li><button class="jump" type="button" data-seconds="122.8"><span class="stamp">2:02</span>The answer</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 1: Introduction to Micro- and Nano-Flows.</strong> Section 1.2 is about tiny machines with gas in very narrow gaps; the head of a hard disk is one of them. Section 1.6 sorts gas flows by the free flight of a molecule and the size of the gap. The film looks into the gap under such a head and shows how the air carries it. <a href="https://doi.org/10.1007/978-981-96-8200-3_1">Chapter 1 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The molecules in the narrow gap move as hard balls, and every hit is computed: 113 molecules in a piece of the gap that is 60 nanometers long and 15 nanometers deep. Their number, size, speed and distances are drawn to scale. The whole gap is a second simulation (DSMC) with 15,000 molecules of air at 20&nbsp;°C under a flat, slightly tilted plate. The plate is 500 nanometers long, 10 nanometers above the disk in front and 5 nanometers at the rear end, and the disk moves at 25 meters per second.</p>
+      <p>The program was tested with a published case from 1994. It gives a lift of 0.182 atmospheres; the published simulations give 0.174 and 0.175, the published theory 0.180. For the plate of the film, the equation of Reynolds for air that sticks to the walls gives 2.9 times the simulated lift. With the correction of Fukui and Kaneko for thin gas it gives 89 percent of it. This theory is made for long gaps; for a plate twice as long it comes closer.</p>
+      <p>A real head is about 0.85 millimeters long, and its surface has steps and pads. Its lowest point is only about 1 nanometer from the disk, where the roughness of the disk and the attraction between the two surfaces also count. They are not in the simulation. So the 1.4 grams on a square millimeter belong to the simple plate, not to a product. Airliner, bird, bee, disk, spring, mountain and the real head with the air under it are drawn.</p>
+      <div class="links"><a href="../air-on-your-skin/">Film 01: Why doesn’t air hurt? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>F. J. Alexander, A. L. Garcia, B. J. Alder, <i>Direct simulation Monte Carlo for thin-film bearings</i>, Physics of Fluids 6, 3854–3860 (1994): the published test case. <a href="https://doi.org/10.1063/1.868377">doi.org/10.1063/1.868377</a></li>
+      <li>S. Fukui, R. Kaneko, <i>Analysis of ultra-thin gas film lubrication based on linearized Boltzmann equation: First report</i>, Journal of Tribology 110, 253–261 (1988): the correction for thin gas. <a href="https://doi.org/10.1115/1.3261594">doi.org/10.1115/1.3261594</a></li>
+      <li>O. Reynolds, <i>On the theory of lubrication and its application to Mr. Beauchamp Tower’s experiments</i>, Philosophical Transactions of the Royal Society of London 177, 157–234 (1886): the theory of oil films. <a href="https://doi.org/10.1098/rstl.1886.0005">doi.org/10.1098/rstl.1886.0005</a></li>
+      <li>Wikipedia, <i>Flying height</i>: a few nanometers in 2011, about 5. <a href="https://en.wikipedia.org/wiki/Flying_height">en.wikipedia.org/wiki/Flying_height</a></li>
+      <li>TDK, Magnecomp Precision Technology: the reader and the writer of a head are typically 1 nanometer from the disk. <a href="https://www.magnecomp.tdk.com/Education/edu?view=05">www.magnecomp.tdk.com/Education/edu?view=05</a></li>
+      <li>J. Zheng, D. B. Bogy, Computer Mechanics Laboratory, University of California, Berkeley, report 2009-011: the size of a usual head. <a href="https://cml.berkeley.edu/wp-content/uploads/blue-reports/09011.pdf">cml.berkeley.edu/wp-content/uploads/blue-reports/09011.pdf</a></li>
+      <li>Wikipedia, <i>Boeing 737 Next Generation</i>: the length of the airliner, 39.47 meters. <a href="https://en.wikipedia.org/wiki/Boeing_737_Next_Generation">en.wikipedia.org/wiki/Boeing_737_Next_Generation</a></li>
+      <li>Seagate, support page: hard disks are made for places up to 3,048 meters. <a href="https://www.seagate.com/gb/en/support/kb/what-is-the-maximum-altitude-at-which-a-seagate-hard-drive-will-function-205031en/">www.seagate.com/gb/en/support/kb/what-is-the-maximum-altitude-at-which-a-seagate-hard-drive-will-function-205031en/</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> What flies lower than anything else? Not a bird, and not an insect. It hides in a computer: the head of a hard disk. It flies only about 5 nanometers above the spinning disk.</p>
+      <p><button type="button" class="stamp" data-seconds="13.4" aria-label="Play from 0:13">0:13</button> The real head is shorter than one millimeter. Make it as long as an airliner, and it would fly less than a quarter of a millimeter above the ground.</p>
+      <p><button type="button" class="stamp" data-seconds="22.5" aria-label="Play from 0:22">0:22</button> What carries it? Only air. Here is the gap, true to scale, with molecules of the right size. In the room around you, a molecule flies about 66 nanometers before it meets another one. Here the walls are only 5 nanometers apart. So the molecules hit the walls far more often than each other.</p>
+      <p><button type="button" class="stamp" data-seconds="44.5" aria-label="Play from 0:44">0:44</button> The disk moves. Every molecule that hits it leaves with a small push forward. So the disk drags air into a gap that becomes narrower. The molecules are packed together, the pressure rises, and it lifts the head.</p>
+      <p><button type="button" class="stamp" data-seconds="59.2" aria-label="Play from 0:59">0:59</button> In our simulation, the air carries 1.4 grams on every square millimeter. And the lower the head flies, the harder the air pushes. So it keeps its height by itself.</p>
+      <p><button type="button" class="stamp" data-seconds="71.5" aria-label="Play from 1:11">1:11</button> In 1886, Osborne Reynolds explained how a film of oil carries a turning shaft. Used for air, his equation promises almost three times as much lift here. It expects that the gas sticks to the walls. But in such a narrow gap, it slips and leaks out. With a correction for thin gas, the theory comes close.</p>
+      <p><button type="button" class="stamp" data-seconds="93.9" aria-label="Play from 1:33">1:33</button> Now a test that only a computer can do: the molecules fly through each other, like ghosts. The head still flies! The molecules hardly need each other. The moving wall does the work.</p>
+      <p><button type="button" class="stamp" data-seconds="107.3" aria-label="Play from 1:47">1:47</button> But they must be many. Three kilometers up, the thin air carries only two thirds. So the head sinks from 5 nanometers to about 3 and a half. That is why ordinary hard disks are not made for much higher places.</p>
+      <p><button type="button" class="stamp" data-seconds="122.8" aria-label="Play from 2:02">2:02</button> So the lowest flight of all rides on a layer of air that is thinner than one free flight of a molecule. Real heads are longer and have a shaped surface, and their lowest point is only about 1 nanometer from the disk. But the idea is the same: air, dragged into a gap.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>

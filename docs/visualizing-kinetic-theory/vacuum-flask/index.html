@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does a flask keep tea hot? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about the gap between the two walls of a flask: simulated molecules show why thin air is not enough, and how empty the gap must be.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/vacuum-flask/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="How does a flask keep tea hot? | Visualizing Kinetic Theory">
+<meta property="og:description" content="Take away half of the air between a hot and a cold wall, and almost the same heat comes through. Why? A 2 min 41 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/vacuum-flask/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/vacuum-flask/vacuum-flask.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A closed blue-green flask and a cup of tea on a table. The clock shows ten hours. The thermometer of the flask shows 66 degrees, that of the cup 20 degrees.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">How does a flask keep tea hot?</h1>
+  <p class="introduction">After ten hours, the cup is cold and the flask is still hot. Between its two walls is almost nothing. See why thin air is not enough, and how empty the gap must be.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 7: Rarefied Couette Flow, Fourier Flow, and Cavity Flow</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="vacuum-flask.jpg" aria-labelledby="film-title">
+          <source src="vacuum-flask.mp4" type="video/mp4">
+          <track kind="captions" src="vacuum-flask.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="vacuum-flask.fa.vtt" srclang="fa" label="فارسی">
+          <a href="vacuum-flask.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play How does a flask keep tea hot?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="vacuum-flask.mp4" download>Download MP4 (8 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 13 &nbsp;·&nbsp; 2 min 41 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="12.1"><span class="stamp">0:11</span>Two walls and a gap</button></li>
+        <li><button class="jump" type="button" data-seconds="30.4"><span class="stamp">0:30</span>Half of the molecules</button></li>
+        <li><button class="jump" type="button" data-seconds="44.4"><span class="stamp">0:44</span>A tenth of them</button></li>
+        <li><button class="jump" type="button" data-seconds="63.6"><span class="stamp">1:03</span>Alone from wall to wall</button></li>
+        <li><button class="jump" type="button" data-seconds="80.1"><span class="stamp">1:20</span>How empty must it be?</button></li>
+        <li><button class="jump" type="button" data-seconds="103.6"><span class="stamp">1:43</span>One liter of tea</button></li>
+        <li><button class="jump" type="button" data-seconds="127.9"><span class="stamp">2:07</span>Tiny gaps</button></li>
+        <li><button class="jump" type="button" data-seconds="143.7"><span class="stamp">2:23</span>The answer</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 7: Rarefied Couette Flow, Fourier Flow, and Cavity Flow.</strong> Section 7.9 is about the same case as the film: a gas at rest between a hot and a cold plate, and the heat that crosses it when the molecules meet often. Section 7.10 works out the heat when they fly from plate to plate without meeting, as in the empty gap of a flask. <a href="https://doi.org/10.1007/978-981-96-8200-3_7">Chapter 7 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The molecules between the two walls are a direct simulation Monte Carlo (DSMC) run written for this film: air between walls of 90 and 20&nbsp;°C. The color is a mark that every molecule carries: orange after a hit on the hot wall, blue after a hit on the cool wall. Two molecules that hit each other go on with the mean of both. Only a part of the molecules is drawn.</p>
+      <p>The dots of the curve are 14 more runs, from thick air to a nearly empty gap. They agree with the exact law for a gap without collisions, with the law of heat conduction in thick air, with published values and with a second program.</p>
+      <p>The watts are calculated for a bottle of one liter with a gap of 5 millimeters. The temperature after ten hours, the seconds of William Crookes and the heat that comes through aerogel are measured values. The flask, the cup, the glass globes and the aerogel are drawn.</p>
+      <div class="links"><a href="../warm-air/">Film 10: Does warm air always rise? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>W. Crookes, <i>On Heat Conduction in Highly Rarefied Air</i>, Proc. R. Soc. Lond. 31, 239–243 (1880): the thermometer in the glass globe. <a href="https://doi.org/10.1098/rspl.1880.0022">doi.org/10.1098/rspl.1880.0022</a></li>
+      <li>Thermos K.K., <i>brochure</i> (in Japanese): the vacuum between the walls and the metal foil. <a href="https://www.thermos.jp/company/corporateprofile/book/pdf/10.pdf">www.thermos.jp/company/corporateprofile/book/pdf/10.pdf</a></li>
+      <li>Thermos K.K., <i>pot TTH-1000</i> (in Japanese): 66&nbsp;°C after ten hours. <a href="https://www.thermos.jp/product/series/tth-00.html">www.thermos.jp/product/series/tth-00.html</a></li>
+      <li>C. E. Siewert, <i>Heat transfer and evaporation/condensation problems based on the linearized Boltzmann equation</i>, Eur. J. Mech. B/Fluids 22, 391–408 (2003): the simulation was tested against its numbers. <a href="https://ces.math.ncsu.edu/pdfversions/249.pdf">ces.math.ncsu.edu/pdfversions/249.pdf</a></li>
+      <li>Lawrence Berkeley National Laboratory, silica aerogels: how much heat they let through (archived page). <a href="https://web.archive.org/web/2012/http://energy.lbl.gov/ecs/aerogels/sa-thermal.html">web.archive.org/web/2012/http://energy.lbl.gov/ecs/aerogels/sa-thermal.html</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Ten hours ago, this cup and this flask were filled with hot tea. The cup is cold. The flask still has 66 degrees. How does it do that?</p>
+      <p><button type="button" class="stamp" data-seconds="12.1" aria-label="Play from 0:11">0:11</button> A flask has two walls. The inner one is hot like the tea, the outer one is cool like the room. Between them is almost nothing. But first, let us fill the gap with air. The molecules take heat from the hot wall, and pass it on when they hit each other.</p>
+      <p><button type="button" class="stamp" data-seconds="30.4" aria-label="Play from 0:30">0:30</button> Now we take away half of the molecules. How much heat still comes through? Almost exactly the same. Half of the carriers are gone, but each one that is left flies twice as far.</p>
+      <p><button type="button" class="stamp" data-seconds="44.4" aria-label="Play from 0:44">0:44</button> Let us take away nine of ten. Still more than 90 percent of the heat comes through. Now each one flies ten times as far. William Crookes measured it in 1880. With only a 760th of the air, his thermometer took just a quarter longer to warm up.</p>
+      <p><button type="button" class="stamp" data-seconds="63.6" aria-label="Play from 1:03">1:03</button> But look: now only one molecule in ten thousand is left. They fly from wall to wall, and almost never meet. The wall stops them, they cannot fly any farther. So without half of them, half of the heat is gone.</p>
+      <p><button type="button" class="stamp" data-seconds="80.1" aria-label="Play from 1:20">1:20</button> This is the heat through a gap of five millimeters. To the right, the air gets thinner. Every dot is a simulation. With a thousandth of the air, 95 percent of the heat still comes through. Only when the molecules fly almost as far as the gap is wide does the heat really fall. A good flask is down here, with less than a ten-millionth of normal air.</p>
+      <p><button type="button" class="stamp" data-seconds="103.6" aria-label="Play from 1:43">1:43</button> For one liter of tea this means: with air between the walls, 24 watts escape. With this vacuum, a twentieth of a watt. But heat also travels as radiation, straight through the vacuum. Bare glass would lose 30 watts this way. A thin layer of silver holds them back. Most of what a flask still loses goes through the neck and the stopper.</p>
+      <p><button type="button" class="stamp" data-seconds="127.9" aria-label="Play from 2:07">2:07</button> There is another way: normal air, but gaps as small as one flight of a molecule. That is less than a ten-thousandth of a millimeter. Aerogel does this. It is full of air, and still it holds heat better than air alone.</p>
+      <p><button type="button" class="stamp" data-seconds="143.7" aria-label="Play from 2:23">2:23</button> So how does a flask keep tea hot? Not with thin air. It is so empty that its last molecules fly alone from wall to wall, and very few are left to carry the heat.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does the Moon have no air? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about the speeds of molecules: simulated molecules jump over the Moon and show which gases it can hold, and why the Earth keeps its air.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/moon-air/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="Why does the Moon have no air? | Visualizing Kinetic Theory">
+<meta property="og:description" content="The Earth and the Moon get the same sunlight. Why does only one of them have air? Molecules that jump over the Moon show the answer. A 2 min 28 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/moon-air/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/moon-air/moon-air.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The blue Earth and the much smaller gray Moon on white, with yellow arrows of sunlight from the left.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">Why does the Moon have no air?</h1>
+  <p class="introduction">The Earth and the Moon get the same sunlight, but only one of them has air to breathe. Follow single molecules as they jump over the Moon, and see who is fast enough to leave for good.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 2: A Brief Review of Kinetic Theory</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="moon-air.jpg" aria-labelledby="film-title">
+          <source src="moon-air.mp4" type="video/mp4">
+          <track kind="captions" src="moon-air.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="moon-air.fa.vtt" srclang="fa" label="فارسی">
+          <a href="moon-air.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play Why does the Moon have no air?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="moon-air.mp4" download>Download MP4 (6 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 14 &nbsp;·&nbsp; 2 min 28 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="7"><span class="stamp">0:06</span>Hits make Maxwell’s curve</button></li>
+        <li><button class="jump" type="button" data-seconds="30.4"><span class="stamp">0:30</span>Jumps on the Moon</button></li>
+        <li><button class="jump" type="button" data-seconds="45.9"><span class="stamp">0:45</span>The escape speed</button></li>
+        <li><button class="jump" type="button" data-seconds="69"><span class="stamp">1:08</span>Hydrogen, helium, nitrogen</button></li>
+        <li><button class="jump" type="button" data-seconds="82.1"><span class="stamp">1:22</span>Sunlight and solar wind</button></li>
+        <li><button class="jump" type="button" data-seconds="96.3"><span class="stamp">1:36</span>The top of the Earth’s air</button></li>
+        <li><button class="jump" type="button" data-seconds="119.1"><span class="stamp">1:59</span>The gas of the Moon today</button></li>
+        <li><button class="jump" type="button" data-seconds="132.5"><span class="stamp">2:12</span>To hold the air</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 2: A Brief Review of Kinetic Theory.</strong> Section 2.2.3 introduces the curve of speeds: a gas is described by how many of its molecules have which speed. Section 2.2.6 links the random speed of the molecules to the temperature. That is why, on the same warm ground, light molecules are fast and heavy ones are slow. <a href="https://doi.org/10.1007/978-981-96-8200-3_2">Chapter 2 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The box is a simulation: 864,000 hard balls in 3,600 boxes, all equally fast at the start. Only their hits change the speeds, and after a few hits the chart follows Maxwell’s curve. The black line is his formula; nothing was fitted.</p>
+      <p>Over the Moon, every molecule follows its own exact orbit. At each landing, the ground gives it a new random speed that fits the temperature there, hot by day and very cold by night. With 120,000 molecules of each gas, half of the hydrogen is gone after 1.5 hours and half of the helium after 38 hours. A second program, written in another way, gives the same times. A helium atom stays 4.0 days on average; the NASA mission LADEE measured 4.5 days. The pull of the Earth is left out; it would make these times shorter.</p>
+      <p>At the top of the Earth’s air, the jumps are simulated and drawn to scale. Of the 3 kilograms of hydrogen that the Earth loses every second, only 10 to 40 percent leave by their speed alone. That no nitrogen gets away like this is calculated, for a top of the air at 1,000 kelvin. Both worlds, the argon atom, the solar wind and the truck are drawn; the 25 tons (an estimate by NASA) and the stay of argon are published values.</p>
+      <div class="links"><a href="../air-on-your-skin/">Film 01: Why doesn’t air hurt? &rarr;</a><a href="../air-shield/">Film 08: Can air be a shield? &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>NASA, <i>Moon Fact Sheet</i>: ground temperature, gravity and all the gas of the Moon. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li>
+      <li>D. C. Catling, K. J. Zahnle, <i>How Planets Lose Their Atmospheres</i>, Scientific American (2009): hydrogen that leaves the Earth. <a href="https://www.scientificamerican.com/article/how-planets-lose-their-atmospheres/">www.scientificamerican.com/article/how-planets-lose-their-atmospheres/</a></li>
+      <li>D. M. Hurley and others, <i>An analytic function of lunar surface temperature for exospheric modeling</i>, Icarus 255, 159 (2015): the ground temperature in the simulation. <a href="https://ntrs.nasa.gov/citations/20150010748">ntrs.nasa.gov/citations/20150010748</a></li>
+      <li>C. Grava and others, <i>Volatiles and Refractories in Surface-Bounded Exospheres in the Inner Solar System</i>, Space Science Reviews 217 (2021): how long helium stays. <a href="https://doi.org/10.1007/s11214-021-00833-8">doi.org/10.1007/s11214-021-00833-8</a></li>
+      <li>R. R. Hodges, <i>Investigation of the daytime lunar atmosphere for lunar synthesis program</i>, NASA report (1976): how long argon stays. <a href="https://ntrs.nasa.gov/citations/19760014015">ntrs.nasa.gov/citations/19760014015</a></li>
+      <li>NASA, <i>LADEE</i>: where the gas of the Moon comes from. <a href="https://science.nasa.gov/mission/ladee/outcome/">science.nasa.gov/mission/ladee/outcome/</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> The Earth and the Moon get the same sunlight. So why does only the Earth have air to breathe?</p>
+      <p><button type="button" class="stamp" data-seconds="7" aria-label="Play from 0:06">0:06</button> The answer begins with speed. Here is a gas in a box. At the start, all molecules are equally fast. Then they hit each other. In every hit, one gets faster, and the other gets slower. After a few hits, we always find the same curve: Maxwell's curve. A few molecules are now very fast.</p>
+      <p><button type="button" class="stamp" data-seconds="30.4" aria-label="Play from 0:30">0:30</button> Now the Moon. Here, molecules almost never meet. Each one jumps alone, lands, and jumps again. At every landing, the warm ground gives it a new speed, again from Maxwell's curve.</p>
+      <p><button type="button" class="stamp" data-seconds="45.9" aria-label="Play from 0:45">0:45</button> But the Moon pulls weakly. Above 2.4 kilometers per second, a molecule never comes back. Hydrogen is light and fast. On hot ground, almost every second jump is fast enough. For helium, it is one jump in seven. For nitrogen, the main gas of our air, less than one in a billion.</p>
+      <p><button type="button" class="stamp" data-seconds="69" aria-label="Play from 1:08">1:08</button> So we let the same number of each jump over the Moon. Half of the hydrogen is gone in less than two hours. Half of the helium is gone in less than two days. The nitrogen is still there.</p>
+      <p><button type="button" class="stamp" data-seconds="82.1" aria-label="Play from 1:22">1:22</button> But sunlight takes the heavy ones, too. It knocks off an electron, and then the solar wind pulls the molecule away. An argon atom, for example, stays for only about three months.</p>
+      <p><button type="button" class="stamp" data-seconds="96.3" aria-label="Play from 1:36">1:36</button> On Earth, molecules can leave only from the top of the air, about 500 kilometers up. Below that, they hit another one first. Some hydrogen does get away there: about three kilograms every second. But nitrogen is too slow. In the whole age of the universe, not one molecule would get away like this.</p>
+      <p><button type="button" class="stamp" data-seconds="119.1" aria-label="Play from 1:59">1:59</button> New gas does come to the Moon, from the Sun and from the rocks. But nothing stays for long. All the gas around the whole Moon weighs about 25 tons. One truck could carry it.</p>
+      <p><button type="button" class="stamp" data-seconds="132.5" aria-label="Play from 2:12">2:12</button> So a world does not simply have air. It must hold it, molecule by molecule. The Earth can. The Moon cannot.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>

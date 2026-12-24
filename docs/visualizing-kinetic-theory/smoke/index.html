@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes smoke dance? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about the trembling of tiny grains of smoke: simulated molecules push a grain here and there, and from its dance one can count the molecules.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/smoke/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="What makes smoke dance? | Visualizing Kinetic Theory">
+<meta property="og:description" content="Under a microscope, the grains of smoke never stand still. Molecules push them, now here, now there. And from this dance, one can count the molecules. A 2 min 27 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/smoke/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/smoke/smoke.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A ribbon of smoke rises from a glowing stick. A round picture beside it, as in a microscope, shows small dark grains.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">What makes smoke dance?</h1>
+  <p class="introduction">Look at smoke through a microscope: its tiny grains never stand still, even in a closed box without any wind. See what pushes them, why they spread so slowly, and how one can count the molecules by watching the dance.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 2: A Brief Review of Kinetic Theory</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="smoke.jpg" aria-labelledby="film-title">
+          <source src="smoke.mp4" type="video/mp4">
+          <track kind="captions" src="smoke.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="smoke.fa.vtt" srclang="fa" label="فارسی">
+          <a href="smoke.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play What makes smoke dance?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="smoke.mp4" download>Download MP4 (10 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 16 &nbsp;·&nbsp; 2 min 27 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="14.3"><span class="stamp">0:14</span>One grain, many molecules</button></li>
+        <li><button class="jump" type="button" data-seconds="35.1"><span class="stamp">0:34</span>The way of the grain</button></li>
+        <li><button class="jump" type="button" data-seconds="52.2"><span class="stamp">0:52</span>2,000 grains</button></li>
+        <li><button class="jump" type="button" data-seconds="66.4"><span class="stamp">1:06</span>One second in real air</button></li>
+        <li><button class="jump" type="button" data-seconds="84.1"><span class="stamp">1:24</span>Counting molecules by the dance</button></li>
+        <li><button class="jump" type="button" data-seconds="110.9"><span class="stamp">1:50</span>Einstein and Perrin</button></li>
+        <li><button class="jump" type="button" data-seconds="127.7"><span class="stamp">2:07</span>Molecules at work</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 2: A Brief Review of Kinetic Theory.</strong> Section 2.2.2 describes a gas as a crowd of molecules that fly at random and push only when they hit. Section 2.2.5 shows how many hits together make the pressure, one of the three things that the film needs for its count. Section 2.2.8 shows why the number of molecules in a small space is never quite the same, just as the pushes on a grain of smoke never quite cancel. <a href="https://doi.org/10.1007/978-981-96-8200-3_2">Chapter 2 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The grain and its molecules are a simulation written for this film. The program computes every single hit by the laws of mechanics, and in no hit is energy lost. The world of the simulation is flat, and its grain is only 100 times heavier than a molecule. A real grain of smoke is billions of times heavier and gets about 2 million billion hits in a second. The simulated grain shows the same thing with fewer and stronger pushes.</p>
+      <p>The count uses only things that can be measured from outside: how far the grains wander, how fast the gas brakes a grain that was pushed once, and the pressure. Einstein’s law of 1905 turns them into the number of molecules. The simulation gives 1,003 with an error of about 8; the true number is 1,000.</p>
+      <p>The distances in real air are calculated with Einstein’s formula and a correction for grains that are almost as small as the free path of the molecules. They hold for the pushes of molecules alone: a real grain also sinks slowly, and every small wind carries it much farther. For the football, which air hardly brakes in one second, the number is the speed of its own heat motion times one second. The ribbon of smoke, the pollen and the football are drawn. The way on the squared paper is calculated; it is not one of Perrin’s drawings.</p>
+      <div class="links"><a href="../air-on-your-skin/">Film 01: Why doesn’t air hurt? &rarr;</a><a href="../dice/">Film 06: Can dice tell how air flows? &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>A. Einstein, <i>Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen</i>, Annalen der Physik 17, 549 (1905), in English: the law of the wandering grains. <a href="https://www2.math.uconn.edu/~gordina/Einstein_Brownian1905.pdf">www2.math.uconn.edu/~gordina/Einstein_Brownian1905.pdf</a></li>
+      <li>J. Perrin, <i>Discontinuous Structure of Matter</i>, Nobel lecture (1926): how he counted molecules, and his numbers. <a href="https://www.nobelprize.org/prizes/physics/1926/perrin/lecture/">www.nobelprize.org/prizes/physics/1926/perrin/lecture/</a></li>
+      <li>National Institute of Standards and Technology, <i>Avogadro constant</i>: today’s exact number. <a href="https://physics.nist.gov/cgi-bin/cuu/Value?na">physics.nist.gov/cgi-bin/cuu/Value?na</a></li>
+      <li>J. H. Kim, G. W. Mulholland, S. R. Kukuck, D. Y. H. Pui, <i>Slip Correction Measurements of Certified PSL Nanoparticles</i>, J. Res. Natl. Inst. Stand. Technol. 110, 31 (2005): how air brakes very small grains. <a href="https://nvlpubs.nist.gov/nistpubs/jres/110/1/j110-1kim.pdf">nvlpubs.nist.gov/nistpubs/jres/110/1/j110-1kim.pdf</a></li>
+      <li><i>Wildfire Smoke: A Guide for Public Health Officials</i>: the size of smoke grains. <a href="https://depts.washington.edu/wildfire/PubHlthGuidev.9.0.pdf">depts.washington.edu/wildfire/PubHlthGuidev.9.0.pdf</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Look at smoke through a microscope. Its tiny grains never stand still. They are not alive. And they dance even in a closed box, without any wind. What makes them dance?</p>
+      <p><button type="button" class="stamp" data-seconds="14.3" aria-label="Play from 0:14">0:14</button> Let us zoom in on one grain, until we see the molecules of the air around it. They hit the grain from all sides. On average, left and right are equal. But only on average. At every moment, one side is a little ahead, and the grain gets a push: now here, now there.</p>
+      <p><button type="button" class="stamp" data-seconds="35.1" aria-label="Play from 0:34">0:34</button> Now time runs faster. This is the way of our grain. It has no plan, and no goal. Again and again, it turns back. After a way of 126 widths, it is only 15 widths from its start.</p>
+      <p><button type="button" class="stamp" data-seconds="52.2" aria-label="Play from 0:52">0:52</button> Now 2,000 grains start at the same point. The cloud grows, but slowly. Four times the time: only twice as far. Sixteen times the time: four times as far.</p>
+      <p><button type="button" class="stamp" data-seconds="66.4" aria-label="Play from 1:06">1:06</button> And in real air? In one second, a grain of smoke wanders about 30 times its own width. A grain of pollen: not even a tenth of its width. And a football? It is so heavy that in one second, it moves only by the width of an atom.</p>
+      <p><button type="button" class="stamp" data-seconds="84.1" aria-label="Play from 1:24">1:24</button> Now a question. What if the molecules were four times heavier, and four times fewer? The air would weigh the same, and press the same. We would feel no difference. But the grains would. They dance twice as far. So the dance tells us how many molecules there are. In our simulation, we count 1,003. The true number is 1,000.</p>
+      <p><button type="button" class="stamp" data-seconds="110.9" aria-label="Play from 1:50">1:50</button> Albert Einstein found this law in 1905. Then Jean Perrin watched tiny grains in water, and counted the molecules of nature. He was only 6 percent off today's number. Now it was beyond doubt: molecules are real.</p>
+      <p><button type="button" class="stamp" data-seconds="127.7" aria-label="Play from 2:07">2:07</button> So what makes the grains dance? Air is not smooth. It is made of molecules, and their pushes never quite cancel. When you see grains of smoke dance, you see molecules at work.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>

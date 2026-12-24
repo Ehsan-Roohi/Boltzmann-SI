@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can heat sort a gas? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about two mixed gases between a warm and a cold wall: simulated atoms show how heat sorts them a little, why, and how a tall column makes the small effect large.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/heat-sorts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="Can heat sort a gas? | Visualizing Kinetic Theory">
+<meta property="og:description" content="Two gases, perfectly mixed. Heat one wall, cool the other one, and wait: the heavy atoms gather at the cold wall. Why? A 2 min 45 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/heat-sorts/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/heat-sorts/heat-sorts.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Small green and large violet balls, helium and argon, perfectly mixed between an orange warm wall and a blue cold wall.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">Can heat sort a gas?</h1>
+  <p class="introduction">Milk in coffee mixes and never unmixes. Gases do the same. But heat one side of a box and cool the other one, and the heavy atoms gather a little on the cold side. See why, and how a column of 36 meters sorts two kinds of chlorine almost completely.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 6: Thermally Driven Micro- and Nano-Flows</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="heat-sorts.jpg" aria-labelledby="film-title">
+          <source src="heat-sorts.mp4" type="video/mp4">
+          <track kind="captions" src="heat-sorts.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="heat-sorts.fa.vtt" srclang="fa" label="فارسی">
+          <a href="heat-sorts.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play Can heat sort a gas?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="heat-sorts.mp4" download>Download MP4 (9 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 18 &nbsp;·&nbsp; 2 min 44 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="10.2"><span class="stamp">0:10</span>Perfectly mixed</button></li>
+        <li><button class="jump" type="button" data-seconds="26.8"><span class="stamp">0:26</span>A warm and a cold wall</button></li>
+        <li><button class="jump" type="button" data-seconds="49.5"><span class="stamp">0:49</span>Why?</button></li>
+        <li><button class="jump" type="button" data-seconds="66.7"><span class="stamp">1:06</span>Hard and soft atoms</button></li>
+        <li><button class="jump" type="button" data-seconds="80.6"><span class="stamp">1:20</span>First found on paper</button></li>
+        <li><button class="jump" type="button" data-seconds="91.6"><span class="stamp">1:31</span>The column</button></li>
+        <li><button class="jump" type="button" data-seconds="114.1"><span class="stamp">1:54</span>36 meters</button></li>
+        <li><button class="jump" type="button" data-seconds="131.1"><span class="stamp">2:11</span>Old snow</button></li>
+        <li><button class="jump" type="button" data-seconds="144.5"><span class="stamp">2:24</span>The answer</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 6: Thermally Driven Micro- and Nano-Flows.</strong> Section 6.11 is closest to the film: helium and xenon between a hot and a cold plate are sorted. Section 6.8 sorts the same two gases with a radiometric pump. Section 6.10 is about small particles in a gas that are pushed from warm to cold, like the argon atom in the film. <a href="https://doi.org/10.1007/978-981-96-8200-3_6">Chapter 6 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The atoms between the two walls are a direct simulation Monte Carlo (DSMC) run written for this film: half helium, half argon, between walls of 100 and 0&nbsp;°C. All shares are counted atoms, about 15 million at each wall. Only a few of the atoms are drawn, and much too large.</p>
+      <p>The strength of the sorting agrees with the theory of David Enskog and Sydney Chapman for four kinds of atoms, from hard balls to very soft ones. For real helium and argon, the published value is about 7 percent smaller than the one of our simulated atoms.</p>
+      <p>The small column is a simulation too. Its wind is driven by a push that is much stronger than real gravity; otherwise the column would be too large for the program. The numbers for the column of 36 meters were measured by Klaus Clusius and Gerhard Dickel. The coffee, the house, the hits on the argon atom and the snow are drawn.</p>
+      <div class="links"><a href="../smell/">Film 12: Why is a smell so slow? &rarr;</a><a href="../heat-pump/">Film 02: Can heat pump air? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>J. Kestin and others, <i>Equilibrium and Transport Properties of the Noble Gases and Their Mixtures at Low Density</i>, J. Phys. Chem. Ref. Data 13, 229–303 (1984): published values for helium and argon. <a href="https://srd.nist.gov/jpcrdreprint/1.555703.pdf">srd.nist.gov/jpcrdreprint/1.555703.pdf</a></li>
+      <li>K. Clusius and G. Dickel, <i>US patent 2268134</i>: the column of 36 meters and the two kinds of chlorine. <a href="https://patents.google.com/patent/US2268134">patents.google.com/patent/US2268134</a></li>
+      <li>J. P. Severinghaus and others, <i>Timing of abrupt climate change at the end of the Younger Dryas interval from thermally fractionated gases in polar ice</i>, Nature 391, 141–146 (1998): the sorted air in the ice of Greenland. <a href="https://doi.org/10.1038/34346">doi.org/10.1038/34346</a></li>
+      <li><i>Enskog, David</i>, Dictionary of Scientific Biography: the first prediction in 1911, and the measurement in 1917. <a href="https://mathshistory.st-andrews.ac.uk/DSB/Enskog.pdf">mathshistory.st-andrews.ac.uk/DSB/Enskog.pdf</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Pour milk into coffee, and it mixes. It never unmixes again. Gases do the same. But can a little heat sort them?</p>
+      <p><button type="button" class="stamp" data-seconds="10.2" aria-label="Play from 0:10">0:10</button> Two gases, perfectly mixed: light helium, and argon, ten times heavier. Both walls are equally warm. We count the atoms beside each wall. On both sides, half are argon. Nothing is sorted.</p>
+      <p><button type="button" class="stamp" data-seconds="26.8" aria-label="Play from 0:26">0:26</button> Now we heat one wall to 100 degrees, and cool the other one to zero. Nothing stirs the gas. At first, we see only noise. But after millions of atoms, it is clear. Of 1,000 atoms at the cold wall, 514 are argon. At the warm wall, only 486.</p>
+      <p><button type="button" class="stamp" data-seconds="49.5" aria-label="Play from 0:49">0:49</button> Why? Watch one argon atom. Helium atoms hit it from both sides, almost equally often. But those from the warm side are faster. Their hits are one percent harder. So argon is pushed, very gently, toward the cold.</p>
+      <p><button type="button" class="stamp" data-seconds="66.7" aria-label="Play from 1:06">1:06</button> It depends on the atoms. If they were hard balls, heat would sort them better. For one special kind of soft atom, nothing happens at all. For still softer ones, it turns around.</p>
+      <p><button type="button" class="stamp" data-seconds="80.6" aria-label="Play from 1:20">1:20</button> All this was first found with pencil and paper: by David Enskog in 1911, and by Sydney Chapman. In 1917, it was measured.</p>
+      <p><button type="button" class="stamp" data-seconds="91.6" aria-label="Play from 1:31">1:31</button> How does a tiny effect become a big one? In a tall, narrow gap, warm gas rises on one side, and cold gas sinks on the other. Argon drifts to the cold side and is carried down. Helium is carried up. In our simulation, this sorts three times as strongly as before. A taller column does even better.</p>
+      <p><button type="button" class="stamp" data-seconds="114.1" aria-label="Play from 1:54">1:54</button> In 1938, Klaus Clusius and Gerhard Dickel built such columns. One was 36 meters long. In natural chlorine, one atom in four is of the heavier kind. At the bottom of the column, it was 99 in 100.</p>
+      <p><button type="button" class="stamp" data-seconds="131.1" aria-label="Play from 2:11">2:11</button> Nature does this, too. When Greenland suddenly grew warmer, heat sorted the air in its snow. Bubbles in the ice have kept the trace. They show how abruptly the last ice age ended.</p>
+      <p><button type="button" class="stamp" data-seconds="144.5" aria-label="Play from 2:24">2:24</button> So, can heat sort a gas? Yes. Only a little in a box, but almost completely in a tall column. It works as long as heat flows. When the flow stops, the gases mix again.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>

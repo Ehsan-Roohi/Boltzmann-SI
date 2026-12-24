@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can high tones outrun low ones? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about sound on Mars: why high tones are faster there than low ones, shown molecule by molecule.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/mars-sound/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="Can high tones outrun low ones? | Visualizing Kinetic Theory">
+<meta property="og:description" content="On Mars, high tones are faster than low ones. The rover Perseverance has heard it, and the reason is in the molecules. A 2 min 32 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/mars-sound/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/mars-sound/mars-sound.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="An orchestra on Earth and an orchestra on Mars. On Earth, five notes reach a listener together. On Mars, the high notes are ahead of the low ones.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">Can high tones outrun low ones?</h1>
+  <p class="introduction">On Earth, all tones of an orchestra arrive together. On Mars, the high ones would come first. Look into the gas and see why: its molecules can bend, but the bending needs 50,000 hits to get its share of the energy.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 2: A Brief Review of Kinetic Theory</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="mars-sound.jpg" aria-labelledby="film-title">
+          <source src="mars-sound.mp4" type="video/mp4">
+          <track kind="captions" src="mars-sound.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="mars-sound.fa.vtt" srclang="fa" label="فارسی">
+          <a href="mars-sound.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play Can high tones outrun low ones?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="mars-sound.mp4" download>Download MP4 (7 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 20 &nbsp;·&nbsp; 2 min 31 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="14.4"><span class="stamp">0:14</span>Heard by a rover on Mars</button></li>
+        <li><button class="jump" type="button" data-seconds="29.6"><span class="stamp">0:29</span>What sound is</button></li>
+        <li><button class="jump" type="button" data-seconds="39.1"><span class="stamp">0:38</span>A molecule that can bend</button></li>
+        <li><button class="jump" type="button" data-seconds="54.7"><span class="stamp">0:54</span>A slow and a quick squeeze</button></li>
+        <li><button class="jump" type="button" data-seconds="75.4"><span class="stamp">1:15</span>Two tones in one gas</button></li>
+        <li><button class="jump" type="button" data-seconds="89.8"><span class="stamp">1:29</span>The real air of Mars</button></li>
+        <li><button class="jump" type="button" data-seconds="113"><span class="stamp">1:52</span>Our air</button></li>
+        <li><button class="jump" type="button" data-seconds="128.8"><span class="stamp">2:08</span>Not far</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 2: A Brief Review of Kinetic Theory.</strong> Section 2.2.7 is about the energy that a molecule can keep: in its flight, in its turning, and in its vibration. The film shows what happens to sound when the vibration comes too late. <a href="https://doi.org/10.1007/978-981-96-8200-3_2">Chapter 2 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The two squeezes and the two tones are simulations written for this film, molecule by molecule with the DSMC method: 100,000 molecules for a squeeze, 400,000 for a tone, and 56 runs with six different tones. The gas is a model. It has the heat capacity of the air of Mars at −33&nbsp;°C, but its bending needs only about 310 hits instead of 50,000. The tones are scaled in the same way, so that they fit the delay of the bending as on Mars. The simulated speeds agree with the formula for such a gas to within a quarter of a percent; the step between low and high tones is 2.9 percent.</p>
+      <p>The curve for the real air of Mars is calculated from the energy of the bending and from the tone at which the team of the rover found the step, 240 hertz. The calculated step is 7 meters per second high. The measured speeds are about 10 meters per second apart, but they come from different days and temperatures. The 50,000 hits follow from the same tone and from the viscosity of carbon dioxide. How late the bending is in such a cold gas is not known well.</p>
+      <p>The music plays one chord twice: as the orchestra plays it, and as it would arrive after 10 kilometers, with the calculated delays. In reality nothing of it would be left there, because the thin air and the slow bending swallow the sound on the way. Orchestra, rover, helicopter, waves and the single molecule are drawn.</p>
+      <div class="links"><a href="../shock-wave/">Film 07: How thick is a shock wave? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>S. Maurice and others, <i>In situ recording of Mars soundscape</i>, Nature 605, 653–658 (2022): the two speeds of sound, the tone of the step, and how fast sound becomes weaker on Mars. <a href="https://doi.org/10.1038/s41586-022-04679-0">doi.org/10.1038/s41586-022-04679-0</a></li>
+      <li>A. Laesecke and C. D. Muzny, <i>Reference correlation for the viscosity of carbon dioxide</i>, Journal of Physical and Chemical Reference Data 46, 013107 (2017): for the number of hits. <a href="https://doi.org/10.1063/1.4977429">doi.org/10.1063/1.4977429</a></li>
+      <li>NIST Chemistry WebBook, <i>Constants of diatomic molecules</i>: the vibration of nitrogen and oxygen. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Units=SI&Mask=1000">webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Units=SI&Mask=1000</a></li>
+      <li>NASA, <i>Mars Fact Sheet</i>: 95 percent of the air of Mars is carbon dioxide. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li>
+      <li>A. D. Hanford and L. N. Long, <i>The direct simulation of acoustics on Earth, Mars, and Titan</i>, Journal of the Acoustical Society of America 125, 640–650 (2009): an earlier study of sound with the same method. <a href="https://doi.org/10.1121/1.3050279">doi.org/10.1121/1.3050279</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> On Earth, an orchestra far away still sounds right. High tones and low tones arrive together. On Mars, they would not. There, high tones are faster than low ones.</p>
+      <p><button type="button" class="stamp" data-seconds="14.4" aria-label="Play from 0:14">0:14</button> The rover Perseverance has a microphone. It heard the low hum of a helicopter, and the sharp crack of laser sparks. The hum came at about 240 meters per second, the cracks at about 250.</p>
+      <p><button type="button" class="stamp" data-seconds="29.6" aria-label="Play from 0:29">0:29</button> Sound is a squeeze that molecules pass on, hit by hit. The harder a gas pushes back, the faster the squeeze runs.</p>
+      <p><button type="button" class="stamp" data-seconds="39.1" aria-label="Play from 0:38">0:38</button> The air of Mars is almost pure carbon dioxide. Its molecules can bend, and bending stores energy. But hardly any hit makes a molecule bend. The bending needs about 50,000 hits to get its share.</p>
+      <p><button type="button" class="stamp" data-seconds="54.7" aria-label="Play from 0:54">0:54</button> Now squeeze this gas slowly. More molecules bend, shown in purple. They take up energy, and the gas pushes back less. Squeeze it quickly, and there is no time for bending. All the energy stays in the motion. The gas pushes back harder.</p>
+      <p><button type="button" class="stamp" data-seconds="75.4" aria-label="Play from 1:15">1:15</button> A low tone squeezes slowly, a high tone quickly. Here, both run through the same simulated gas. The high tone is faster. And all the tones in between follow the theory.</p>
+      <p><button type="button" class="stamp" data-seconds="89.8" aria-label="Play from 1:29">1:29</button> For the real air of Mars, the step lies near 240 hertz, close to the middle of a piano. After 100 meters, the high tones are almost three meters ahead. And if nothing got lost on the way, a chord from 10 kilometers away would sound like this.</p>
+      <p><button type="button" class="stamp" data-seconds="113" aria-label="Play from 1:52">1:52</button> Why not here? Our air is nitrogen and oxygen. They are so stiff that only one molecule in 9,000 vibrates. There is almost nothing to share. High tones win by only a tenth of a meter per second.</p>
+      <p><button type="button" class="stamp" data-seconds="128.8" aria-label="Play from 2:08">2:08</button> But on Mars, the fast tones do not get far. A very high tone is as weak after 8 meters as it is after more than 50 meters on Earth. So on Mars, high tones do outrun low ones. They just run out of breath very soon.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>
