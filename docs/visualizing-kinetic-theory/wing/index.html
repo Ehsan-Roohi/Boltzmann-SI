@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a wing fly in thin air? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about lift and drag at the edge of space: simulated molecules show why a wing that glides near the ground is only a brake at 130 kilometers.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/wing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="Can a wing fly in thin air? | Visualizing Kinetic Theory">
+<meta property="og:description" content="Near the ground, this wing gets 90 newtons of lift for one newton of drag. At 130 kilometers, the drag is three times larger than the lift. Follow single molecules and see why. A 2 min 23 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/wing/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/wing/wing.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A white glider flies over pale blue and green hills and a few clouds.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">Can a wing fly in thin air?</h1>
+  <p class="introduction">Near the ground, a wing rides on air that hardly holds it back. Take the same wing up to the edge of space, follow single molecules to its skin, and see why lift gets so expensive.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 8: Airfoil Aerodynamics at Rarefied Flow Regimes</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="wing.jpg" aria-labelledby="film-title">
+          <source src="wing.mp4" type="video/mp4">
+          <track kind="captions" src="wing.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="wing.fa.vtt" srclang="fa" label="فارسی">
+          <a href="wing.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play Can a wing fly in thin air?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="wing.mp4" download>Download MP4 (18 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 09 &nbsp;·&nbsp; 2 min 23 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="10.2"><span class="stamp">0:10</span>Thick air</button></li>
+        <li><button class="jump" type="button" data-seconds="27.9"><span class="stamp">0:27</span>90 kilometers: a thick coat</button></li>
+        <li><button class="jump" type="button" data-seconds="52.4"><span class="stamp">0:52</span>130 kilometers: no coat</button></li>
+        <li><button class="jump" type="button" data-seconds="72.3"><span class="stamp">1:12</span>The price of lift</button></li>
+        <li><button class="jump" type="button" data-seconds="85.4"><span class="stamp">1:25</span>Tilt it more, fly faster?</button></li>
+        <li><button class="jump" type="button" data-seconds="97.6"><span class="stamp">1:37</span>Gliding or falling</button></li>
+        <li><button class="jump" type="button" data-seconds="110.4"><span class="stamp">1:50</span>A brake in space</button></li>
+        <li><button class="jump" type="button" data-seconds="125.5"><span class="stamp">2:05</span>A wing needs crowded air</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 8: Airfoil Aerodynamics at Rarefied Flow Regimes.</strong> Section 8.3 is about gas so thin that the molecules no longer meet near the wing, like the air at 130 kilometers in the film. Section 8.7 follows the forces on the same wing shape as the air gets thinner, and section 8.11 shows what speed, tilt and thickness change. <a href="https://doi.org/10.1007/978-981-96-8200-3_8">Chapter 8 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The molecules around the wing are direct simulation Monte Carlo (DSMC) runs written for this film: nitrogen at 20&nbsp;°C and a wing 1 meter wide with the shape NACA 0012, tilted by 10 degrees, in a wind of 630&nbsp;km/h. Only a small part of the simulated molecules is drawn. The ways of the molecules that the film follows, and their hits, are recorded from these runs. The color is a mark that every molecule carries: orange for new air that still has the whole wind, blue after a hit on the wing. Two molecules that hit each other go on with the mean of both.</p>
+      <p>Molecules leave this wing in random directions, as they do from most surfaces in space. The height is where molecules of the real atmosphere fly as far between two hits as in the simulation; a smaller wing meets the same numbers lower down. The program was compared with the exact theory for molecules that never meet each other and with the program SPARTA of Sandia National Laboratories: the forces agree within 1 percent.</p>
+      <p>Lift and drag in thick air were measured in a NASA wind tunnel. The smoke lines are calculated for air without friction, and the thin coat of slow air has the thickness of a textbook formula. The glider and the space station are drawn. The 18 percent less fuel are the result of a NASA study from 1991 for a station that turns its solar wings edge-on at night.</p>
+      <div class="links"><a href="../air-shield/">Film 08: Can air be a shield? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>C. L. Ladson, <i>Effects of independent variation of Mach and Reynolds numbers on the low-speed aerodynamic characteristics of the NACA 0012 airfoil section</i>, NASA TM 4074 (1988): the wind tunnel. <a href="https://ntrs.nasa.gov/citations/19880019495">ntrs.nasa.gov/citations/19880019495</a></li>
+      <li>G. A. Landis, C.-Y. Lu, <i>Solar array orientations for a space station in low Earth orbit</i>, Journal of Propulsion and Power 7 (1991). <a href="https://ntrs.nasa.gov/citations/19910045396">ntrs.nasa.gov/citations/19910045396</a></li>
+      <li>N. H. Crisp and others, <i>In-orbit aerodynamic coefficient measurements using SOAR</i> (2020): how molecules leave the surfaces of satellites. <a href="https://arxiv.org/abs/2012.07407">arxiv.org/abs/2012.07407</a></li>
+      <li><i>U.S. Standard Atmosphere, 1976</i>: the air at different heights. <a href="https://ntrs.nasa.gov/citations/19770009539">ntrs.nasa.gov/citations/19770009539</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> This glider has no engine. The air carries it. But the higher we go, the thinner the air. Can a wing fly in thin air?</p>
+      <p><button type="button" class="stamp" data-seconds="10.2" aria-label="Play from 0:10">0:10</button> Here is a wing, cut open. The wind comes from the left. In a NASA wind tunnel, this shape got 90 newtons of lift for one newton of drag. Why so little drag? A thin coat of slow air covers the wing, and the wind slides over it.</p>
+      <p><button type="button" class="stamp" data-seconds="27.9" aria-label="Play from 0:27">0:27</button> Now we go up to 90 kilometers. Here, a molecule flies two centimeters before it hits another one. Orange means full wind. Blue means no wind left. The coat is thick now. A molecule on its way to the wing hits slow neighbors and loses its wind. But it still brings a quarter of it. The drag is already larger than the lift.</p>
+      <p><button type="button" class="stamp" data-seconds="52.4" aria-label="Play from 0:52">0:52</button> At 130 kilometers, a molecule flies ten meters between two hits. The coat is gone. Every molecule hits the wing with almost the full wind, and leaves in a random direction. The wing takes that wind away. This is drag: three newtons for one newton of lift.</p>
+      <p><button type="button" class="stamp" data-seconds="72.3" aria-label="Play from 1:12">1:12</button> This is the price of lift, all the way up. Near the ground, it is almost nothing. Above 105 kilometers, it is about three newtons of drag for each newton of lift.</p>
+      <p><button type="button" class="stamp" data-seconds="85.4" aria-label="Play from 1:25">1:25</button> Can we tilt the wing more? Thirty degrees is best. Even then, the drag is larger than the lift. Can we fly faster? That makes it worse.</p>
+      <p><button type="button" class="stamp" data-seconds="97.6" aria-label="Play from 1:37">1:37</button> In thick air, this wing glides 90 meters forward for each meter down. Up here, it is 60 centimeters at best. That is not flying. That is falling.</p>
+      <p><button type="button" class="stamp" data-seconds="110.4" aria-label="Play from 1:50">1:50</button> In space, a wing is a brake. Much of the drag of a space station comes from its solar wings. A NASA study found: turn them edge-on at night, and the station needs 18 percent less fuel against the drag.</p>
+      <p><button type="button" class="stamp" data-seconds="125.5" aria-label="Play from 2:05">2:05</button> So can a wing fly in very thin air? No. Where molecules hardly meet, it is only a brake. A wing needs molecules that hit each other, again and again.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>
