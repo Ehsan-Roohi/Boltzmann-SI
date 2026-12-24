@@ -1,0 +1,18 @@
+method,run,cores,wall_seconds,core_hours,largest_memory_GB
+RaySpec,"8^3 cells, 384-624 directions",2,134,0.07,0.28
+RaySpec,"8^3 cells, 384-624 directions",2,57,0.03,0.28
+RaySpec,"12^3 cells, 384-624 directions",2,403,0.22,0.61
+RaySpec,"12^3 cells, 384-624 directions",2,264,0.15,0.61
+RaySpec,"12^3 cells, 384-624 directions",2,309,0.17,0.61
+RaySpec,"16^3 cells, 384-624 directions",2,874,0.49,1.2
+RaySpec,"16^3 cells, 384-624 directions",2,930,0.52,1.2
+RaySpec,"16^3 cells, 864-1296 directions",3,515,0.43,1.9
+RaySpec,"16^3 cells, 864-1296 directions",2,1125,0.63,1.9
+RaySpec,"24^3 cells, 384-624 directions",4,1559,1.73,
+DSMC,"2.4e5 particles, two independent runs of 1500 steps to become stationary and 20000 steps of sampling",2,145,0.072,0.016
+DSMC,"2.4e5 particles, two independent runs of 1500 steps to become stationary and 8000 steps of sampling",2,86,0.047,0.016
+DSMC,"2.4e5 particles, two independent runs of 1500 steps to become stationary and 8000 steps of sampling",2,116,0.044,0.016
+DSMC,"2.4e5 particles, two independent runs of 1500 steps to become stationary and 8000 steps of sampling",2,64,0.033,0.016
+DSMC,"2.4e5 particles, two independent runs of 1500 steps to become stationary and 8000 steps of sampling",2,93,0.045,0.016
+DSMC,"2.4e5 particles, two independent runs of 1500 steps to become stationary and 8000 steps of sampling",2,72,0.038,0.016
+DSMC,"1.92e6 particles, 2e5 steps of sampling in six independent runs",6,,5.2,

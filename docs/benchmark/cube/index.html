@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cubic cavity and small runs: data | Boltzmann-SI</title>
+<meta name="description" content="Lid-driven cavity in a cube by RaySpec and by DSMC, the wall density of the shock tube and the small runs behind the figures of the algorithms: data files.">
+<style>body{font:16px/1.55 system-ui,Segoe UI,sans-serif;color:#1d282b;background:#fff;margin:0}
+main.bm{max-width:980px;margin:0 auto;padding:24px}
+h1{color:#840028}h2{border-bottom:1px solid #ced7d4;padding-bottom:4px;margin-top:32px}table{border-collapse:collapse;font-size:14px;margin:12px 0;width:100%}
+th,td{border:1px solid #ced7d4;padding:4px 8px;text-align:left}th{background:#f3f5f4}code,pre{background:#f3f5f4;border-radius:4px}pre{padding:10px;overflow:auto}
+img{max-width:100%}figure{margin:20px 0}figcaption{color:#52636a;font-size:14px}a{color:#2b6cb0}</style>
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/benchmark/cube/">
+<style>:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+header{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/" aria-current="page">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main class="bm">
+<h1>Cubic cavity and small runs: data</h1>
+<p>Files behind the figures of our Perspective article on deterministic Boltzmann solutions (in preparation) that are not in the other folders of this site. HDF5 files can be read with h5py or MATLAB. DSMC data are as sampled, without smoothing.</p>
+<h2>Lid-driven cavity in a cube</h2>
+<p>Hard spheres, δ = 1, lid Mach number 0.55, diffuse walls, lid speed U sin²(πx/L) sin²(πz/L): RaySpec and DSMC. <a href="data/cube/README.md">Meaning and units</a></p>
+<div style="overflow-x:auto"><table><thead><tr><th>File</th><th>Contents</th><th>Size</th></tr></thead><tbody>
+<tr><td><a href="data/cube/cube_d1_m055_hs.h5">cube_d1_m055_hs.h5</a></td><td>RaySpec on 8³ to 24³ cells and with more directions; DSMC with standard errors</td><td>4.4 MB</td></tr>
+<tr><td><a href="data/cube/timings.csv">timings.csv</a></td><td>wall time, cores and memory of the runs</td><td>1 kB</td></tr>
+<tr><td><a href="data/cube/square_d1_m055_hs_dsmc.h5">square_d1_m055_hs_dsmc.h5</a></td><td>square cavity at the same δ and lid Mach number, DSMC</td><td>750 kB</td></tr>
+<tr><td><a href="data/cube/square_d1_m110_hs_dsmc.h5">square_d1_m110_hs_dsmc.h5</a></td><td>square cavity, lid Mach number 1.1, DSMC</td><td>751 kB</td></tr>
+</tbody></table></div>
+<h2>Shock tube</h2>
+<p>Density on the wall at t = 1. <a href="data/tube/README.md">Meaning and units</a></p>
+<div style="overflow-x:auto"><table><thead><tr><th>File</th><th>Contents</th><th>Size</th></tr></thead><tbody>
+<tr><td><a href="data/tube/wall_density_t1_boltzmann.csv">wall_density_t1_boltzmann.csv</a></td><td>full elastic collision integral, 350 × 175 cells</td><td>7 kB</td></tr>
+<tr><td><a href="data/tube/wall_density_t1_shakhov.csv">wall_density_t1_shakhov.csv</a></td><td>lighter model, 700 × 350 cells, two viscosity laws</td><td>21 kB</td></tr>
+</tbody></table></div>
+<h2>Small runs behind the figures of the algorithms</h2>
+<p>They illustrate the steps and are not reference solutions. <a href="data/algorithms/README.md">Settings and units</a></p>
+<div style="overflow-x:auto"><table><thead><tr><th>File</th><th>Contents</th><th>Size</th></tr></thead><tbody>
+<tr><td><a href="data/algorithms/alg1_fast_spectral.h5">alg1_fast_spectral.h5</a></td><td>one evaluation of the collision integral, fast spectral method</td><td>119 kB</td></tr>
+<tr><td><a href="data/algorithms/alg2_projection.h5">alg2_projection.h5</a></td><td>relaxation of a uniform gas, conservative projection</td><td>206 kB</td></tr>
+<tr><td><a href="data/algorithms/alg3_fv_bgk_cavity.h5">alg3_fv_bgk_cavity.h5</a></td><td>square cavity, BGK model, source iteration</td><td>121 kB</td></tr>
+<tr><td><a href="data/algorithms/alg4_dg_bgk_shock.h5">alg4_dg_bgk_shock.h5</a></td><td>Mach 3 shock, BGK model, discontinuous Galerkin</td><td>53 kB</td></tr>
+<tr><td><a href="data/algorithms/alg5_rayspec_cavity.h5">alg5_rayspec_cavity.h5</a></td><td>square cavity, RaySpec on 16² cells</td><td>242 kB</td></tr>
+<tr><td><a href="data/algorithms/alg6_dsmc_cavity.h5">alg6_dsmc_cavity.h5</a></td><td>square cavity, DSMC after 10 to 10⁴ samples</td><td>354 kB</td></tr>
+</tbody></table></div>
+<h2>Sphere</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>File</th><th>Contents</th><th>Size</th></tr></thead><tbody>
+<tr><td><a href="data/sphere_m10_d10_hs.h5">sphere_m10_d10_hs.h5</a></td><td>field at Mach 10, δ = 10</td><td>260 kB</td></tr>
+</tbody></table></div>
+<p><a href="data/README.md">README.md</a> · <a href="../">Interactive benchmark</a> · <a href="../cavity-v1/">Cavity benchmark v1</a></p>
+</main>
+</body></html>
