@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can gas flow through a stone? | Visualizing Kinetic Theory | Boltzmann-SI</title>
+<meta name="description" content="A short film about gas in the narrow holes of a stone: why a thin gas finds the same stone more open than a liquid does.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/stone/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boltzmann Super Intelligence">
+<meta property="og:title" content="Can gas flow through a stone? | Visualizing Kinetic Theory">
+<meta property="og:description" content="A stone looks solid, but gas gets through, and a thin gas finds it far more open than a liquid does. See why, molecule by molecule. A 2 min 25 s film with English and Persian captions.">
+<meta property="og:url" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/stone/">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/visualizing-kinetic-theory/stone/stone.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A gas bottle, a pressure gauge and a core of stone between two plates. A tube leads from the stone into a glass of water, and bubbles rise in it.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--card:#ffffff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper)}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,40px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+<link rel="stylesheet" href="../films.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../" aria-current="true">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../cavity/">Cavity</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+  <p class="crumb"><a href="../">Visualizing Kinetic Theory: all films</a></p>
+  <h1 id="film-title">Can gas flow through a stone?</h1>
+  <p class="introduction">Press gas against one side of a stone, and bubbles come out on the other. The holes are 700 times thinner than a hair. A liquid sticks to their walls. A thin gas does not: its molecules fly from wall to wall.</p>
+  <p class="bookline"><b>In the book</b><a href="#book">Chapter 5: Rarefied Pressure-Driven Flow</a></p>
+  <section class="screening" aria-labelledby="film-title">
+    <figure>
+      <div class="player">
+        <video width="1920" height="1080" controls playsinline preload="none" poster="stone.jpg" aria-labelledby="film-title">
+          <source src="stone.mp4" type="video/mp4">
+          <track kind="captions" src="stone.en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="stone.fa.vtt" srclang="fa" label="فارسی">
+          <a href="stone.mp4">Download the film (MP4)</a>
+        </video>
+        <button type="button" class="play" hidden aria-label="Play Can gas flow through a stone?">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption class="meta">
+        <span>English narration · English and Persian subtitles</span>
+        <a href="stone.mp4" download>Download MP4 (8 MB)</a>
+      </figcaption>
+      <p id="status" role="status"></p>
+    </figure>
+    <div class="chapters">
+      <p class="episode">Film 21 &nbsp;·&nbsp; 2 min 25 s</p>
+      <h2 class="chapter-title" id="chapters" style="font-family:inherit;letter-spacing:.095em;font-weight:700">Jump to a scene</h2>
+      <ol aria-labelledby="chapters">
+        <li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+        <li><button class="jump" type="button" data-seconds="7.7"><span class="stamp">0:07</span>Full of holes</button></li>
+        <li><button class="jump" type="button" data-seconds="20.3"><span class="stamp">0:20</span>A liquid sticks</button></li>
+        <li><button class="jump" type="button" data-seconds="33.1"><span class="stamp">0:33</span>Measured in 1941</button></li>
+        <li><button class="jump" type="button" data-seconds="52.2"><span class="stamp">0:52</span>Follow one molecule</button></li>
+        <li><button class="jump" type="button" data-seconds="71.2"><span class="stamp">1:11</span>The same push</button></li>
+        <li><button class="jump" type="button" data-seconds="83.5"><span class="stamp">1:23</span>One line</button></li>
+        <li><button class="jump" type="button" data-seconds="99.1"><span class="stamp">1:38</span>Deep in the ground</button></li>
+        <li><button class="jump" type="button" data-seconds="126.3"><span class="stamp">2:06</span>The answer</button></li>
+      </ol>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="book">
+    <h2 id="book">In the book</h2>
+    <div>
+      <p><strong>Chapter 5: Rarefied Pressure-Driven Flow.</strong> Section 5.13 is about gas in porous channels, where a molecule meets a wall wherever it flies. The film shows why the same stone is more open for a thin gas than for a liquid, in a simulation and in measurements of 1941. <a href="https://doi.org/10.1007/978-981-96-8200-3_5">Chapter 5 at Springer &rarr;</a></p>
+      <p class="note">E. Roohi, H. Akhlaghi, S. Stefanov, <i>Advances in Direct Simulation Monte Carlo</i>, Springer (2025). The film uses no figure of the book.</p>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="simulated" style="margin-top:0">
+    <h2 id="simulated">What is simulated</h2>
+    <div>
+      <p>The molecules are a simulation written for this film with the DSMC method: up to 19 million hard balls in a flat stone of 30 random grains, in nine runs from strongly squeezed to very thin gas. The flow of the liquid is a separate calculation in the same stone. A flat stone is simpler than a rock, where the grains touch and the ways wind in all directions.</p>
+      <p>The dark points in the chart were measured by L. J. Klinkenberg in 1941 with air in one piece of stone. One number is fitted to lay them on the simulated line: the width of the holes. Then all 35 points are within 9 percent of the line. For the whole range from squeezed to thin air, the real stone bends a little more than the simulated one.</p>
+      <p>The numbers for the ground are calculated for methane at 200 atmospheres and 80&nbsp;°C, and for a shale with a permeability of 0.0001 millidarcy and 5 percent holes. Shale differs much from place to place: instead of 8 meters in a year, the fall of pressure can also move 3 or 80 meters. Bottle, stone core, hair, ground and cracks are drawn.</p>
+      <div class="links"><a href="../thin-gas/">Film 05: Does thin gas flow faster? &rarr;</a><a href="../../theory/methods/dsmc/">How DSMC models collisions &rarr;</a></div>
+    </div>
+  </section>
+  <section class="followup" aria-labelledby="sources" style="margin-top:0">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li>L. J. Klinkenberg, <i>The permeability of porous media to liquids and gases</i>, Drilling and Production Practice, American Petroleum Institute, 200–213 (1941): the measured points (Table 6, core sample A, air). <a href="https://faculty.ksu.edu.sa/sites/default/files/klinkenbergspaper-1941.pdf">faculty.ksu.edu.sa/sites/default/files/klinkenbergspaper-1941.pdf</a></li>
+      <li>R. G. Loucks and others, <i>Morphology, genesis, and distribution of nanometer-scale pores in siliceous mudstones of the Mississippian Barnett Shale</i>, Journal of Sedimentary Research 79, 848–861 (2009): the width of the holes in shale. <a href="https://doi.org/10.2110/jsr.2009.092">doi.org/10.2110/jsr.2009.092</a></li>
+      <li>US Department of Energy, <i>Modern Shale Gas Development in the United States: A Primer</i> (2009): how open shale is, and its share of holes. <a href="https://www.energy.gov/sites/prod/files/2013/03/f0/ShaleGasPrimer_Online_4-2009.pdf">www.energy.gov/sites/prod/files/2013/03/f0/ShaleGasPrimer_Online_4-2009.pdf</a></li>
+      <li>NIST Chemistry WebBook, <i>Thermophysical properties of fluid systems</i>: density and viscosity of methane. <a href="https://webbook.nist.gov/cgi/fluid.cgi?ID=C74828">webbook.nist.gov/cgi/fluid.cgi?ID=C74828</a></li>
+      <li>L. Wu and others, <i>On the apparent permeability of porous media in rarefied gas flows</i>, Journal of Fluid Mechanics 822, 398–417 (2017): why the points of 1941 bend. <a href="https://doi.org/10.1017/jfm.2017.300">doi.org/10.1017/jfm.2017.300</a></li>
+    </ol>
+  </section>
+  <details>
+    <summary>Read the English transcript</summary>
+    <div class="transcript">
+      <p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> This stone looks solid. But press gas against one side, and bubbles come out on the other.</p>
+      <p><button type="button" class="stamp" data-seconds="7.7" aria-label="Play from 0:07">0:07</button> Look closer. Shale, for example, is full of tiny holes. A typical one is 100 nanometers wide. A hair is 700 times thicker.</p>
+      <p><button type="button" class="stamp" data-seconds="20.3" aria-label="Play from 0:20">0:20</button> A liquid sticks to the walls of these holes. Only in the middle can it creep through. Thick oil creeps slower than water. But how open the stone is depends on the stone alone.</p>
+      <p><button type="button" class="stamp" data-seconds="33.1" aria-label="Play from 0:33">0:33</button> In 1941, L. J. Klinkenberg pressed air through a piece of stone. For strongly squeezed air, it was just as open as for a liquid. But the thinner the air, the more open the same stone became. At one hundredth of normal pressure: 12 times.</p>
+      <p><button type="button" class="stamp" data-seconds="52.2" aria-label="Play from 0:52">0:52</button> Why? Follow one molecule. In squeezed gas, it hits others all the time. So the hold of the walls is passed on, from hit to hit. In thin gas, it flies from wall to wall. In between, nothing holds it back.</p>
+      <p><button type="button" class="stamp" data-seconds="71.2" aria-label="Play from 1:11">1:11</button> Now press both gases equally hard through the same stone. If they stuck to the walls, both would run equally fast. But the thin one runs more than 50 times faster.</p>
+      <p><button type="button" class="stamp" data-seconds="83.5" aria-label="Play from 1:23">1:23</button> The further the molecules fly, the more open the stone. Our simulated stone and the real one of 1941 follow almost the same line. And where the free flight shrinks to nothing, the line ends at the value for a liquid.</p>
+      <p><button type="button" class="stamp" data-seconds="99.1" aria-label="Play from 1:38">1:38</button> Deep in the ground, gas is squeezed about 200 times. It flies less than a nanometer, and it sticks almost like a liquid. When a well lets the pressure fall, the stone opens up, the narrowest holes first. Still, in tight shale, the fall of pressure moves only about 8 meters in a year. That is why wells crack the stone: it shortens the way.</p>
+      <p><button type="button" class="stamp" data-seconds="126.3" aria-label="Play from 2:06">2:06</button> So yes, gas can flow through a stone. Slowly, but faster than anything that sticks. In the narrowest holes, a gas does not stick. It flies.</p>
+    </div>
+  </details>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script src="../film-page.js"></script>
+</body>
+</html>
