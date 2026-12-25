@@ -2,7 +2,7 @@
 
 Website: https://ehsan-roohi.github.io/Boltzmann-SI/
 
-Research led by Ehsan Roohi (University of Massachusetts Amherst) on physics-informed neural networks (PINNs) whose output is the molecular velocity distribution function f itself. The networks are trained on the kinetic equation alone, with the part of f that is known exactly (equilibrium end states, wall Maxwellians, free-stream beams and the jumps between them) written into the formula. Every result is checked against direct simulation Monte Carlo (DSMC) or deterministic Boltzmann solutions.
+Research led by Ehsan Roohi (University of Massachusetts Amherst) on solving the Boltzmann equation for the molecular velocity distribution function f itself, in two ways: with deterministic solvers of the full collision integral (fast spectral, conservative projection, RaySpec and [boltzmannFoam](https://github.com/Ehsan-Roohi/boltzmannFoam)) and with physics-informed neural networks (PINNs). The networks are trained on the kinetic equation alone, with the part of f that is known exactly (equilibrium end states, wall Maxwellians, free-stream beams and the jumps between them) written into the formula. Every result is checked against direct simulation Monte Carlo (DSMC) or deterministic Boltzmann solutions.
 
 ## Results
 

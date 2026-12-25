@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Boltzmann Super Intelligence (Boltzmann-SI): research led by Dr. Ehsan Roohi on physics-informed neural networks that output the molecular distribution function, for shock waves, the rarefied cavity and hypersonic cylinder flow. Explore boltzmannFoam and compare its hard-sphere and variable hard sphere results with DSMC on OpenFOAM meshes.">
+<meta name="description" content="Boltzmann Super Intelligence (Boltzmann-SI): research led by Dr. Ehsan Roohi on solving the Boltzmann equation for rarefied gas flows, with deterministic solvers (fast spectral, conservative projection, RaySpec, boltzmannFoam) and with physics-informed neural networks that output the molecular distribution function. Shock waves, cavities, channels and hypersonic flow, checked against DSMC. Explore boltzmannFoam and compare its hard-sphere and variable hard sphere results with DSMC on OpenFOAM meshes.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/">
 <title>Boltzmann-SI | Boltzmann Super Intelligence | led by Dr. Ehsan Roohi</title>
 <style>
@@ -97,6 +97,12 @@ nav[aria-label="Main"] a{white-space:nowrap}
 @media(max-width:1000px){.vc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.vc,.nums{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vc a{transition:none}}
+.hero .pn{letter-spacing:-.02em}.duo{display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1.778fr);gap:clamp(14px,2vw,26px);margin-bottom:clamp(26px,4vw,52px)}.duo .hv{margin:0}.duo .hv a img{aspect-ratio:1032/800}.duo figcaption b{color:var(--ink)}
+.nums.four{grid-template-columns:repeat(4,minmax(0,1fr))}.nums a,.rh a{color:var(--wine);font-weight:600;text-decoration:none}.nums a:hover,.rh a:hover{text-decoration:underline}
+.route{padding-bottom:0}.rh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px clamp(18px,4vw,48px);align-items:end}.rh h2{font-size:clamp(1.5rem,2.4vw,2.2rem)}.rh p{margin:0;color:var(--muted);line-height:1.5}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+@media(max-width:1000px){.nums.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.nums.four,.rh{grid-template-columns:1fr}.hero .pn{white-space:normal}}
 </style>
 <link rel="stylesheet" href="assets/support-nav.css">
 </head>
@@ -104,32 +110,50 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <header><a href="./" aria-label="Boltzmann-SI home"><img src="assets/logo.svg" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><span class="hdr-r"><nav aria-label="Main"><a href="./" aria-current="page">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="method/">Method overview</a><a href="theory/methods/">All solvers and algorithms</a><a href="theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="theory/methods/fast-spectral/">2 · Fast spectral</a><a href="theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="theory/methods/projection/">4 · Conservative projection</a><a href="theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="theory/methods/pinn/">Ray-PINN (ours)</a><a href="theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="theory/">Theory</a><a href="theory/methods/">Methods in theory</a><a href="visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="shocks/">Shocks</a><a href="cavity/">Rarefied cavity</a><a href="deep-cavity/">Deep cavity PINNs</a><a href="cylinder/">Cylinder</a><a href="sphere/">Sphere</a><a href="thermal-creep/">Thermal creep</a><a href="cold-to-hot/">Cold to hot</a><a href="boltzmann/">Deterministic Boltzmann</a><a href="moments/">Moment methods</a><a href="step/">Backward-facing step</a><a href="radiometer/">Crookes radiometer</a></span></span><a href="benchmark/">Benchmark</a><a href="boltzmannFoam/">boltzmannFoam</a><a href="publications/">Publications</a><a href="presentations/">Presentations</a><a class="support-link" href="support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <section class="hero" aria-labelledby="h-t">
-<h1 id="h-t">Boltzmann Super Intelligence <span class="pn">(PINNs for Boltzmann)</span></h1>
-<p class="sub">Our theory is <a href="theory/methods/pinn/"><strong style="color:var(--ink)">Ray-PINN</strong></a>: along characteristics, the velocity distribution is exact wall emission plus a physics-informed network trained on the kinetic equation alone. Its deterministic counterpart is <a href="theory/methods/rayspec/">RaySpec</a>.</p>
+<h1 id="h-t">Boltzmann Super Intelligence <span class="pn">(Deterministic solvers and PINNs for Boltzmann)</span></h1>
+<p class="sub">We solve the Boltzmann equation for the velocity distribution itself, in two ways. <a href="boltzmann/"><strong style="color:var(--ink)">Deterministic solvers</strong></a>, among them our <a href="theory/methods/rayspec/">RaySpec</a> and <a href="boltzmannFoam/">boltzmannFoam</a>, compute the full collision integral without sampling noise. <a href="theory/methods/pinn/"><strong style="color:var(--ink)">Ray-PINN</strong></a> is a physics-informed network trained on the kinetic equation alone. We check them against each other and against DSMC.</p>
 <p class="btns"><a class="btn pri" href="benchmark/">Explore the benchmark</a><a class="btn" href="publications/">Read the papers</a><a class="btn" href="perspective/">New Perspective</a></p>
 <p class="by">Research led by <a href="https://github.com/Ehsan-Roohi" target="_blank" rel="noopener">Ehsan Roohi, Ph.D.</a> &middot; University of Massachusetts Amherst</p>
 <p class="support-note"><a href="support/#access">ACCESS Accelerate <span>· 1.5 million initial credits</span> <span aria-hidden="true">→</span></a></p>
 </section>
 
+<div class="duo">
+<figure class="hv"><a href="boltzmann/#cylinder-kn"><img src="assets/hero_cylinder_fsm.jpg" width="1032" height="800" alt="Temperature around a cylinder at Mach 10: deterministic Boltzmann solution above, DSMC below, with contour lines that meet"></a>
+<figcaption><b>Deterministic.</b> Argon at Mach 10 past a cylinder, full Boltzmann equation: temperature from the fast spectral solver (upper half) and from DSMC (lower half). Drag agrees within 0.2&nbsp;% from Kn 0.25 to 0.01.</figcaption></figure>
 <figure class="hv"><video autoplay muted loop playsinline preload="auto" poster="assets/hero_cylinder.jpg" aria-label="Argon at Mach 10 past a cylinder: temperature around the body and the distribution function at a moving marker, from the trained Boltzmann network">
 <source src="assets/hero_cylinder_640.mp4" type="video/mp4" media="(max-width: 700px)"><source src="assets/hero_cylinder.mp4" type="video/mp4">
 <img src="assets/hero_cylinder.jpg" alt="Temperature around the Mach 10 cylinder and the distribution function at a point, from the trained Boltzmann network"></video>
-<figcaption>Argon at Mach 10 past a cylinder, full Boltzmann equation: every frame is the output of the trained network.</figcaption></figure>
+<figcaption><b>Network.</b> The same flow at Kn 0.25 from our trained network: every frame is its output. Drag and heat load are within 0.2&nbsp;% of DSMC.</figcaption></figure>
+</div>
 
-<section class="nums" aria-label="In numbers">
-<div><b>0</b><span>solution data in the training: the loss is the kinetic equation itself</span></div>
-<div><b>Mach 50</b><span>highest shock, BGK, predicted blind before the reference was opened</span></div>
-<div><b>4th order</b><span>moments checked against DSMC and deterministic solvers, not only ρ, u and T</span></div>
+<section class="nums four" aria-label="In numbers">
+<div><b>5 + 1</b><span>five deterministic methods and one network <a href="theory/methods/">side by side</a> on the same equation, with DSMC as the check</span></div>
+<div><b>91 cases</b><span>in the <a href="benchmark/">interactive benchmark</a>, with maps, profiles and, at selected points, the distribution function</span></div>
+<div><b>4th order</b><span>moments compared with the references, not only ρ, u and T</span></div>
+<div><b>0</b><span>solution data in the training of the networks: the loss is the kinetic equation itself</span></div>
 </section>
 
-<section class="vc" aria-label="Problems">
+<section class="route" aria-labelledby="det-t">
+<div class="rh"><h2 id="det-t">Deterministic solutions</h2><p>The full collision integral, without statistical noise; the error can be measured by refining the grid. <a href="boltzmann/">Deterministic Boltzmann &rarr;</a></p></div>
+<div class="vc">
+<a href="benchmark/shock-tube/"><div class="pic"><img src="benchmark/shock-tube/tube-density.webp" alt="Density in the viscous shock tube at t = 1, with streamlines in the lower corner" loading="lazy"></div><div class="t"><h3>Viscous shock tube</h3><div class="n">Re 50</div><p>Nitrogen in two dimensions and time: the reflected shock splits near the wall, with two vortices behind it. Preliminary.</p><span class="go">Shock tube &rarr;</span></div></a>
+<a href="boltzmann/#n2shock"><div class="pic"><img src="boltzmann/fig/n2_M7_wcu_vs_dsmc_rykov_rt.png" alt="Density and temperatures across a Mach 7 nitrogen shock: deterministic solution, DSMC, Rykov model and the experiment of Robben and Talbot" loading="lazy"></div><div class="t"><h3>Nitrogen shock</h3><div class="n">60 levels</div><p>Mach 7 with discrete rotational levels, by conservative projection: normalised profiles within 0.012 of DSMC.</p><span class="go">Nitrogen shock &rarr;</span></div></a>
+<a href="thermal-creep/"><div class="pic fill"><img src="thermal-creep/fig/tc_hero.jpg" alt="Flow through a short channel between two reservoirs at Kn = 10" loading="lazy"></div><div class="t"><h3>Thermal creep</h3><div class="n">&le; 0.7&nbsp;%</div><p>Kn 10: mass flow through a short channel against DSMC, with the error of each grid measured.</p><span class="go">Thermal creep &rarr;</span></div></a>
+<a href="step/"><div class="pic"><img src="assets/card_step.jpg" alt="Temperature and heat-flux lines behind a backward-facing step: DSMC, full Boltzmann and R26" loading="lazy"></div><div class="t"><h3>Backward-facing step</h3><div class="n">Kn 0.01</div><p>Full Boltzmann, Shakhov, R26 and R13 side by side, compared with DSMC.</p><span class="go">Step &rarr;</span></div></a>
+</div>
+</section>
+
+<section class="route" aria-labelledby="net-t">
+<div class="rh"><h2 id="net-t">Physics-informed networks</h2><p>Each network is the solution of one case, not a surrogate fitted to data. The highest shock, BGK at Mach 50, was predicted blind, before the reference was opened. <a href="method/">What the PINN is and is not &rarr;</a></p></div>
+<div class="vc">
 <a href="shocks/"><div class="pic"><img src="assets/f_shock.png" alt="Velocity distributions across a Mach 12 shock, upstream in blue to downstream in orange" loading="lazy"></div><div class="t"><h3>Normal shock waves</h3><div class="n">&le; 0.35&nbsp;%</div><p>Hard-sphere Boltzmann at Mach 30, every moment to fourth order, against DSMC.</p><span class="go">Shocks &rarr;</span></div></a>
 <a href="cavity/"><div class="pic fill"><img src="assets/f_cavity_hero.png" alt="Deviation of f from the rest Maxwellian under the lid of the cavity" loading="lazy"></div><div class="t"><h3>Rarefied cavity</h3><div class="n">Kn 0.09&ndash;8.9</div><p>Hard-sphere Boltzmann: Ray-PINN moments up to the heat flux within 0.0009&nbsp;U rms of RaySpec; 0.0023&nbsp;U for fast lids.</p><span class="go">Cavity &rarr;</span></div></a>
 <a href="cylinder/"><div class="pic fill"><img src="assets/cyl_card.jpg" alt="Temperature around the Mach 10 cylinder and the distribution function at a point" loading="lazy"></div><div class="t"><h3>Hypersonic cylinder</h3><div class="n">0.2&nbsp;%</div><p>Mach 10: drag, stagnation pressure and heat flux against DSMC.</p><span class="go">Cylinder &rarr;</span></div></a>
 <a href="sphere/"><div class="pic fill"><img src="assets/sphere_card.jpg" alt="Gas temperature around the sphere at Mach 10 (DSMC) and the heat flux on its wall" loading="lazy"></div><div class="t"><h3>Sphere</h3><div class="n">0.3&ndash;2&nbsp;%</div><p>Mach 1 to 10: drag and heat transfer against hard-sphere DSMC.</p><span class="go">Sphere &rarr;</span></div></a>
+</div>
 </section>
 
-<section class="how" aria-label="How it works"><p>Each network is the solution of one case, not a surrogate fitted to data. What the PINN is and is not, what its distribution function shows, and where each problem stands:</p><a class="btn" href="method/">How it works &rarr;</a></section>
+<section class="how" aria-label="How it works"><p>Five deterministic methods, one network and DSMC solve the same equation. How each of them works, what it costs, and which to use for which problem:</p><p class="btns" style="margin:0"><a class="btn" href="theory/methods/">Compare the methods &rarr;</a></p></section>
 
 <section class="film" id="boltzmannfoam" aria-labelledby="foam-title">
   <div>
