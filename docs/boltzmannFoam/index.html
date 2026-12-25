@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>boltzmannFoam | Hard-sphere Boltzmann solver for OpenFOAM | Boltzmann-SI</title>
-<meta name="description" content="Compare boltzmannFoam with DSMC in six hard-sphere cases. Inspect surface forces, heat transfer, run logs and convergence, and download version 0.11.">
+<title>boltzmannFoam v0.12 | Boltzmann solver for OpenFOAM | Boltzmann-SI</title>
+<meta name="description" content="Compare boltzmannFoam with DSMC for a Mach 10 wedge and cylinder. Estimate CPU time and memory, explore six hard-sphere tests and download v0.12.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/">
 <link rel="icon" href="../assets/icon.svg">
-<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/case_F.png">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/wedge_tip.png">
 <style>
 :root{color-scheme:light;--wine:#840028;--muted:#52636a;--ink:#1d282b;--paper:#fcfcf9;--line:#ced7d4;--blue:#165694;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}
@@ -98,6 +98,26 @@ aside sub{font-size:.7em}
 .case-nav b{flex-shrink:0}
 @media(max-width:720px){header .dd .dd-menu{position:fixed;left:12px;right:12px;top:auto;max-height:62vh;overflow:auto}header .dd-menu a{white-space:normal}}
 @media(max-width:380px){header img{width:175px}header img.umass{height:29px}tbody td:nth-child(3)::before{font-size:.68rem}.case-nav a{font-size:.82rem;padding:8px}nav{gap:8px 11px}}
+
+#wedge .casegrid{margin-bottom:22px}
+#wedge .links,#cost .links{margin-top:16px}
+#wedge td small{display:block;color:var(--muted);font-weight:500;font-size:.84rem}
+#wedge .vhs-full{background:#edf4f7}
+#wedge .vhs-full th{color:var(--blue)}
+.vhs-set{display:flex;gap:12px 30px;align-items:center;flex-wrap:wrap;margin:12px 0 20px}
+.vhs-set[hidden]{display:none}
+.vhs-set label{font-weight:600;font-size:.94rem}
+.vhs-set select{border:1px solid #899995;color:var(--ink);background:#fff;border-radius:5px;padding:7px 10px;margin-left:5px;font:inherit;cursor:pointer}
+.vhs-costs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+.vhs-costs>div{border-top:3px solid var(--blue);padding:14px 18px;background:#edf4f7}
+.vhs-costs>div+div{border-color:var(--wine);background:#f8eff1}
+.vhs-costs h3{font-size:1rem}
+.vhs-costs output{display:block;font:clamp(1.6rem,3vw,2.4rem)/1.2 Georgia,serif;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.vhs-costs p{font-size:.92rem}
+#capsule{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);align-items:center;grid-template-columns:1fr 1.2fr}
+#capsule h3{font:normal clamp(1.6rem,2.6vw,2.2rem)/1.2 Georgia,serif}
+@media(max-width:780px){#capsule{grid-template-columns:1fr}.vhs-costs{gap:9px}.vhs-costs>div{padding:12px}}
+@media(max-width:460px){.vhs-costs{grid-template-columns:1fr}.vhs-set{gap:10px 18px}.vhs-set select{padding:5px 6px}}
 </style>
 <style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
 .dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
@@ -110,18 +130,95 @@ aside sub{font-size:.7em}
 <main>
 <section class="opening">
 <div>
-<p class="eyebrow">OpenFOAM v1912 · Solver v0.11</p>
+<p class="eyebrow">OpenFOAM · Solver v0.12</p>
 <h1>boltzmannFoam</h1>
-<p class="lede">A deterministic solver for rarefied gas flow on three-dimensional OpenFOAM meshes. It solves the hard-sphere Boltzmann equation for the molecular velocity distribution in each cell, using the CPU.</p>
-<div class="actions"><a class="btn fill" href="#cases">Explore six cases ↓</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.11">Source on GitHub ↗</a></div>
-<div class="links"><a href="#loads">Forces and heat</a><a href="#install">Install</a><a href="../perspective/#iteration">Collision costs in the Perspective</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.11.zip">Download ZIP</a></div>
+<p class="lede">A deterministic CPU solver for rarefied flow of a single monatomic gas on three-dimensional OpenFOAM meshes. Version 0.12 adds a variable hard sphere (VHS) collision integral and corrects the heat flux near sharp edges.</p>
+<div class="actions"><a class="btn fill" href="#wedge">Compare with DSMC ↓</a><a class="btn" href="#cost">Estimate CPU time</a></div>
+<div class="links"><a href="#cases">Cases A–F</a><a href="#loads">Surface loads</a><a href="#install">Install</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12">GitHub ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.12.zip">Download ZIP</a></div>
 </div>
 <figure><a class="frame" href="studio.png"><img width="2160" height="1350" src="studio.png" alt="boltzmannStudio displaying surface heat flux and a Mach number slice for a satellite"></a><figcaption>boltzmannStudio · Satellite at Mach 3.8 and Kn = 0.05. The browser interface shows the surface heat flux and a slice through the flow.</figcaption></figure>
 </section>
+<section id="wedge" aria-labelledby="wedge-title">
+<p class="eyebrow">Mach 10 · Kn = 0.25 · Argon · v0.12</p>
+<div class="sectionhead"><h2 id="wedge-title">Heating at a sharp wedge</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/docs/wedge_tip.md">Read the verification study ↗</a></div>
+<p class="intro">For a wedge with a 10° half-angle, the VHS collision integral gives 0.66% less drag than direct simulation Monte Carlo (DSMC) and agrees within 0.01% on integrated heat transfer. How close is the prediction at the tip?</p>
+<div class="casegrid">
+<figure><a class="frame" href="wedge_tip.png"><img width="1863" height="923" src="wedge_tip.png" alt="Wedge heating versus distance from the tip. The v0.11 spike disappears in v0.12. The right panel compares drag and integrated heat with DSMC."></a><figcaption>The distance along the wedge uses a logarithmic scale. The open circles show SPARTA DSMC with bars of ±2 standard errors. Select the plot to enlarge it.</figcaption></figure>
+<aside><p class="key">0.1828 vs 0.1826</p>
+<p>These are mean heating coefficients C<sub>h</sub> over the first 1% of the sloping surface, for boltzmannFoam and DSMC respectively. Across six surface intervals, the largest reported difference in the mean is about 1.6%, between 5% and 20% of the surface length.</p>
+<p class="status"><strong>What changed at the tip?</strong> Correcting the wall gradient removed a numerical spike. On the same 1,469-cell mesh, Shakhov took 22 steps in v0.12 and 96 in v0.11. The table below uses the new automatic meshes.</p></aside>
+</div>
+<div class="panelhead"><h3>Drag and heat transfer per unit span</h3><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/results/lofthouse2008/loads.csv">Solver data (CSV) ↗</a></div>
+<table aria-label="Mach 10 loads and signed differences relative to SPARTA DSMC">
+<thead><tr><th scope="col">Body</th><th scope="col">Method</th><th scope="col">Drag (N/m)</th><th scope="col">Heat (W/m)</th><th scope="col">Steps</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wedge</th><td>SPARTA DSMC</td><td data-label="Drag (N/m)">1.7096 ± 0.0005</td><td data-label="Heat (W/m)">1932.7 ± 0.3</td><td data-label="Steps">—</td></tr>
+<tr class="vhs-full"><th scope="row">Wedge</th><td>VHS integral</td><td data-label="Drag (N/m)">1.6983 <small>−0.66%</small></td><td data-label="Heat (W/m)">1932.6 <small>−0.005%</small></td><td data-label="Steps">64</td></tr>
+<tr><th scope="row">Wedge</th><td>Shakhov</td><td data-label="Drag (N/m)">1.7625 <small>+3.09%</small></td><td data-label="Heat (W/m)">2009.0 <small>+3.95%</small></td><td data-label="Steps">28</td></tr>
+<tr><th scope="row">Cylinder</th><td>SPARTA DSMC</td><td data-label="Drag (N/m)">2.0616 ± 0.0019</td><td data-label="Heat (W/m)">1715.5 ± 2.3</td><td data-label="Steps">—</td></tr>
+<tr class="vhs-full"><th scope="row">Cylinder</th><td>VHS integral</td><td data-label="Drag (N/m)">2.0592 <small>−0.12%</small></td><td data-label="Heat (W/m)">1724.9 <small>+0.55%</small></td><td data-label="Steps">78</td></tr>
+<tr><th scope="row">Cylinder</th><td>Shakhov</td><td data-label="Drag (N/m)">2.0841 <small>+1.09%</small></td><td data-label="Heat (W/m)">1741.7 <small>+1.53%</small></td><td data-label="Steps">25</td></tr>
+</tbody>
+</table>
+<p class="fine note">Percentages compare each prediction with the corresponding SPARTA mean. The ± values are those reported for DSMC. For the wedge, the VHS heat difference is within that range and the drag difference exceeds it. Both solvers use argon at 200 K and 2,624 m/s with a diffuse wall at 500 K. Shakhov uses the same viscosity law (ω = 0.734).</p>
+<p class="fine note">The default VHS kernel approximates the angular scattering law. Accuracy depends on the mesh, velocity grid and Knudsen number. For other cases, check convergence with <code>--accuracy 1</code> and inspect local heat flux separately.</p>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12/results/references/wedge/vhs">Wedge DSMC inputs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/docs/wedge_tip.md#the-four-tests">Surface intervals and refinement</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/CHANGES.md">Release notes</a></div>
+</section>
+<section id="cost" aria-labelledby="cost-title">
+<p class="eyebrow">Computational cost · Mach 10 · Kn = 0.25</p>
+<div class="sectionhead"><h2 id="cost-title">How much CPU time and memory?</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/app/boltzmannapp/setup.py#L243-L248">Estimator source ↗</a></div>
+<p class="intro">These estimates use the v0.12 setup tool for a single run on the normal grid. The tool scales time with the number of cells and velocities and assumes a speedup of <i>p</i><sup>0.85</sup> on <i>p</i> CPU cores.</p>
+<div class="vhs-set" id="vhs-settings" hidden>
+<label>Body <select id="vhs-body"><option value="1543">Wedge</option><option value="904">Cylinder</option></select></label>
+<label>CPU cores <select id="vhs-cores"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<p id="vhs-grid">Wedge · 1,543 cells × 19,209 velocities · 1 CPU core</p>
+<div class="vhs-costs">
+<div><h3>VHS collision integral</h3><output id="vhs-time">22.2 min</output><p><span id="vhs-ram">0.69 GB</span> estimated memory</p></div>
+<div><h3>Shakhov model</h3><output id="shk-time">4.0 min</output><p><span id="shk-ram">0.48 GB</span> estimated memory</p></div>
+</div>
+</div>
+<p class="fine note">Hardware, convergence and the frequency of collision updates affect actual time. The estimator does not use the measured iteration counts above. The archive lacks matched wall times for these solves and SPARTA, so a speed comparison with DSMC remains open.</p>
+<div class="links"><a href="#wedge">Compare accuracy</a><a href="../perspective/#iteration">Collision costs in the Perspective</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/LAPTOP.md">Measured hard-sphere runs</a></div>
+<div class="two" id="capsule">
+<div>
+<p class="eyebrow">Recorded times · Mach 8 · Kn = 0.00275</p>
+<h3>26 minutes on two CPU cores</h3>
+<p>For an Orion-like capsule in argon, the steady Shakhov solve took 4, 9 and 13 minutes on successive meshes. Each finer mesh started from the previous solution.</p>
+<p>The final half-domain mesh had 112,320 cells and 6,704 velocities per cell. This stage used 6.0 GB and took 26 steps. The run used two cloud CPU cores without a GPU.</p>
+<p class="fine">Some flow conditions were inferred because the reference study did not specify them for the capsule. The plotted shock locations differ.</p>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12/tutorials/discreteMethods/boltzmannFoam/orionCapsule">Capsule setup and timings ↗</a></div>
+</div>
+<figure><a class="frame" href="orion_capsule.png"><img loading="lazy" width="1983" height="1617" src="orion_capsule.png" alt="Mach 8 capsule temperature, bow shock position, nose temperature and surface loads across three meshes"></a><figcaption>Temperature, shock position and wall loads for the capsule. The open circles are taken from Fig. 21 of Zhuang et al. (2026).</figcaption></figure>
+</div>
+</section>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const settings = byId('vhs-settings');
+  function estimate() {
+    const body = byId('vhs-body');
+    const cells = Number(body.value);
+    const cores = Number(byId('vhs-cores').value);
+    const u = cells * 19209 / 1e6;
+    byId('vhs-grid').textContent = body.selectedOptions[0].text + ' · ' +
+      cells.toLocaleString('en-US') + ' cells × 19,209 velocities · ' +
+      cores + (cores === 1 ? ' CPU core' : ' CPU cores');
+    for (const [model, w, g] of [['vhs', 45, .013], ['shk', 8, .006]]) {
+      byId(model + '-time').textContent = (w * u / (60 * cores ** .85)).toFixed(1) + ' min';
+      byId(model + '-ram').textContent = (g * u + .3 * Math.max(1, cores / 4)).toFixed(2) + ' GB';
+    }
+  }
+  settings.addEventListener('change', estimate);
+  estimate();
+  settings.hidden = false;
+})();
+</script>
 <section id="cases" aria-labelledby="cases-title">
-<p class="intro"><strong>New in v0.11</strong> · A pressure boundary condition and <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.11/tutorials/discreteMethods/boltzmannFoam/white2018">tutorials from White et al. (2018)</a>, including a Mach 20 plate and a pressure-driven channel. <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/CHANGES.md">Release notes</a></p>
+
 <p class="eyebrow">Benchmarks A–F · v0.10 data</p>
-<div class="sectionhead"><h2 id="cases-title">How closely does the solver match DSMC?</h2></div>
+<div class="sectionhead"><h2 id="cases-title">Six hard-sphere benchmarks</h2></div>
 <p class="intro">These tests use the geometries of Scanlon, Roohi, White, Darbandi and Reese (<i>Computers &amp; Fluids</i> 39, 2010, p. 2078). Both solvers use hard spheres with translational energy only. The table uses direct simulation Monte Carlo (DSMC) results from SPARTA for this gas model. Some figures also show the original variable hard sphere (VHS) results for context.</p>
 <nav class="case-nav" aria-label="Select a benchmark"><a href="#case-a"><b>A</b> Relaxation</a><a href="#case-b"><b>B</b> Flat plate</a><a href="#case-c"><b>C</b> Varying inflow</a><a href="#case-d"><b>D</b> Cylinder</a><a href="#case-e"><b>E</b> Corner</a><a href="#case-f"><b>F</b> 3D cylinder</a></nav>
 <article class="case" id="case-a" aria-labelledby="case-a-title">
@@ -218,22 +315,22 @@ aside sub{font-size:.7em}
 <section class="two">
 <div>
 <h3>Collision models and run history</h3>
-<p>The benchmarks use <code>HardSphere</code>, the fast spectral evaluation of the Boltzmann collision integral. The alternative <code>CarlemanHardSphere</code> kernel uses pairs of discrete velocities.</p>
+<p>Cases A–F use <code>HardSphere</code>, the fast spectral evaluation of the Boltzmann collision integral. The alternative <code>CarlemanHardSphere</code> kernel uses pairs of discrete velocities.</p>
 <p>The solver handles a single gas without reactions or internal modes. When the velocity grid cannot resolve a cold incoming beam, it uses the Shakhov model for collisions within the beam.</p>
-<p>The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/tutorials/discreteMethods/boltzmannFoam/white2018/flatPlateMach20/constant/boltzmannProperties">Mach 20 plate tutorial in v0.11</a> sets <code>acceleration none</code>. It retains the Shakhov start and selective collision updates. The separate macroscopic correction is off for this case.</p>
+<p>The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/tutorials/discreteMethods/boltzmannFoam/white2018/flatPlateMach20/constant/boltzmannProperties">Mach 20 plate tutorial in v0.12</a> sets <code>acceleration none</code>. It retains the Shakhov start and selective collision updates. The separate macroscopic correction is off for this case.</p>
 <p>Runs A–E predate the final change in v0.10 to the handling of cells that repeatedly switch collision treatment. The figures and loads describe the archived runs.</p>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs">Run logs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/references">DSMC data</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/CHANGES.md">Change history</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs">Run logs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/references">DSMC data</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/CHANGES.md">Change history</a></div>
 </div>
 <div id="install">
 <h3>Run boltzmannFoam</h3>
-<p>On Ubuntu 24.04, including WSL, install the tagged release from a terminal.</p>
-<pre><code>git clone --branch v0.11 --depth 1 \
+<p>The solver was tested with OpenFOAM v1912 and also compiles with v2412. On Ubuntu 24.04, including WSL, install the tagged release from a terminal.</p>
+<pre><code>git clone --branch v0.12 --depth 1 \
   https://github.com/Ehsan-Roohi/boltzmannFoam.git
 cd boltzmannFoam
 ./install.sh</code></pre>
 <p>In a new terminal, launch <code>boltzmannStudio</code> or try a cylinder from the command line.</p>
 <pre><code>boltzmannRun cylinder --mach 10 --kn 0.25 --wall 500</code></pre>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/CITATION.cff">Cite the software</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12/tutorials/discreteMethods/boltzmannFoam/white2018">White et al. tutorials</a></div>
 </div>
 </section>
 <section><p class="fine">Developed by <a href="../">Ehsan Roohi</a>, University of Massachusetts Amherst, with assistance from Claude and Codex. Software released under GPL-3.0-or-later.</p></section>

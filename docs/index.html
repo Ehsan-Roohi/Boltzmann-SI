@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Boltzmann Super Intelligence (Boltzmann-SI): research led by Dr. Ehsan Roohi on physics-informed neural networks that output the molecular distribution function, for shock waves, the rarefied cavity and hypersonic cylinder flow. Explore boltzmannFoam and its hard-sphere benchmarks on OpenFOAM meshes.">
+<meta name="description" content="Boltzmann Super Intelligence (Boltzmann-SI): research led by Dr. Ehsan Roohi on physics-informed neural networks that output the molecular distribution function, for shock waves, the rarefied cavity and hypersonic cylinder flow. Explore boltzmannFoam and compare its hard-sphere and variable hard sphere results with DSMC on OpenFOAM meshes.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/">
 <title>Boltzmann-SI | Boltzmann Super Intelligence | led by Dr. Ehsan Roohi</title>
 <style>
@@ -133,12 +133,12 @@ nav[aria-label="Main"] a{white-space:nowrap}
 
 <section class="film" id="boltzmannfoam" aria-labelledby="foam-title">
   <div>
-    <p class="eyebrow">OpenFOAM solver · v0.11</p>
+    <p class="eyebrow">OpenFOAM solver · v0.12</p>
     <h2 id="foam-title"><a href="boltzmannFoam/" style="text-decoration:none">boltzmannFoam</a></h2>
-    <p class="lead">Solve the hard-sphere Boltzmann equation on three-dimensional OpenFOAM meshes. For the flat plate in Case B, boltzmannFoam predicts 2.909 mN of drag, compared with 2.886 mN from DSMC.</p>
-    <p class="btns"><a class="btn pri" href="boltzmannFoam/">Explore all six cases &rarr;</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.11">Source code</a></p>
+    <p class="lead">How much heat reaches a sharp wedge at Mach 10? At Kn = 0.25, the new variable hard sphere collision integral predicts 1,932.6 W/m of integrated heating. SPARTA DSMC gives 1,932.7 W/m. Drag differs by 0.66%.</p>
+    <p class="btns"><a class="btn pri" href="boltzmannFoam/#wedge">Compare with DSMC &rarr;</a><a class="btn" href="boltzmannFoam/#cost">Estimate CPU time</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12">Source code</a></p>
   </div>
-  <a href="boltzmannFoam/#case-f" aria-label="See the flat-nosed cylinder comparison in Case F"><img loading="lazy" src="boltzmannFoam/case_F.png" width="1938" height="1292" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px" alt="Flow past a flat-nosed cylinder, comparing boltzmannFoam contours with DSMC"></a>
+  <a href="boltzmannFoam/#wedge" aria-label="Explore the Mach 10 wedge and cylinder results"><img loading="lazy" src="boltzmannFoam/wedge_tip.png" width="1863" height="923" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px" alt="Heating along the wedge and differences in drag and heat transfer from DSMC for five collision models"></a>
 </section>
 
 <section class="split" id="kinetic-studies"><div><h2>Experiments and moment methods</h2></div><div>
