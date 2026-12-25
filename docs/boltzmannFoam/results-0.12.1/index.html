@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>boltzmannFoam 0.12.1 results · Mach 10 wedge and X-38 | Boltzmann-SI</title>
+<meta name="description" content="Eight converged Mach 10 argon wedge calculations, five collision invariants, and Mach 8 X-38 and Orion comparisons. Download load, balance and timing data.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/results-0.12.1/">
+<link rel="icon" href="../../assets/icon.svg">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/results-0.12.1/x38-flow.png">
+<link rel="stylesheet" href="study.css">
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<link rel="stylesheet" href="../../assets/support-nav.css">
+</head>
+<body>
+<header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../benchmark/shock-tube/">Shock tube</a><a href="../../cavity/">Rarefied cavity</a><a href="../../deep-cavity/">Deep cavity PINNs</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a><a href="../../radiometer/">Crookes radiometer</a></span></span><a href="../../benchmark/">Benchmark</a><a href="../" aria-current="true">boltzmannFoam</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<section class="opening" aria-labelledby="title">
+<div>
+<p class="eyebrow">Research results · 25 December 2026</p>
+<h1 id="title">boltzmannFoam<span>0.12.1 results</span></h1>
+<p class="lede">On a Mach 10 argon wedge, the two full collision integrals predict drag within <strong>0.14%</strong> and integrated heating within <strong>0.17%</strong> of their respective DSMC references. A three-dimensional vehicle shows where local heating still needs work.</p>
+<div class="actions"><a class="btn fill" href="#wedge">Compare eight runs ↓</a><a class="btn" href="#x38">Explore the X-38</a></div>
+<p class="fine">These are development results. The <a href="../#install">public release is v0.12</a>. Its installer and archived results refer to the earlier solver.</p>
+</div>
+<figure><a class="frame" href="x38-flow.png"><img width="2448" height="1904" src="x38-flow.png" alt="Four Mach 8 flow fields over a reconstructed X-38 body for Knudsen numbers from 2.75 to 0.00275"></a>
+<figcaption>Mach 8 at 20° incidence. The plane shows gas temperature relative to the free stream. The surface shows the wall heat-flux coefficient on a logarithmic scale. Select the image for the full figure.</figcaption></figure>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#wedge">Mach 10 wedge</a><a href="#conservation">Conservation</a><a href="#cylinder">Cylinder</a><a href="#x38">X-38</a><a href="#orion">Orion</a><a href="#cost">Computing cost</a><a href="#data">Data</a></nav>
+
+<section id="wedge" aria-labelledby="wedge-title">
+<p class="eyebrow">01 · Unity · OpenFOAM v2512 · Double precision</p>
+<div class="sectionhead"><h2 id="wedge-title">Drag and heating at Mach 10</h2><a class="download" href="wedge.csv" download>Eight runs · CSV ↓</a></div>
+<p class="deck">All eight calculations met the same stopping criteria. We integrated the saved wall-face fluxes independently and compared each result with direct simulation Monte Carlo (DSMC) using SPARTA. The hard-sphere (HS) and variable hard-sphere (VHS) gases have different reference loads.</p>
+<figure class="plot" aria-labelledby="compare-label">
+<span class="lbl" id="compare-label">Difference from matching DSMC</span>
+<input type="radio" id="show-drag" name="metric" checked><label for="show-drag">Drag</label>
+<input type="radio" id="show-heat" name="metric"><label for="show-heat">Integrated heat</label>
+<div class="axis" aria-hidden="true"><span>Model / grid</span><div><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span></div><span style="text-align:right">Δ (%)</span></div>
+<div class="drag" aria-label="Drag difference">
+<div class="mark"><span>HS integral</span><span class="rail" aria-hidden="true"><i class="negative" style="left:18.5925%;width:1.4075%"></i></span><b>−0.070%</b></div>
+<div class="mark"><span>VHS integral</span><span class="rail" aria-hidden="true"><i class="negative" style="left:17.3388%;width:2.6612%"></i></span><b>−0.133%</b></div>
+<div class="mark"><span>Base · off</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:63.0748%"></i></span><b>+3.154%</b></div>
+<div class="mark"><span>Base · on</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:47.0854%"></i></span><b>+2.354%</b></div>
+<div class="mark"><span>Finer mesh · off</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:61.7501%"></i></span><b>+3.088%</b></div>
+<div class="mark"><span>Finer mesh · on</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:45.9377%"></i></span><b>+2.297%</b></div>
+<div class="mark"><span>Finer velocity · off</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:62.9935%"></i></span><b>+3.150%</b></div>
+<div class="mark"><span>Finer velocity · on</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:46.9814%"></i></span><b>+2.349%</b></div>
+</div><div class="heat" aria-label="Heating difference">
+<div class="mark"><span>HS integral</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:3.2335%"></i></span><b>+0.162%</b></div>
+<div class="mark"><span>VHS integral</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:0.6741%"></i></span><b>+0.034%</b></div>
+<div class="mark"><span>Base · off</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:79.1620%"></i></span><b>+3.958%</b></div>
+<div class="mark"><span>Base · on</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:64.3835%"></i></span><b>+3.219%</b></div>
+<div class="mark"><span>Finer mesh · off</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:77.3592%"></i></span><b>+3.868%</b></div>
+<div class="mark"><span>Finer mesh · on</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:62.7671%"></i></span><b>+3.138%</b></div>
+<div class="mark"><span>Finer velocity · off</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:79.2174%"></i></span><b>+3.961%</b></div>
+<div class="mark"><span>Finer velocity · on</span><span class="rail" aria-hidden="true"><i class="positive" style="left:20.0000%;width:64.4964%"></i></span><b>+3.225%</b></div>
+</div>
+<figcaption>Signed differences in percent. The six lower rows compare the Shakhov model with <code>keepFluxes</code> off and on. Switching it on reduced the drag and heat differences on all three wedge grids.</figcaption>
+</figure>
+<div class="wrap" tabindex="0" role="region" aria-label="Wall loads per unit span and elapsed solver time"><table>
+<caption>Wall loads per unit span and elapsed solver time</caption><thead><tr><th scope="col">Run</th><th scope="col">Cells</th><th scope="col">Velocities</th><th scope="col">Drag (N/m)</th><th scope="col">Heat (W/m)</th><th scope="col">Steps</th><th scope="col">MPI ranks</th><th scope="col">Time (s)</th></tr></thead>
+<tbody><tr class="primary"><th scope="row">HS integral</th><td>1,540</td><td>19,176</td><td>1.417901<small>−0.070%</small></td><td>1553.007<small>+0.162%</small></td><td>97</td><td>16</td><td>415.22</td></tr>
+<tr class="primary"><th scope="row">VHS integral</th><td>1,540</td><td>19,176</td><td>1.707325<small>−0.133%</small></td><td>1933.351<small>+0.034%</small></td><td>63</td><td>8</td><td>959.93</td></tr>
+<tr><th scope="row">Base · off</th><td>1,540</td><td>19,176</td><td>1.763516<small>+3.154%</small></td><td>2009.198<small>+3.958%</small></td><td>25</td><td>8</td><td>17.91</td></tr>
+<tr><th scope="row">Base · on</th><td>1,540</td><td>19,176</td><td>1.749849<small>+2.354%</small></td><td>1994.917<small>+3.219%</small></td><td>25</td><td>8</td><td>25.30</td></tr>
+<tr><th scope="row">Finer mesh · off</th><td>2,461</td><td>19,176</td><td>1.762384<small>+3.088%</small></td><td>2007.456<small>+3.868%</small></td><td>27</td><td>16</td><td>119.68</td></tr>
+<tr><th scope="row">Finer mesh · on</th><td>2,461</td><td>19,176</td><td>1.748868<small>+2.297%</small></td><td>1993.355<small>+3.138%</small></td><td>25</td><td>16</td><td>16.46</td></tr>
+<tr><th scope="row">Finer velocity · off</th><td>1,540</td><td>31,616</td><td>1.763447<small>+3.150%</small></td><td>2009.252<small>+3.961%</small></td><td>23</td><td>16</td><td>14.81</td></tr>
+<tr><th scope="row">Finer velocity · on</th><td>1,540</td><td>31,616</td><td>1.749760<small>+2.349%</small></td><td>1995.026<small>+3.225%</small></td><td>23</td><td>16</td><td>15.17</td></tr></tbody>
+</table></div>
+<p class="fine">SPARTA HS used 1.4189 ± 0.0008 N/m and 1,550.5 ± 1.3 W/m. The VHS reference for the integral and Shakhov was 1.7096 ± 0.0005 N/m and 1,932.7 ± 0.3 W/m. The uncertainties are those in the <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12/results/references/wedge">reference runs</a>. Different CPU nodes and rank counts preclude a speed comparison from these times.</p>
+<div class="two">
+<div><h3>What changed in the collision integral?</h3><p>On the same 1,540-cell grid, an earlier control calculation with the fourth-moment condition disabled gave 1.69859 N/m. Enabling that condition gave 1.70714 N/m. It corrects the evolution of the fourth moment. Only mass, three momentum components and energy are collision invariants.</p></div>
+<div><h3>What changed in Shakhov?</h3><p>Clipping negative gain can distort heat flux. The optional correction retunes the positive gain to recover the target stress and heat flux. With 31,616 velocity nodes, the drag difference fell from +3.15% to +2.35% and the heating difference from +3.96% to +3.22%. Both runs took 23 steps.</p></div>
+</div>
+<details><summary>Geometry, velocity grid and convergence checks</summary>
+<p>The wedge has a 10° half-angle and a nominal Knudsen number of 0.25 based on 0.3048 m. Argon enters at 2,624 m/s, 200 K and 1.127 × 10<sup>−6</sup> kg/m³. The diffuse wall is at 500 K. The HS diameter is 4.17 × 10<sup>−10</sup> m. VHS uses 3.595 × 10<sup>−10</sup> m at 1,000 K and a viscosity exponent of 0.734. Its mean-free-path convention gives Kn = 0.23065.</p>
+<p>The velocity ball has radius 5,383.4998 m/s and centre (328, 0, 0) m/s. Spacing decreases from 257.18608 to 217.95431 m/s on the finer velocity grid. The full runs use a 26-point angular rule. Fifteen input files per case matched the original calculations byte for byte, including the mesh, initial fields, domain decomposition and solver controls.</p>
+<p>In the initial build, both fine-velocity runs reached 210 steps without passing the residual test. A velocity layer sits just 1.068535 m/s from zero streamwise speed. The revised quadrature bounds the first node’s correction and transfers part of it to the next node when the distribution has a strong jump and the receiving node has capacity. Where the limiter acts, the original high-order estimate need not hold.</p>
+<p>In the full solver, cells that fail the equation check receive fresh collisions until the next check. Later full evaluations in those cells use the finest available spectral level, bypassing cold-beam splitting and the near-equilibrium shortcut. The HS maximum residual went from 0.02477 to 0.01019 to 0.00643. The input tolerances stayed fixed. A free-molecular plate at 5° gave −0.503% heat-flux error and −0.524% shear error, within the 0.6% limit.</p></details>
+</section>
+
+<section id="conservation" aria-labelledby="cons-title">
+<p class="eyebrow">02 · Collision operator and boundary fluxes</p>
+<div class="sectionhead"><h2 id="cons-title">Where does the energy go?</h2><a class="download" href="checks.txt">Read the regression checks ↗</a></div>
+<div class="two">
+<div><h3>Inside a cell</h3><p>The raw spectral result and the clipped gain can both leave a defect. The solver corrects the five weighted sums after clipping, including when the loss frequency reaches its lower bound and during updates between full evaluations. Across ten periodic-box checks the largest normalized collision defect after correction was <strong>3.7 × 10<sup>−14</sup></strong>. Peak relative energy drift was 2.8 × 10<sup>−14</sup>.</p></div>
+<div><h3>Across the domain</h3><p>The wedge is open, so energy also crosses the boundaries. The relative energy imbalance was <strong>1.11 × 10<sup>−7</sup> for HS</strong> and <strong>8.45 × 10<sup>−7</sup> for VHS</strong>. Each balance divides the net flux magnitude by half the sum of all face-flux magnitudes. Momentum uses the vector norm.</p></div>
+</div>
+<figure><a href="conservation.png" class="frame"><img loading="lazy" width="2878" height="1346" src="conservation.png" alt="Energy defect at eight temperature-wave cells and the effect of correcting the frequency floor on Shakhov wedge moments"></a><figcaption>Earlier diagnostic runs. Left, a temperature wave before and after correction. Right, the Shakhov wedge on a separate 1,543-cell grid. The red triangles mark cells affected by the v0.12 frequency limit.</figcaption></figure>
+<details><summary>All eight residuals and conservation checks</summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Final steady-state checks and peak normalized collision defect"><table>
+<caption>Final steady-state checks and peak normalized collision defect</caption><thead><tr><th scope="col">Run</th><th scope="col">Residual</th><th scope="col">Mass</th><th scope="col">Momentum</th><th scope="col">Energy</th><th scope="col">Five-moment defect</th></tr></thead>
+<tbody><tr class="primary"><th scope="row">HS integral</th><td>0.006434</td><td>1.24 × 10<sup>−6</sup></td><td>6.50 × 10<sup>−7</sup></td><td>1.11 × 10<sup>−7</sup></td><td>1.74 × 10<sup>−14</sup></td></tr>
+<tr class="primary"><th scope="row">VHS integral</th><td>0.008892</td><td>2.96 × 10<sup>−6</sup></td><td>2.03 × 10<sup>−6</sup></td><td>8.45 × 10<sup>−7</sup></td><td>1.71 × 10<sup>−14</sup></td></tr>
+<tr><th scope="row">Base · off</th><td>0.006328</td><td>5.07 × 10<sup>−6</sup></td><td>4.74 × 10<sup>−6</sup></td><td>5.29 × 10<sup>−6</sup></td><td>1.71 × 10<sup>−14</sup></td></tr>
+<tr><th scope="row">Base · on</th><td>0.006272</td><td>5.37 × 10<sup>−6</sup></td><td>2.30 × 10<sup>−6</sup></td><td>2.80 × 10<sup>−6</sup></td><td>6.40 × 10<sup>−15</sup></td></tr>
+<tr><th scope="row">Finer mesh · off</th><td>0.005886</td><td>5.33 × 10<sup>−6</sup></td><td>3.13 × 10<sup>−6</sup></td><td>3.43 × 10<sup>−6</sup></td><td>1.66 × 10<sup>−14</sup></td></tr>
+<tr><th scope="row">Finer mesh · on</th><td>0.006135</td><td>2.38 × 10<sup>−6</sup></td><td>2.32 × 10<sup>−6</sup></td><td>1.05 × 10<sup>−6</sup></td><td>6.15 × 10<sup>−15</sup></td></tr>
+<tr><th scope="row">Finer velocity · off</th><td>0.002463</td><td>2.08 × 10<sup>−5</sup></td><td>1.19 × 10<sup>−5</sup></td><td>1.07 × 10<sup>−5</sup></td><td>1.99 × 10<sup>−14</sup></td></tr>
+<tr><th scope="row">Finer velocity · on</th><td>0.003902</td><td>2.23 × 10<sup>−5</sup></td><td>1.78 × 10<sup>−5</sup></td><td>1.79 × 10<sup>−5</sup></td><td>7.13 × 10<sup>−15</sup></td></tr></tbody>
+</table></div>
+<p>The final diagonal residual had to be below 0.01, each boundary imbalance at most 10<sup>−4</sup> and the peak normalized collision defect below 10<sup>−10</sup>. The independent balance check uses the saved face data, so its last digits may differ from the solver log.</p></details>
+</section>
+<section id="cylinder" aria-labelledby="cyl-title">
+<p class="eyebrow">03 · Mach 10 · Automatic meshes · Original 0.12.1 study</p>
+<div class="sectionhead"><h2 id="cyl-title">A cylinder and a sharp wedge</h2><a class="download" href="automatic-mesh.csv" download>All 14 calculations · CSV ↓</a></div>
+<p class="deck">The original study used automatic meshes with 904 cells for the cylinder and 1,543 for the wedge at Kn = 0.25. The cylinder’s integrated heating rose slightly with <code>keepFluxes</code>, even as its drag moved closer to DSMC. The wedge improved on both measures. These meshes differ from the Unity checks above.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Argon at Kn = 0.25 with the VHS viscosity law"><table>
+<caption>Argon at Kn = 0.25 with the VHS viscosity law</caption><thead><tr><th scope="col">Body</th><th scope="col">SPARTA DSMC</th><th scope="col">VHS integral</th><th scope="col">Shakhov off</th><th scope="col">Shakhov on</th></tr></thead>
+<tbody><tr><th scope="row">Cylinder drag (N/m)</th><td>2.0616</td><td>2.0615</td><td>2.0859</td><td>2.0751</td></tr>
+<tr><th scope="row">Cylinder heat (W/m)</th><td>1,715.5</td><td>1,725.6</td><td>1,741.8</td><td>1,746.9</td></tr>
+<tr><th scope="row">Wedge drag (N/m)</th><td>1.7096</td><td>1.7071</td><td>1.7631</td><td>1.7495</td></tr>
+<tr><th scope="row">Wedge heat (W/m)</th><td>1,932.7</td><td>1,933.3</td><td>2,009.1</td><td>1,994.8</td></tr></tbody>
+</table></div>
+<p class="fine">The data file includes the Shakhov comparisons at Kn = 0.05 and 0.01, plus heat flux on the first surface face. The <a href="../#wedge">v0.12 study</a> separately examines the wedge tip.</p>
+</section>
+
+<section id="x38" aria-labelledby="x38-title">
+<p class="eyebrow">04 · Mach 8 · 20° angle of attack · Original 0.12.1 study</p>
+<div class="sectionhead"><h2 id="x38-title">A reconstructed X-38 vehicle</h2><a class="download" href="x38.csv" download>Loads and profile errors · CSV ↓</a></div>
+<p class="deck">For the three largest Knudsen numbers the full VHS integral gives 2.4–4.0% more drag than DSMC. At the smallest Kn only the Shakhov model was run. Most of these earlier 3D calculations stopped when loads stabilized while some cells were still changing. They have not been rerun under the Unity wedge criteria.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Drag coefficient at four Knudsen numbers"><table>
+<caption>Drag coefficient at four Knudsen numbers</caption><thead><tr><th scope="col">Kn</th><th scope="col">DSMC</th><th scope="col">UGKS</th><th scope="col">UGKWP</th><th scope="col">Shakhov <br>coarse</th><th scope="col">Shakhov <br>medium</th><th scope="col">VHS integral<br>coarse</th></tr></thead>
+<tbody><tr><th scope="row">2.75</th><td>1.187</td><td>1.209</td><td>1.209</td><td>1.235</td><td>—</td><td>1.227 <small>+3.4%</small></td></tr>
+<tr><th scope="row">0.275</th><td>0.979</td><td>1.002</td><td>0.989</td><td>1.010</td><td>—</td><td>1.002 <small>+2.4%</small></td></tr>
+<tr><th scope="row">0.0275</th><td>0.536</td><td>0.556</td><td>0.520</td><td>0.558</td><td>0.557</td><td>0.557 <small>+4.0%</small></td></tr>
+<tr><th scope="row">0.00275</th><td>0.297</td><td>0.289</td><td>0.294</td><td>0.308</td><td>0.298 <small>+0.2%</small></td><td>—</td></tr></tbody>
+</table></div>
+<p class="fine">Dashes mark unavailable calculations. Percentages are those reported before rounding the displayed coefficients. Reference data come from <a href="https://doi.org/10.1186/s42774-021-00063-0">Li et al. (2021)</a> and <a href="https://arxiv.org/pdf/2310.05182#page=15">Long, Wei &amp; Xu, Table 6</a>. The cross-sections between the published outlines were estimated. Their effect on drag has not been isolated.</p>
+<figure><a class="frame" href="x38-profiles.png"><img loading="lazy" src="x38-profiles.png" width="4166" height="2155" alt="Pressure and wall heat-flux profiles in the symmetry plane for four Knudsen numbers, with DSMC points and the predicted curves"></a>
+<figcaption>Surface pressure above and heat flux below, in the symmetry plane. Open circles represent DSMC values read from published plots. Blue gives Shakhov and dashed red the VHS integral. Select the figure to inspect individual points.</figcaption></figure>
+<div class="two">
+<div><h3>How closely do the profiles agree?</h3><p>Mean absolute differences from DSMC, normalized by the peak DSMC value for each profile, range from 0.3 to 0.7% for pressure, 0.6 to 1.0% for heat flux and 1.2 to 1.9% for shear. At Kn = 0.00275 these figures use the medium-mesh Shakhov solution.</p></div>
+<div><h3>Where is the disagreement largest?</h3><p>At Kn = 0.0275 windward heat flux and shear stress are about 8% high with both models. At Kn = 0.00275 the medium mesh brings the reported drag difference down from +3.8% to +0.2%, yet peak nose pressure remains about 15% low and the tip heat-flux coefficient is 0.44 against 0.26.</p></div></div>
+<p class="caution"><strong>Reading the contours.</strong> The <a href="x38-flow.png">flow figure</a> uses discrete colour bands. Small ripples remain near the body and in the wake. Geometry, the spatial mesh, angular resolution in velocity space and incomplete local convergence are possible contributors. The figure alone cannot distinguish them.</p>
+<details><summary>How to check the small ripples</summary>
+<p>The first two panels use nominal 4 mm surface cells. At Kn ≥ 0.1 the mesh generator requests its two near-body refinement levels out to 0.5 and 4 surface-cell widths. At smaller Kn the distances increase to 3 and 10 widths. The change in mesh makes a comparison across panels inconclusive.</p>
+<p>First compare the unsmoothed wall-face values with the plotted contours and check the residuals in the affected cells. Then refine the spatial mesh with fixed velocities, followed by a separate velocity-grid refinement on the same geometry. A pattern that moves when the velocity directions change would support a <a href="https://arxiv.org/abs/1909.01535">discrete-velocity ray effect</a>. These checks remain open for this vehicle.</p></details>
+<details><summary>Flow conditions, mesh sizes and two-core timings</summary>
+<p>Argon enters at 1,115.31 m/s and 56 K. A diffusely reflecting wall is held at 300 K. The reference length is 0.28 m. Each half-domain run used 6,586 velocity nodes. Nominal surface cell sizes were 4 mm and 2.8 mm on the coarse and medium meshes. The integral started from the Shakhov solution.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Recorded times on two CPU cores, with no GPU"><table>
+<caption>Recorded times on two CPU cores, with no GPU</caption><thead><tr><th scope="col">Kn</th><th scope="col">Mesh</th><th scope="col">Cells</th><th scope="col">Shakhov</th><th scope="col">VHS integral</th><th scope="col">Memory</th></tr></thead>
+<tbody><tr><th scope="row">2.75</th><td>Coarse</td><td>28,388</td><td>6 min</td><td>19 min</td><td>3.4 GB</td></tr>
+<tr><th scope="row">0.275</th><td>Coarse</td><td>19,652</td><td>4 min</td><td>18 min</td><td>2.5 GB</td></tr>
+<tr><th scope="row">0.0275</th><td>Coarse</td><td>24,353</td><td>5 min</td><td>22 min</td><td>3.0 GB</td></tr>
+<tr><th scope="row">0.0275</th><td>Medium</td><td>51,786</td><td>7 min</td><td>—</td><td>3.0 GB</td></tr>
+<tr><th scope="row">0.00275</th><td>Coarse</td><td>25,478</td><td>3 min</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">0.00275</th><td>Medium</td><td>57,987</td><td>7 min</td><td>—</td><td>3.0 GB</td></tr></tbody>
+</table></div>
+<a class="download" download href="x38-cost.csv">Download timings and step counts ↓</a></details>
+</section>
+
+<section id="orion" aria-labelledby="orion-title">
+<p class="eyebrow">05 · Mach 8 · Kn = 0.00275 · Original capsule study</p>
+<h2 id="orion-title">Switching collision models on Orion</h2>
+<div class="pair">
+<figure><a class="frame" href="../orion_capsule.png"><img src="../orion_capsule.png" width="1983" height="1617" loading="lazy" alt="Orion-like capsule flow, bow shock and Shakhov mesh study"></a><figcaption>Earlier Shakhov mesh study. The <a href="../#capsule">capsule description</a> lists the assumptions used to reconstruct the flow.</figcaption></figure>
+<div class="split"><p>On a 41,184-cell half-domain, the 0.12.1 full VHS run changed the drag coefficient from 1.2545 to 1.2566 relative to Shakhov. The heat coefficient fell from 0.06097 to 0.06065. The full calculation took 74 steps, 35 minutes and 4.5 GB on two cores.</p><p>The comparison uses the same molecular law for both models. The full integral was not run on the 112,320-cell fine mesh. Several capsule conditions were inferred. These results cannot supply a missing X-38 calculation.</p>
+<p><a class="download" href="orion.csv" download>Capsule model comparisons · CSV ↓</a></p></div></div>
+</section>
+
+<section id="cost" aria-labelledby="cost-title">
+<p class="eyebrow">06 · Computing cost · Unity</p>
+<div class="sectionhead"><h2 id="cost-title">Which spectral sizes matter?</h2><a class="download" download href="modes.csv">Counts by step · CSV ↓</a></div>
+<p class="deck">The wedge solves took 415 s for HS on 16 MPI ranks and 960 s for VHS on eight. The solver adapts the number of Fourier modes to the cell. Sizes 40³, 64³ and 70³ account for over 80% of the evaluations with an explicitly recorded size in each run.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Spectral evaluations reported in the collision log"><table>
+<caption>Spectral evaluations reported in the collision log</caption><thead><tr><th scope="col">Integral</th><th scope="col">32³</th><th scope="col">40³</th><th scope="col">48³</th><th scope="col">64³</th><th scope="col">70³</th><th scope="col">Total</th></tr></thead>
+<tbody><tr><th scope="row">HS</th><td>117</td><td>5,618</td><td>2,461</td><td>2,062</td><td>4,334</td><td>14,592</td></tr>
+<tr><th scope="row">VHS</th><td>162</td><td>6,001</td><td>1,736</td><td>1,003</td><td>3,574</td><td>12,476</td></tr></tbody>
+</table></div>
+<p class="fine">A cell may require more than one evaluation. The counts do not measure the fraction of wall time spent at each size. The solver times exclude compilation and meshing. A matched end-to-end comparison with DSMC remains open.</p></section>
+<section id="data" aria-labelledby="data-title">
+<p class="eyebrow">Data from the 0.12.1 studies</p><h2 id="data-title">Download the results</h2>
+<div class="links"><a href="wedge.csv" download>Unity wedge</a><a href="checks.txt">Regression tests</a><a href="automatic-mesh.csv" download>Wedge and cylinder</a><a href="x38.csv" download>X-38 loads</a><a href="x38-cost.csv" download>X-38 timing</a><a href="orion.csv" download>Orion loads</a><a href="modes.csv" download>Spectral counts</a></div>
+<p class="note fine">The Unity checks cover the corrected development build. The automatic meshes and three-dimensional studies come from the earlier 0.12.1 calculations. <a href="../">Back to boltzmannFoam</a> · <a href="../../">Boltzmann-SI home</a></p></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script>
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape' && document.activeElement.closest('.dd')) document.activeElement.blur();
+});
+</script>
+</body></html>

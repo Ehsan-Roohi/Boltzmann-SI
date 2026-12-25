@@ -157,12 +157,12 @@ nav[aria-label="Main"] a{white-space:nowrap}
 
 <section class="film" id="boltzmannfoam" aria-labelledby="foam-title">
   <div>
-    <p class="eyebrow">OpenFOAM solver · v0.12</p>
+    <p class="eyebrow">OpenFOAM solver · 0.12.1 research results</p>
     <h2 id="foam-title"><a href="boltzmannFoam/" style="text-decoration:none">boltzmannFoam</a></h2>
-    <p class="lead">How much heat reaches a sharp wedge at Mach 10? At Kn = 0.25, the new variable hard sphere collision integral predicts 1,932.6 W/m of integrated heating. SPARTA DSMC gives 1,932.7 W/m. Drag differs by 0.66%.</p>
-    <p class="btns"><a class="btn pri" href="boltzmannFoam/#wedge">Compare with DSMC &rarr;</a><a class="btn" href="boltzmannFoam/#cost">Estimate CPU time</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12">Source code</a></p>
+    <p class="lead">At Mach 10, the full hard-sphere and variable hard-sphere calculations predict wedge drag within 0.14% of matching DSMC data. Explore the eight converged wedge runs and see how the three-dimensional X-38 compares at Mach 8.</p>
+    <p class="btns"><a class="btn pri" href="boltzmannFoam/results-0.12.1/">See 0.12.1 results &rarr;</a><a class="btn" href="boltzmannFoam/results-0.12.1/#x38">X-38 profiles</a><a class="btn" href="boltzmannFoam/#install">Install v0.12</a></p>
   </div>
-  <a href="boltzmannFoam/#wedge" aria-label="Explore the Mach 10 wedge and cylinder results"><img loading="lazy" src="boltzmannFoam/wedge_tip.png" width="1863" height="923" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px" alt="Heating along the wedge and differences in drag and heat transfer from DSMC for five collision models"></a>
+  <a href="boltzmannFoam/results-0.12.1/#x38" aria-label="Compare four Mach 8 X-38 flow fields"><img loading="lazy" src="boltzmannFoam/results-0.12.1/x38-flow.png" width="2448" height="1904" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px" alt="Temperature and surface heat flux on an X-38-like vehicle at four Knudsen numbers"></a>
 </section>
 
 <section class="split" id="kinetic-studies"><div><h2>Experiments and moment methods</h2></div><div>

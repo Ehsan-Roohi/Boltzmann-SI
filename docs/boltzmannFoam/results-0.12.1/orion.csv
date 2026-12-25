@@ -1,0 +1,5 @@
+Kn,mesh,half_domain_cells,law,collision_model,CD,CL,CH
+0.00275,medium,41184,VHS,Shakhov,1.2545,-0.3440,0.06097
+0.00275,medium,41184,VHS,full_integral,1.2566,-0.3448,0.06065
+0.00275,coarse,12960,HS,Shakhov,1.2379,-0.3420,0.04847
+0.00275,coarse,12960,HS,full_integral,1.2402,-0.3428,0.04817

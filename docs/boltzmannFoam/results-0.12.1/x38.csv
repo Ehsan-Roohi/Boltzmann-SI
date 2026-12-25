@@ -1,0 +1,5 @@
+Kn,DSMC_CD,UGKS_CD,UGKWP_CD,Shakhov_coarse_CD,Shakhov_medium_CD,VHS_integral_coarse_CD,VHS_integral_diff_pct,profile_method,pressure_pct_of_peak,heat_flux_pct_of_peak,shear_pct_of_peak,UGKWP_pressure_pct_of_peak,UGKWP_heat_flux_pct_of_peak,UGKWP_shear_pct_of_peak,Shakhov_CL,Shakhov_CH
+2.75,1.187,1.209,1.209,1.235,,1.227,3.4,VHS_coarse,0.6,0.8,1.4,0.7,1.2,2.1,0.171,0.471
+0.275,0.979,1.002,0.989,1.010,,1.002,2.4,VHS_coarse,0.4,0.6,1.2,0.7,2.0,4.1,0.201,0.366
+0.0275,0.536,0.556,0.520,0.558,0.557,0.557,4.0,VHS_coarse,0.3,0.9,1.6,0.2,0.9,1.2,0.194,0.164
+0.00275,0.297,0.289,0.294,0.308,0.298,,,Shakhov_medium,0.7,1.0,1.9,0.8,1.6,3.6,0.197,0.062

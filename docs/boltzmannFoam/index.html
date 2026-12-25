@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>boltzmannFoam v0.12 | Boltzmann solver for OpenFOAM | Boltzmann-SI</title>
-<meta name="description" content="Compare boltzmannFoam with DSMC for a Mach 10 wedge and cylinder. Estimate CPU time and memory, explore six hard-sphere tests and download v0.12.">
+<title>boltzmannFoam | OpenFOAM solver and 0.12.1 results | Boltzmann-SI</title>
+<meta name="description" content="Compare 0.12.1 boltzmannFoam research results with DSMC for the wedge, cylinder and X-38. Explore conservation tests, download data and install the public v0.12 solver.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/">
 <link rel="icon" href="../assets/icon.svg">
 <meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/wedge_tip.png">
@@ -130,13 +130,22 @@ aside sub{font-size:.7em}
 <main>
 <section class="opening">
 <div>
-<p class="eyebrow">OpenFOAM · Solver v0.12</p>
+<p class="eyebrow">OpenFOAM · Public release v0.12</p>
 <h1>boltzmannFoam</h1>
-<p class="lede">A deterministic CPU solver for rarefied flow of a single monatomic gas on three-dimensional OpenFOAM meshes. Version 0.12 adds a variable hard sphere (VHS) collision integral and corrects the heat flux near sharp edges.</p>
-<div class="actions"><a class="btn fill" href="#wedge">Compare with DSMC ↓</a><a class="btn" href="#cost">Estimate CPU time</a></div>
-<div class="links"><a href="#cases">Cases A–F</a><a href="#loads">Surface loads</a><a href="#install">Install</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12">GitHub ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.12.zip">Download ZIP</a></div>
+<p class="lede">A deterministic CPU solver for rarefied flow of a single monatomic gas on three-dimensional OpenFOAM meshes. Compare the latest development results with DSMC, or install the public version.</p>
+<div class="actions"><a class="btn fill" href="results-0.12.1/">View 0.12.1 results →</a><a class="btn" href="#install">Install v0.12</a></div>
+<div class="links"><a href="#wedge">v0.12 wedge</a><a href="#cost">CPU time</a><a href="#cases">Cases A–F</a><a href="#loads">Surface loads</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.12">GitHub ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.12.zip">v0.12 ZIP</a></div>
 </div>
 <figure><a class="frame" href="studio.png"><img width="2160" height="1350" src="studio.png" alt="boltzmannStudio displaying surface heat flux and a Mach number slice for a satellite"></a><figcaption>boltzmannStudio · Satellite at Mach 3.8 and Kn = 0.05. The browser interface shows the surface heat flux and a slice through the flow.</figcaption></figure>
+</section>
+<section id="results-0.12.1" aria-labelledby="latest-title">
+<p class="eyebrow">Development results · 0.12.1 · 25 December 2026</p>
+<div class="sectionhead"><h2 id="latest-title">From a Mach 10 wedge to a Mach 8 vehicle</h2><a href="results-0.12.1/">All new results and data →</a></div>
+<div class="two" style="align-items:center;margin-top:24px">
+<figure><a class="frame" href="results-0.12.1/#x38"><img loading="lazy" width="2448" height="1904" src="results-0.12.1/x38-flow.png" alt="X-38 symmetry-plane temperature and wall heating for four Knudsen numbers"></a><figcaption>X-38 at 20° incidence. The first three panels use the VHS integral. The fourth uses Shakhov.</figcaption></figure>
+<div><h3>Eight converged wedge runs</h3><p>On the same 1,540-cell mesh the HS integral gives 1.41790 N/m of drag and the VHS integral gives 1.70733 N/m. The respective differences from matching DSMC are −0.070% and −0.133%. All eight wedge checks met the original residual and flux limits.</p>
+<h3>What changes in three dimensions?</h3><p>For the reconstructed X-38, full-integral drag is 2.4–4.0% higher than DSMC. Most of those earlier runs stopped once surface loads stabilized. The new results page separates them from the Unity verification runs.</p>
+<div class="links"><a href="results-0.12.1/#wedge">Wedge</a><a href="results-0.12.1/#conservation">Conservation</a><a href="results-0.12.1/#cylinder">Cylinder</a><a href="results-0.12.1/#x38">X-38</a><a href="results-0.12.1/#orion">Orion</a><a href="results-0.12.1/#data">Data ↓</a></div></div></div>
 </section>
 <section id="wedge" aria-labelledby="wedge-title">
 <p class="eyebrow">Mach 10 · Kn = 0.25 · Argon · v0.12</p>
