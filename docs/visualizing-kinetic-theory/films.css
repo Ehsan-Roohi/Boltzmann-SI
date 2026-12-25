@@ -60,7 +60,7 @@ footer{flex-wrap:wrap}
 @media print{.play,nav,.chapters ol{display:none}}
 .crumb{font-size:.95rem;margin-bottom:10px}
 .followup p+p{margin-top:14px}
-.sources{border:0;display:grid;gap:10px;font-size:.98rem;line-height:1.55;max-width:75ch}
+.sources{border:0;display:grid;gap:10px;font-size:.98rem;line-height:1.55;max-width:75ch}.sources a{overflow-wrap:anywhere}
 
 /* the line that names the chapter of the book, under the title of a film */
 .bookline{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:baseline;border-left:4px solid var(--wine);background:#f6edf0;padding:11px 16px;margin:0 0 clamp(20px,2.2vw,30px);font-size:1rem;line-height:1.5}
