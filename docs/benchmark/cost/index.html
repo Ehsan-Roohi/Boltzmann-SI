@@ -32,8 +32,9 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <main class="bm"><p><a href="../../">Boltzmann-SI</a> › <a href="../">Benchmark</a></p>
 <h1>What the solutions cost</h1>
 <p>Recorded run times of the cylinder and sphere solutions, and the first convergence histories of the accelerated RaySpec cavity solver. December 2026.</p>
-<h2>Cylinder and sphere</h2>
-<p>Wall-clock times from the job accounting and the solver logs. The processors differ and the methods were not run to equal accuracy, so this is a record and not a comparison of speed. The sphere times precede a correction of the solver; the corrected runs are in progress.</p>
+<p><strong>December 2026 Perspective.</strong> <a href="../../perspective/#cost">Compare the reported time and memory for boltzmannFoam, the square cavity and the shock tube</a>. The <a href="../../perspective/roohi-stefanov-2026.pdf#page=38">submitted manuscript, Tables V and VI</a>, includes the updated sphere results.</p>
+<h2>Cylinder and sphere · earlier run logs</h2>
+<p>Wall-clock times from the job accounting and the solver logs. The processors differ and the methods were not run to equal accuracy, so this is a record and not a comparison of speed. The sphere times below predate a solver correction. For the updated runs see Table V of the Perspective.</p>
 <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>Flow</th><th>Case</th><th>Method</th><th>Discretisation</th><th>Hardware</th><th>Time</th><th>Notes</th></tr></thead><tbody>
 <tr><td>Cylinder, argon VHS ω = 0.81, Mach 10</td><td>Kn = 0.25</td><td>fast spectral, finite volume</td><td>60×64 cells, 144³</td><td>1 NVIDIA A100 80 GB</td><td>2.0 h</td><td>plus 1.2 h on 24 CPU cores for the BGK start; ended by the two-hour limit, stored solution is iteration 85</td></tr>
 <tr><td>Cylinder, argon VHS ω = 0.81, Mach 10</td><td>Kn = 0.1</td><td>fast spectral, finite volume</td><td>192³</td><td>1 NVIDIA H100 80 GB</td><td>1.8 h</td><td>includes the BGK start</td></tr>

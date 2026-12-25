@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>boltzmannFoam | Hard-sphere Boltzmann solver for OpenFOAM | Boltzmann-SI</title>
-<meta name="description" content="Compare boltzmannFoam with DSMC in six hard-sphere cases. Inspect surface forces, heat transfer, run logs and convergence, and download version 0.10.">
+<meta name="description" content="Compare boltzmannFoam with DSMC in six hard-sphere cases. Inspect surface forces, heat transfer, run logs and convergence, and download version 0.11.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/">
 <link rel="icon" href="../assets/icon.svg">
 <meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/case_F.png">
@@ -110,16 +110,17 @@ aside sub{font-size:.7em}
 <main>
 <section class="opening">
 <div>
-<p class="eyebrow">OpenFOAM v1912 · Solver v0.10</p>
+<p class="eyebrow">OpenFOAM v1912 · Solver v0.11</p>
 <h1>boltzmannFoam</h1>
 <p class="lede">A deterministic solver for rarefied gas flow on three-dimensional OpenFOAM meshes. It solves the hard-sphere Boltzmann equation for the molecular velocity distribution in each cell, using the CPU.</p>
-<div class="actions"><a class="btn fill" href="#cases">Explore six cases ↓</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10">Source on GitHub ↗</a></div>
-<div class="links"><a href="#loads">Forces and heat</a><a href="#install">Install</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.10.zip">Download ZIP</a></div>
+<div class="actions"><a class="btn fill" href="#cases">Explore six cases ↓</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.11">Source on GitHub ↗</a></div>
+<div class="links"><a href="#loads">Forces and heat</a><a href="#install">Install</a><a href="../perspective/#iteration">Collision costs in the Perspective</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.11.zip">Download ZIP</a></div>
 </div>
 <figure><a class="frame" href="studio.png"><img width="2160" height="1350" src="studio.png" alt="boltzmannStudio displaying surface heat flux and a Mach number slice for a satellite"></a><figcaption>boltzmannStudio · Satellite at Mach 3.8 and Kn = 0.05. The browser interface shows the surface heat flux and a slice through the flow.</figcaption></figure>
 </section>
 <section id="cases" aria-labelledby="cases-title">
-<p class="eyebrow">Benchmarks A–F</p>
+<p class="intro"><strong>New in v0.11</strong> · A pressure boundary condition and <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.11/tutorials/discreteMethods/boltzmannFoam/white2018">tutorials from White et al. (2018)</a>, including a Mach 20 plate and a pressure-driven channel. <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/CHANGES.md">Release notes</a></p>
+<p class="eyebrow">Benchmarks A–F · v0.10 data</p>
 <div class="sectionhead"><h2 id="cases-title">How closely does the solver match DSMC?</h2></div>
 <p class="intro">These tests use the geometries of Scanlon, Roohi, White, Darbandi and Reese (<i>Computers &amp; Fluids</i> 39, 2010, p. 2078). Both solvers use hard spheres with translational energy only. The table uses direct simulation Monte Carlo (DSMC) results from SPARTA for this gas model. Some figures also show the original variable hard sphere (VHS) results for context.</p>
 <nav class="case-nav" aria-label="Select a benchmark"><a href="#case-a"><b>A</b> Relaxation</a><a href="#case-b"><b>B</b> Flat plate</a><a href="#case-c"><b>C</b> Varying inflow</a><a href="#case-d"><b>D</b> Cylinder</a><a href="#case-e"><b>E</b> Corner</a><a href="#case-f"><b>F</b> 3D cylinder</a></nav>
@@ -219,19 +220,20 @@ aside sub{font-size:.7em}
 <h3>Collision models and run history</h3>
 <p>The benchmarks use <code>HardSphere</code>, the fast spectral evaluation of the Boltzmann collision integral. The alternative <code>CarlemanHardSphere</code> kernel uses pairs of discrete velocities.</p>
 <p>The solver handles a single gas without reactions or internal modes. When the velocity grid cannot resolve a cold incoming beam, it uses the Shakhov model for collisions within the beam.</p>
+<p>The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/tutorials/discreteMethods/boltzmannFoam/white2018/flatPlateMach20/constant/boltzmannProperties">Mach 20 plate tutorial in v0.11</a> sets <code>acceleration none</code>. It retains the Shakhov start and selective collision updates. The separate macroscopic correction is off for this case.</p>
 <p>Runs A–E predate the final change in v0.10 to the handling of cells that repeatedly switch collision treatment. The figures and loads describe the archived runs.</p>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs">Run logs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/references">DSMC data</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.10/CHANGES.md">Change history</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs">Run logs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/references">DSMC data</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/CHANGES.md">Change history</a></div>
 </div>
 <div id="install">
 <h3>Run boltzmannFoam</h3>
 <p>On Ubuntu 24.04, including WSL, install the tagged release from a terminal.</p>
-<pre><code>git clone --branch v0.10 --depth 1 \
+<pre><code>git clone --branch v0.11 --depth 1 \
   https://github.com/Ehsan-Roohi/boltzmannFoam.git
 cd boltzmannFoam
 ./install.sh</code></pre>
 <p>In a new terminal, launch <code>boltzmannStudio</code> or try a cylinder from the command line.</p>
 <pre><code>boltzmannRun cylinder --mach 10 --kn 0.25 --wall 500</code></pre>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.10/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.10/CITATION.cff">Cite the software</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.11/CITATION.cff">Cite the software</a></div>
 </div>
 </section>
 <section><p class="fine">Developed by <a href="../">Ehsan Roohi</a>, University of Massachusetts Amherst, with assistance from Claude and Codex. Software released under GPL-3.0-or-later.</p></section>
