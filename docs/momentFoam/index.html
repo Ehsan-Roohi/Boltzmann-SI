@@ -210,7 +210,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <thead><tr><th scope="col">Tutorial</th><th scope="col">Flow</th><th scope="col">Cells</th><th scope="col">R13 / R26</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/particle">particle</a></th><td>A grain given as an STL surface in a slow stream, Kn = 0.1, snappyHexMesh</td><td data-label="Cells">9,988</td><td data-label="R13 / R26">14 / 52 s</td></tr>
-<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/sphereMach2">sphereMach2</a></th><td>Sphere at Mach 2, Kn = 0.1, snappyHexMesh, compared with DSMC</td><td data-label="Cells">10,464</td><td data-label="R13 / R26">44 s / 4 min</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/sphereMach2">sphereMach2</a></th><td>Sphere at Mach 2, Kn = 0.1, snappyHexMesh, compared with DSMC</td><td data-label="Cells">10,464</td><td data-label="R13 / R26">44 s / 4 to 7 min</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach1.8">cylinderMach1.8</a></th><td>Cylinder at Mach 1.8, Kn = 0.1, compared with DSMC</td><td data-label="Cells">3,072</td><td data-label="R13 / R26">4 / 17 s</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach2">cylinderMach2</a></th><td>Cylinder at Mach 2, Kn = 0.1, compared with DSMC</td><td data-label="Cells">2,048</td><td data-label="R13 / R26">3 s / –</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach5">cylinderMach5</a></th><td>Cylinder at Mach 5, Kn = 0.1, compared with DSMC</td><td data-label="Cells">3,072</td><td data-label="R13 / R26">13 s / –</td></tr>
@@ -236,7 +236,7 @@ cd momentFoam
 source &lt;OpenFOAM&gt;/etc/bashrc
 applications/Allwmake
 tests/Alltest</code></pre>
-<p>The script builds both programs. The tests compare twenty-one small cases with reference loads and take four to five minutes on two cores. Then run a first case and open it in ParaView.</p>
+<p>The script builds both programs. The tests compare twenty-one small cases with reference loads and take four to seven minutes on two cores. Then run a first case and open it in ParaView.</p>
 <pre tabindex="0"><code>cd tutorials/particle &amp;&amp; ./Allrun</code></pre>
 <div class="links"><a href="https://github.com/Ehsan-Roohi/momentFoam/archive/refs/heads/main.zip">Download ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/momentFoam/blob/main/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/momentFoam/issues">Report a problem</a></div>
 </div>
