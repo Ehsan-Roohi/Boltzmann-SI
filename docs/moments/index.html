@@ -52,8 +52,8 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <h1>Moment methods</h1>
 <p class="lede">Moment equations replace the distribution function by a finite set of its moments: density, velocity, temperature, stress, heat flux and, in the regularised 13- and 26-moment equations (R13, R26), higher moments closed by gradients. They are fast, but they hold only as far as their closures do. We test the closures against direct simulation Monte Carlo (DSMC) and kinetic solutions, find where they fail, and correct them.</p>
 
-<section id="momentfoam" aria-labelledby="mf-h"><h2 id="mf-h">Run R13 on your own geometry with momentFoam</h2>
-<p>Our public solver for the steady nonlinear R13 equations works on any OpenFOAM mesh, planar or three-dimensional. Its solutions agree with published R13 results for flows between cylinders, in a cavity and a channel, past a sphere and through normal shocks. Bodies in supersonic streams are compared with DSMC up to Mach 10.</p>
+<section id="momentfoam" aria-labelledby="mf-h"><h2 id="mf-h">Run R13 and R26 on your own geometry with momentFoam</h2>
+<p>Our public solver for the steady nonlinear R13 and R26 equations works on any OpenFOAM mesh, planar or three-dimensional. Its R13 solutions agree with published ones for flows between cylinders, in a cavity and a channel, past a sphere and through normal shocks. Its R26 solutions agree with the published drag of a sphere in slow flow. Bodies in supersonic streams are compared with DSMC, up to Mach 10 with R13 and up to Mach 2 with R26.</p>
 <p><a href="../momentFoam/" style="color:var(--wine);font-weight:600">momentFoam: install, compare and run a first case →</a></p></section>
 <section id="cavity" aria-labelledby="cav-h"><h2 id="cav-h">R13 and R26 in the rarefied lid-driven cavity</h2>
 <p>We solve the R13 and R26 equations in the lid-driven cavity and compare them with DSMC. Before using R26 we checked that our solver is the published model, correctly applied: it reproduces the exact linear Couette solution of the printed equations, and the R26 Poiseuille velocity profiles of Yang, Tang &amp; Yang (2019) to 0.07&nbsp;% and 0.01&nbsp;% r.m.s. at Kn 0.1 and 0.5.</p>
