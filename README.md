@@ -14,6 +14,7 @@ Research led by Ehsan Roohi (University of Massachusetts Amherst) on solving the
 | Sphere | [sphere](https://ehsan-roohi.github.io/Boltzmann-SI/sphere/) | Shakhov model, axisymmetric, Mach 1 to 10 against DSMC |
 | Thermal creep | [thermal-creep](https://ehsan-roohi.github.io/Boltzmann-SI/thermal-creep/) | Short channel between two reservoirs at Kn = 10: deterministic hard-sphere Boltzmann mass flow within 0.4 % of DSMC, with a measured error budget and open data |
 | Cold-to-hot heat transfer | [cold-to-hot](https://ehsan-roohi.github.io/Boltzmann-SI/cold-to-hot/) | Which terms of the heat-flux balance carry heat up the temperature gradient in a cavity, a shock and around a cylinder |
+| momentFoam | [momentFoam](https://ehsan-roohi.github.io/Boltzmann-SI/momentFoam/) | R13 equations on any OpenFOAM mesh ([source](https://github.com/Ehsan-Roohi/momentFoam)): published R13 solutions, shocks with a kinetic precursor, and cylinders and a sphere up to Mach 10 against DSMC |
 
 The site is the static folder `docs/` (GitHub Pages). The earlier Boltzmann-AI site redirects here. Course materials are in [FlowMLLab](https://github.com/Ehsan-Roohi/FlowMLLab).
 

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>momentFoam | R13 moment equations on OpenFOAM meshes | Boltzmann-SI</title>
+<meta name="description" content="momentFoam v0.1 solves the regularized 13-moment (R13) equations for steady rarefied gas flow on any OpenFOAM mesh. Compare it with published R13 solutions and DSMC, and start from eleven ready cases.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/momentFoam/">
+<link rel="icon" href="../assets/icon.svg">
+<meta property="og:title" content="momentFoam: R13 moment equations on OpenFOAM meshes">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/momentFoam/grain.jpg">
+<style>
+:root{color-scheme:light;--wine:#840028;--muted:#52636a;--ink:#1d282b;--paper:#fcfcf9;--line:#ced7d4;--blue:#165694;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}
+body,figure,h1,h2,h3,p{margin:0}
+html{scroll-padding-top:16px}
+a{color:var(--wine);text-underline-offset:.22em}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #076695;outline-offset:4px}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(16px,5vw,72px)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding-top:11px;border-bottom:1px solid var(--line)}
+header img{display:block;width:clamp(200px,23vw,280px);height:auto}
+header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}
+header img.umass{width:auto;height:clamp(34px,4.25vw,52px);margin-left:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(14px,1.6vw,26px);font-size:.95rem;font-weight:550}
+header nav{order:3;flex-basis:100%;padding:6px 0 12px}
+nav a{color:inherit;text-decoration:none}nav a[aria-current]{color:var(--wine);font-weight:700}
+nav a:hover{text-decoration:underline}
+h1,h2{font-family:Georgia,Baskerville,serif;line-height:1.06;letter-spacing:-.04em;font-weight:500}
+h1{font-size:clamp(2.25rem,5.45vw,4.75rem)}
+h2{font-size:clamp(1.8rem,3.3vw,2.9rem)}
+h3{font-size:1.16rem;line-height:1.3}
+p{font-size:1rem;line-height:1.6;color:var(--muted)}
+.eyebrow{font-size:.77rem;letter-spacing:.115em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:12px}
+section{padding:clamp(28px,3.7vw,50px) 0;border-bottom:1px solid var(--line)}
+.opening{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(22px,4vw,56px)}
+.opening .lede{margin:18px 0 0;max-width:48ch;font-size:clamp(1rem,1.3vw,1.15rem)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 17px}
+.btn{display:inline-block;border-radius:999px;padding:11px 19px;font-weight:650;font-size:.96rem;text-decoration:none;border:1.5px solid var(--wine)}
+.btn:hover{background:#f7edf0}.btn.fill{background:var(--wine);color:white}.btn.fill:hover{background:#61001d}
+.fine,figcaption{font-size:.88rem;line-height:1.5;color:var(--muted)}
+figcaption{margin-top:8px}
+img{display:block;width:100%;height:auto}
+.frame{display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:6px}
+a.frame:hover{border-color:var(--wine)}
+.opening .frame{box-shadow:0 6px 20px #1d282b0b}
+.links{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.93rem;font-weight:600}
+.sectionhead,.panelhead{display:flex;gap:20px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.sectionhead a,.panelhead a{font-size:.94rem;font-weight:600}
+.panelhead{margin:26px 0 12px;gap:9px}
+.intro{max-width:82ch;margin:14px 0 20px}
+.casegrid{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(16px,2.6vw,34px);align-items:start}
+aside{padding-top:4px}
+aside p{font-size:.96rem}
+.key{font:normal clamp(1.65rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.028em;color:var(--ink);margin:0 0 13px}
+aside p+p{margin-top:13px}
+.status{border-top:1px solid var(--line);padding-top:12px;font-size:.9rem}
+.status strong{color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:12px}
+.controls[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:.9rem;font-weight:600}
+.filters span{margin-right:2px;color:var(--muted)}
+.filters button{background:white;color:var(--ink);border-radius:18px;border:1px solid var(--line);padding:8px 15px;cursor:pointer;font:600 .9rem Inter,"Segoe UI",Arial,sans-serif}
+.filters button:hover{border-color:var(--wine)}
+.filters button[aria-pressed=true]{color:var(--wine);background:#f9eff2;border-color:var(--wine)}
+.plot{position:relative;padding:12px 12px 8px}
+.plot svg{display:block;width:100%;height:auto;touch-action:pan-y;font:500 13px Inter,"Segoe UI",Arial,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:.88rem;font-weight:600;padding:2px 4px 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #899995;border-radius:5px;padding:7px 11px;font-size:.82rem;line-height:1.5;white-space:nowrap;box-shadow:0 4px 14px #1d282b1a;font-variant-numeric:tabular-nums}
+.tip[hidden]{display:none}
+.tip b{display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.4}
+th,td{padding:10px 9px;border-bottom:1px solid #dce2e1;text-align:right;font-size:.95rem}
+thead th{font-size:.82rem;color:var(--muted);background:#f2f5f3}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+.words th,.words td{text-align:left}.words th:last-child,.words td:last-child{text-align:right;white-space:nowrap}
+tbody tr:hover{background:#f5f4ef}
+tbody th{font-weight:600}
+.words tbody td:last-child,.loads td:nth-child(4),.loads td:nth-child(6){font-weight:650}
+td small{color:var(--muted);font-weight:500;font-size:.84rem;white-space:nowrap}
+tr.on{background:#faf1f3}tr.on:hover{background:#faf1f3}
+.note{margin-top:14px;max-width:96ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px)}
+.two h3,.two p{margin-bottom:10px}
+.two p+h3{margin-top:22px}
+.pair{margin-top:22px;align-items:start}.pair .key{margin-bottom:12px}
+h2+.two{margin-top:24px}
+pre{border:1px solid var(--line);background:#f0f4f2;border-radius:5px;padding:16px;overflow:auto;line-height:1.7;font-size:.9rem;margin:14px 0}
+code{font:.94em Consolas,monospace;overflow-wrap:anywhere}.nb{white-space:nowrap}pre code{line-height:inherit;overflow-wrap:normal}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+@media(max-width:1000px){.opening{grid-template-columns:1fr 1fr}.casegrid{grid-template-columns:1.55fr 1fr}th,td{font-size:.88rem;padding:9px 6px}}
+@media(max-width:780px){.opening,.casegrid,.two{grid-template-columns:1fr}.opening .lede{max-width:62ch}h1{font-size:clamp(2.15rem,9vw,3.45rem)}nav{font-size:.88rem}.sectionhead{gap:9px}.casegrid{gap:12px}aside p+p{margin-top:9px}}
+@media(max-width:655px){table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;border-top:1px solid var(--line);padding:12px 0}tbody th,tbody td,.words th,.words td,.words td:last-child{border:0;padding:0;text-align:left;font-size:.91rem;white-space:normal}tbody th{grid-column:1/4}tbody td:nth-child(2){grid-column:1/4;margin:-3px 0 2px;color:var(--muted)}tbody td:nth-child(n+3)::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted);font-weight:400;margin-bottom:2px}.words td:nth-child(3){grid-column:1/3}.loads tbody tr,.errors tbody tr{grid-template-columns:1fr 1fr}.loads tbody th,.loads tbody td:nth-child(2),.errors tbody th,.errors tbody td:nth-child(2){grid-column:1/3}td small{display:block}tr.on{background:none}.filters button{padding:7px 12px}.filters{gap:5px}.btn{font-size:.9rem;padding:10px 14px}.plot{padding:10px 6px 4px}}
+@media(max-width:720px){header .dd .dd-menu{position:fixed;left:12px;right:12px;top:auto;max-height:62vh;overflow:auto}header .dd-menu a{white-space:normal}}
+@media(max-width:380px){header img{width:175px}header img.umass{height:29px}nav{gap:8px 11px}}
+@media print{.controls,.actions,header nav{display:none}}
+</style>
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<link rel="stylesheet" href="../assets/support-nav.css">
+</head>
+<body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../benchmark/shock-tube/">Shock tube</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/">Deep cavity PINNs</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../step/">Backward-facing step</a><a href="../radiometer/">Crookes radiometer</a></span></span><a href="../benchmark/">Benchmark</a><a href="../boltzmannFoam/">boltzmannFoam</a><a href="./" aria-current="page">momentFoam</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<section class="opening">
+<div>
+<p class="eyebrow">OpenFOAM · Public release v0.1</p>
+<h1>momentFoam</h1>
+<p class="lede">Steady rarefied gas flow from the nonlinear regularized 13-moment (R13) equations, on OpenFOAM meshes in two or three dimensions. You give a geometry, a mesh and a condition for each patch. The solver returns the flow with its stress and heat flux, and the force and heat on every wall.</p>
+<div class="actions"><a class="btn fill" href="#install">Install v0.1</a><a class="btn" href="https://github.com/Ehsan-Roohi/momentFoam">Source on GitHub ↗</a></div>
+<div class="links"><a href="#published">Published R13</a><a href="#shocks">Strong shocks</a><a href="#bodies">Supersonic bodies</a><a href="#cases">Ready cases</a><a href="#geometry">Your own geometry</a><a href="#limits">Limits</a></div>
+</div>
+<figure><a class="frame" href="grain.jpg"><img width="2160" height="1350" src="grain.jpg" alt="Flow around an irregular grain. Streamlines bend around it, the gas is slowest next to it, and the pressure is highest on the side that faces the stream."></a><figcaption>A grain given as an STL surface, in a slow stream at Kn&nbsp;=&nbsp;0.1. The mesh has 37,067 cells. The solution took 58 seconds on two CPU cores.</figcaption></figure>
+</section>
+<section id="published" aria-labelledby="published-title">
+<p class="eyebrow">Verification · Published R13 solutions</p>
+<div class="sectionhead"><h2 id="published-title">Does it solve the R13 equations?</h2><a href="https://github.com/Ehsan-Roohi/momentFoam#against-published-solutions-of-the-r13-equations">Meshes and references ↗</a></div>
+<p class="intro">A comparison with DSMC mixes two errors, that of the program and that of the theory. The flows below separate them. Each has an R13 solution from a paper or from another code, most of them by Manuel Torrilhon and co-workers.</p>
+<table class="words" aria-label="momentFoam compared with published solutions of the R13 equations">
+<thead><tr><th scope="col">Flow</th><th scope="col">R13 solution used for comparison</th><th scope="col">Compared</th><th scope="col">Difference</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gas between rotating cylinders, Kn&nbsp;=&nbsp;0.1</th><td>Exact solution, <a href="https://doi.org/10.1145/3442378">Theisen and Torrilhon (2021)</a></td><td data-label="Compared">Temperature, velocity, heat flux, stress</td><td data-label="Difference">0.06, 0.08, 0.3, 0.4%</td></tr>
+<tr><th scope="row">Eccentric cylinders, Kn&nbsp;=&nbsp;0.05&nbsp;to&nbsp;0.4</th><td>Tabulated values, <a href="https://arxiv.org/abs/2504.18261">Himanshi et al. (2026)</a></td><td data-label="Compared">Heat flow</td><td data-label="Difference">up to 0.04%</td></tr>
+<tr><th scope="row">Lid-driven cavity, Kn&nbsp;=&nbsp;0.08&nbsp;and&nbsp;0.2</th><td>The code <a href="https://github.com/lamBOOO/fenicsR13">fenicsR13</a></td><td data-label="Compared">Force on the lid</td><td data-label="Difference">+0.06, +0.13%</td></tr>
+<tr><th scope="row">Channel with a body force, Kn&nbsp;=&nbsp;0.0625&nbsp;to&nbsp;1</th><td>The code fenicsR13</td><td data-label="Compared">Flow rate</td><td data-label="Difference">up to 0.16%</td></tr>
+<tr><th scope="row">Sphere in a slow stream, Kn&nbsp;=&nbsp;0.03&nbsp;to&nbsp;0.3</th><td>Closed form, <a href="https://doi.org/10.1063/1.3453707">Torrilhon (2010)</a>, <a href="https://doi.org/10.1017/jfm.2018.907">Padrino et al. (2019)</a></td><td data-label="Compared">Drag</td><td data-label="Difference">up to 0.14%</td></tr>
+<tr><th scope="row">Normal shocks, Mach 2, 4 and 8</th><td>Separate solver of <a href="https://arxiv.org/abs/2612.01790">Roohi (2026)</a></td><td data-label="Compared">All profiles</td><td data-label="Difference">0.06 to 0.21%</td></tr>
+<tr><th scope="row">Normal shocks, Mach 2 and 4</th><td>Figure of <a href="https://doi.org/10.1063/1.4977978">Timokhin et al. (2017)</a></td><td data-label="Compared">Temperature, stress, heat flux</td><td data-label="Difference">0.5 to 1.6%</td></tr>
+<tr><th scope="row">Normal shock, Mach 8</th><td>The same figure</td><td data-label="Compared">Temperature, stress, heat flux</td><td data-label="Difference">1 to 5%</td></tr>
+</tbody></table>
+<p class="fine note">Profiles are compared by the root mean square of the difference, relative to the published solution, and for shocks to the range of each quantity. For the sphere, Kn refers to the radius. Points from Timokhin et al. were read off the printed figure.</p>
+<p class="fine note">One quantity is not resolved. The very slow flow that the temperature difference drives between the eccentric cylinders is off by 14% at Kn&nbsp;=&nbsp;0.4, and by more at smaller Kn.</p>
+</section>
+<section id="shocks" aria-labelledby="shock-title">
+<p class="eyebrow">Normal shocks · Mach 2 to 8 · Maxwell molecules</p>
+<div class="sectionhead"><h2 id="shock-title">R13 in a strong shock</h2><a href="https://arxiv.org/abs/2612.01790">Paper on the closure ↗</a></div>
+<p class="intro">Ahead of a strong shock, a few molecules that travel upstream carry most of the stress and the heat flux. Local gradients cannot describe them. The kinetic-precursor closure takes these molecules from the kinetic equation and passes their moments to R13. In momentFoam it is one line, <code class="nb">precursor { velocities 16; }</code>.</p>
+<div class="casegrid">
+<figure>
+<div class="controls" id="shock-controls" hidden>
+<div class="filters" role="group" aria-label="Mach number"><span aria-hidden="true">Mach</span><button type="button" data-m="2">2</button><button type="button" data-m="4">4</button><button type="button" data-m="6">6</button><button type="button" data-m="8">8</button></div>
+<div class="filters" role="group" aria-label="Quantity"><button type="button" data-q="0">Temperature</button><button type="button" data-q="4">Temperature, log scale</button><button type="button" data-q="1">Stress</button><button type="button" data-q="2">Heat flux</button><button type="button" data-q="3">Density</button></div>
+</div>
+<div class="plot frame" id="shock-plot"><noscript><img src="https://raw.githubusercontent.com/Ehsan-Roohi/momentFoam/main/results/shocks_published_precursor.png" alt="Normal shocks computed with R13, with and without the kinetic precursor, compared with published R13 and with DSMC"></noscript></div>
+<figcaption>The stream comes from the left. Distances are in mean free paths of the stream, from the point where half of the density rise is reached. Subscripts 1 and 2 mark the gas ahead of the shock and behind it. Move along the plot to read values.</figcaption>
+</figure>
+<aside><div aria-live="polite"><p class="key" id="shock-key">3.8% → 1.4%</p><p id="shock-text">Root-mean-square difference from DSMC in temperature at Mach 8, for R13 alone and with the precursor. It is given relative to the range of the quantity.</p></div>
+<p class="status" id="shock-thick" style="margin-top:13px"><strong>Shock thickness</strong> · DSMC gives 8.82 mean free paths. R13 is 10.0% thicker, and with the precursor 8.7% thicker.</p>
+<p class="status"><strong>Where it helps</strong> · From Mach 4 on. At Mach 2 it improves only the foot of the shock, and over the whole profile R13 alone is closer to DSMC. The closure works for a normal shock on one row of cells and not for the bow shock of a body.</p></aside>
+</div>
+<div class="panelhead"><h3>Difference from DSMC over the whole shock</h3><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/results/dsmc">DSMC data ↗</a></div>
+<table class="errors" id="shock-table" aria-label="Difference between R13 and DSMC in normal shocks, with and without the kinetic precursor">
+<thead><tr><th scope="col">Shock</th><th scope="col">Closure</th><th scope="col">Temperature</th><th scope="col">Stress</th><th scope="col">Heat flux</th><th scope="col">Thickness</th></tr></thead>
+<tbody>
+<tr data-m="2"><th scope="row">Mach 2</th><td>R13</td><td data-label="Temperature">0.6%</td><td data-label="Stress">1.0%</td><td data-label="Heat flux">1.8%</td><td data-label="Thickness">+0.9%</td></tr>
+<tr data-m="2"><th scope="row">Mach 2</th><td>R13 with precursor</td><td data-label="Temperature">1.0%</td><td data-label="Stress">1.9%</td><td data-label="Heat flux">2.6%</td><td data-label="Thickness">0.0%</td></tr>
+<tr data-m="4"><th scope="row">Mach 4</th><td>R13</td><td data-label="Temperature">2.2%</td><td data-label="Stress">3.5%</td><td data-label="Heat flux">4.0%</td><td data-label="Thickness">+7.3%</td></tr>
+<tr data-m="4"><th scope="row">Mach 4</th><td>R13 with precursor</td><td data-label="Temperature">0.9%</td><td data-label="Stress">1.2%</td><td data-label="Heat flux">2.0%</td><td data-label="Thickness">+6.2%</td></tr>
+<tr data-m="6"><th scope="row">Mach 6</th><td>R13</td><td data-label="Temperature">3.1%</td><td data-label="Stress">4.6%</td><td data-label="Heat flux">5.3%</td><td data-label="Thickness">+7.9%</td></tr>
+<tr data-m="6"><th scope="row">Mach 6</th><td>R13 with precursor</td><td data-label="Temperature">1.2%</td><td data-label="Stress">1.6%</td><td data-label="Heat flux">2.3%</td><td data-label="Thickness">+6.7%</td></tr>
+<tr data-m="8"><th scope="row">Mach 8</th><td>R13</td><td data-label="Temperature">3.8%</td><td data-label="Stress">5.7%</td><td data-label="Heat flux">6.4%</td><td data-label="Thickness">+10.0%</td></tr>
+<tr data-m="8"><th scope="row">Mach 8</th><td>R13 with precursor</td><td data-label="Temperature">1.4%</td><td data-label="Stress">2.0%</td><td data-label="Heat flux">2.7%</td><td data-label="Thickness">+8.7%</td></tr>
+</tbody></table>
+<p class="fine note">Temperature, stress and heat flux are compared by the root mean square of the difference, in percent of the range of each quantity. The thickness comes from the steepest density gradient. The DSMC runs used SPARTA and VHS molecules with viscosity proportional to temperature.</p>
+</section>
+<section id="bodies" aria-labelledby="bodies-title">
+<p class="eyebrow">Supersonic streams · Kn&nbsp;=&nbsp;0.1</p>
+<div class="sectionhead"><h2 id="bodies-title">Cylinder and sphere in a fast stream</h2><a href="https://github.com/Ehsan-Roohi/momentFoam#bodies">All loads and meshes ↗</a></div>
+<p class="intro">The walls are diffuse and have the temperature of the stream. DSMC runs with SPARTA give the reference for the gas around the body and for the loads on its surface.</p>
+<figure><a class="frame" href="cylinder.png"><img loading="lazy" width="2400" height="873" src="cylinder.png" alt="Cylinder at Mach 10: temperature from R13 above and from DSMC below. Three plots compare pressure, friction and heat flux on the surface at Mach 2, 5 and 10."></a><figcaption>Left: temperature at Mach 10, R13 above and DSMC below. Right: pressure, friction and heat flux along the surface of the cylinder. Select the figure to enlarge it.</figcaption></figure>
+<div class="two pair"><div><p class="key">Drag within 3.1%, heat within 2.9%</p><p>These bounds hold for the four bodies in the table. Pressure, friction and heat flux on the cylinder follow DSMC up to about 110° from the front.</p></div>
+<div><h3>Behind the body</h3><p>R13 is inaccurate there. At Mach 10 the gas behind the cylinder is much too hot. Beyond 120° the heat flux has the wrong sign, at less than 1% of its value at the front.</p></div></div>
+<div class="panelhead"><h3>Drag and heat against DSMC</h3><a href="https://github.com/Ehsan-Roohi/momentFoam/blob/main/results/bodies.py">Comparison script ↗</a></div>
+<table class="loads" aria-label="Drag and heat of bodies in supersonic streams from DSMC and momentFoam">
+<thead><tr><th scope="col">Body</th><th scope="col">Mesh</th><th scope="col">Drag, DSMC</th><th scope="col">Drag, momentFoam</th><th scope="col">Heat, DSMC</th><th scope="col">Heat, momentFoam</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cylinder, Mach 2</th><td>2,048 cells</td><td data-label="Drag, DSMC">6.077</td><td data-label="Drag, momentFoam">6.004 <small>−1.2%</small></td><td data-label="Heat, DSMC">3.072</td><td data-label="Heat, momentFoam">3.017 <small>−1.8%</small></td></tr>
+<tr><th scope="row">Cylinder, Mach 5</th><td>3,072 cells</td><td data-label="Drag, DSMC">34.40</td><td data-label="Drag, momentFoam">34.06 <small>−1.0%</small></td><td data-label="Heat, DSMC">57.70</td><td data-label="Heat, momentFoam">59.37 <small>+2.9%</small></td></tr>
+<tr><th scope="row">Cylinder, Mach 10</th><td>4,096 cells</td><td data-label="Drag, DSMC">141.5</td><td data-label="Drag, momentFoam">137.2 <small>−3.1%</small></td><td data-label="Heat, DSMC">570.3</td><td data-label="Heat, momentFoam">571.6 <small>+0.2%</small></td></tr>
+<tr><th scope="row">Sphere, Mach 2</th><td>10,464 cells, snappyHexMesh</td><td data-label="Drag, DSMC">4.767</td><td data-label="Drag, momentFoam">4.663 <small>−2.2%</small></td><td data-label="Heat, DSMC">3.343</td><td data-label="Heat, momentFoam">3.262 <small>−2.4%</small></td></tr>
+</tbody></table>
+<p class="fine note">Kn is the mean free path of the stream divided by the diameter <i>D</i>. Loads are divided by <i>pD</i> (drag) and <i>p</i>(<i>RT</i>)<sup>1/2</sup><i>D</i> (heat) per unit length of the cylinder, with one more factor <i>D</i> for the sphere. <i>p</i> and <i>T</i> are those of the stream. In a slow stream the drag of a sphere stays within 0.5% of Millikan’s experiments up to Kn&nbsp;=&nbsp;0.1, is 3.5% low at Kn&nbsp;=&nbsp;0.2&nbsp;and&nbsp;17% low at Kn&nbsp;=&nbsp;0.4.</p>
+</section>
+<section id="cases" aria-labelledby="cases-title">
+<p class="eyebrow">Tutorials · Times on two CPU cores</p>
+<div class="sectionhead"><h2 id="cases-title">Eleven cases to start from</h2><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials">All tutorials ↗</a></div>
+<p class="intro">Each folder has the geometry, the mesh settings and the conditions of one flow. Run <code>./Allrun</code> in it, then change what you need. Times are those of the solver on a cloud machine without a GPU.</p>
+<table class="words" aria-label="Tutorial cases of momentFoam">
+<thead><tr><th scope="col">Tutorial</th><th scope="col">Flow</th><th scope="col">Cells</th><th scope="col">Time</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/particle">particle</a></th><td>A grain given as an STL surface in a slow stream, Kn = 0.1, snappyHexMesh</td><td data-label="Cells">9,988</td><td data-label="Time">7 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/sphereMach2">sphereMach2</a></th><td>Sphere at Mach 2, Kn = 0.1, snappyHexMesh, compared with DSMC</td><td data-label="Cells">10,464</td><td data-label="Time">24 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach5">cylinderMach5</a></th><td>Cylinder at Mach 5, Kn = 0.1, compared with DSMC</td><td data-label="Cells">3,072</td><td data-label="Time">5 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach2">cylinderMach2</a></th><td>Cylinder at Mach 2, Kn = 0.1, compared with DSMC</td><td data-label="Cells">2,048</td><td data-label="Time">1 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/normalShock">normalShock</a></th><td>Normal shock at Mach 4, compared with DSMC</td><td data-label="Cells">260</td><td data-label="Time">0.2 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/normalShockPrecursor">normalShockPrecursor</a></th><td>Normal shock at Mach 8 with the kinetic precursor, compared with DSMC</td><td data-label="Cells">560</td><td data-label="Time">2 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/ring">ring</a></th><td>Gas between two rotating cylinders of different temperature, compared with the exact R13 solution</td><td data-label="Cells">2,048</td><td data-label="Time">2 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/channel">channel</a></th><td>Periodic channel driven by a body force, compared with fenicsR13</td><td data-label="Cells">64</td><td data-label="Time">0.1 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cavity3D">cavity3D</a></th><td>Lid-driven flow in a cube, Kn = 0.1</td><td data-label="Cells">4,000</td><td data-label="Time">4 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/backwardStep">backwardStep</a></th><td>Backward-facing step between two pressures</td><td data-label="Cells">4,352</td><td data-label="Time">2 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/ductSI">ductSI</a></th><td>Argon through a square duct, in SI units</td><td data-label="Cells">1,536</td><td data-label="Time">1 s</td></tr>
+</tbody></table>
+<p class="fine note">A larger run, a sphere in 78,214 cells with a million unknowns, took 95 seconds and 3.4 GB of memory on the same two cores.</p>
+</section>
+<section class="two" aria-label="Installation and use">
+<div id="install">
+<h3>Install momentFoam</h3>
+<p>You need OpenFOAM from openfoam.com and the headers of Eigen 3 (<code>libeigen3-dev</code>). Version 0.1 was built and tested with v1912 and v2412. The build with v2512 has not been tried yet.</p>
+<pre tabindex="0"><code>git clone https://github.com/Ehsan-Roohi/momentFoam.git
+cd momentFoam
+source &lt;OpenFOAM&gt;/etc/bashrc
+applications/momentFoamR13/Allwmake
+tests/Alltest</code></pre>
+<p>The tests compare eleven small cases with reference loads and take one to two minutes on two cores. Then run a first case and open it in ParaView.</p>
+<pre tabindex="0"><code>cd tutorials/particle &amp;&amp; ./Allrun</code></pre>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/momentFoam/archive/refs/heads/main.zip">Download ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/momentFoam/blob/main/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/momentFoam/issues">Report a problem</a></div>
+</div>
+<div id="geometry">
+<h3>Use your own geometry</h3>
+<p>Make the mesh with blockMesh, snappyHexMesh or a converter such as gmshToFoam. Then give each patch a condition in <code>constant/momentProperties</code>.</p>
+<pre tabindex="0"><code>gas { viscosity 0.0797885; }       // Kn = 0.1
+boundary
+{
+    body   { type wall; T 1; }
+    stream { type freeStream; p 1; T 1; U (0.2 0 0); }
+}</code></pre>
+<p>Run <code>momentFoamR13</code>. It writes ordinary OpenFOAM fields and a table with the force and the heat of every patch. Planar, axisymmetric and periodic flows are possible, in reduced units or in SI units.</p>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/momentFoam#constantmomentproperties">All entries and closures ↗</a><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/ductSI">Example in SI units ↗</a></div>
+</div>
+</section>
+<section id="limits" aria-labelledby="limits-title">
+<p class="eyebrow">Limits · v0.1</p>
+<h2 id="limits-title">Where not to use it</h2>
+<div class="two">
+<div>
+<h3>Large Knudsen numbers</h3>
+<p>R13 is a theory for small Knudsen numbers. Trust it up to about Kn&nbsp;=&nbsp;0.1&nbsp;to&nbsp;0.2, based on the size of the body. For more rarefied gas, <a href="../boltzmannFoam/">boltzmannFoam</a> solves the Boltzmann equation on the same kind of mesh.</p>
+<h3>Fast and rarefied at once</h3>
+<p>Bodies were run up to Mach 10 at Kn&nbsp;=&nbsp;0.1. At Mach 10 with Kn&nbsp;=&nbsp;0.25, and at Mach 5 with Kn&nbsp;=&nbsp;0.5, the solver did not reach its Mach number within minutes.</p>
+</div>
+<div>
+<h3>What is not included</h3>
+<p>Flows that change in time, gas mixtures, internal energy of molecules, the R26 equations and parallel runs over several machines. The solver uses the cores of one computer.</p>
+<h3>Memory in three dimensions</h3>
+<p>Plan about 45 kB for each cell. A mesh of 100,000 cells needs 4.5 GB, and a million cells need 45 GB.</p>
+</div>
+</div>
+<div class="links" style="margin-top:18px"><a href="../moments/">Moment methods on this site</a><a href="../step/">R13 and R26 over a step</a><a href="https://github.com/Ehsan-Roohi/momentFoam#what-it-does-not-do">Limits in the README ↗</a></div>
+</section>
+<section><p class="fine">Developed by <a href="../">Ehsan Roohi</a>, University of Massachusetts Amherst, with the AI assistant Claude. Software released under GPL-3.0-or-later. OpenFOAM is a registered trade mark of OpenCFD Limited. momentFoam is neither approved nor endorsed by OpenCFD Limited.</p></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<script type="application/json" id="shock-data">{"2":{"x":[-14,9,171],"th":5.35,"a":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,2,2,2,2,3,3,3,4,4,4,5,6,6,7,8,9,10,11,12,14,16,18,20,22,24,27,31,34,38,42,47,52,58,65,72,80,88,97,107,118,130,143,156,171,187,203,221,240,259,280,301,324,347,371,396,421,447,473,500,527,554,580,607,634,659,685,709,732,754,775,795,813,830,846,860,874,886,897,908,917,926,933,940,947,952,957,962,966,970,973,976,978,981,983,985,986,988,989,990,991,992,993,994,994,995,995,996,996,997,997,997,998,998,998,998,998,999,999,999,999,999,999,999,999,999,999,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,4,4,5,5,6,7,7,8,9,10,11,13,14,15,17,19,21,23,25,28,30,33,36,39,43,46,50,54,58,62,66,70,75,79,83,87,92,96,99,103,106,108,110,112,113,113,113,112,111,109,106,103,100,97,93,89,85,81,76,72,68,63,59,55,51,48,44,41,38,35,32,29,27,25,22,21,19,17,16,14,13,12,11,10,9,8,7,7,6,5,5,4,4,4,3,3,3,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,4,4,5,5,6,7,7,8,9,10,12,13,14,16,18,20,22,25,27,30,33,37,40,45,49,54,59,64,70,75,82,88,95,102,109,116,123,130,137,144,151,157,163,169,174,178,181,184,186,187,187,186,184,181,178,174,169,164,158,152,145,139,132,125,118,111,105,98,92,86,80,74,69,64,59,54,50,46,42,39,35,32,30,27,25,23,21,19,17,16,14,13,12,11,10,9,8,7,6,6,5,5,4,4,4,3,3,3,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,4,4,5,5,6,7,8,9,10,11,12,13,15,17,18,21,23,26,28,32,35,39,43,48,52,58,64,70,77,85,93,102,112,122,133,145,158,171,186,202,218,236,255,275,296,318,341,364,389,413,438,463,488,513,538,562,586,610,633,656,677,698,719,738,757,774,791,807,822,836,849,861,872,883,893,902,911,918,925,932,938,944,949,953,958,962,965,968,971,974,976,979,981,982,984,986,987,988,989,990,991,992,993,994,994,995,995,996,996,996,997,997,997,998,998,998,998,998,999,999],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-3001,-2951,-2901,-2850,-2800,-2750,-2700,-2650,-2600,-2550,-2500,-2450,-2400,-2350,-2300,-2251,-2201,-2151,-2102,-2052,-2003,-1953,-1904,-1855,-1806,-1757,-1708,-1660,-1611,-1563,-1515,-1467,-1420,-1373,-1326,-1280,-1234,-1189,-1143,-1099,-1055,-1012,-969,-927,-886,-845,-806,-767,-729,-692,-656,-620,-586,-553,-521,-490,-460,-431,-403,-376,-350,-325,-301,-279,-257,-236,-217,-198,-181,-165,-149,-135,-123,-111,-100,-90,-81,-73,-65,-59,-53,-47,-42,-38,-34,-30,-27,-24,-21,-19,-17,-15,-13,-12,-11,-10,-8,-8,-7,-6,-5,-5,-4,-4,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ea":[0.6,1.0,1.8,0.3,0.9,5.4],"k":[[1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,5,5,5,6,6,6,7,7,8,8,9,9,10,10,11,12,12,13,14,15,16,17,18,19,21,22,24,25,27,29,31,33,36,38,41,44,47,51,55,59,64,69,74,79,84,89,95,104,115,132,154,180,208,236,263,288,312,335,357,380,403,426,450,475,500,526,553,579,606,633,659,685,709,733,755,776,796,814,831,847,862,875,887,898,909,918,926,934,941,947,953,958,962,966,970,973,976,979,981,983,985,986,988,989,990,991,992,993,994,994,995,995,996,996,997,997,997,998,998,998,998,998,999,999,999,999,999,999,999,999,999,999,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,4,4,4,5,5,5,6,6,7,7,8,8,9,9,10,11,12,13,14,15,16,17,18,20,22,26,32,38,45,52,57,62,65,68,71,74,77,80,83,87,90,94,97,101,104,107,109,111,112,112,112,111,110,108,106,103,100,96,93,89,84,80,76,72,67,63,59,55,51,48,44,41,38,35,32,29,27,24,22,20,19,17,15,14,13,12,11,10,9,8,7,7,6,5,5,4,4,4,3,3,3,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,5,5,5,6,6,6,7,7,8,8,9,9,10,11,11,12,13,14,15,16,17,18,19,21,22,24,26,28,30,32,34,37,39,42,44,48,53,59,67,76,86,96,106,115,123,131,138,145,152,159,165,170,175,180,183,186,188,189,188,187,186,183,179,175,170,164,159,152,146,139,132,125,118,112,105,98,92,86,80,74,69,64,59,54,50,46,42,39,35,32,30,27,25,23,21,19,17,15,14,13,12,11,10,9,8,7,6,6,5,5,4,4,4,3,3,3,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,5,5,5,6,6,6,7,7,8,8,9,10,10,11,12,13,14,15,17,18,19,21,22,24,25,27,30,34,40,49,59,70,82,92,102,112,121,130,139,149,160,172,185,200,216,233,252,272,293,315,339,363,387,412,437,463,488,513,538,563,587,610,634,656,678,699,719,739,757,775,791,807,822,836,849,861,873,883,893,902,911,919,926,932,938,944,949,954,958,962,965,968,971,974,976,979,981,982,984,986,987,988,989,990,991,992,993,994,994,995,995,996,996,996,997,997,997,998,998,998,998,998,999,999],[-2950,-2927,-2904,-2881,-2858,-2835,-2812,-2788,-2765,-2742,-2718,-2694,-2671,-2647,-2623,-2599,-2574,-2550,-2526,-2501,-2477,-2452,-2427,-2402,-2377,-2352,-2327,-2302,-2276,-2251,-2225,-2199,-2173,-2147,-2121,-2094,-2068,-2041,-2015,-1988,-1961,-1933,-1906,-1879,-1851,-1823,-1795,-1767,-1739,-1710,-1682,-1653,-1624,-1595,-1566,-1536,-1506,-1477,-1447,-1417,-1386,-1356,-1325,-1293,-1261,-1228,-1195,-1163,-1132,-1103,-1077,-1050,-1021,-985,-938,-879,-813,-746,-683,-628,-581,-541,-506,-475,-447,-421,-395,-371,-347,-323,-301,-279,-258,-237,-217,-199,-181,-164,-149,-135,-122,-110,-99,-89,-80,-72,-65,-58,-52,-47,-42,-37,-33,-30,-26,-24,-21,-19,-17,-15,-13,-12,-11,-9,-8,-7,-7,-6,-5,-5,-4,-4,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ek":[1.0,1.9,2.6,0.4,0.0,5.35],"dx":[-13.95,-13.45,-12.95,-12.45,-11.95,-11.45,-10.95,-10.45,-9.95,-9.45,-8.95,-8.45,-7.95,-7.45,-6.95,-6.45,-5.95,-5.45,-4.95,-4.45,-3.95,-3.45,-2.95,-2.45,-1.95,-1.45,-0.95,-0.45,0.05,0.55,1.05,1.55,2.05,2.55,3.05,3.55,4.05,4.55,5.05,5.55,6.05,6.55,7.05,7.55,8.05,8.55],"d":[[0,0,2,1,1,3,3,4,5,7,9,13,16,21,29,39,53,71,95,128,173,228,298,382,479,577,673,757,824,877,913,942,961,975,983,988,994,995,999,1000,1002,1001,998,1001,1000,999],[0,0,0,0,0,0,0,1,1,1,2,3,3,4,5,7,9,12,17,23,31,41,54,69,84,99,109,111,106,95,80,64,49,36,27,19,14,10,6,4,3,2,2,1,1,2],[0,0,1,0,1,1,1,2,2,3,4,6,7,10,14,18,25,33,44,58,77,98,123,148,171,184,186,176,154,128,100,77,58,43,32,21,17,12,9,7,8,4,0,2,1,1],[-1,0,0,0,0,0,1,1,1,1,2,3,4,5,8,10,14,19,26,36,51,70,97,135,185,249,328,415,509,604,690,764,823,871,904,935,950,964,974,982,983,991,995,995,996,994],[null,null,-2815,null,-2857,-2523,-2490,-2356,-2335,-2186,-2038,-1896,-1800,-1680,-1535,-1413,-1276,-1151,-1023,-894,-762,-642,-526,-418,-320,-239,-172,-121,-84,-57,-39,-26,-18,-11,-7,-5,-3,-2,-1,0,1,0,-1,0,0,0]],"f":[-8.8,-7.5,-8.8]},"4":{"x":[-24,9,171],"th":5.39,"a":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,2,3,5,7,9,13,18,25,33,44,58,75,94,116,141,167,195,224,253,283,313,343,373,403,433,463,492,521,550,579,608,636,665,693,720,748,775,801,827,853,877,899,919,937,952,965,975,984,991,997,1001,1004,1006,1008,1008,1009,1009,1008,1008,1007,1006,1006,1005,1005,1004,1003,1003,1003,1002,1002,1002,1001,1001,1001,1001,1001,1001,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,3,4,5,7,9,12,16,20,26,31,38,45,52,59,66,73,79,86,93,99,105,111,117,123,129,134,140,145,150,155,160,164,168,171,174,175,175,173,170,166,160,153,145,137,128,119,109,100,91,82,74,66,58,52,46,40,35,30,26,23,20,17,15,13,11,9,8,7,6,5,4,4,3,3,2,2,2,1,1,1,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,3,4,5,7,10,13,18,25,33,42,54,68,83,100,117,135,154,172,190,208,226,242,258,273,288,301,314,326,336,346,354,361,366,370,372,371,369,364,356,346,334,319,303,286,268,250,231,213,195,177,160,144,129,115,102,90,79,69,60,52,45,39,34,29,25,21,18,15,13,11,10,8,7,6,5,4,4,3,3,2,2,2,1,1,1,1,1,1,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,2,3,4,6,8,10,13,17,21,26,31,37,43,49,56,63,70,78,86,95,103,112,122,133,143,155,168,182,196,213,230,250,271,295,321,350,380,412,445,479,512,546,579,612,644,675,705,734,761,786,810,831,851,869,886,900,913,925,935,944,952,959,965,970,974,978,981,984,986,988,990,991,993,994,995,996,996,997,997,998,998,998,999,999,999,999,999],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-2910,-2760,-2611,-2462,-2315,-2168,-2023,-1881,-1742,-1607,-1477,-1353,-1236,-1127,-1027,-935,-852,-778,-711,-651,-597,-548,-504,-464,-428,-394,-363,-335,-308,-283,-259,-237,-216,-196,-177,-160,-142,-126,-111,-96,-82,-69,-57,-46,-37,-28,-21,-16,-11,-7,-4,-1,0,2,3,3,4,4,4,4,3,3,3,3,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ea":[2.2,3.5,4.0,0.7,7.3,5.79],"k":[[1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5,6,6,6,7,7,7,8,8,8,9,9,10,10,11,11,12,12,13,14,14,15,16,17,18,18,19,20,22,23,24,25,27,28,30,31,33,35,37,39,42,44,47,50,53,56,59,63,67,71,76,81,86,92,99,105,113,121,130,140,151,163,176,190,206,224,243,264,287,311,336,363,396,434,476,518,559,597,633,668,701,732,763,792,820,846,871,894,915,933,948,961,972,981,989,994,999,1002,1004,1006,1007,1007,1007,1007,1007,1006,1006,1005,1005,1004,1004,1003,1003,1002,1002,1002,1001,1001,1001,1001,1001,1001,1001,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,7,7,8,8,9,9,10,10,11,12,12,13,14,15,16,17,19,20,21,23,25,27,29,32,34,37,41,44,49,53,58,64,70,76,83,90,98,107,116,125,133,140,147,153,159,164,169,173,175,177,177,175,172,168,162,155,147,138,129,120,110,101,92,83,74,66,59,52,46,40,35,30,26,23,20,17,15,13,11,9,8,7,6,5,4,4,3,3,2,2,2,1,1,1,1,1,1,1,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,6,7,7,7,8,8,8,9,9,10,10,11,11,12,12,13,14,15,15,16,17,18,19,20,21,22,23,25,26,28,29,31,33,35,37,39,41,44,47,49,53,56,59,63,67,72,77,82,88,94,101,108,116,125,134,145,156,168,181,194,208,223,238,254,272,291,310,327,340,351,359,365,368,368,366,361,354,344,331,317,301,283,266,247,229,210,192,175,158,142,127,113,100,88,77,68,59,51,44,38,33,28,24,21,18,15,13,11,9,8,7,6,5,4,4,3,3,2,2,2,1,1,1,1,1,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,5,5,5,6,6,6,7,7,8,8,9,9,10,10,11,12,13,14,15,16,17,18,20,21,23,25,28,30,33,37,41,45,50,55,61,68,75,84,96,109,123,137,152,168,185,203,223,244,267,292,319,348,379,411,445,478,512,546,580,613,645,676,706,735,762,787,811,833,853,871,887,901,914,926,936,945,952,959,965,970,974,978,981,984,986,988,990,992,993,994,995,996,996,997,997,998,998,998,999,999,999,999,999],[-2898,-2880,-2862,-2843,-2825,-2806,-2788,-2769,-2751,-2732,-2713,-2694,-2676,-2657,-2638,-2619,-2600,-2581,-2561,-2542,-2523,-2503,-2484,-2465,-2445,-2425,-2406,-2386,-2366,-2346,-2326,-2306,-2286,-2266,-2246,-2226,-2205,-2185,-2164,-2144,-2123,-2102,-2081,-2060,-2039,-2018,-1997,-1976,-1954,-1933,-1911,-1889,-1868,-1846,-1824,-1802,-1779,-1757,-1734,-1712,-1689,-1666,-1643,-1620,-1597,-1573,-1550,-1526,-1502,-1478,-1454,-1430,-1405,-1380,-1355,-1330,-1305,-1279,-1253,-1227,-1200,-1174,-1147,-1119,-1092,-1064,-1035,-1006,-977,-947,-916,-885,-854,-821,-788,-755,-720,-685,-650,-614,-578,-542,-507,-473,-440,-403,-363,-323,-286,-253,-224,-199,-175,-154,-135,-118,-101,-86,-72,-60,-49,-39,-30,-23,-17,-12,-8,-5,-2,0,1,2,3,3,3,3,3,3,3,3,2,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ek":[0.9,1.2,2.0,0.4,6.2,5.73],"dx":[-23.91,-23.41,-22.91,-22.41,-21.91,-21.41,-20.91,-20.41,-19.91,-19.41,-18.91,-18.41,-17.91,-17.41,-16.91,-16.41,-15.91,-15.41,-14.91,-14.41,-13.91,-13.41,-12.91,-12.41,-11.91,-11.41,-10.91,-10.41,-9.91,-9.41,-8.91,-8.41,-7.91,-7.41,-6.91,-6.41,-5.91,-5.41,-4.91,-4.41,-3.91,-3.41,-2.91,-2.41,-1.91,-1.41,-0.91,-0.41,0.09,0.59,1.09,1.59,2.09,2.59,3.09,3.59,4.09,4.59,5.09,5.59,6.09,6.59,7.09,7.59,8.09,8.59],"d":[[0,0,0,1,1,1,1,1,1,2,2,2,3,3,3,4,5,5,6,8,9,11,13,16,19,23,28,33,39,47,57,69,85,102,124,150,184,223,268,323,390,465,549,634,719,797,864,914,948,970,984,993,996,999,1001,1002,1001,1001,1001,1001,1001,1001,999,999,1001,1001],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,4,4,5,6,7,9,11,13,16,20,25,30,37,45,55,67,82,99,119,139,155,170,176,173,159,138,112,86,64,46,32,22,15,11,7,5,3,2,3,1,0,0],[0,0,0,0,1,1,1,1,1,1,1,2,2,2,2,3,4,4,5,6,7,8,10,12,14,17,21,24,29,35,42,51,62,74,90,108,131,157,185,218,256,294,330,356,371,366,342,301,249,194,146,108,76,54,40,28,19,13,9,7,5,4,1,0,1,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,3,4,5,6,7,8,10,13,16,19,24,30,37,47,59,76,97,126,163,209,269,341,425,517,613,701,776,837,884,917,941,960,972,982,986,991,994,997,999,999,998],[null,null,null,null,null,null,-2975,-2922,-2874,-2803,-2744,-2674,-2595,-2520,-2489,-2403,-2317,-2269,-2190,-2100,-2042,-1965,-1870,-1786,-1724,-1638,-1560,-1487,-1412,-1325,-1247,-1163,-1073,-991,-908,-825,-736,-652,-572,-491,-409,-333,-260,-198,-143,-98,-64,-39,-23,-13,-7,-3,-2,0,1,1,1,0,0,0,0,0,0,0,0,0]],"f":[-13.6,-7.9,-15.1]},"6":{"x":[-32,10,171],"th":7.07,"a":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,4,8,15,26,43,65,91,121,153,185,217,249,281,311,341,370,399,427,454,481,508,535,561,586,612,638,663,688,713,738,762,787,811,834,857,880,902,923,941,958,972,984,993,1001,1007,1012,1015,1017,1019,1019,1019,1018,1017,1016,1015,1013,1012,1011,1009,1008,1007,1006,1005,1004,1004,1003,1003,1002,1002,1002,1001,1001,1001,1001,1001,1001,1000,1000,1000,1000,1000,1000,1000],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,5,8,13,19,27,36,44,53,61,69,77,84,91,97,103,109,114,120,125,130,135,140,145,150,155,160,165,169,173,177,181,184,186,187,188,186,183,179,173,167,159,150,141,132,122,112,103,93,84,76,68,60,53,47,41,36,31,27,23,20,17,15,13,11,9,8,7,6,5,4,4,3,3,2,2,2,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,4,7,12,21,34,51,72,94,117,140,163,185,206,226,245,263,280,296,311,326,339,352,364,375,386,395,403,410,415,420,422,423,422,419,413,405,394,381,366,349,330,311,291,271,251,231,211,192,174,156,140,124,110,97,85,74,65,56,49,42,36,31,26,22,19,16,14,12,10,8,7,6,5,4,4,3,3,2,2,2,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,4,7,10,15,20,26,31,38,44,50,56,63,69,76,82,89,96,104,112,120,128,137,147,157,169,181,194,208,224,241,260,281,304,330,358,388,419,451,483,515,548,580,612,643,674,703,731,758,783,807,829,849,867,884,899,912,924,934,943,951,958,964,970,974,978,981,984,986,988,990,992,993,994,995,996,996,997,997,998,998],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-2914,-2627,-2347,-2074,-1816,-1578,-1368,-1189,-1039,-917,-816,-733,-663,-603,-552,-507,-467,-431,-399,-370,-343,-317,-294,-272,-251,-232,-213,-195,-179,-162,-147,-132,-118,-104,-91,-79,-67,-56,-45,-35,-26,-19,-12,-7,-3,0,3,5,7,7,8,8,8,8,7,7,6,6,5,5,4,4,3,3,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0]],"ea":[3.1,4.6,5.3,0.8,7.9,7.63],"k":[[2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,6,6,6,6,7,7,7,8,8,8,9,9,9,10,10,11,11,11,12,13,13,14,14,15,16,16,17,18,19,19,20,21,22,23,25,26,27,28,30,31,33,34,36,38,39,41,44,46,48,51,53,56,59,62,65,69,73,77,81,86,91,96,101,107,114,120,128,136,144,154,164,175,187,200,215,230,248,267,288,311,335,360,386,417,454,497,541,582,619,653,684,715,744,772,798,824,849,873,895,916,936,953,967,979,989,998,1004,1009,1012,1015,1016,1017,1017,1017,1016,1015,1014,1012,1011,1010,1009,1008,1007,1006,1005,1004,1004,1003,1003,1002,1002,1002,1001,1001,1001,1001,1001,1001,1000,1000,1000,1000,1000,1000,1000],[0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5,6,6,6,7,7,7,8,8,9,9,10,10,11,11,12,12,13,14,15,16,16,17,18,20,21,22,23,25,27,28,30,32,35,37,40,43,47,51,55,60,65,71,77,84,91,98,106,116,126,136,144,151,157,163,168,173,178,182,186,188,190,190,189,186,182,176,169,161,153,143,134,124,114,104,94,85,76,68,60,53,47,41,36,31,27,23,20,17,15,13,11,9,8,7,6,5,4,4,3,3,2,2,2,1,1,1,1,1],[2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,6,6,6,6,7,7,7,8,8,8,9,9,9,10,10,11,11,12,12,13,13,14,14,15,16,16,17,18,19,20,21,22,23,24,25,26,27,29,30,32,33,35,37,39,41,43,45,47,50,52,55,58,61,65,68,72,76,80,85,90,95,100,106,113,120,127,135,144,153,164,175,187,200,213,228,243,259,274,291,309,330,351,370,385,396,405,412,416,418,418,415,410,402,391,378,363,345,327,308,288,268,247,227,208,189,171,153,137,122,108,95,83,73,63,55,47,41,35,30,26,22,19,16,14,11,10,8,7,6,5,4,4,3,3,2,2,2,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,6,6,6,7,7,7,8,8,9,9,10,10,11,12,12,13,14,15,16,17,18,20,21,23,24,26,28,31,33,37,40,44,48,54,59,65,71,80,90,103,116,130,143,156,170,184,200,217,236,256,277,301,328,356,387,418,450,483,516,548,581,613,645,675,705,733,760,785,809,831,851,869,885,900,913,925,935,944,952,959,965,970,974,978,981,984,987,989,990,992,993,994,995,996,996,997,997,998,998],[-2690,-2674,-2657,-2641,-2624,-2608,-2591,-2574,-2558,-2541,-2524,-2507,-2490,-2473,-2456,-2439,-2422,-2405,-2388,-2371,-2353,-2336,-2319,-2301,-2284,-2266,-2248,-2231,-2213,-2195,-2178,-2160,-2142,-2124,-2106,-2087,-2069,-2051,-2033,-2014,-1996,-1977,-1959,-1940,-1921,-1903,-1884,-1865,-1846,-1827,-1807,-1788,-1769,-1749,-1730,-1710,-1691,-1671,-1651,-1631,-1611,-1591,-1570,-1550,-1529,-1509,-1488,-1467,-1446,-1425,-1404,-1383,-1361,-1340,-1318,-1296,-1274,-1252,-1229,-1207,-1184,-1161,-1138,-1115,-1091,-1067,-1043,-1019,-994,-970,-944,-919,-893,-867,-840,-813,-786,-757,-728,-699,-668,-637,-606,-573,-541,-507,-475,-443,-413,-380,-343,-304,-267,-235,-209,-185,-165,-146,-129,-113,-98,-84,-71,-59,-48,-38,-29,-21,-14,-9,-5,-1,2,4,5,6,7,7,7,7,7,6,6,5,5,4,4,3,3,2,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]],"ek":[1.2,1.6,2.3,0.4,6.7,7.54],"dx":[-31.89,-31.14,-30.39,-29.64,-28.89,-28.14,-27.39,-26.64,-25.89,-25.14,-24.39,-23.64,-22.89,-22.14,-21.39,-20.64,-19.89,-19.14,-18.39,-17.64,-16.89,-16.14,-15.39,-14.64,-13.89,-13.14,-12.39,-11.64,-10.89,-10.14,-9.39,-8.64,-7.89,-7.14,-6.39,-5.64,-4.89,-4.14,-3.39,-2.64,-1.89,-1.14,-0.39,0.36,1.11,1.86,2.61,3.36,4.11,4.86,5.61,6.36,7.11,7.86,8.61,9.36],"d":[[1,1,1,1,1,1,2,2,2,3,3,4,5,6,7,8,10,12,14,17,20,25,29,36,44,53,65,81,99,120,146,180,221,269,329,400,480,569,665,758,841,908,954,982,996,1002,1005,1005,1005,1004,1004,1003,1002,1002,1001,1001],[0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,2,2,2,3,3,4,5,6,7,9,10,13,16,20,24,30,37,46,56,70,86,105,126,148,169,184,190,181,160,130,99,69,47,30,18,11,8,5,4,2,1],[1,1,1,1,1,1,1,2,2,2,3,3,4,5,6,7,8,10,11,14,16,20,24,29,36,43,52,65,78,95,115,140,170,203,243,287,332,374,408,423,414,376,318,250,184,129,88,58,40,25,17,13,8,6,2,2],[0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,3,3,4,5,6,7,8,11,13,16,20,25,32,41,53,68,89,116,153,203,267,350,446,552,657,751,827,884,922,951,968,977,985,989,995,997],[null,null,null,-2985,-2933,-2863,-2781,-2695,-2627,-2584,-2495,-2422,-2338,-2244,-2147,-2091,-2005,-1921,-1857,-1780,-1697,-1608,-1530,-1443,-1356,-1274,-1185,-1091,-1006,-919,-835,-745,-655,-571,-482,-398,-319,-245,-177,-121,-75,-42,-20,-8,-2,1,2,2,2,2,2,1,1,1,0,0]],"f":[-19.8,-9.9,-22.2]},"8":{"x":[-42,11,171],"th":8.82,"a":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,10,25,49,80,115,151,187,222,255,287,318,348,377,405,432,459,485,511,537,562,587,612,636,661,685,709,733,756,780,803,826,849,871,893,914,934,952,968,981,992,1001,1009,1014,1018,1021,1023,1024,1024,1023,1022,1021,1019,1017,1016,1014,1012,1011,1009,1008,1007,1006,1005,1004,1004,1003,1003,1002,1002,1002,1001,1001,1001,1001,1001,1001,1000],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,8,15,25,35,45,55,64,72,80,87,94,100,106,112,117,122,128,133,137,142,147,152,156,161,166,170,174,178,182,186,189,191,192,192,191,188,183,177,170,163,154,145,135,125,115,106,96,87,78,70,62,55,48,42,37,32,28,24,21,18,15,13,11,10,8,7,6,5,4,4,3,3,2,2,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,9,20,40,65,92,120,146,171,195,217,237,257,275,292,309,324,339,352,365,378,389,400,409,418,425,432,437,440,442,443,441,437,431,423,411,397,381,364,345,325,304,283,262,241,221,201,182,164,147,131,116,102,90,78,68,59,51,44,38,32,27,23,20,17,14,12,10,9,7,6,5,4,4,3,3,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,4,8,13,18,25,31,37,43,49,55,62,68,74,80,87,93,100,107,115,122,131,139,149,159,169,181,194,208,223,239,258,278,301,326,354,383,414,445,477,509,541,573,605,636,667,697,725,752,778,802,824,845,864,881,896,910,922,933,942,950,957,964,969,974,977,981,984,986,988,990,992,993,994,995,996],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-2903,-2429,-1987,-1609,-1313,-1097,-938,-820,-728,-654,-593,-542,-497,-459,-424,-393,-364,-338,-314,-291,-270,-250,-232,-214,-196,-180,-164,-149,-135,-121,-108,-95,-83,-71,-60,-49,-39,-30,-21,-14,-8,-3,1,4,6,8,9,10,10,10,10,9,9,8,7,7,6,5,5,4,4,3,3,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0]],"ea":[3.8,5.7,6.4,1.0,10.0,9.7],"k":[[2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,6,6,6,6,7,7,7,7,8,8,8,9,9,9,10,10,11,11,11,12,12,13,14,14,15,15,16,17,17,18,19,20,21,22,23,24,25,26,27,28,30,31,32,34,36,37,39,41,43,45,47,49,52,54,57,60,63,66,70,73,77,81,86,90,95,100,106,112,118,125,132,140,148,157,167,178,189,202,216,231,247,265,285,307,330,356,382,408,440,480,526,570,609,644,676,706,735,763,789,814,839,862,885,907,927,946,962,976,988,997,1005,1011,1015,1018,1020,1021,1021,1021,1020,1019,1018,1016,1015,1013,1011,1010,1009,1008,1007,1006,1005,1004,1003,1003,1002,1002,1002,1001,1001,1001,1001,1001,1001,1000,1000],[0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,8,8,9,9,9,10,10,11,11,12,13,13,14,15,16,17,18,19,20,21,22,23,25,26,28,29,31,33,36,38,41,44,47,51,55,59,64,70,76,83,90,97,105,113,124,135,145,152,158,164,169,174,179,183,187,190,193,194,195,193,190,186,180,173,165,156,147,137,127,117,107,97,88,79,70,62,55,48,42,37,32,28,24,21,18,15,13,11,10,8,7,6,5,4,4,3,3,2,2,2],[2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,7,7,7,8,8,8,8,9,9,10,10,10,11,11,12,12,13,13,14,15,15,16,17,17,18,19,20,21,21,22,23,25,26,27,28,29,31,32,34,35,37,39,41,43,45,47,49,52,54,57,60,63,67,70,74,78,82,86,91,96,101,107,113,119,126,134,142,150,160,170,180,192,205,218,233,248,264,280,296,313,333,356,377,394,408,419,427,433,437,438,437,434,428,419,408,394,378,360,341,321,301,280,259,238,218,198,179,161,144,128,113,100,87,76,66,57,50,43,37,31,27,23,19,16,14,12,10,8,7,6,5,4,4,3,3,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,6,6,6,7,7,7,8,8,9,9,9,10,11,11,12,13,13,14,15,16,17,18,19,21,22,24,25,27,29,32,35,38,41,45,50,55,61,67,74,82,93,107,120,133,146,158,171,185,201,217,235,254,275,298,324,352,382,413,445,477,509,542,574,606,638,669,698,727,754,780,804,826,847,865,882,897,911,923,934,943,951,958,964,969,974,978,981,984,986,989,990,992,993,994,995,996],[-2674,-2658,-2643,-2627,-2611,-2595,-2579,-2563,-2547,-2531,-2515,-2499,-2483,-2466,-2450,-2434,-2417,-2401,-2385,-2368,-2352,-2335,-2318,-2302,-2285,-2268,-2251,-2235,-2218,-2201,-2184,-2167,-2149,-2132,-2115,-2098,-2080,-2063,-2046,-2028,-2010,-1993,-1975,-1957,-1940,-1922,-1904,-1886,-1868,-1849,-1831,-1813,-1795,-1776,-1758,-1739,-1720,-1702,-1683,-1664,-1645,-1626,-1606,-1587,-1568,-1548,-1529,-1509,-1489,-1470,-1450,-1429,-1409,-1389,-1369,-1348,-1327,-1307,-1286,-1264,-1243,-1222,-1200,-1179,-1157,-1135,-1113,-1090,-1068,-1045,-1022,-999,-975,-952,-928,-903,-879,-854,-829,-803,-777,-750,-723,-695,-666,-637,-607,-576,-545,-513,-481,-449,-418,-389,-357,-318,-279,-244,-215,-191,-170,-151,-134,-118,-103,-89,-76,-64,-53,-42,-33,-24,-17,-10,-5,-1,2,5,7,8,9,9,9,9,9,8,8,7,6,6,5,4,4,3,3,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0]],"ek":[1.4,2.0,2.7,0.5,8.7,9.59],"dx":[-40.29,-39.54,-38.79,-38.04,-37.29,-36.54,-35.79,-35.04,-34.29,-33.54,-32.79,-32.04,-31.29,-30.54,-29.79,-29.04,-28.29,-27.54,-26.79,-26.04,-25.29,-24.54,-23.79,-23.04,-22.29,-21.54,-20.79,-20.04,-19.29,-18.54,-17.79,-17.04,-16.29,-15.54,-14.79,-14.04,-13.29,-12.54,-11.79,-11.04,-10.29,-9.54,-8.79,-8.04,-7.29,-6.54,-5.79,-5.04,-4.29,-3.54,-2.79,-2.04,-1.29,-0.54,0.21,0.96,1.71,2.46,3.21,3.96,4.71,5.46,6.21,6.96,7.71,8.46,9.21,9.96,10.71],"d":[[0,0,1,1,1,1,1,2,2,2,3,3,3,4,5,6,7,7,8,10,11,13,15,18,20,24,27,31,36,41,48,56,64,75,87,103,120,140,166,192,226,263,305,355,411,476,541,614,689,761,829,885,931,962,984,997,1004,1007,1007,1008,1006,1006,1005,1004,1005,1004,1003,1002,1001],[0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,3,3,4,5,5,6,7,8,9,11,13,15,17,21,24,29,34,39,47,55,65,76,89,104,120,137,155,171,185,193,194,187,170,147,121,95,72,52,37,26,17,13,8,5,4,3,2],[0,1,1,1,1,1,1,2,2,2,2,3,3,4,4,5,6,6,7,8,9,11,13,15,17,20,23,26,30,34,40,47,53,62,71,84,97,114,133,153,178,205,235,269,303,342,375,407,432,444,441,420,383,332,275,220,170,127,92,67,48,35,26,18,15,10,9,6,4],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,2,3,3,4,4,5,6,7,8,9,11,13,15,18,22,26,31,38,46,55,67,83,101,125,155,193,241,296,364,440,524,609,689,761,823,870,907,933,952,967,975,983,985,990,994],[null,null,null,null,-3019,-2888,-2836,-2763,-2761,-2660,-2580,-2491,-2459,-2383,-2336,-2246,-2183,-2136,-2077,-2019,-1961,-1890,-1826,-1755,-1693,-1624,-1568,-1510,-1442,-1388,-1320,-1250,-1191,-1123,-1060,-989,-922,-852,-781,-716,-647,-580,-515,-449,-387,-322,-266,-212,-162,-118,-81,-53,-31,-17,-7,-1,2,3,3,3,3,2,2,2,2,2,1,1,1]],"f":[-25.8,-12.4,-29.3]}}</script>
+<script>
+(() => {
+  // Each record: x = [first, last, count] of the curves, a = R13, k = R13 with precursor, d = DSMC at dx.
+  // Rows: temperature, stress, heat flux, density (all x 1000) and log10 of the temperature rise (x 1000).
+  // ea, ek: differences from DSMC in % (temperature, stress, heat flux, density, thickness), th: DSMC thickness,
+  // f: where the temperature has risen by 1 % (DSMC, R13, R13 with precursor).
+  const data = JSON.parse(document.getElementById('shock-data').textContent);
+  const id = s => document.getElementById(s), box = id('shock-plot'), controls = id('shock-controls');
+  const Q = [
+    {n: 'temperature', y: '(T − T₁) / (T₂ − T₁)', t: [0, .2, .4, .6, .8, 1], lo: -.03, hi: 1.09},
+    {n: 'stress', y: 'σ / p₂', t: [0, .05, .1, .15, .2], lo: -.006, hi: .212},
+    {n: 'heat flux', y: '−q / (p₂ √(RT₂))', t: [0, .1, .2, .3, .4], lo: -.013, hi: .47},
+    {n: 'density', y: '(ρ − ρ₁) / (ρ₂ − ρ₁)', t: [0, .2, .4, .6, .8, 1], lo: -.03, hi: 1.09},
+    {n: 'temperature', y: '(T − T₁) / (T₂ − T₁), log scale', t: [-3, -2, -1, 0], lo: -3, hi: .12, log: true}
+  ];
+  const S = [['d', 'DSMC'], ['a', 'R13'], ['k', 'R13 with precursor']];
+  const blue = '#165694', wine = '#840028', ink = '#1d282b', grid = '#e3e8e6', muted = '#52636a';
+  let mach = '8', q = 0, view = null;
+  box.innerHTML = '<div class="legend" aria-hidden="true">' +
+    '<span><svg width="14" height="14" style="width:14px"><circle cx="7" cy="7" r="4" fill="#fff" stroke="' + ink + '" stroke-width="1.5"/></svg>DSMC</span>' +
+    '<span><svg width="30" height="10" style="width:30px"><path d="M1 5H29" stroke="' + blue + '" stroke-width="2.4" stroke-dasharray="7 4"/></svg>R13</span>' +
+    '<span><svg width="30" height="10" style="width:30px"><path d="M1 5H29" stroke="' + wine + '" stroke-width="2.6"/></svg>R13 with precursor</span></div>' +
+    '<div id="shock-svg"></div><div class="tip" id="shock-tip" hidden></div>';
+  const holder = id('shock-svg'), tip = id('shock-tip');
+  const pc = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+  function draw() {
+    const D = data[mach], K = Q[q], W = Math.max(270, holder.clientWidth), H = Math.round(Math.max(270, Math.min(430, W * .56)));
+    const L = 48, R = 12, T = 30, B = 42, [x0, x1, n] = D.x;
+    const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (Math.max(v, K.lo) - K.lo) / (K.hi - K.lo) * (H - T - B);
+    const xs = i => x0 + (x1 - x0) * i / (n - 1), step = (x1 - x0) / (W - L - R) * 60 > 5 ? 10 : 5;
+    let s = '';
+    for (const t of K.t) {
+      s += '<path d="M' + L + ' ' + Y(t).toFixed(1) + 'H' + (W - R) + '" stroke="' + grid + '"/><text x="' + (L - 8) + '" y="' + (Y(t) + 4.5).toFixed(1) + '" text-anchor="end" fill="' + muted + '">' + (K.log ? ['0.001', '0.01', '0.1', '1'][t + 3] : t) + '</text>';
+    }
+    for (let v = Math.ceil(x0 / step) * step; v <= x1; v += step) {
+      s += '<path d="M' + X(v).toFixed(1) + ' ' + (H - B) + 'v5" stroke="' + muted + '"/><text x="' + X(v).toFixed(1) + '" y="' + (H - B + 19) + '" text-anchor="middle" fill="' + muted + '">' + String(v).replace('-', '−') + '</text>';
+    }
+    s += '<path d="M' + L + ' ' + (H - B) + 'H' + (W - R) + '" stroke="' + muted + '"/><text x="' + ((L + W - R) / 2) + '" y="' + (H - 5) + '" text-anchor="middle" fill="' + ink + '">x / λ₁</text><text x="2" y="14" fill="' + ink + '">' + K.y + '</text>';
+    D.dx.forEach((v, i) => { const y = D.d[q][i]; if (y !== null) s += '<circle cx="' + X(v).toFixed(1) + '" cy="' + Y(y / 1000).toFixed(1) + '" r="' + (W < 480 ? 2.6 : 3.6) + '" fill="#fff" stroke="' + ink + '" stroke-width="1.2"/>'; });
+    for (const [k, c, w, dash] of [['a', blue, 2.4, ' stroke-dasharray="8 5"'], ['k', wine, 2.6, '']]) {
+      let p = '', pen = 'M';
+      D[k][q].forEach((y, i) => { if (y === null) { pen = 'M'; return; } p += pen + X(xs(i)).toFixed(1) + ' ' + Y(y / 1000).toFixed(1); pen = 'L'; });
+      s += '<path d="' + p + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round"' + dash + '/>';
+    }
+    s += '<path id="shock-hair" d="" stroke="' + ink + '" stroke-dasharray="2 3"/>';
+    holder.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" tabindex="0" aria-label="Profile of the ' + K.n + ' through a shock at Mach ' + mach + ' from DSMC, R13 and R13 with the precursor. Use the left and right arrow keys to read values.">' + s + '</svg>';
+    view = {W, H, L, R, T, B, x0, x1, n, X, i: null};
+    tip.hidden = true;
+    const e = [D.ea, D.ek], key = id('shock-key'), text = id('shock-text');
+    if (K.log) {
+      const f = D.f.map(v => Math.abs(v).toFixed(0));
+      key.textContent = f[1] + ' → ' + f[2] + ' (DSMC ' + f[0] + ')';
+      text.textContent = 'Mean free paths ahead of the shock where the temperature has risen by 1% of the jump at Mach ' + mach + ', for R13 alone, with the precursor, and in DSMC.';
+    } else {
+      key.textContent = e[0][q].toFixed(1) + '% → ' + e[1][q].toFixed(1) + '%';
+      text.textContent = 'Root-mean-square difference from DSMC in ' + K.n + ' at Mach ' + mach + ', for R13 alone and with the precursor. It is given relative to the range of the quantity.';
+    }
+    const thick = v => v === 0 ? 'agrees with it' : 'is ' + v.toFixed(1) + '% thicker';
+    id('shock-thick').innerHTML = '<strong>Shock thickness</strong> · DSMC gives ' + D.th.toFixed(2) + ' mean free paths. R13 ' + thick(e[0][4]) + ', and with the precursor ' + (e[1][4] === 0 ? 'it agrees.' : e[1][4].toFixed(1) + '% thicker.');
+    controls.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mach || b.dataset.q === String(q))));
+    document.querySelectorAll('#shock-table tbody tr').forEach(r => r.classList.toggle('on', r.dataset.m === mach));
+  }
+  function read(i) {
+    const v = view, D = data[mach], K = Q[q];
+    if (i === null || i < 0 || i >= v.n) { tip.hidden = true; id('shock-hair').setAttribute('d', ''); v.i = null; return; }
+    v.i = i;
+    const x = v.x0 + (v.x1 - v.x0) * i / (v.n - 1), px = v.X(x);
+    let j = 0; D.dx.forEach((d, m) => { if (Math.abs(d - x) < Math.abs(D.dx[j] - x)) j = m; });
+    const val = y => y === null ? 'below 0.001' : K.log ? (10 ** (y / 1000)).toPrecision(2) : (y / 1000).toFixed(3).replace('-', '−');
+    tip.innerHTML = '<b>x = ' + x.toFixed(1).replace('-', '−') + ' λ₁</b>' + S.map(([k, name]) => name + ': ' + val(k === 'd' ? D.d[q][j] : D[k][q][i])).join('<br>');
+    tip.hidden = false;
+    id('shock-hair').setAttribute('d', 'M' + px.toFixed(1) + ' ' + v.T + 'V' + (v.H - v.B));
+    const scale = holder.clientWidth / v.W, left = holder.offsetLeft + px * scale, w = tip.offsetWidth;
+    tip.style.left = Math.max(4, Math.min(box.clientWidth - w - 4, left + (px > v.W * .55 ? -w - 12 : 12))) + 'px';
+    tip.style.top = holder.offsetTop + v.T + 6 + 'px';
+  }
+  holder.addEventListener('pointermove', e => {
+    const r = holder.getBoundingClientRect(), v = view, px = (e.clientX - r.left) * v.W / r.width;
+    const i = Math.round((px - v.L) / (v.W - v.L - v.R) * (v.n - 1));
+    read(i < 0 || i >= v.n ? null : i);
+  });
+  holder.addEventListener('pointerleave', () => read(null));
+  holder.addEventListener('focusout', () => read(null));
+  holder.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const i = view.i === null ? Math.round(view.n * .7) : view.i + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 10 : 1);
+    read(Math.max(0, Math.min(view.n - 1, i)));
+  });
+  controls.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.m) mach = b.dataset.m; else q = Number(b.dataset.q);
+    draw();
+  });
+  let last = 0;
+  new ResizeObserver(() => { const w = holder.clientWidth; if (Math.abs(w - last) > 2) { last = w; draw(); } }).observe(holder);
+  controls.hidden = false;
+  draw();
+})();
+</script>
+</body></html>
