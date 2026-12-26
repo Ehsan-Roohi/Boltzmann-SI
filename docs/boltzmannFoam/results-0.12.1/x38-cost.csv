@@ -1,4 +1,4 @@
-Kn,mesh,half_domain_cells,velocity_nodes,cores,Shakhov_steps,Shakhov_minutes,integral_steps,integral_minutes,reported_memory_GB
+Kn,mesh,half_domain_cells,estimated_velocity_nodes,cores,Shakhov_steps,Shakhov_minutes,integral_steps,integral_minutes,reported_memory_GB
 2.75,coarse,28388,6586,2,41,6,43,19,3.4
 0.275,coarse,19652,6586,2,42,4,52,18,2.5
 0.0275,coarse,24353,6586,2,43,5,51,22,3

@@ -24,7 +24,7 @@
 <h1 id="title">boltzmannFoam<span>0.12.1 results</span></h1>
 <p class="lede">On a Mach 10 argon wedge, the two full collision integrals predict drag within <strong>0.14%</strong> and integrated heating within <strong>0.17%</strong> of their respective DSMC references. A three-dimensional vehicle shows where local heating still needs work.</p>
 <div class="actions"><a class="btn fill" href="#wedge">Compare eight runs ↓</a><a class="btn" href="#x38">Explore the X-38</a></div>
-<p class="fine">These are development results. The <a href="../#install">public release is v0.12</a>. Its installer and archived results refer to the earlier solver.</p>
+<p class="fine"><a href="../#install">Install v0.12.1</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.12.1">Release notes</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12.1/docs/conservation.md">Five-moment correction and proof</a></p>
 </div>
 <figure><a class="frame" href="x38-flow.png"><img width="2448" height="1904" src="x38-flow.png" alt="Four Mach 8 flow fields over a reconstructed X-38 body for Knudsen numbers from 2.75 to 0.00275"></a>
 <figcaption>Mach 8 at 20° incidence. The plane shows gas temperature relative to the free stream. The surface shows the wall heat-flux coefficient on a logarithmic scale. Select the image for the full figure.</figcaption></figure>
@@ -142,7 +142,8 @@
 <p>The first two panels use nominal 4 mm surface cells. At Kn ≥ 0.1 the mesh generator requests its two near-body refinement levels out to 0.5 and 4 surface-cell widths. At smaller Kn the distances increase to 3 and 10 widths. The change in mesh makes a comparison across panels inconclusive.</p>
 <p>First compare the unsmoothed wall-face values with the plotted contours and check the residuals in the affected cells. Then refine the spatial mesh with fixed velocities, followed by a separate velocity-grid refinement on the same geometry. A pattern that moves when the velocity directions change would support a <a href="https://arxiv.org/abs/1909.01535">discrete-velocity ray effect</a>. These checks remain open for this vehicle.</p></details>
 <details><summary>Flow conditions, mesh sizes and two-core timings</summary>
-<p>Argon enters at 1,115.31 m/s and 56 K. A diffusely reflecting wall is held at 300 K. The reference length is 0.28 m. Each half-domain run used 6,586 velocity nodes. Nominal surface cell sizes were 4 mm and 2.8 mm on the coarse and medium meshes. The integral started from the Shakhov solution.</p>
+<p>Argon enters at 1,115.31 m/s and 56 K. A diffusely reflecting wall is held at 300 K. The reference length is 0.28 m. The original estimate of 6,586 velocity nodes comes from the volume of the velocity ball. At the default spacing, the solver counts 6,704 active nodes in the new runs. Nominal surface cell sizes were 4 mm and 2.8 mm on the coarse and medium meshes. The integral started from the Shakhov solution.</p>
+<p class="caution"><strong>Grid independence remains open.</strong> The earlier drag and heat values above use a different stopping criterion. During a stricter repeat at Kn = 2.75, large local changes persisted near the aft body on the 2 mm mesh. The new study varies the physical mesh and the velocity spacing separately. Its unfinished runs are excluded from the comparison.</p>
 <div class="wrap" tabindex="0" role="region" aria-label="Recorded times on two CPU cores, with no GPU"><table>
 <caption>Recorded times on two CPU cores, with no GPU</caption><thead><tr><th scope="col">Kn</th><th scope="col">Mesh</th><th scope="col">Cells</th><th scope="col">Shakhov</th><th scope="col">VHS integral</th><th scope="col">Memory</th></tr></thead>
 <tbody><tr><th scope="row">2.75</th><td>Coarse</td><td>28,388</td><td>6 min</td><td>19 min</td><td>3.4 GB</td></tr>
@@ -177,7 +178,7 @@
 <section id="data" aria-labelledby="data-title">
 <p class="eyebrow">Data from the 0.12.1 studies</p><h2 id="data-title">Download the results</h2>
 <div class="links"><a href="wedge.csv" download>Unity wedge</a><a href="checks.txt">Regression tests</a><a href="automatic-mesh.csv" download>Wedge and cylinder</a><a href="x38.csv" download>X-38 loads</a><a href="x38-cost.csv" download>X-38 timing</a><a href="orion.csv" download>Orion loads</a><a href="modes.csv" download>Spectral counts</a></div>
-<p class="note fine">The Unity checks cover the corrected development build. The automatic meshes and three-dimensional studies come from the earlier 0.12.1 calculations. <a href="../">Back to boltzmannFoam</a> · <a href="../../">Boltzmann-SI home</a></p></section>
+<p class="note fine">The Unity checks cover the corrected v0.12.1 source. The automatic meshes and three-dimensional studies come from the earlier 0.12.1 calculations. <a href="../">Back to boltzmannFoam</a> · <a href="../../">Boltzmann-SI home</a></p></section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
 <script>
