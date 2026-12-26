@@ -43,12 +43,29 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
 <style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 <link rel="stylesheet" href="../assets/support-nav.css">
+<style>
+#projection-kn001{scroll-margin-top:1rem}
+#projection-kn001 h3{margin-top:1.8rem}
+#projection-kn001 .plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#projection-kn001 .profiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+#projection-kn001 figure img{min-width:0;width:100%;height:auto}
+#projection-kn001 figcaption{max-width:none;padding:10px 8px 5px}
+#projection-kn001 a{color:var(--wine)}
+#projection-kn001 .plots a:focus-visible{outline-offset:-3px}
+#projection-kn001 th[scope="row"]{font-weight:500;color:var(--ink)}
+#projection-kn001 .downloads{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.94rem;line-height:1.6;margin:16px 0}
+#projection-kn001 details{margin-top:1.3rem}
+#projection-kn001 summary{cursor:pointer;font-weight:600;color:var(--wine)}
+@media(max-width:1000px){#projection-kn001 .profiles{grid-template-columns:1fr}#projection-kn001 .profiles a{width:min(100%,410px);margin:auto}}
+@media(max-width:840px){#projection-kn001 .plots{grid-template-columns:1fr}#projection-kn001 .plots a{max-width:540px;margin:auto}}
+@media(max-width:580px){#projection-kn001 table{min-width:0;width:100%}#projection-kn001 th,#projection-kn001 td{font-size:.875rem;padding:8px 3px}#projection-kn001 td{white-space:nowrap}}
+</style>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../benchmark/shock-tube/">Shock tube</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/">Deep cavity PINNs</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../step/">Backward-facing step</a><a href="../radiometer/">Crookes radiometer</a></span></span><a href="../benchmark/">Benchmark</a><a href="../boltzmannFoam/">boltzmannFoam</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
 <h1>Deterministic Boltzmann</h1>
 <p class="lede">Deterministic solvers of the full Boltzmann collision integral, for hard spheres and variable hard spheres (VHS): the fast spectral method on a discrete velocity grid, and the conservative projection method. They have no statistical noise, and their error is measured by grid refinement. Each solution is checked against DSMC. The Boltzmann PINNs are compared with both.</p>
-<nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#solvers">Solvers</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cavity">Cavity</a><a href="#cylinder-solvers">Cylinder</a><a href="#notation">Notation</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#solvers">Solvers</a><a href="#shock">Normal shock</a><a href="#n2shock">Nitrogen shock</a><a href="#cavity">Cavity</a><a href="#cylinder-solvers">Cylinder</a><a href="#projection-kn001">Projection at Kn = 0.01</a><a href="#notation">Notation</a></nav>
 
 <section id="problem"><h2>The three problems</h2>
 <figure style="padding:12px"><svg viewBox="0 0 960 250" width="100%" role="img" aria-label="The three test problems: a normal shock between upstream state 1 and downstream state 2; a square cavity with a lid moving at speed U; a cylinder of radius R in a Mach 10 stream, with a bow shock and the stagnation, 90 degree and wake rays." xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="15" fill="#1d282b" style="display:block;min-width:0;height:auto">
@@ -86,7 +103,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 
 <section id="solvers"><h2>The solvers</h2>
 <div class="scroll"><table class="defs"><thead><tr><th>Solver</th><th>Collision integral</th><th>Used for</th></tr></thead><tbody>
-<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013); cavity check at \(\delta\) = 1; <a href="#cylinder-projection">cylinder at Kn 0.25, 0.1 and 0.05</a> against DSMC</td></tr>
+<tr><td>Conservative projection method</td><td>Hard spheres and VHS, discrete-ordinate evaluation that conserves mass, momentum and energy exactly</td><td>Normal shock, Mach 3 to 20 (Dodulad &amp; Tcheremissine 2013); cavity check at \(\delta\) = 1; cylinder at <a href="#cylinder-projection">Kn 0.25, 0.1 and 0.05</a> and <a href="#projection-kn001">Kn 0.01</a> against DSMC</td></tr>
 <tr><td>Conservative projection, Wang Chang&ndash;Uhlenbeck (ours, GPU)</td><td>Nitrogen with 60 discrete rotational levels; trajectory-based collision kernel (two-centre Lennard-Jones \(N_{2}\)); mass, momentum and total energy conserved point by point</td><td>Normal shock in nitrogen, Mach 7.0, against DSMC with the same kernel and Robben &amp; Talbot (1966)</td></tr>
 <tr><td>Finite volumes on a discrete velocity cube, fast spectral collision operator (ours)</td><td>Full Boltzmann integral for hard spheres, fast spectral method (Mouhot–Pareschi); transport by first-order upwind finite volumes</td><td>Lid-driven cavity, \(\delta\) = 0.1 to 10; spatial grids 64² to 256², velocity cubes 32³ to 96³</td></tr>
 <tr><td><a href="../theory/methods/rayspec/">RaySpec</a>: ray-integral fast-spectral solver (ours, no network)</td><td>Full Boltzmann integral for hard spheres, fast spectral method in well-balanced form; transport integrated exactly along characteristics to the walls, corner-aligned velocity quadrature</td><td>Lid-driven cavity, \(\delta\) = 0.1, 1 and 10 and fast lids (Mach 0.55 and 1.1); 65² nodes, 48³ cube; primary reference of the <a href="../benchmark/cavity-v1/">Cavity Benchmark v1</a></td></tr>
@@ -161,7 +178,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <tr><td>0.25</td><td>+0.03 %</td><td>+0.17 %</td><td>−0.02 %</td><td>+0.09 %</td><td>1.8081 / 659.7</td></tr>
 <tr><td>0.1</td><td>+0.07 %</td><td>+0.30 %</td><td>0.00 %</td><td>+0.10 %</td><td>1.6517 / 494.0</td></tr>
 <tr><td>0.05</td><td>–</td><td>+1.2 %</td><td>−0.10 %</td><td>−0.21 %</td><td>1.5371 / 375.6–376.0</td></tr>
-<tr><td>0.01</td><td>+0.15 %</td><td>+2.0 %</td><td>in progress</td><td></td><td>1.3584 / 185.1</td></tr>
+<tr><td><a href="#projection-kn001">0.01</a></td><td>+0.15 %</td><td>+2.0 %</td><td>+0.01 %</td><td>+0.38 %</td><td>1.3584 / 185.1</td></tr>
 <tr><td>0.002</td><td colspan="4">fast spectral done (\(C_{d}\) = 1.2721); DSMC done in Lofthouse's gas model only (<a href="#cylinder-kn">see the Lofthouse comparison</a>)</td><td>–</td></tr>
 </tbody></table></div>
 <p><a href="#cylinder">Fast spectral at Kn = 0.25</a> · <a href="#cylinder-kn">fast spectral at all Kn, with higher moments</a> · <a href="#cylinder-projection">conservative projection</a> · <a href="../cylinder/">Boltzmann PINN</a></p></section>
@@ -265,7 +282,68 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <figure><img src="fig/cyl_proj_kn025_vs_dsmc.png" alt="Kn 0.25: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line density, temperatures, velocity and heat flux: projection method against DSMC" loading="lazy"><figcaption>Kn 0.25. Top: wall pressure, shear stress and heat flux against the angle from the stagnation point (line: DSMC; dots: projection method). Middle: projection / DSMC, with two standard errors of the DSMC in grey. Bottom: stagnation line, density, T, \(T_{xx}\), \(T_{yy}\), \(u_{x}\) and \(q_{x}\).</figcaption></figure>
 <figure><img src="fig/cyl_proj_kn01_vs_dsmc.png" alt="Kn 0.1: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.1, same layout.</figcaption></figure>
 <figure><img src="fig/cyl_proj_kn005_vs_dsmc.png" alt="Kn 0.05: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.05, same layout.</figcaption></figure>
-<p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell. Kn 0.01 (in progress) will be added when compared.</p></section>
+<p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell.</p></section>
+
+<section id="projection-kn001" aria-labelledby="kn001-title">
+<span class="step-no">Conservative projection · Mach 10 · 25 December 2026</span>
+<h2 id="kn001-title">Flow past a cylinder at Kn = 0.01</h2>
+<p>The drag coefficient reached <strong>1.35857</strong> and the heat load on the half cylinder reached <strong>185.81</strong> in the final 800 steps. These are about 0.01% and 0.38% above the <a href="#cylinder-solvers">rounded DSMC values</a> of 1.3584 and 185.1. Pressure on the rear wall was still falling slowly.</p>
+<figure>
+<div class="plots">
+<a href="fig/kn001-density.svg"><img src="fig/kn001-density.svg" width="540" height="445" loading="lazy" alt="Number density rises through the bow shock and peaks at the upstream wall. The wake is less dense than the free stream."></a>
+<a href="fig/kn001-temperature.svg"><img src="fig/kn001-temperature.svg" width="540" height="445" loading="lazy" alt="The gas heats up behind the bow shock and cools toward the cylinder wall."></a>
+</div>
+<figcaption>Argon flows from left to right. Both maps show the final four blocks on the 64 × 48 mesh. The lower half mirrors the computed upper half. Density uses a logarithmic scale and temperature a linear scale. Select any plot to open its vector graphic.</figcaption>
+</figure>
+
+<h3>What changed after the time step was halved?</h3>
+<p>The solver continued from the previous state for 7,000 steps. The CFL number fell from 0.45 to 0.225 and the number of stages from 24 to 12. Each column averages the last four blocks over the same total interval of local stepping. The rear averages cover 120° to 180° from the stagnation point, weighted by wall segment length.</p>
+<div class="scroll"><table aria-label="Final four blocks at each CFL number. Change is relative to CFL 0.45.">
+<thead><tr><th scope="col">Quantity</th><th scope="col">CFL 0.45<br>39–42</th><th scope="col">CFL 0.225<br>32–35</th><th scope="col">Change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rear pressure</th><td>1.450632</td><td>1.447921</td><td>−0.187%</td></tr>
+<tr><th scope="row">Rear heat flux</th><td>2.499655</td><td>2.499695</td><td>+0.002%</td></tr>
+<tr><th scope="row">Drag coefficient \(C_d\)</th><td>1.357863</td><td>1.358574</td><td>+0.052%</td></tr>
+<tr><th scope="row">Mean heat transfer coefficient \(\bar C_h\)</th><td>0.0548472</td><td>0.0549687</td><td>+0.222%</td></tr>
+<tr><th scope="row">Half-cylinder heat load \(Q\)</th><td>185.402</td><td>185.812</td><td>+0.222%</td></tr>
+</tbody></table></div>
+<figure>
+<div class="plots">
+<a href="fig/kn001-rear-history.svg"><img src="fig/kn001-rear-history.svg" width="540" height="515" loading="lazy" alt="Rear pressure decreases across the 35 blocks. Rear heat flux initially rises and then fluctuates around 2.50."></a>
+<a href="fig/kn001-load-history.svg"><img src="fig/kn001-load-history.svg" width="540" height="515" loading="lazy" alt="Drag changes little after the first few blocks. Mean heat transfer slowly decreases after an early peak."></a>
+</div>
+<figcaption>Each dot averages 200 steps at CFL 0.225. The shaded interval covers blocks 32–35. The dashed line marks the mean of blocks 39–42 at CFL 0.45, with 100 steps per block.</figcaption>
+</figure>
+<p class="note"><strong>Convergence remains open.</strong> From blocks 28–31 to 32–35, rear pressure fell another 0.026% while drag rose 0.009%. The two runs cover successive intervals and use different stage counts, so their difference cannot isolate the time-step error.</p>
+
+<h3>Wall loads compared with DSMC</h3>
+<figure>
+<div class="plots profiles">
+<a href="fig/kn001-pressure.svg"><img src="fig/kn001-pressure.svg" width="358" height="536" loading="lazy" alt="Pressure along the full wall and over the rear sector, where projection pressure rises above the DSMC curve."></a>
+<a href="fig/kn001-shear.svg"><img src="fig/kn001-shear.svg" width="358" height="536" loading="lazy" alt="Wall shear peaks on the windward side and reverses sign close to the rear."></a>
+<a href="fig/kn001-heat.svg"><img src="fig/kn001-heat.svg" width="358" height="536" loading="lazy" alt="Heat flux peaks near stagnation and reaches a minimum near 148 degrees before increasing again."></a>
+</div>
+<figcaption>The lower panels enlarge the rear sector. The projection points and <a href="../benchmark/data/cyl_det_kn001.json">DSMC profiles</a> retain their own sampling angles. Both use the VHS argon model with \(\omega=0.81\) and a diffuse wall at \(T_w/T_\infty=2.5\). See the <a href="#notation">normalisation</a> below.</figcaption>
+</figure>
+<details>
+<summary>Stagnation line through the bow shock</summary>
+<figure>
+<div class="plots profiles">
+<a href="fig/kn001-density-speed.svg"><img src="fig/kn001-density-speed.svg" width="358" height="536" loading="lazy" alt="Number density and axial velocity through the shock and near the wall at x/R = −1."></a>
+<a href="fig/kn001-thermal.svg"><img src="fig/kn001-thermal.svg" width="358" height="536" loading="lazy" alt="Temperature rises through the shock. Axial heat flux changes sign between the shock and the wall."></a>
+<a href="fig/kn001-directional.svg"><img src="fig/kn001-directional.svg" width="358" height="536" loading="lazy" alt="The axial temperature peaks above the transverse temperature inside the shock."></a>
+</div>
+<figcaption>The projection samples follow the ray of cell centres nearest the symmetry axis. The wall is at \(x/R=-1\). The profile file includes the transverse position of every sample.</figcaption>
+</figure>
+</details>
+<div class="downloads"><strong>Download CSV</strong>
+<a href="data/kn001-blocks.csv" download>Block histories</a>
+<a href="data/kn001-surface.csv" download>Wall profiles</a>
+<a href="data/kn001-stagnation.csv" download>Stagnation line</a>
+<a href="data/kn001-fields.csv" download>Mesh, density and temperature</a>
+</div>
+<p class="note">Block numbers start at 1 in each run. Wall profiles use the last four complete blocks of each run. The field and stagnation-line files use blocks 32–35 at CFL 0.225. Each mesh row gives four vertices in units of the cylinder radius and two cell averages for the upper half.</p>
+</section>
 <section id="notation"><span class="step-no">Notation</span>
 <h2>Symbols used on this page</h2>
 <div class="scroll"><table class="defs"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>

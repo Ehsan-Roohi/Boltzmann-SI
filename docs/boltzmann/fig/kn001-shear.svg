@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="358" height="536" viewBox="0 0 358 536" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Wall shear stress · Mach 10 · Kn = 0.01</title>
+<desc id="desc">The projection solution and the DSMC benchmark at their own wall angles. The lower plot enlarges the region from 120 to 180 degrees.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<path fill="none" stroke="#096d77" stroke-width="2.5" d="M54 21L87 21" />
+<text x="95" y="26" font-size="15" fill="#1d282b" >DSMC</text>
+<circle cx="211" cy="21" r="4.6" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<text x="222" y="26" font-size="15" fill="#1d282b" >Projection</text>
+<text x="52" y="62" font-size="17" fill="#1d282b" font-weight="600">Wall shear stress</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 224.84L332 224.84" />
+<text x="43" y="229.84" font-size="14.5" fill="#475e65" text-anchor="end">0</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 190.83L332 190.83" />
+<text x="43" y="195.83" font-size="14.5" fill="#475e65" text-anchor="end">2.5</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 156.82L332 156.82" />
+<text x="43" y="161.82" font-size="14.5" fill="#475e65" text-anchor="end">5</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 122.81L332 122.81" />
+<text x="43" y="127.81" font-size="14.5" fill="#475e65" text-anchor="end">7.5</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 88.8L332 88.8" />
+<text x="43" y="93.8" font-size="14.5" fill="#475e65" text-anchor="end">10</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M52 82L52 233" />
+<text x="52" y="253" font-size="14.5" fill="#475e65" text-anchor="middle">0°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M122 82L122 233" />
+<text x="122" y="253" font-size="14.5" fill="#475e65" text-anchor="middle">45°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M192 82L192 233" />
+<text x="192" y="253" font-size="14.5" fill="#475e65" text-anchor="middle">90°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M262 82L262 233" />
+<text x="262" y="253" font-size="14.5" fill="#475e65" text-anchor="middle">135°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M332 82L332 233" />
+<text x="332" y="253" font-size="14.5" fill="#475e65" text-anchor="middle">180°</text>
+<path fill="none" stroke="#475e65" stroke-width="1" d="M52 233L332 233" />
+<path fill="none" stroke="#475e65" stroke-width="1" d="M52 82L52 233" />
+<path fill="none" stroke="#95a6a8" stroke-width="1.1" d="M52 224.84L332 224.84" />
+<clipPath id="panel52"><rect x="52" y="82" width="280" height="151"/></clipPath>
+<g clip-path="url(#panel52)">
+<path fill="none" stroke="#096d77" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M54.19 218.01L58.56 205.49L62.94 193.44L67.31 180.86L71.69 169.27L76.06 158.38L80.44 148.14L84.81 137.86L89.19 130.17L93.56 121.18L97.94 113.52L102.31 108.54L106.69 103.75L111.06 99.88L115.44 97.28L119.81 95.11L124.19 94.83L128.56 94.65L132.94 96.38L137.31 97.37L141.69 100.42L146.06 103.67L150.44 106.73L154.81 111.78L159.19 116.36L163.56 121.19L167.94 126.69L172.31 132.14L176.69 137.87L181.06 142.81L185.44 148.74L189.81 154.28L194.19 159.46L198.56 164.63L202.94 169.7L207.31 174.27L211.76 179.25L216.11 183.35L220.47 187.62L224.82 191.81L229.18 195.18L233.53 198.56L237.89 201.7L242.24 204.49L246.76 206.96L251.11 209.48L255.47 211.53L259.82 213.67L264.18 215.34L268.53 216.93L272.89 218.32L277.24 219.52L281.76 220.54L286.11 221.54L290.47 222.35L294.82 223.05L299.18 223.69L303.53 224.21L307.89 224.59L312.24 224.91L316.76 225.07L321.11 225.09L325.47 225.05L329.82 224.92"/>
+<circle cx="54.82" cy="216.36" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="60.47" cy="199.76" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="66.12" cy="183.58" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="71.77" cy="167.99" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="77.42" cy="153.42" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="83.07" cy="140.1" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="88.72" cy="128.22" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="94.37" cy="117.83" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="100.02" cy="109.25" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="105.67" cy="102.25" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="111.44" cy="97.1" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="117.34" cy="93.84" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="123.24" cy="92.5" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="129.14" cy="92.84" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="135.04" cy="94.82" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="140.94" cy="98.24" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="146.84" cy="102.86" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="152.74" cy="108.48" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="158.64" cy="114.81" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="164.54" cy="121.81" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="170.44" cy="129.14" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="176.34" cy="136.65" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="182.25" cy="144.27" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="188.15" cy="151.82" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="194.05" cy="159.06" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="199.95" cy="166.1" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="205.85" cy="172.77" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="211.75" cy="179.03" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="217.65" cy="184.87" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="223.55" cy="190.26" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="229.45" cy="195.19" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="235.35" cy="199.65" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="241.25" cy="203.65" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="247.15" cy="207.23" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="253.05" cy="210.39" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="258.95" cy="213.13" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="264.85" cy="215.51" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="270.72" cy="217.54" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="276.55" cy="219.24" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="282.39" cy="220.69" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="288.23" cy="221.91" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="294.06" cy="222.93" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="299.9" cy="223.78" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="305.74" cy="224.42" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="311.57" cy="224.85" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="317.41" cy="225.05" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="323.25" cy="225.07" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="329.08" cy="224.95" r="3.2" fill="#8d163e" stroke="white" stroke-width=".85"/>
+</g>
+<text x="52" y="298" font-size="17" fill="#1d282b" font-weight="600">Rear wall · shear stress</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 462.65L332 462.65" />
+<text x="43" y="467.65" font-size="14.5" fill="#475e65" text-anchor="end">0</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 427.37L332 427.37" />
+<text x="43" y="432.37" font-size="14.5" fill="#475e65" text-anchor="end">0.5</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 392.09L332 392.09" />
+<text x="43" y="397.09" font-size="14.5" fill="#475e65" text-anchor="end">1</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 356.81L332 356.81" />
+<text x="43" y="361.81" font-size="14.5" fill="#475e65" text-anchor="end">1.5</text>
+<path fill="none" stroke="#dce4e5" stroke-width="1" d="M52 321.53L332 321.53" />
+<text x="43" y="326.53" font-size="14.5" fill="#475e65" text-anchor="end">2</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M52 318L52 469" />
+<text x="52" y="489" font-size="14.5" fill="#475e65" text-anchor="middle">120°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M122 318L122 469" />
+<text x="122" y="489" font-size="14.5" fill="#475e65" text-anchor="middle">135°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M192 318L192 469" />
+<text x="192" y="489" font-size="14.5" fill="#475e65" text-anchor="middle">150°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M262 318L262 469" />
+<text x="262" y="489" font-size="14.5" fill="#475e65" text-anchor="middle">165°</text>
+<path fill="none" stroke="#dce4e5" stroke-width="0.8" d="M332 318L332 469" />
+<text x="332" y="489" font-size="14.5" fill="#475e65" text-anchor="middle">180°</text>
+<path fill="none" stroke="#475e65" stroke-width="1" d="M52 469L332 469" />
+<path fill="none" stroke="#475e65" stroke-width="1" d="M52 318L52 469" />
+<path fill="none" stroke="#95a6a8" stroke-width="1.1" d="M52 462.65L332 462.65" />
+<clipPath id="panel288"><rect x="52" y="318" width="280" height="151"/></clipPath>
+<g clip-path="url(#panel288)">
+<path fill="none" stroke="#096d77" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M-501.44 427.26L-488.31 362.31L-475.19 299.8L-462.06 234.53L-448.92 174.41L-435.81 117.96L-422.69 64.83L-409.58 11.48L-396.42 -28.38L-383.31 -75.02L-370.19 -114.75L-357.08 -140.57L-343.92 -165.41L-330.81 -185.52L-317.69 -199L-304.58 -210.22L-291.42 -211.7L-278.31 -212.62L-265.19 -203.66L-252.08 -198.5L-238.92 -182.7L-225.81 -165.84L-212.69 -149.96L-199.58 -123.78L-186.42 -100L-173.31 -74.95L-160.19 -46.45L-147.08 -18.15L-133.92 11.55L-120.81 37.17L-107.69 67.93L-94.58 96.65L-81.42 123.53L-68.31 150.35L-55.19 176.67L-42.08 200.38L-28.73 226.2L-15.67 247.44L-2.6 269.6L10.47 291.33L23.53 308.83L36.6 326.33L49.67 342.63L62.73 357.09L76.27 369.93L89.33 382.99L102.4 393.64L115.47 404.71L128.53 413.39L141.6 421.61L154.67 428.84L167.73 435.05L181.27 440.37L194.33 445.57L207.4 449.76L220.47 453.38L233.53 456.7L246.6 459.4L259.67 461.35L272.73 463.01L286.27 463.84L299.33 463.96L312.4 463.73L325.47 463.06"/>
+<circle cx="59.75" cy="352.75" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="77.45" cy="371.31" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="95.15" cy="387.7" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="112.85" cy="401.94" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="130.55" cy="414.27" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="148.15" cy="424.77" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="165.66" cy="433.63" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="183.17" cy="441.11" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="200.68" cy="447.45" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="218.19" cy="452.78" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="235.7" cy="457.15" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="253.21" cy="460.49" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="270.72" cy="462.71" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="288.23" cy="463.77" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="305.74" cy="463.87" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+<circle cx="323.25" cy="463.26" r="3.8" fill="#8d163e" stroke="white" stroke-width=".85"/>
+</g>
+<text x="192" y="522" font-size="15" fill="#1d282b" text-anchor="middle">Angle from stagnation point</text>
+</svg>

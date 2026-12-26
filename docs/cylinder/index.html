@@ -50,6 +50,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <h1>Hypersonic rarefied flow past a cylinder</h1>
 <p class="lede">Argon at Mach 10 past a cylinder at Kn = 0.25, wall temperature 2.5 \(T_{\infty}\). The network outputs the distribution function f(x, v) itself. It is trained in closed loop: it reads no reference solution and enforces only the integral form of the kinetic equation, f = K[f]. The main result is the full Boltzmann equation (VHS argon, fast-spectral collision operator), checked against DSMC and a deterministic Boltzmann solver: the drag, stagnation pressure, stagnation heat flux and total heat load are within 0.2 % of DSMC, and f within 0.5–1.7 % of the deterministic f at seven of eight points. The BGK and Shakhov model equations, solved the same way, are shown after it. December 2026.</p>
 <nav class="toc" aria-label="On this page"><a href="#problem">0 · Problem</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results</a><a href="#notation">Problem and notation</a></nav>
+<p class="muted"><a href="../boltzmann/#projection-kn001">Mach 10 at Kn = 0.01</a> · The conservative projection solution includes flow maps, wall profiles against DSMC and a time-step comparison. Rear pressure is still drifting.</p>
 
 <section id="problem"><span class="step-no">The problem</span>
 <h2>What is solved</h2>
