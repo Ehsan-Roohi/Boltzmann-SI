@@ -317,11 +317,10 @@ function distance(a, b, limit) {                                                
    Browsers with text fragments scroll to the words and mark them; the others go to the section. */
 function target(r) {                                                             /* {href, i: anchor, w: words} */
   const s = r.s, page = ROOT + s.p.u;
+  if (s.e) return {href: page + '#' + s.i, i: 'm-pinn', w: ''};                  /* a benchmark case: to its menus and plot */
   let w = '';
-  if (!s.e) {
-    if (!r.inHead && r.at) w = sentence(s, 't', r.at.p);
-    if (!w && s.l > 1 && (s.n || !s.i)) w = sentence(s, 'h', 0);
-  }
+  if (!r.inHead && r.at) w = sentence(s, 't', r.at.p);
+  if (!w && s.l > 1 && (s.n || !s.i)) w = sentence(s, 'h', 0);
   const mark = w && 'fragmentDirective' in document ? ':~:text=' + encodeURIComponent(w).replace(/-/g, '%2D') : '';
   return {href: page + (s.i || mark ? '#' + encodeURIComponent(s.i) + mark : ''), i: s.i, w};
 }
@@ -549,7 +548,7 @@ const count = () => 'Reading the site: ' + done + ' of ' + seen.size + ' pages';
 let timer = 0;
 function progress(last) {
   if (last) vocabulary = null;
-  if (!box.open) return;
+  if (!box.open || input.value.trim().length < 2) return;
   const at = list.contains(root.activeElement) && root.activeElement.href;
   if (last) {
     clearTimeout(timer); timer = 0;
