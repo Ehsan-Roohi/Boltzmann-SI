@@ -125,12 +125,12 @@ table a{font-weight:650}
 <section id="cost" aria-labelledby="cost-title">
   <p class="label">Compute records · Tables V and VI</p>
   <h2 id="cost-title">Why can a three-dimensional run finish sooner?</h2>
-  <p>The corner and flat-nosed cylinder in Section XII are steady <a href="../boltzmannFoam/">boltzmannFoam v0.10</a> calculations. We want the final flow. In the shock tube the path to that state is the experiment. To follow the reflected shock and the growing vortex we have to resolve physical time as well as space and velocity.</p>
+  <p>The corner and flat-nosed cylinder in Section XII are steady <a href="../boltzmannFoam/archive.html#cases">boltzmannFoam v0.10</a> calculations. We want the final flow. In the shock tube the path to that state is the experiment. To follow the reflected shock and the growing vortex we have to resolve physical time as well as space and velocity.</p>
   <div class="tablebox"><table aria-label="Selected reported runs, with different physical models and resolutions">
     <thead><tr><th scope="col">Flow and method</th><th scope="col">Space and velocity</th><th scope="col">Hardware</th><th scope="col">Elapsed time</th><th scope="col">Memory</th></tr></thead>
     <tbody>
-    <tr><th scope="row"><a href="../boltzmannFoam/#case-e">Corner · E</a><br>Steady, hard spheres</th><td data-col="Grid">21,312 cells<br>8,552 nodes per cell</td><td data-col="Hardware">1 CPU core</td><td data-col="Elapsed time">61 min</td><td data-col="Memory">~3 GB estimated</td></tr>
-    <tr><th scope="row"><a href="../boltzmannFoam/#case-f">Flat-nosed cylinder · F</a><br>Steady, hard spheres</th><td data-col="Grid">25,326 cells<br>6,488 nodes per cell</td><td data-col="Hardware">1 CPU core</td><td data-col="Elapsed time">116 min¹</td><td data-col="Memory">~3 GB estimated</td></tr>
+    <tr><th scope="row"><a href="../boltzmannFoam/archive.html#case-e">Corner · E</a><br>Steady, hard spheres</th><td data-col="Grid">21,312 cells<br>8,552 nodes per cell</td><td data-col="Hardware">1 CPU core</td><td data-col="Elapsed time">61 min</td><td data-col="Memory">~3 GB estimated</td></tr>
+    <tr><th scope="row"><a href="../boltzmannFoam/archive.html#case-f">Flat-nosed cylinder · F</a><br>Steady, hard spheres</th><td data-col="Grid">25,326 cells<br>6,488 nodes per cell</td><td data-col="Hardware">1 CPU core</td><td data-col="Elapsed time">116 min¹</td><td data-col="Memory">~3 GB estimated</td></tr>
     <tr><th scope="row"><a href="../cavity/">Square cavity</a> · δ = 1<br>Steady, finite volume</th><td data-col="Grid">128² cells<br>80³ velocity grid</td><td data-col="Hardware">1 NVIDIA B200</td><td data-col="Elapsed time">8.6 min</td><td data-col="Memory">187 GB peak</td></tr>
     <tr><th scope="row"><a href="../benchmark/shock-tube/">Nitrogen shock tube</a><br>Unsteady, Re = 50</th><td data-col="Grid">350 × 175 cells<br>60³ velocity grid</td><td data-col="Hardware">16 NVIDIA GH200s</td><td data-col="Elapsed time">68 h</td><td data-col="Memory">847 GB total</td></tr>
     </tbody>
@@ -145,7 +145,7 @@ table a{font-weight:650}
   <p class="label">Inside boltzmannFoam · Algorithm 3, step 6</p>
   <h2 id="iteration-title">Which cells need another collision evaluation?</h2>
   <p>In these two steady runs the solver starts with the inexpensive Shakhov model. It then updates the last gain and collision frequency between fresh evaluations. At a scheduled refresh the code checks how far the distribution in each cell has moved since its previous evaluation. Many cells can reuse their previous work.</p>
-  <p>For the separate CUDA cavity solver, <a href="../boltzmannFoam/results-0.14/#perspective">compare heat flux and recorded run times with Table VI</a>. The 0.14 study lists the hardware, starting fields and cost of refinement.</p>
+  <p>For the separate CUDA cavity solver, <a href="../boltzmannFoam/results-0.14/#perspective">compare heat flux and recorded run times with Table VI</a>. The <a href="../boltzmannFoam/">v0.14 solver</a> includes a <a href="../boltzmannFoam/#lofthouse">Mach 10 comparison with Lofthouse DSMC</a>. The D1 study lists the hardware, starting fields and cost of refinement.</p>
   <div class="plots" role="group" aria-labelledby="refresh-label">
     <h3 id="refresh-label">Share of cells selected at each iteration</h3>
     <input id="corner" type="radio" name="run" checked><label for="corner">E · Corner</label>

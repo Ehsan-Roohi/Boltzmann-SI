@@ -7,7 +7,7 @@
 <meta name="description" content="Explore the 0.14 grid study for the Mach 10 wedge, D1 cavity and Mach 8 X-38. Compare changes in drag and heat flux and download the data.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/results-0.14/">
 <link rel="icon" href="../../assets/icon.svg">
-<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/results-0.14/grid-study.png">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/fields-0.14/x38-temperature.png">
 <link rel="stylesheet" href="../results-0.12.1/study.css">
 <style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
 .dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
@@ -30,7 +30,17 @@
 <figure><a class="frame" href="grid-study.png"><img src="grid-study.png" width="1914" height="1320" alt="Four plots show D1 heat-flux differences, wedge load and profile changes, the peak near the trailing edge and X-38 pressure histories."></a>
 <figcaption>Open the full figure to inspect all four panels. The dotted lines mark the 0.5% comparison target and the X-38 pressure-change threshold. Panel D includes runs that did not converge.</figcaption></figure>
 </section>
-<nav class="jump" aria-label="Study sections"><a href="#wedge">Mach 10 wedge</a><a href="#cavity">D1 cavity</a><a href="#perspective">Perspective comparison</a><a href="#x38">X-38</a><a href="#conservation">Conservation</a><a href="#data">Data</a><a href="../">Solver overview</a></nav>
+<nav class="jump" aria-label="Study sections"><a href="../#lofthouse">Lofthouse validation ↗</a><a href="#wedge">Mach 10 wedge</a><a href="#cavity">D1 cavity</a><a href="#perspective">Perspective comparison</a><a href="#x38">X-38</a><a href="../#capsule">Orion ↗</a><a href="#conservation">Conservation</a><a href="#data">Data</a><a href="../">Solver overview</a></nav>
+<section aria-labelledby="validation-title">
+<p class="eyebrow">Mach 10 · Shakhov · v0.14</p>
+<div class="sectionhead"><h2 id="validation-title">Lofthouse validation</h2><a class="download" href="../fields-0.14/lofthouse.csv" download>Six cases (CSV) ↓</a></div>
+<p class="deck">The cylinder and sharp wedge are tested at nominal Kn = 0.01, 0.05 and 0.25. Below, Kn = 0.05 gives a drag difference of −0.14% for the cylinder and +1.22% for the wedge. The <a href="../#lofthouse">validation table</a> compares both drag and peak heat flux with <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/58370/ajloft_1.pdf?isAllowed=y&amp;sequence=1">Lofthouse’s DSMC calculations</a>.</p>
+<div class="two">
+<figure><a class="frame" href="../fields-0.14/cylinder05-temperature.png"><img loading="lazy" src="../fields-0.14/cylinder05-temperature.png" width="1996" height="1248" alt="Gas temperature around the Mach 10 circular cylinder"></a><figcaption>Cylinder · 2,525 cells · 19,176 velocities.</figcaption></figure>
+<figure><a class="frame" href="../fields-0.14/wedge05-temperature.png"><img loading="lazy" src="../fields-0.14/wedge05-temperature.png" width="1996" height="1248" alt="Gas temperature around a sharp wedge with ten-degree half angle"></a><figcaption>Wedge · 6,738 cells · 19,176 velocities.</figcaption></figure>
+</div>
+<p class="note">The two temperature scales differ. These single-grid Shakhov comparisons are separate from the hard-sphere grid study below. <a href="../#lofthouse">Switch Kn or display Mach number →</a></p>
+</section>
 <section id="wedge" aria-labelledby="wedge-title">
 <p class="eyebrow">01 · Argon · Nominal Kn = 0.25 · Full hard-sphere integral</p>
 <div class="sectionhead"><h2 id="wedge-title">Where does refinement matter?</h2><a class="download" href="changes-percent.csv" download>Pairwise changes (CSV) ↓</a></div>
@@ -111,7 +121,11 @@
 <section id="x38" aria-labelledby="x38-title">
 <p class="eyebrow">03 · Mach 8 · 20° incidence · Kn = 2.75 · Shakhov</p>
 <div class="sectionhead"><h2 id="x38-title">One X-38 run met the strict checks</h2><a class="download" href="x38-speed-history.csv" download>Converged run (CSV) ↓</a></div>
-<p class="deck">On the reconstructed X-38, the 28,388-cell calculation converged in 123 iterations with 12,856 velocities. The drag coefficient was <strong>1.23565</strong>. The <a href="../results-0.12.1/#x38">earlier DSMC reference</a> gives 1.187. This test used the Shakhov model with limited one-sided fluxes. Spatial grid independence and a full-integral result under these criteria remain open.</p>
+<p class="deck">On the reconstructed X-38, the 28,388-cell calculation converged in 123 iterations with 12,856 velocities. The drag coefficient was <strong>1.23565</strong>. The <a href="https://doi.org/10.1186/s42774-021-00063-0">DSMC reference of Li et al. (2021)</a> gives 1.187. This test used the Shakhov model with limited one-sided fluxes. Spatial grid independence and a full-integral result under these criteria remain open.</p>
+<div class="two" style="margin-block:22px">
+<figure><a class="frame" href="../fields-0.14/x38-temperature.png"><img loading="lazy" width="1996" height="1248" src="../fields-0.14/x38-temperature.png" alt="Gas temperature in kelvin in the X-38 symmetry plane"></a><figcaption>Gas temperature at iteration 123. <a href="../fields-0.14/x38-section.csv">Symmetry-plane data ↓</a></figcaption></figure>
+<figure><a class="frame" href="../fields-0.14/x38-windward.png"><img loading="lazy" width="1996" height="1248" src="../fields-0.14/x38-windward.png" alt="Calculated heat flux into the windward wall in watts per square metre"></a><figcaption>Heat flux into the wall. <a href="../fields-0.14/x38-wall.csv">Wall-face data ↓</a> · <a href="../#x38">More views →</a></figcaption></figure>
+</div>
 <div class="wrap" tabindex="0" role="region" aria-label="X-38 convergence histories">
 <table><caption>Final relative pressure change by run. The required pressure change was 10⁻⁵.</caption>
 <thead><tr><th scope="col">Cells</th><th scope="col">Velocities</th><th scope="col">Relaxation</th><th scope="col">Steps</th><th scope="col">Pressure change</th><th scope="col">Outcome</th></tr></thead>
@@ -136,7 +150,7 @@
 <section id="data" aria-labelledby="data-title">
 <p class="eyebrow">Unity cluster · Study data</p>
 <h2 id="data-title">Download the study data</h2>
-<p class="note">We ran this study with the 0.14 release candidate. The native solver sources and CUDA cavity implementation are unchanged in the final release. The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/release-014.md">verification notes</a> describe the release tests and the remaining accuracy limits.</p>
+<p class="note">The grid study and the X-38 field use the 0.14 release candidate. The six Lofthouse comparisons on the solver page use v0.14. The native solver sources and CUDA cavity implementation are unchanged in the final release. The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/release-014.md">verification notes</a> describe the release tests and the remaining accuracy limits.</p>
 <p class="deck">The tables separate accepted runs, pairwise changes and unfinished checks. The D1 columns <code>n</code> and <code>N</code> give spatial intervals and Fourier grid size per axis. Wedge drag and heat are per unit span. The X-38 coefficients use a 0.012 m² reference area.</p>
 <div class="links"><a href="cases.csv" download>Run summaries ↓</a><a href="changes-percent.csv" download>Grid comparisons ↓</a><a href="d1-components.csv" download>D1 components ↓</a><a href="unconverged.json" download>Excluded runs ↓</a><a href="grid-study.png" download>Figure ↓</a></div>
 <p class="note fine"><a href="../">Solver overview</a> · <a href="../#install">Install v0.14</a> · <a href="../results-0.12.1/">0.12.1 verification archive</a></p>

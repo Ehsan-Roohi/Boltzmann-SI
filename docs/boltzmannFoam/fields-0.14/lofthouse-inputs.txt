@@ -1,0 +1,38 @@
+Mach 10 argon | boltzmannFoam v0.14 | Lofthouse comparisons
+https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14
+https://hdl.handle.net/2027.42/58370  Tables 4.3, 4.4, 5.1, 5.2
+
+Each case used eight MPI ranks on Unity, OpenFOAM v2512, double precision.
+Example commands for a fresh directory inside a compute allocation with
+the v0.14 boltzmannRun command on PATH. The table lists the nominal Kn.
+The prescribed speed and density determine the solver Mach number and Kn.
+
+printf '0 0\n0.8643 -0.1524\n0.8643 0.1524\n' > wedge.dat
+for kn in 01 05 25
+do
+    case "$kn" in
+        01) density=2.818e-5 ;;
+        05) density=5.636e-6 ;;
+        25) density=1.127e-6 ;;
+    esac
+    for body in cylinder wedge
+    do
+        if [ "$body" = wedge ]; then
+            geom=wedge.dat
+            length=0.8643
+        else
+            geom=cylinder
+            length=0.3048
+        fi
+        boltzmannRun "$geom" --length "$length" --lref 0.3048 --speed 2624 \
+            --temperature 200 --wall 500 --gas Ar --density "$density" \
+            --quality normal --method Shakhov --omega 0.734 --tref 1000 \
+            --diameter 3.595e-10 --symmetry y --keep-fluxes --conservative \
+            --steps 200 --case "$body-$kn" --cores 8
+    done
+done
+
+Drag is all.drag in results/loads.json (N/m). Peak heating is the maximum
+heatIntoWall over patch body at the final saved step divided by 1000 for
+kW/m^2. The front sample is the face with smallest x. Force and heat flux
+have different units from the integrated heat transfer reported by the CLI.
