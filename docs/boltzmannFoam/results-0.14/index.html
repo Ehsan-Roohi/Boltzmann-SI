@@ -30,7 +30,7 @@
 <figure><a class="frame" href="grid-study.png"><img src="grid-study.png" width="1914" height="1320" alt="Four plots show D1 heat-flux differences, wedge load and profile changes, the peak near the trailing edge and X-38 pressure histories."></a>
 <figcaption>Open the full figure to inspect all four panels. The dotted lines mark the 0.5% comparison target and the X-38 pressure-change threshold. Panel D includes runs that did not converge.</figcaption></figure>
 </section>
-<nav class="jump" aria-label="Study sections"><a href="../#lofthouse">Lofthouse validation ↗</a><a href="#wedge">Mach 10 wedge</a><a href="#cavity">D1 cavity</a><a href="#perspective">Perspective comparison</a><a href="#x38">X-38</a><a href="../#capsule">Orion ↗</a><a href="#conservation">Conservation</a><a href="#data">Data</a><a href="../">Solver overview</a></nav>
+<nav class="jump" aria-label="Study sections"><a href="../#lofthouse">Lofthouse validation ↗</a><a href="../#x38">X-38 drag ↗</a><a href="#wedge">Mach 10 wedge</a><a href="#cavity">D1 cavity</a><a href="#perspective">Perspective comparison</a><a href="#x38">X-38</a><a href="../#capsule">Orion ↗</a><a href="#conservation">Conservation</a><a href="#data">Data</a><a href="../">Solver overview</a></nav>
 <section aria-labelledby="validation-title"><p class="eyebrow">Mach 10 · Boltzmann integral · v0.14</p>
 <div class="sectionhead"><h2 id="validation-title">Wedge validation</h2><a class="download" href="../#wedge">View the validation figures →</a></div>
 <div class="two"><figure><a class="frame" href="../fields-0.14/smooth/wedgeHS-temperature.png"><img loading="lazy" src="../fields-0.14/smooth/wedgeHS-temperature.png" width="1996" height="1248" alt="Full hard-sphere Boltzmann temperature field on the 3,905-cell mesh"></a><figcaption>Mach 10 · 3,905 cells · 19,176 velocities · <a href="../#display-notes">Plot method</a>.</figcaption></figure>
@@ -120,8 +120,8 @@
 </section>
 <section id="x38" aria-labelledby="x38-title">
 <p class="eyebrow">03 · Mach 8 · 20° incidence · Kn = 2.75 · Shakhov</p>
-<div class="sectionhead"><h2 id="x38-title">Earlier X-38 model check</h2><a class="download" href="x38-speed-history.csv" download>Converged run (CSV) ↓</a></div>
-<p class="deck">On the reconstructed X-38, the 28,388-cell calculation converged in 123 iterations with 12,856 velocities. The drag coefficient was <strong>1.23565</strong>. The <a href="https://doi.org/10.1186/s42774-021-00063-0">DSMC reference of Li et al. (2021)</a> gives 1.187. This test used the Shakhov model with limited one-sided fluxes. Spatial grid independence and a full-integral result under these criteria remain open.</p>
+<div class="sectionhead"><h2 id="x38-title">X-38 grid study · model equation</h2><a class="download" href="x38-speed-history.csv" download>Converged run (CSV) ↓</a></div>
+<p class="finding">For the <strong>full VHS integral</strong>, see the <a href="../#x38">X-38 comparison with DSMC</a>. The convergence test below is a separate model run.</p><p class="deck">On the reconstructed X-38, the 28,388-cell calculation converged in 123 iterations with 12,856 velocities. The drag coefficient was <strong>1.23565</strong>. The <a href="https://doi.org/10.1186/s42774-021-00063-0">DSMC reference of Li et al. (2021)</a> gives 1.187. This test used the Shakhov model with limited one-sided fluxes. Spatial grid independence and a full-integral result under these criteria remain open.</p>
 <div class="wrap" tabindex="0" role="region" aria-label="X-38 convergence histories">
 <table><caption>Final relative pressure change by run. The required pressure change was 10⁻⁵.</caption>
 <thead><tr><th scope="col">Cells</th><th scope="col">Velocities</th><th scope="col">Relaxation</th><th scope="col">Steps</th><th scope="col">Pressure change</th><th scope="col">Outcome</th></tr></thead>

@@ -1,0 +1,2 @@
+body,Kn_nominal,Kn_solver,model,cells,velocities,step,drag_N_m,DSMC_drag_N_m,drag_difference_pct,peak_kW_m2,DSMC_peak_kW_m2,peak_difference_pct,integrated_W_m,relative_mass,relative_momentum,relative_energy
+cylinder,0.25,0.23064976088598696,full_VHS,904,19176,52,2.0614864254988072,2.092,-1.458583867169827,5.781755696,5.926,-2.434092203847449,1725.741132887681,0.000016379928,0.000017485404,0.000025465474
