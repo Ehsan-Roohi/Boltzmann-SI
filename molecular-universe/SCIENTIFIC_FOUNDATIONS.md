@@ -130,7 +130,7 @@ The wall itself is not simulated. There is no lattice, no adsorption time and no
 
 One time step: move all simulators and apply the boundaries; sort them into cells; choose candidate pairs in each cell; accept some; give the accepted pairs new directions; sample.
 
-- **No time counter, NTC** (Bird 1994). Each cell with $N$ simulators tests $\tfrac12N(N-1)F(\sigma_Tc_r)_{\max}\Delta t/V_c$ pairs, carries the fraction over, and accepts with probability $\sigma_Tc_r/(\sigma_Tc_r)_{\max}$.
+- **No time counter, NTC** (Bird 1994). Each cell with $N$ simulators tests $\tfrac12N(N-1)F\Sigma\Delta t/V_c$ pairs and carries the fraction over. $\Sigma$ is the largest $\sigma_Tc_r$ that the cell has met so far. A pair is accepted with probability $\sigma_Tc_r/\Sigma$.
 - **Majorant frequency, MFS** (Ivanov and Rogasinsky 1988). The same acceptance, with the number of trials drawn from exponential waiting times.
 - **Simplified Bernoulli trials, SBT** (Stefanov 2011). Simulator $i$ of a cell meets one random partner among the $k$ that follow it, with probability $kF\sigma_Tc_r\Delta t/V_c$.
 
