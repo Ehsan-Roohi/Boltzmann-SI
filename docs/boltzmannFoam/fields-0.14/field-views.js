@@ -30,26 +30,28 @@
     event.preventDefault();
     const list=a.closest('.switch');
     select(list,a);
-    if (!list.dataset.axis) {
-      const fig=a.closest('figure');
-      display(fig,a.href,a.dataset.alt);
-      const data=fig.querySelector('.download');
-      data.href=a.dataset.csv;
-      data.textContent=a.dataset.kind+' CSV ↓';
-      return;
+    const fig=a.closest('figure.plate');
+    if (!fig) return;
+    let field=a;
+    if (a.dataset.case) {
+      const base='fields-0.14/'+a.dataset.case;
+      const subtitle='Full VHS integral · Kn = '+a.dataset.kn;
+      fig.querySelector('.fighead small').textContent=subtitle;
+      for (const item of fig.querySelectorAll('a[data-kind]')) {
+        const mach=item.getAttribute('href').endsWith('-mach.png');
+        item.href='fields-0.14/smooth/'+a.dataset.case+(mach?'-mach.png':'-temperature.png');
+        item.dataset.csv=base+'-section.csv';
+        item.dataset.alt=a.dataset.label+' · '+(mach?'Mach number':'Gas temperature')+', '+subtitle;
+      }
+      for (const panel of fig.querySelectorAll('[data-panel]')) {
+        panel.hidden=panel.dataset.panel!==a.dataset.case;
+      }
+      field=fig.querySelector('a[data-kind][aria-current="true"]');
     }
-    const active=axis=>document.querySelector('[data-axis="'+axis+'"] [aria-current="true"]').dataset.value;
-    const kn=active('kn'),field=active('field'),title=field==='mach'?'Mach number':'Temperature';
-    document.querySelectorAll('[data-body]').forEach(fig=>{
-      const body=fig.dataset.body;
-      const base='fields-0.14/'+body+kn;
-      const label=title+' at Kn = 0.'+kn;
-      display(fig,base.replace('fields-0.14/','fields-0.14/smooth/')+'-'+field+'.png',body+' · '+label);
-      fig.querySelector('.legend').textContent=label;
-      fig.querySelector('.section-data').href=base+'-section.csv';
-      fig.querySelector('.wall-data').href=base+'-wall.csv';
-    });
-    document.querySelectorAll('tr[data-kn]').forEach(row=>row.classList.toggle('focused',row.dataset.kn===kn));
+    display(fig,field.href,field.dataset.alt);
+    const data=fig.querySelector('.download');
+    data.href=field.dataset.csv;
+    data.textContent=field.dataset.kind+' CSV ↓';
   }
   document.addEventListener('click',toggle);
   document.addEventListener('keydown',e=>{
