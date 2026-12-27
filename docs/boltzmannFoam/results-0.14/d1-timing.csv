@@ -1,0 +1,9 @@
+case,delta,method,spatial_grid,FFT_per_axis,hardware,reported_minutes,recorded_seconds,peak_allocated_GB,scope,reference
+Perspective_FV,1,finite_volume,128x128_cells,80,B200,8.6,,,paper_timing,Perspective_Table_VI
+Perspective_characteristics,1,characteristics,65x65_stations,48,GH200,5.4,,,paper_timing,Perspective_Table_VI
+D1_36_48,1,characteristics,36_intervals_per_axis,48,A100_PCIe_40GB,3.60,215.939627137,10.202832896,iteration_and_sampling_from_supplied_field,D1_v0.13
+D1_60_60,1,characteristics,60_intervals_per_axis,60,A100_SXM4_80GB,11.45,686.828017395,24.793980416,iteration_and_sampling_from_supplied_field,D1_grid_study
+cube,1,finite_volume_256000_velocities,128x128_cells,80,64_MPI_ranks,,7345,,native_solver_clock,development_v0.12.1
+ball,1,finite_volume_29576_velocities,128x128_cells,80,64_MPI_ranks,,1358,,native_solver_clock,development_v0.12.1
+RaySpec_Anderson,10,Anderson_118_iterations,65x65_stations,48,B200,30.7,,,converged_from_rest,Perspective_Table_IX
+RaySpec_accelerated,10,Anderson_and_synthetic_11_iterations,65x65_stations,48,B200,3.2,,,converged_from_rest,Perspective_Table_IX
