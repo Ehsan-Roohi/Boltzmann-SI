@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>boltzmannFoam | 0.14.0-rc.1 source and v0.13 downloads | Boltzmann-SI</title>
-<meta name="description" content="Download the boltzmannFoam 0.14 source preview or stable v0.13. Compare D1 heat flux and timings with the Perspective and inspect wedge and X-38 grid studies.">
+<title>boltzmannFoam | v0.14 downloads and results | Boltzmann-SI</title>
+<meta name="description" content="Download boltzmannFoam v0.14 with programs for Ubuntu 24.04. Compare D1 heat flux and timings with the Perspective and inspect wedge and X-38 grid studies.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/">
 <link rel="icon" href="../assets/icon.svg">
 <meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/wedge_tip.png">
@@ -131,27 +131,27 @@ aside sub{font-size:.7em}
 <main>
 <section class="opening">
 <div>
-<p class="eyebrow">OpenFOAM · 0.14.0-rc.1 · Stable v0.13</p>
+<p class="eyebrow">OpenFOAM · Stable release · v0.14</p>
 <h1>boltzmannFoam</h1>
-<p class="lede">A deterministic solver for rarefied flow of a single monatomic gas. The CPU solver runs on general three-dimensional OpenFOAM meshes. The 0.14 release candidate adds optional conservation and positivity controls and a tool for checking grid sensitivity. The NVIDIA GPU solver covers the two-dimensional D1 cavity.</p>
-<div class="actions"><a class="btn fill" href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.14.0-rc.1/boltzmannFoam-0.14.0-rc.1.zip">0.14 RC1 source ZIP ↓</a><a class="btn" href="results-0.14/#perspective">Accuracy and time</a><a class="btn" href="#install">Install v0.13</a></div>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14.0-rc.1">0.14 release notes ↗</a><a href="#results-0.14">Grid study</a><a href="#cuda-d1">CUDA cavity</a><a href="results-0.14/#conservation">Conservation</a><a href="#cost">CPU time</a><a href="#cases">Cases A–F</a><a href="#loads">Surface loads</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.13">v0.13 notes ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.13/boltzmannFoam-0.13.zip">v0.13 ZIP ↓</a></div>
+<p class="lede">A deterministic solver for rarefied flow of a single monatomic gas. The CPU solver runs on general three-dimensional OpenFOAM meshes. Version 0.14 adds optional conservation and positivity controls and a tool for checking grid sensitivity. The NVIDIA GPU solver covers the two-dimensional D1 cavity.</p>
+<div class="actions"><a class="btn fill" href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.14/boltzmannFoam-0.14.zip">Download v0.14 ZIP ↓</a><a class="btn" href="results-0.14/#perspective">Accuracy and time</a><a class="btn" href="#install">Install v0.14</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14">0.14 release notes ↗</a><a href="#results-0.14">Grid study</a><a href="#cuda-d1">CUDA cavity</a><a href="results-0.14/#conservation">Conservation</a><a href="#cost">CPU time</a><a href="#cases">Cases A–F</a><a href="#loads">Surface loads</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.13">Previous release · v0.13 ↗</a></div>
 </div>
 <figure><a class="frame" href="studio.png"><img width="2160" height="1350" src="studio.png" alt="boltzmannStudio displaying surface heat flux and a Mach number slice for a satellite"></a><figcaption>boltzmannStudio · Satellite at Mach 3.8 and Kn = 0.05. The browser interface shows the surface heat flux and a slice through the flow.</figcaption></figure>
 </section>
 <section id="source-014" aria-labelledby="source-014-title">
-<p class="eyebrow">0.14.0-rc.1 · Source only</p>
-<div class="sectionhead"><h2 id="source-014-title">Try the release candidate</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14.0-rc.1">GitHub release ↗</a></div>
+<p class="eyebrow">Ubuntu 24.04 · OpenFOAM v1912 · Double precision</p>
+<div class="sectionhead"><h2 id="source-014-title">Install the v0.14 package</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14">GitHub release ↗</a></div>
 <p style="margin:14px 0">Check the initial mass, momentum and energy on the chosen velocity grid, limit steady fluxes or use a positive transient step. The controls are optional. The new <code>grid-check</code> command checks convergence before comparing loads and profiles.</p>
-<p>Extract the <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.14.0-rc.1/boltzmannFoam-0.14.0-rc.1.zip">source ZIP</a> and run these commands from its top directory. A separate prefix preserves an existing installation. We tested the solver on Linux with OpenFOAM v2512 in double precision. The Ubuntu installer targets v1912 and still needs a separate build check.</p>
-<pre style="margin:16px 0"><code>bash install.sh --compile --prefix "$HOME/boltzmannFoam-014-rc1"
-export PATH="$HOME/boltzmannFoam-014-rc1/bin-links:$PATH"
+<p>Extract the <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.14/boltzmannFoam-0.14.zip">release ZIP</a> and run these commands from its top directory. A separate prefix preserves an existing installation. The installer verifies the version and checksums of the matching x86-64, AVX2/FMA or ARM64 programs. Add <code>--compile</code> to build from source. The native solver also passed its regression suite on Linux with OpenFOAM v2512.</p>
+<pre style="margin:16px 0"><code>bash install.sh --prefix "$HOME/boltzmannFoam-014"
+export PATH="$HOME/boltzmannFoam-014/bin-links:$PATH"
 boltzmannRun --version
 boltzmannRun grid-check --help</code></pre>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.14.0-rc.1/SHA256SUMS.txt">ZIP checksum</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14.0-rc.1/docs/conservation-014.md">Conservation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14.0-rc.1/docs/grid-check.md">Grid checks</a><a href="results-0.14/#perspective">Comparison with the Perspective →</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.14/SHA256SUMS.txt">ZIP checksum</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/release-014.md">Release checks</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/conservation-014.md">Conservation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/grid-check.md">Grid checks</a><a href="results-0.14/#perspective">Comparison with the Perspective →</a></div>
 </section>
 <section id="results-0.14" aria-labelledby="preview-title">
-<p class="eyebrow">Source prerelease · 0.14.0-rc.1</p>
+<p class="eyebrow">v0.14 · Numerical verification</p>
 <div class="sectionhead"><h2 id="preview-title">How sensitive are the results to the grid?</h2><a href="results-0.14/">Full study and data →</a></div>
 <div class="two" style="align-items:center;margin-top:24px">
 <figure><a class="frame" href="results-0.14/"><img width="1914" height="1320" src="results-0.14/grid-study.png" alt="Heat-flux differences in the cavity, wedge loads and local changes, and X-38 convergence histories"></a><figcaption>Independent refinements of physical space and molecular velocities on Unity. Open the study for the full figure, tables and convergence criteria.</figcaption></figure>
@@ -160,8 +160,8 @@ boltzmannRun grid-check --help</code></pre>
 <div class="links"><a href="results-0.14/#wedge">Wedge</a><a href="results-0.14/#cavity">D1 cavity</a><a href="results-0.14/#x38">X-38</a><a href="results-0.14/#data">Data ↓</a></div></div></div>
 </section>
 <section id="cuda-d1" aria-labelledby="cuda-title">
-<p class="eyebrow">Stable release · v0.13 · 26 December 2026</p>
-<div class="sectionhead"><h2 id="cuda-title">D1 cavity on an NVIDIA GPU</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.13/docs/cavity-d1.md">Benchmark guide ↗</a></div>
+<p class="eyebrow">CUDA benchmark · Introduced in v0.13</p>
+<div class="sectionhead"><h2 id="cuda-title">D1 cavity on an NVIDIA GPU</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/cavity-d1.md">Benchmark guide ↗</a></div>
 <p class="intro">The optional <code>boltzmannRun cavity-d1</code> command combines characteristic transport with the fast spectral hard-sphere integral. On an A100, the benchmark took 216 seconds and 10.2 GB of allocated GPU memory for 16 iterations. Timing includes final sampling and excludes preparation of the starting field, CPU checks and export.</p>
 <p class="intro">Download the computed fields to inspect the solution without a GPU. Open <code>D1/foam/D1.foam</code> at time 1 in ParaView. Physical wall fluxes are in <code>D1/wall.csv</code>.</p>
 <div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.13/D1-fields-0.13.zip">D1 fields ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.13/SHA256SUMS.txt">Checksums</a><a href="results-0.14/#cavity">Grid study →</a></div>
@@ -356,18 +356,18 @@ boltzmannRun grid-check --help</code></pre>
 <p>The solver handles a single gas without reactions or internal modes. When the velocity grid cannot resolve a cold incoming beam, it uses the Shakhov model for collisions within the beam.</p>
 <p>The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.12/tutorials/discreteMethods/boltzmannFoam/white2018/flatPlateMach20/constant/boltzmannProperties">Mach 20 plate tutorial in v0.12</a> sets <code>acceleration none</code>. It retains the Shakhov start and selective collision updates. The separate macroscopic correction is off for this case.</p>
 <p>Runs A–E predate the final change in v0.10 to the handling of cells that repeatedly switch collision treatment. The figures and loads describe the archived runs.</p>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs">Run logs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/references">DSMC data</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.13/CHANGES.md">Change history</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/logs">Run logs</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.10/results/references">DSMC data</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/CHANGES.md">Change history</a></div>
 </div>
 <div id="install">
-<h3>Run boltzmannFoam</h3>
-<p>Install v0.13 on Ubuntu 24.04 or WSL. The installer checks the packaged double-precision CPU programs for OpenFOAM v1912. The optional <a href="#cuda-d1">D1 cavity</a> requires a separate CUDA environment to run. The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14.0-rc.1">0.14 release candidate</a> builds from source in a separate installation directory.</p>
-<pre><code>git clone --branch v0.13 --depth 1 \
+<h3>Install v0.14 from GitHub</h3>
+<p>Install v0.14 on Ubuntu 24.04 or WSL. The installer checks the packaged double-precision CPU programs for OpenFOAM v1912. The optional <a href="#cuda-d1">D1 cavity</a> requires a separate CUDA environment to run. To keep an earlier installation, follow the <a href="#source-014">separate prefix instructions</a>.</p>
+<pre><code>git clone --branch v0.14 --depth 1 \
   https://github.com/Ehsan-Roohi/boltzmannFoam.git
 cd boltzmannFoam
 ./install.sh</code></pre>
 <p>In a new terminal, launch <code>boltzmannStudio</code> or try a cylinder from the command line.</p>
 <pre><code>boltzmannRun cylinder --mach 10 --kn 0.25 --wall 500</code></pre>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.13/boltzmannFoam-0.13.zip">Download v0.13 ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.13/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.13/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.13/tutorials/discreteMethods/boltzmannFoam/x38Vehicle">X-38 tutorial</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/download/v0.14/boltzmannFoam-0.14.zip">Download v0.14 ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.14/tutorials/discreteMethods/boltzmannFoam/x38Vehicle">X-38 tutorial</a></div>
 </div>
 </section>
 <section><p class="fine">Developed by <a href="../">Ehsan Roohi</a>, University of Massachusetts Amherst, with assistance from Claude and Codex. Software released under GPL-3.0-or-later.</p></section>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>boltzmannFoam 0.14.0-rc.1 | Accuracy, runtime and grid sensitivity | Boltzmann-SI</title>
-<meta name="description" content="Explore the 0.14.0-rc.1 grid study for the Mach 10 wedge, D1 cavity and Mach 8 X-38. Compare changes in drag and heat flux and download the data.">
+<title>boltzmannFoam 0.14 | Accuracy, runtime and grid sensitivity | Boltzmann-SI</title>
+<meta name="description" content="Explore the 0.14 grid study for the Mach 10 wedge, D1 cavity and Mach 8 X-38. Compare changes in drag and heat flux and download the data.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/results-0.14/">
 <link rel="icon" href="../../assets/icon.svg">
 <meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/results-0.14/grid-study.png">
@@ -21,11 +21,11 @@
 <main>
 <section class="opening" aria-labelledby="title">
 <div>
-<p class="eyebrow">Source prerelease · Grid study</p>
-<h1 id="title">boltzmannFoam<span>0.14.0-rc.1 results</span></h1>
+<p class="eyebrow">Stable release · Grid study</p>
+<h1 id="title">boltzmannFoam<span>0.14 results</span></h1>
 <p class="lede">How much does the solution change on a finer grid? For a Mach 10 wedge, the two finest spatial meshes agree within <strong>0.17% on drag</strong> and <strong>0.43% on the heating profile</strong>. Refining the molecular velocities separately still changes that profile by <strong>0.64%</strong>.</p>
-<div class="actions"><a class="btn fill" href="#perspective">Accuracy and time ↓</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14.0-rc.1">Get 0.14 RC1 ↗</a><a class="btn" href="#data">Download data</a></div>
-<p class="fine"><a href="../#source-014">Build 0.14.0-rc.1 from source</a> or <a href="../#install">install stable v0.13</a>.</p>
+<div class="actions"><a class="btn fill" href="#perspective">Accuracy and time ↓</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14">Get v0.14 ↗</a><a class="btn" href="#data">Download data</a></div>
+<p class="fine"><a href="../#source-014">Install the v0.14 ZIP</a> or <a href="../#install">clone the release tag</a>.</p>
 </div>
 <figure><a class="frame" href="grid-study.png"><img src="grid-study.png" width="1914" height="1320" alt="Four plots show D1 heat-flux differences, wedge load and profile changes, the peak near the trailing edge and X-38 pressure histories."></a>
 <figcaption>Open the full figure to inspect all four panels. The dotted lines mark the 0.5% comparison target and the X-38 pressure-change threshold. Panel D includes runs that did not converge.</figcaption></figure>
@@ -98,15 +98,15 @@
 <tbody>
 <tr><th scope="row">Perspective · finite volume, 128² and 80³</th><td>B200</td><td>8.60</td><td>Paper timing</td></tr>
 <tr><th scope="row">Perspective · characteristics, 65² and 48³</th><td>GH200</td><td>5.40</td><td>Paper timing</td></tr>
-<tr class="primary"><th scope="row">Compact D1 · v0.13 and v0.14 RC</th><td>A100 PCIe 40 GB</td><td>3.60</td><td>Supplied field · 10.20 GB peak allocation</td></tr>
+<tr class="primary"><th scope="row">Compact D1 · v0.13 and v0.14</th><td>A100 PCIe 40 GB</td><td>3.60</td><td>Supplied field · 10.20 GB peak allocation</td></tr>
 <tr><th scope="row">Refined D1 · grid study</th><td>A100 SXM4 80 GB</td><td>11.45</td><td>Supplied field · 24.79 GB peak allocation</td></tr>
 </tbody></table></div>
-<p class="caution"><strong>Timing scope matters.</strong> The D1 clocks omit generation of the starting field, CPU verification and export. Hardware, grids and starting conditions differ. We cannot tie the published 8.6-minute timing to a unique saved field. These measurements do not establish an end-to-end speedup. The CUDA implementation in this candidate is unchanged from v0.13.</p>
+<p class="caution"><strong>Timing scope matters.</strong> The D1 clocks omit generation of the starting field, CPU verification and export. Hardware, grids and starting conditions differ. We cannot tie the published 8.6-minute timing to a unique saved field. These measurements do not establish an end-to-end speedup. The CUDA implementation in v0.14 is unchanged from v0.13.</p>
 <details><summary>Two separate tests of computational cost</summary>
 <p><strong>Native OpenFOAM, δ = 1.</strong> In an earlier double-precision development build, retaining 29,576 velocities inside a sphere instead of 256,000 in the symmetry-reduced cube reduced the recorded solve time from 7,345 to 1,358 seconds. Both used 64 MPI ranks, the same 128² mesh and 80³ FFT grid. The whole-field differences from RaySpec were 3.043% for the cube and 3.042% for the sphere. The CPU nodes and process placement differed, so the 5.4-fold timing ratio is specific to those runs.</p>
 <p><strong>RaySpec, δ = 10.</strong> The <a href="../../perspective/roohi-stefanov-2026.pdf#page=47">controlled comparison in Table IX</a> used a B200, 65² stations, a 48³ grid and a start from rest. Adding synthetic acceleration to Anderson mixing reduced the iteration count from 118 to 11 and time from 30.7 to 3.2 minutes. This result was already in the paper. The <a href="../../perspective/#iteration">Shakhov start and selective collision updates</a> concern the native steady solver in other cases.</p>
 </details>
-<div class="links"><a href="d1-perspective.csv" download>Heat-flux comparisons ↓</a><a href="d1-timing.csv" download>Timing records ↓</a><a href="../../benchmark/cavity-v1/data/cav_d1_hs.h5">D1 archive ↓</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14.0-rc.1/docs/cavity-d1.md">D1 method ↗</a></div>
+<div class="links"><a href="d1-perspective.csv" download>Heat-flux comparisons ↓</a><a href="d1-timing.csv" download>Timing records ↓</a><a href="../../benchmark/cavity-v1/data/cav_d1_hs.h5">D1 archive ↓</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/cavity-d1.md">D1 method ↗</a></div>
 </section>
 <section id="x38" aria-labelledby="x38-title">
 <p class="eyebrow">03 · Mach 8 · 20° incidence · Kn = 2.75 · Shakhov</p>
@@ -127,18 +127,19 @@
 <p class="eyebrow">04 · Conservation</p>
 <h2 id="balance-title">Collision moments and boundary fluxes</h2>
 <p class="deck">A velocity cutoff can change energy at initialization. In an eight-cell temperature-wave test, the sampled state started 0.265% below the prescribed energy. With the optional moment fit, the largest normalized deviation across all five totals over 40 steps was 3.3 × 10⁻¹⁵. This check covers mass, three momentum components and energy. Higher moments still depend on the grid.</p>
-<p class="note">The native solver retains the collision correction introduced in 0.12.1. The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14.0-rc.1/docs/conservation-014.md">0.14 controls</a> address initialization, steady jump fluxes and positive time stepping. The CUDA cavity solver uses its own correction.</p>
+<p class="note">The native solver retains the collision correction introduced in 0.12.1. The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/conservation-014.md">0.14 controls</a> address initialization, steady jump fluxes and positive time stepping. The CUDA cavity solver uses its own correction.</p>
 <div class="two">
 <div><h3>Five collision invariants</h3><p>Across five accepted hard-sphere wedge runs, the largest reported defect after correction was 4.31 × 10⁻¹⁴. This is a local check on mass, three momentum components and energy in the discrete collision term.</p></div>
 <div><h3>Energy over the entire domain</h3><p>For those wedge runs, summing the energy flux over every boundary face gave a relative imbalance below 2 × 10⁻⁶. In the D1 calculation with 60 spatial intervals and a 60³ Fourier grid, the integrated energy imbalance was 0.0187% of net wall heat. The two tests use different normalizations.</p></div>
 </div>
 </section>
 <section id="data" aria-labelledby="data-title">
-<p class="eyebrow">Unity cluster · 0.14.0-rc.1</p>
+<p class="eyebrow">Unity cluster · Study data</p>
 <h2 id="data-title">Download the study data</h2>
+<p class="note">We ran this study with the 0.14 release candidate. The native solver sources and CUDA cavity implementation are unchanged in the final release. The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/release-014.md">verification notes</a> describe the release tests and the remaining accuracy limits.</p>
 <p class="deck">The tables separate accepted runs, pairwise changes and unfinished checks. The D1 columns <code>n</code> and <code>N</code> give spatial intervals and Fourier grid size per axis. Wedge drag and heat are per unit span. The X-38 coefficients use a 0.012 m² reference area.</p>
 <div class="links"><a href="cases.csv" download>Run summaries ↓</a><a href="changes-percent.csv" download>Grid comparisons ↓</a><a href="d1-components.csv" download>D1 components ↓</a><a href="unconverged.json" download>Excluded runs ↓</a><a href="grid-study.png" download>Figure ↓</a></div>
-<p class="note fine"><a href="../">Solver overview</a> · <a href="../#install">Install v0.13</a> · <a href="../results-0.12.1/">0.12.1 verification archive</a></p>
+<p class="note fine"><a href="../">Solver overview</a> · <a href="../#install">Install v0.14</a> · <a href="../results-0.12.1/">0.12.1 verification archive</a></p>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
