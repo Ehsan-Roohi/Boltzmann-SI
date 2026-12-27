@@ -20,7 +20,7 @@ Version 1.0, 27 December 2026. All eleven chapters work at three levels. All aut
 
 **Science**
 
-- One definition of the mean free path everywhere: hard spheres, $\lambda=1/(\sqrt2\,\pi d^2n)$, with the diameter that reproduces the viscosity. It keeps the Knudsen number of all methods comparable.
+- One definition of the mean free path everywhere: hard spheres, $\lambda=1/(\sqrt2\thinspace\pi d^2n)$, with the diameter that reproduces the viscosity. It keeps the Knudsen number of all methods comparable.
 - Molecular dynamics is event-driven. There is no time step, energy is kept to round-off, and velocities can be reversed exactly. Reversal still fails after about 100 ps, because round-off grows from collision to collision; chapter 6 uses this as a lesson and does not hide it.
 - DSMC samples alternately before and after the collisions. Sampling only after them makes stress and heat flux too small by a term linear in the time step.
 - Scenes with walls of different temperature start from the Navier–Stokes profile at uniform pressure. A uniform start sends a pressure wave through the gas that takes long to die out.

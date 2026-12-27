@@ -35,7 +35,7 @@ Mass, viscosity, $\omega$ and $\alpha$: Bird (1994), appendix A. Bond lengths: H
 
 **A molecular diameter is not a measured edge.** The diameters are computed, not tabulated: a hard sphere gets the size that reproduces the measured viscosity at the temperature in question, in the first Chapman–Enskog approximation,
 
-$$d^2=\frac{5}{16}\,\frac{\sqrt{mkT/\pi}}{\mu(T)},\qquad \mu(T)=\mu_{273}\left(\frac{T}{273\ \mathrm K}\right)^{\omega}.$$
+$$d^2=\frac{5}{16}\thinspace\frac{\sqrt{mkT/\pi}}{\mu(T)},\qquad \mu(T)=\mu_{273}\left(\frac{T}{273\ \mathrm K}\right)^{\omega}.$$
 
 For nitrogen at 20 °C this gives 3.72 Å. Another collision model needs another size for the same viscosity: at 273 K, 4.17 Å for a variable hard sphere and 4.11 Å for a variable soft sphere. The dumbbells of chapter 1 are drawn with bond lengths and van der Waals radii and serve the eye only.
 
@@ -48,11 +48,11 @@ For nitrogen at 20 °C this gives 3.72 Å. Another collision model needs another
 | Volume fraction | $\phi=\tfrac{\pi}{6}nd^3$ | $6.8\times10^{-4}$ |
 | Excluded volume, van der Waals $b$ | $4\phi$ per unit volume | $2.7\times10^{-3}$ |
 | Most probable, mean, root-mean-square speed | $\sqrt{2kT/m},\ \sqrt{8kT/\pi m},\ \sqrt{3kT/m}$ | 417, 471, 511 m/s |
-| Mean free path, hard spheres | $\lambda=1/(\sqrt2\,\pi d^2n)$ | 65 nm (66 nm for N₂ in air) |
+| Mean free path, hard spheres | $\lambda=1/(\sqrt2\thinspace\pi d^2n)$ | 65 nm (66 nm for N₂ in air) |
 | Collisions of one molecule | $\nu=\bar c/\lambda$ | $7.3\times10^{9}$ s⁻¹ ($7.1\times10^{9}$ for N₂ in air) |
 | Distribution of speeds | $F(c)=4\pi c^2\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-mc^2/2kT}$ | |
 
-In a mixture a molecule of species $p$ collides at the rate $\nu_p=\sum_q n_q\,\pi d_{pq}^2\,\sqrt{8kT/\pi m_{pq}}$ with $d_{pq}=(d_p+d_q)/2$ and the reduced mass $m_{pq}$. Free paths follow, to a very good approximation, an exponential law.
+In a mixture a molecule of species $p$ collides at the rate $\nu_p=\sum_q n_q\thinspace\pi d_{pq}^2\thinspace\sqrt{8kT/\pi m_{pq}}$ with $d_{pq}=(d_p+d_q)/2$ and the reduced mass $m_{pq}$. Free paths follow, to a very good approximation, an exponential law.
 
 "Gather the molecules" in chapter 1 moves them into a face-centred cubic stack, which fills $\pi/\sqrt{18}=74$ % of its volume, the densest packing of equal spheres. The move is an illustration and is labelled as one.
 
@@ -60,7 +60,7 @@ In a mixture a molecule of species $p$ collides at the rate $\nu_p=\sum_q n_q\,\
 
 With the relative velocity $\mathbf c_r=\mathbf v_1-\mathbf v_2$ and the velocity of the centre of mass $\mathbf v_m$,
 
-$$\mathbf v_1'=\mathbf v_m+\frac{m_2}{m_1+m_2}\,\mathbf c_r',\qquad \mathbf v_2'=\mathbf v_m-\frac{m_1}{m_1+m_2}\,\mathbf c_r',\qquad |\mathbf c_r'|=|\mathbf c_r| ,$$
+$$\mathbf v_1'=\mathbf v_m+\frac{m_2}{m_1+m_2}\thinspace\mathbf c_r',\qquad \mathbf v_2'=\mathbf v_m-\frac{m_1}{m_1+m_2}\thinspace\mathbf c_r',\qquad |\mathbf c_r'|=|\mathbf c_r| ,$$
 
 so momentum and energy are conserved for every deflection angle $\chi$. The models differ in $\chi(b)$ and in the cross-section $\sigma_T$:
 
@@ -74,15 +74,15 @@ VHS and VSS are not pictures of molecules. They are rules for drawing collisions
 
 ## 5. The Boltzmann equation
 
-$$\frac{\partial f}{\partial t}+\mathbf v\cdot\nabla_{\!\mathbf x}f+\mathbf a\cdot\nabla_{\!\mathbf v}f=Q(f,f),\qquad Q=\int\!\!\int\left(f'f_1'-ff_1\right)c_r\,\sigma\,d\Omega\,d\mathbf v_1 .$$
+$$\frac{\partial f}{\partial t}+\mathbf v\cdot\nabla_{\negthinspace\mathbf x}f+\mathbf a\cdot\nabla_{\negthinspace\mathbf v}f=Q(f,f),\qquad Q=\iint\left(f'f_1'-ff_1\right)c_r\thinspace\sigma\thinspace d\Omega\thinspace d\mathbf v_1 .$$
 
-$f(\mathbf x,\mathbf v,t)\,d\mathbf x\,d\mathbf v$ is the number of molecules in a cell of the six-dimensional phase space. The equation holds for a dilute gas ($nd^3\ll1$) in which collisions involve two molecules, happen at a point, and find partners whose velocities are uncorrelated before they meet. That last assumption is **molecular chaos**. Lanford (1975) proved it from mechanics for hard spheres in the dilute limit, for a fraction of a mean free time.
+$f(\mathbf x,\mathbf v,t)\thinspace d\mathbf x\thinspace d\mathbf v$ is the number of molecules in a cell of the six-dimensional phase space. The equation holds for a dilute gas ($nd^3\ll1$) in which collisions involve two molecules, happen at a point, and find partners whose velocities are uncorrelated before they meet. That last assumption is **molecular chaos**. Lanford (1975) proved it from mechanics for hard spheres in the dilute limit, for a fraction of a mean free time.
 
-- **Gain and loss.** $Q=Q^+-\nu f$. The loss term removes molecules with velocity $\mathbf v$ at the rate $\nu(\mathbf v)=\int c_r\sigma_Tf_1\,d\mathbf v_1$.
-- **Invariants.** $\int\psi\,Q\,d\mathbf v=0$ for $\psi=1,\ \mathbf v,\ v^2$. These integrals are shown as computed and after a projection that removes the discretisation error.
+- **Gain and loss.** $Q=Q^+-\nu f$. The loss term removes molecules with velocity $\mathbf v$ at the rate $\nu(\mathbf v)=\int c_r\sigma_Tf_1\thinspace d\mathbf v_1$.
+- **Invariants.** $\int\psi\thinspace Q\thinspace d\mathbf v=0$ for $\psi=1,\ \mathbf v,\ v^2$. These integrals are shown as computed and after a projection that removes the discretisation error.
 - **Moments.** $n=\int f$, $n\mathbf u=\int\mathbf vf$, $\tfrac32nkT=\tfrac12m\int C^2f$, $P_{ij}=m\int C_iC_jf$, $q_i=\tfrac12m\int C^2C_if$ with $\mathbf C=\mathbf v-\mathbf u$.
 - **Equilibrium.** $Q=0$ exactly when $\ln f$ is a combination of the invariants, that is, for a Maxwellian.
-- **H-theorem.** $H=\int f\ln f\,d\mathbf v$ cannot rise in a uniform gas.
+- **H-theorem.** $H=\int f\ln f\thinspace d\mathbf v$ cannot rise in a uniform gas.
 
 What the views of chapter 5 compute: the sheared and heated layer and the released slab are live DSMC; the surfaces of $f$, $Q$, gain and loss come from the full operator (section 11.4); the test of molecular chaos counts collisions in molecular dynamics and compares them with $\tfrac12Nn\pi d^2\langle c_r\rangle$, evaluated from the velocities of random pairs.
 
@@ -98,7 +98,7 @@ With the same cells $H=\sum_ip_i\ln p_i$, $p_i=n_i/N$, equals $-S/Nk$ up to term
 
 ## 7. The Knudsen number
 
-$\mathrm{Kn}=\lambda/L$ uses the hard-sphere mean free path everywhere in the interface. Solvers that define $\lambda$ by the VHS model convert. The rarefaction parameter of the kinetic equations is $\delta=p_0L/(\mu_0v_0)$ with $v_0=\sqrt{2kT_0/m}$, and for hard spheres $\delta=8/(5\sqrt\pi\,\mathrm{Kn})$.
+$\mathrm{Kn}=\lambda/L$ uses the hard-sphere mean free path everywhere in the interface. Solvers that define $\lambda$ by the VHS model convert. The rarefaction parameter of the kinetic equations is $\delta=p_0L/(\mu_0v_0)$ with $v_0=\sqrt{2kT_0/m}$, and for hard spheres $\delta=8/(5\sqrt\pi\thinspace\mathrm{Kn})$.
 
 The limits 0.001, 0.1 and 10 between continuum, slip, transition and free molecular flow are conventions (Schaaf and Chambré 1961); nothing jumps there. Velocity slip and temperature jump are, in units of $\mu v_0/p$:
 
@@ -107,7 +107,7 @@ The limits 0.001, 0.1 and 10 between continuum, slip, transition and free molecu
 | Maxwell (1879), Smoluchowski (1898) | 0.886 | 1.662 |
 | Linearised Boltzmann equation, hard spheres (Sone 2007) | 0.987 | 1.890 |
 
-Free flight between two diffuse walls has exact fluxes, with $T$ in units of $T_0$ and $U$ in units of $v_0$: $|P_{xy}|=\rho_0v_0^2\,\Delta U/(2\sqrt\pi)$ for walls of equal temperature $T_0$, and $|q|=\rho_0v_0^3\sqrt{T_1T_2}\,|\sqrt{T_2}-\sqrt{T_1}|/\sqrt\pi$ for walls at rest.
+Free flight between two diffuse walls has exact fluxes, with $T$ in units of $T_0$ and $U$ in units of $v_0$: $|P_{xy}|=\rho_0v_0^2\thinspace\Delta U/(2\sqrt\pi)$ for walls of equal temperature $T_0$, and $|q|=\rho_0v_0^3\sqrt{T_1T_2}\thinspace|\sqrt{T_2}-\sqrt{T_1}|/\sqrt\pi$ for walls at rest.
 
 ## 8. Gas and surface
 
@@ -118,9 +118,9 @@ Velocities are taken relative to the wall; $C_w^2=2kT_w/m$.
 - **Maxwell.** A share $\alpha$ is reflected diffusely, the rest specularly.
 - **Cercignani–Lampis–Lord.** Normal energy and tangential momentum are accommodated separately:
 
-$$K_n=\frac{2v_n'}{\alpha_nC_w^2}\,I_0\!\left(\frac{2\sqrt{1-\alpha_n}\,v_nv_n'}{\alpha_nC_w^2}\right)\exp\!\left(-\frac{v_n'^2+(1-\alpha_n)v_n^2}{\alpha_nC_w^2}\right),$$
+$$K_n=\frac{2v_n'}{\alpha_nC_w^2}\thinspace I_0\negthinspace\left(\frac{2\sqrt{1-\alpha_n}\thinspace v_nv_n'}{\alpha_nC_w^2}\right)\exp\negthinspace\left(-\frac{v_n'^2+(1-\alpha_n)v_n^2}{\alpha_nC_w^2}\right),$$
 
-$$K_t=\frac{1}{\sqrt{\pi\beta}\,C_w}\exp\!\left(-\frac{\left(v_t'-(1-\sigma_t)v_t\right)^2}{\beta C_w^2}\right),\qquad\beta=\sigma_t(2-\sigma_t).$$
+$$K_t=\frac{1}{\sqrt{\pi\beta}\thinspace C_w}\exp\negthinspace\left(-\frac{\left(v_t'-(1-\sigma_t)v_t\right)^2}{\beta C_w^2}\right),\qquad\beta=\sigma_t(2-\sigma_t).$$
 
 All four obey reciprocity: a gas in equilibrium with the wall stays in equilibrium, which the tests check. An accommodation coefficient is measured in the interface as $(E_i-E_r)/(E_i-E_w)$. The preset values near 0.95, 0.85 and 0.45 for argon, nitrogen and helium are thermal accommodation coefficients measured on untreated surfaces by Trott and co-workers (2011), used here as the diffuse share of Maxwell's model.
 
@@ -144,8 +144,8 @@ $F$ is the number of molecules per simulator.
 
 | Flow | Definition | Exact limits shown |
 |---|---|---|
-| Couette | Plates at $T_0$ sliding with $\mp0.5\,v_0$, hard spheres, diffuse | Navier–Stokes, free flight |
-| Heat between plates | Plates at $T_0$ and $1.5\,T_0$ | Navier–Stokes, free flight |
+| Couette | Plates at $T_0$ sliding with $\mp0.5\thinspace v_0$, hard spheres, diffuse | Navier–Stokes, free flight |
+| Heat between plates | Plates at $T_0$ and $1.5\thinspace T_0$ | Navier–Stokes, free flight |
 | Shock wave | Hard spheres, Mach 2 to 10; the frame follows the shock, whose position is computed from the mass in the domain | Rankine–Hugoniot states |
 | Driven cavity | Square, walls at $T_0$, lid velocity $U\sin^2(\pi x/L)$, hard spheres | |
 | Into the vacuum | Slab of length $L_0$ released at $t=0$ next to a closed end | Free flight; rarefaction wave of the Euler equations |
@@ -164,7 +164,7 @@ The flows with two space dimensions (cavity, transpiration, radiometer) are infi
 4. **Full collision operator.** The fast spectral method of Mouhot and Pareschi (2006) in the form of Gamba, Haack, Hauck and Hu (2017), with $32^3$ velocities. It is used for the relaxation of two streams (chapter 5) and, in a C++ program in `tools/boltzmann1d`, for the plate flows. Mass, momentum and energy are restored by the smallest correction in the least-squares sense; the size of the correction is shown.
 5. **Isotropic gas.** For distributions that depend only on speed the collision integral of hard spheres reduces to two integrals over energy, which the project solves on a grid that maps onto itself. Density and energy are conserved to round-off, and $H$ falls monotonically.
 6. **Navier–Stokes.** Plate flows with $\mu\propto T^\omega$ and variable conductivity, with and without slip; the structure of a shock as a boundary-value problem.
-7. **Physics-informed network.** The equation $\partial_tf=\nu(M[f]-f)$ in one velocity dimension, starting from two humps. The network receives no solution data. Its loss is the mean square of the residual, with the time derivative from automatic differentiation, plus terms for the initial state and for the conserved moments if chosen. "Built in" means $f=f_0+(1-e^{-t})\,g(v)\,N(t,v)$, which satisfies the initial state by construction. The exact solution $M+(f_0-M)e^{-\nu t}$ is used only to measure the error.
+7. **Physics-informed network.** The equation $\partial_tf=\nu(M[f]-f)$ in one velocity dimension, starting from two humps. The network receives no solution data. Its loss is the mean square of the residual, with the time derivative from automatic differentiation, plus terms for the initial state and for the conserved moments if chosen. "Built in" means $f=f_0+(1-e^{-t})\thinspace g(v)\thinspace N(t,v)$, which satisfies the initial state by construction. The exact solution $M+(f_0-M)e^{-\nu t}$ is used only to measure the error.
 8. **Learned collision operator.** A network of 48–96–96–48 units is trained on states and exact collision terms of the isotropic hard-sphere gas and predicts the correction to BGK. The projection removes the density and energy that it would create.
 9. **Surrogates.** Two small networks map the Knudsen number and the position to velocity, temperature, density and flux. They are trained on full Boltzmann solutions at eight Knudsen numbers and tested at seven others.
 10. **Solver on the graphics card.** Up to several million simulators past a cylinder in WebGL 2. Collisions follow the BGK model, so the Prandtl number is 1, and momentum and energy are conserved on average rather than exactly. The interface states both.

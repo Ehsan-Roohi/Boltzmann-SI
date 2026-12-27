@@ -2,7 +2,7 @@
 
 This report says how well the solvers of The Molecular Universe reproduce results that are known independently: exact solutions, kinetic theory, published data, and other methods. The equations are in [SCIENTIFIC_FOUNDATIONS.md](SCIENTIFIC_FOUNDATIONS.md), the sources in [REFERENCES.md](REFERENCES.md).
 
-**93 of 93 checks pass. 87 of 87 automated tests pass.** The file is written by `tools/validation_report.py` from the output of the runs; no number in the tables was typed by hand. Last run: 2026-12-27.
+**93 of 93 checks pass. 88 of 88 automated tests pass.** The file is written by `tools/validation_report.py` from the output of the runs; no number in the tables was typed by hand. Last run: 2026-12-27.
 
 | Solver | Used in chapters | Compared with | Largest difference |
 |---|---|---|---|
@@ -71,6 +71,7 @@ They run in about a minute with `npm test`.
 - pass: text and structure: there are eleven chapters with three levels each
 - pass: text and structure: the build needs no server, no key and no other host
 - pass: the page: describes every chapter in words, under the address of the chapter
+- pass: the documents: write formulas in a way that GitHub does not change
 
 **dsmc.test.ts**
 

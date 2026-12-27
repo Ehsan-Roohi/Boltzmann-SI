@@ -150,3 +150,14 @@ describe('the page', () => {
     }
   });
 });
+
+describe('the documents', () => {
+  it('write formulas in a way that GitHub does not change', () => {
+    const dir = new URL('../', import.meta.url);
+    for (const f of readdirSync(dir).filter((q) => q.endsWith('.md'))) {
+      // backslash and punctuation is an escape in Markdown: \, would become a comma
+      const formulas = readFileSync(new URL(f, dir), 'utf8').match(/\$\$[^$]+\$\$|\$[^$\n]+\$/g) ?? [];
+      expect(formulas.filter((q) => /\\[^A-Za-z0-9\s]/.test(q))).toEqual([]);
+    }
+  });
+});
