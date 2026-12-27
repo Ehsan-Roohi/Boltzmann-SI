@@ -1,0 +1,46 @@
+// Steady plane Couette flow and heat transfer from the FULL nonlinear Boltzmann equation, hard spheres.
+// Space: one dimension, method of characteristics with linear source (second order).
+// Velocity: N^3 uniform grid; collision operator by the fast spectral method (see src/physics/fsm.ts).
+// Iteration: v_y df/dy + nu[f] f = Q+[f], with Anderson-accelerated moments between sweeps.
+// Units: length L, velocity v0 = sqrt(2RT0), density n0. Kn = lambda/L with lambda = 1/(sqrt2 pi d^2 n0).
+// Build: g++ -O3 -march=native -fopenmp -std=c++17 couette.cpp -o couette
+#include "pocketfft_hdronly.h"
+#include <cstdio>
+#include <vector>
+#include <cmath>
+#include <complex>
+#include <string>
+#include <cstring>
+#include <omp.h>
+using namespace std; typedef complex<double> cd; typedef vector<double> V; const double PI=M_PI;
+static int N=32,NR=16; static double Lv=5.6,R; static int n3; static double dv; static V v1d,wv; 
+struct Sph{vector<array<double,3>> p; V w;} sph;
+static void gl(int n,double a,double b,V&x,V&w){x.assign(n,0);w.assign(n,0);for(int i=0;i<(n+1)/2;i++){double z=cos(PI*(i+.75)/(n+.5)),pp=1;for(int it=0;it<100;it++){double p1=1,p2=0;for(int j=0;j<n;j++){double p3=p2;p2=p1;p1=((2*j+1)*z*p2-j*p3)/(j+1);}pp=n*(z*p1-p2)/(z*z-1);double z1=z;z=z1-p1/pp;if(fabs(z-z1)<1e-15)break;}x[i]=.5*(a+b)-.5*(b-a)*z;x[n-1-i]=.5*(a+b)+.5*(b-a)*z;w[i]=(b-a)/((1-z*z)*pp*pp);w[n-1-i]=w[i];}}
+static void leb38(){auto push=[&](array<double,3>q,double w){double s=q[0]!=0?q[0]:(q[1]!=0?q[1]:q[2]);if(s>0){sph.p.push_back(q);sph.w.push_back(2*w);}};double S[2]={1,-1},t=1/sqrt(3.);for(double s:S){push({s,0,0},1./105);push({0,s,0},1./105);push({0,0,s},1./105);}for(double s:S)for(double r:S)for(double u:S)push({s*t,r*t,u*t},9./280);double a=.4597008433809831,b=.8880738339771153,c=1./35;for(double s:S)for(double r:S){push({s*a,r*b,0},c);push({s*b,r*a,0},c);push({s*a,0,r*b},c);push({s*b,0,r*a},c);push({0,s*a,r*b},c);push({0,s*b,r*a},c);}}
+static void prod(int nt,int np){V x,w;gl(nt,-1,1,x,w);for(int i=nt/2;i<nt;i++)for(int j=0;j<np;j++){double c=x[i],s=sqrt(1-c*c),a=2*PI*(j+.25)/np;sph.p.push_back({s*cos(a),c,s*sin(a)});sph.w.push_back(w[i]/np);}}
+struct Op{ V rho,wr; vector<V> G; V lossG; V kx; 
+ void init(double K){ gl(NR,0,R,rho,wr); kx.resize(N); for(int i=0;i<N;i++)kx[i]=i<N/2?i:i-N; lossG.assign(n3,0); G.assign(NR,V(n3)); auto sinc=[](double x){return fabs(x)<1e-8?1.:sin(x)/x;}; int k=0; for(int a=0;a<N;a++)for(int b=0;b<N;b++)for(int c=0;c<N;c++,k++){double q=sqrt(kx[a]*kx[a]+kx[b]*kx[b]+kx[c]*kx[c]);for(int r=0;r<NR;r++){double w=wr[r]*K*rho[r]*rho[r]*rho[r]*4*PI;lossG[k]+=w*sinc(PI*rho[r]*q/Lv);G[r][k]=w*sinc(PI*rho[r]*q/(2*Lv));}} }
+ void fft(vector<cd>&a,bool fwd)const{ pocketfft::shape_t sh{(size_t)N,(size_t)N,(size_t)N}; pocketfft::stride_t st{(ptrdiff_t)(N*N*sizeof(cd)),(ptrdiff_t)(N*sizeof(cd)),(ptrdiff_t)sizeof(cd)}; pocketfft::shape_t ax{0,1,2}; pocketfft::c2c(sh,st,st,ax,fwd,a.data(),a.data(),1.,1); }
+ // gain Qp and collision frequency nu
+ void apply(const double*f,double*Qp,double*nu)const{ vector<cd> F(n3),A(n3),P(n3),Q(n3,0); for(int k=0;k<n3;k++)F[k]=f[k]; fft(F,true); double inv=1./n3; for(auto&z:F)z*=inv; for(int k=0;k<n3;k++)A[k]=F[k]*lossG[k]; fft(A,false); for(int k=0;k<n3;k++)nu[k]=A[k].real();
+  V cx(N),sx(N),cy(N),sy(N),cz(N),sz(N),pr(n3); for(int r=0;r<NR;r++){ fill(pr.begin(),pr.end(),0.); double h=PI*rho[r]/(2*Lv); for(size_t q=0;q<sph.p.size();q++){ for(int i=0;i<N;i++){double m=i==N/2?0:kx[i];cx[i]=cos(h*m*sph.p[q][0]);sx[i]=sin(h*m*sph.p[q][0]);cy[i]=cos(h*m*sph.p[q][1]);sy[i]=sin(h*m*sph.p[q][1]);cz[i]=cos(h*m*sph.p[q][2]);sz[i]=sin(h*m*sph.p[q][2]);} int k=0; for(int a=0;a<N;a++)for(int b=0;b<N;b++){double c1=cx[a]*cy[b]-sx[a]*sy[b],s1=sx[a]*cy[b]+cx[a]*sy[b];for(int c=0;c<N;c++,k++){double e=c1*cz[c]-s1*sz[c]+s1*cz[c]+c1*sz[c];double x=F[k].real(),y=F[k].imag();A[k]=cd((x-y)*e,(x+y)*e);}} fft(A,false); double w=sph.w[q]; for(int j=0;j<n3;j++)pr[j]+=w*A[j].real()*A[j].imag(); }
+   for(int j=0;j<n3;j++)P[j]=pr[j]; fft(P,true); for(int j=0;j<n3;j++)Q[j]+=P[j]*G[r][j]; } fft(Q,false); for(int j=0;j<n3;j++)Qp[j]=Q[j].real()*inv; }
+ // correct the gain so that Q = Qp - nu f conserves mass, momentum and energy
+ void project(const double*f,double*Qp,const double*nu)const{ double A[5][6]={}; int k=0; double ph[5]; ph[0]=1; for(int a=0;a<N;a++)for(int b=0;b<N;b++)for(int c=0;c<N;c++,k++){ph[1]=v1d[a];ph[2]=v1d[b];ph[3]=v1d[c];ph[4]=ph[1]*ph[1]+ph[2]*ph[2]+ph[3]*ph[3];double w=fabs(f[k]),q=Qp[k]-nu[k]*f[k];for(int i=0;i<5;i++){for(int j=i;j<5;j++)A[i][j]+=w*ph[i]*ph[j];A[i][5]+=q*ph[i];}} for(int i=0;i<5;i++)for(int j=0;j<i;j++)A[i][j]=A[j][i]; for(int c=0;c<5;c++){int p=c;for(int r=c+1;r<5;r++)if(fabs(A[r][c])>fabs(A[p][c]))p=r;swap(A[c],A[p]);for(int r=c+1;r<5;r++){double g=A[r][c]/A[c][c];for(int j=c;j<6;j++)A[r][j]-=g*A[c][j];}} double x[5];for(int r=4;r>=0;r--){double s=A[r][5];for(int j=r+1;j<5;j++)s-=A[r][j]*x[j];x[r]=s/A[r][r];} k=0; for(int a=0;a<N;a++)for(int b=0;b<N;b++)for(int c=0;c<N;c++,k++)Qp[k]-=fabs(f[k])*(x[0]+x[1]*v1d[a]+x[2]*v1d[b]+x[3]*v1d[c]+x[4]*(v1d[a]*v1d[a]+v1d[b]*v1d[b]+v1d[c]*v1d[c])); }
+};
+struct Mom{double n,u,T,pxy,pyy,qx,qy,v;};
+static Mom mom(const double*f){double n=0,a1=0,b1=0,e=0;int k=0;for(int a=0;a<N;a++)for(int b=0;b<N;b++)for(int c=0;c<N;c++,k++){double g=f[k];n+=g;a1+=g*v1d[a];b1+=g*v1d[b];e+=g*(v1d[a]*v1d[a]+v1d[b]*v1d[b]+v1d[c]*v1d[c]);}Mom m;m.u=a1/n;m.v=b1/n;m.T=(2./3)*(e/n-m.u*m.u-m.v*m.v);m.pxy=m.pyy=m.qx=m.qy=0;k=0;for(int a=0;a<N;a++)for(int b=0;b<N;b++)for(int c=0;c<N;c++,k++){double x=v1d[a]-m.u,y=v1d[b]-m.v,z=v1d[c],q=x*x+y*y+z*z,g=f[k];m.pxy+=g*x*y;m.pyy+=g*y*y;m.qx+=.5*g*q*x;m.qy+=.5*g*q*y;}double d=dv*dv*dv;m.n=n*d;m.pxy*=d;m.pyy*=d;m.qx*=d;m.qy*=d;return m;}
+int main(int argc,char**argv){ double Kn=1,U=.5,T1=1; int ny=33; string out="out.json"; double tol=2e-6; int maxit=600,ang=0; for(int i=1;i+1<argc;i+=2){string a=argv[i];string b=argv[i+1];if(a=="-Kn")Kn=stod(b);if(a=="-U")U=stod(b);if(a=="-T1")T1=stod(b);if(a=="-ny")ny=stoi(b);if(a=="-o")out=b;if(a=="-tol")tol=stod(b);if(a=="-N")N=stoi(b);if(a=="-Lv")Lv=stod(b);if(a=="-nr")NR=stoi(b);if(a=="-it")maxit=stoi(b);if(a=="-ang")ang=stoi(b);}
+ n3=N*N*N;dv=2*Lv/N;v1d.resize(N);for(int i=0;i<N;i++)v1d[i]=-Lv+(i+.5)*dv; R=.92*Lv; if(ang)prod(ang,ang);else leb38(); Op op; double K=1/(sqrt(2.)*Kn); op.init(K); // sigma n0 L = 1/(sqrt2 Kn)
+ V y(ny); for(int j=0;j<ny;j++){double s=(double)j/(ny-1);y[j]=s-.75*sin(2*PI*s)/(2*PI);} vector<V> f(ny,V(n3)),Q(ny,V(n3)),nu(ny,V(n3)); auto maxw=[&](double n,double u,double T,V&g){int k=0;for(int a=0;a<N;a++)for(int b=0;b<N;b++)for(int c=0;c<N;c++,k++){double x=v1d[a]-u;g[k]=n/pow(PI*T,1.5)*exp(-(x*x+v1d[b]*v1d[b]+v1d[c]*v1d[c])/T);}}; V w0(n3),w1(n3); maxw(1,-U,1,w0); maxw(1,U,T1,w1);
+ double de=.9027/Kn; for(int j=0;j<ny;j++){double s=.5+(y[j]-.5)*de/(de+2);maxw(1/(1+(T1-1)*s),-U+2*U*s,1+(T1-1)*s,f[j]);} double res=1;int it=0; vector<Mom> m(ny),mo(ny); double t0=omp_get_wtime();
+ // Anderson acceleration on the full distribution is too large; a two-level Aitken step on the moment shift is enough here
+ for(it=0;it<maxit;it++){
+  #pragma omp parallel for schedule(dynamic,1)
+  for(int j=0;j<ny;j++){ op.apply(f[j].data(),Q[j].data(),nu[j].data()); op.project(f[j].data(),Q[j].data(),nu[j].data()); }
+  double in0=0,o0=0,in1=0,o1=0; for(int b=0;b<N;b++){for(int a=0;a<N;a++)for(int c=0;c<N;c++){int k=(a*N+b)*N+c;if(v1d[b]>0){in0+=v1d[b]*w0[k];o1+=v1d[b]*f[ny-1][k];}else{in1-=v1d[b]*w1[k];o0-=v1d[b]*f[0][k];}}} double n0=o0/in0,n1=o1/in1;
+  #pragma omp parallel for schedule(static)
+  for(int b=0;b<N;b++){ double vy=v1d[b]; for(int a=0;a<N;a++)for(int c=0;c<N;c++){int k=(a*N+b)*N+c; if(vy>0){double g=n0*w0[k];f[0][k]=g;for(int j=0;j<ny-1;j++){double h=y[j+1]-y[j],na=nu[j][k],nb=nu[j+1][k],t=.5*(na+nb)*h/vy,e=exp(-t),q=t>1e-4?(1-e)/t:1-t/2+t*t/6;double s0=Q[j][k]/na,s1=Q[j+1][k]/nb;g=g*e+s0*(q-e)+s1*(1-q);f[j+1][k]=g;}} else {double g=n1*w1[k];f[ny-1][k]=g;for(int j=ny-1;j>0;j--){double h=y[j]-y[j-1],na=nu[j][k],nb=nu[j-1][k],t=-.5*(na+nb)*h/vy,e=exp(-t),q=t>1e-4?(1-e)/t:1-t/2+t*t/6;double s0=Q[j][k]/na,s1=Q[j-1][k]/nb;g=g*e+s0*(q-e)+s1*(1-q);f[j-1][k]=g;}} } }
+  double mass=0; for(int j=0;j<ny;j++){m[j]=mom(f[j].data());if(j)mass+=.5*(m[j].n+m[j-1].n)*(y[j]-y[j-1]);} for(auto&g:f)for(auto&z:g)z/=mass; for(auto&q:m){q.n/=mass;q.pxy/=mass;q.pyy/=mass;q.qx/=mass;q.qy/=mass;} res=0;for(int j=0;j<ny;j++)res=max(res,max(fabs(m[j].u-mo[j].u),max(fabs(m[j].T-mo[j].T),fabs(m[j].n-mo[j].n)))); mo=m;
+  if(it%20==0||res<tol){printf("it %d res %.2e pxy %.6f %.6f qy %.6f %.0fs\n",it,res,m[0].pxy,m[ny/2].pxy,m[0].qy+m[0].pxy*m[0].u,omp_get_wtime()-t0);fflush(stdout);} if(res<tol)break; }
+ FILE*o=fopen(out.c_str(),"w"); fprintf(o,"{\"Kn\":%g,\"U\":%g,\"T1\":%g,\"N\":%d,\"Lv\":%g,\"ny\":%d,\"iterations\":%d,\"residual\":%.3e",Kn,U,T1,N,Lv,ny,it,res); auto dump=[&](const char*n,auto g){fprintf(o,",\"%s\":[",n);for(int j=0;j<ny;j++)fprintf(o,"%s%.6g",j?",":"",g(j));fprintf(o,"]");}; dump("y",[&](int j){return y[j];}); dump("n",[&](int j){return m[j].n;}); dump("u",[&](int j){return m[j].u;}); dump("T",[&](int j){return m[j].T;}); dump("pxy",[&](int j){return m[j].pxy;}); dump("qy",[&](int j){return m[j].qy;}); dump("qx",[&](int j){return m[j].qx;}); fprintf(o,"}\n"); fclose(o); }

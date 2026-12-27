@@ -1,0 +1,39 @@
+{
+  "name": "molecular-universe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Molecular Universe: from individual molecules to the Boltzmann equation. An interactive 3D laboratory for kinetic theory.",
+  "author": "Dr. Ehsan Roohi, University of Massachusetts Amherst",
+  "license": "MIT",
+  "homepage": "https://ehsan-roohi.github.io/Boltzmann-SI/molecular-universe/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ehsan-Roohi/Boltzmann-SI.git",
+    "directory": "molecular-universe"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.ts",
+    "release": "npm run build && node tools/release.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/commissioner": "^6.0.1",
+    "katex": "^0.19.4",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

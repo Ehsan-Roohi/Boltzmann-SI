@@ -1,0 +1,1093 @@
+/** Chapter 1. The air around you: a continuous zoom from a room to single molecules. */
+import * as THREE from 'three';
+import { Chapter, type Level, type Region, type TourStep } from '../app/chapter';
+import { GasBox } from '../app/gasbox';
+import { Cloud, SHARED } from '../engine/cloud';
+import { Room, ROOM } from '../engine/room';
+import { REDUCED } from '../engine/rig';
+import { SPEED, speciesRGB } from '../engine/colors';
+import { button, buttons, group, readout, slider, toggle, type Control, type Readout } from '../ui/controls';
+import { eng, fmt, h, int, sup } from '../ui/dom';
+import { ATM, KB, meanSpacing } from '../physics/constants';
+import { cMean } from '../physics/gases';
+import type { LabelHandle } from '../engine/stage';
+import type { App } from '../app/app';
+import { Rng } from '../physics/rng';
+
+const TOP = 0.49,
+  BOTTOM = -9.32,
+  NDOT = 4200; // log10 of the picture height in metres
+const MARKS: [number, string][] = [
+  [0.3, 'The room'],
+  [-2, 'One centimetre'],
+  [-4.35, 'A pollen grain, 30 µm'],
+  [-6.27, 'Green light, 0.54 µm'],
+  [-7.18, 'Mean free path, 66 nm'],
+  [-8.46, 'Molecular spacing, 3.4 nm'],
+  [-9.2, 'One molecule'],
+];
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+const OBJ_V =
+  'in vec3 position; in vec3 normal; uniform mat4 modelViewMatrix, projectionMatrix; uniform mat3 normalMatrix; out vec3 vN, vP; void main(){ vN = normalize(normalMatrix * normal); vec4 m = modelViewMatrix * vec4(position, 1.); vP = m.xyz; gl_Position = projectionMatrix * m; }';
+const OBJ_F =
+  'precision highp float; in vec3 vN, vP; uniform vec3 uCol, uSunC, uAmb; uniform float uA, uSoft; out vec4 o; void main(){ vec3 n = normalize(vN), v = normalize(-vP); if (dot(n, v) < 0.) n = -n; float d = max(dot(n, normalize(vec3(-.55, .62, .35))), 0.); float w = max(0., dot(n, normalize(vec3(-.55, .62, .35))) * .5 + .5); float rim = pow(1. - max(dot(n, v), 0.), 2.5); vec3 c = uCol * (uAmb * (.55 + .45 * n.y) + uSunC * mix(d, w * w, uSoft)) + uSunC * rim * .16; o = vec4(c, uA); }';
+
+/** Chapter 1: from a sunlit room to a single molecule in one uninterrupted zoom. */
+export class AirChapter extends Chapter {
+  readonly id = 'air';
+  readonly immersed = true;
+  readonly title = 'The air around you';
+  readonly short = 'Air';
+  readonly blurb =
+    'Start in a quiet room and keep zooming, through dust and past the limit of light, until single molecules of nitrogen, oxygen and argon come into view.';
+  readonly story: Record<Level, string> = {
+    1: `The air of this room looks empty and still. It holds about two billion billion billion molecules, and none of them is still.
+
+**Scroll, pinch or drag the scale** to fall into the sunbeam. You pass a pollen grain, then smoke. Below half a micrometre light is too coarse to show anything, and the picture becomes a calculation.
+
+At the bottom are the molecules of air: nitrogen, oxygen, now and then an argon atom. They fly at hundreds of metres per second. What surprises most people is the space between them.`,
+    2: `The number of molecules in a volume follows from pressure and temperature alone:
+
+$$n=\\frac{p}{kT}.$$
+
+At 20 °C and one atmosphere this is $2.50\\times10^{25}$ per cubic metre, so each molecule has a cube of side $n^{-1/3}=3.4$ nm to itself. The molecules are about 0.37 nm across.
+
+Three lengths are well separated: **diameter** 0.37 nm, **spacing** 3.4 nm, **mean free path** 66 nm. That separation is what makes a gas a gas.
+
+Press **Gather the molecules** to pack them together. They fill less than a thousandth of the box.`,
+    3: `Below about 70 nm of picture height every molecule in view is computed, one to one, by event-driven molecular dynamics at the true number density. Above it, dots stand for a stated number of molecules.
+
+**What the diameter means.** A molecule has no edge. The value used is the hard-sphere diameter that reproduces the measured viscosity at this temperature, $d^2=\\tfrac{5}{16}\\sqrt{mkT/\\pi}/\\mu$. Collision models with other angle laws give 4.1 Å for the same nitrogen. The dumbbells use van der Waals radii and are only for the eye.
+
+**Volume fraction** is $\\phi=n\\pi d^3/6\\approx7\\times10^{-4}$. **Excluded volume** is another matter: the centre of one sphere is kept out of a sphere of radius $d$ around another, eight molecular volumes for a pair, four per molecule, which is van der Waals’ $b$. **Packing** wastes room: equal spheres fill at most 74 %.`,
+  };
+  static room: Room | null = null;
+  static loading: Promise<void> | null = null;
+  static load(app: App, progress: (p: number) => void): Promise<void> {
+    if (!AirChapter.loading) {
+      const r = (AirChapter.room = new Room());
+      const small = app.stage.quality.name === 'low' || app.stage.quality.name === 'medium';
+      r.steps = small ? 16 : 32;
+      r.scale = app.stage.quality.name === 'low' ? 0.7 : 1;
+      AirChapter.loading = r.load('./room/', small, progress);
+    }
+    return AirChapter.loading;
+  }
+
+  lead = 150;
+  z = TOP;
+  private zt = TOP;
+  private gas!: GasBox;
+  private T = 293.15;
+  private p = ATM;
+  private k = 0;
+  private factor = 1;
+  private playing = true;
+  private dots!: Cloud;
+  private dotSeed!: Float32Array;
+  private micro = new THREE.Group();
+  private objs: {
+    o: THREE.Object3D;
+    at: THREE.Vector3;
+    size: number;
+    label: LabelHandle;
+    mats: THREE.RawShaderMaterial[];
+    dy: number;
+  }[] = [];
+  private images: THREE.Mesh[] = [];
+  private axis!: Float32Array;
+  private spin!: Float32Array;
+  private seen!: Uint32Array;
+  private R: Record<string, Readout> = {};
+  private ruler!: HTMLElement;
+  private knob!: HTMLElement;
+  private now!: HTMLElement;
+  private show = { N2: true, O2: true, Ar: true, v: false, dist: false, hit: true };
+  private pack = 0;
+  private packing = false;
+  private packPos!: Float32Array;
+  private packInfo = { side: 0, frac: 0, solid: 0 };
+  private labels: Record<string, LabelHandle> = {};
+  private frameN = 0;
+  private intro: { t: number; T: number; done: () => void } | null = null;
+  private stood = 1;
+  private lastBadge = '';
+  private cT!: Control;
+  private cP!: Control;
+  private flash: { i: number; j: number; t: number }[] = [];
+  private rng = new Rng(9);
+  private packBtn!: HTMLButtonElement;
+  private drag = false;
+
+  transport = {
+    playing: () => this.playing,
+    toggle: () => {
+      this.playing = !this.playing;
+    },
+    rate: {
+      min: 0.1,
+      max: 10,
+      get: () => this.factor,
+      set: (v: number) => {
+        this.factor = v;
+      },
+      label: () => (this.z > -5.6 ? 'real time' : `1 s shows ${eng(this.ps() * 1e-12, 's', 2)}`),
+    },
+  };
+  tour: TourStep[] = [
+    {
+      say: 'A room of ninety cubic metres, at 20 degrees Celsius and normal pressure. It holds about 2 × 10²⁷ molecules of air. We go down into the sunbeam.',
+      do: () => {
+        this.go(TOP);
+      },
+      pose: { yaw: 0.915, pitch: 0.104 },
+    },
+    {
+      say: 'A pollen grain, thirty micrometres across. The room behind it is out of focus, as it would be under a microscope.',
+      do: () => this.go(-3.95, 5),
+    },
+    {
+      say: 'Particles smaller than the wavelength of light cannot be seen with light. From here on the picture is calculated.',
+      do: () => this.go(-6.25, 4),
+    },
+    {
+      say: 'Every sphere is now one molecule, at the true density of air. There are more than six thousand in a cube 64 nanometres wide.',
+      do: () => this.go(-7.12, 4),
+    },
+    {
+      say: 'Between neighbours there is about ten times the size of a molecule of nothing at all.',
+      do: () => {
+        this.go(-8.35, 4);
+      },
+    },
+    {
+      say: 'If we gather all of them into one corner, they fill less than a thousandth of the box. The rest is empty space.',
+      do: () => {
+        this.go(-7.02, 3);
+        setTimeout(() => this.gather(true), 2600);
+      },
+    },
+  ];
+
+  async enter(root: THREE.Group, panel: HTMLElement): Promise<void> {
+    await AirChapter.load(this.app, () => undefined);
+    const st = this.app.stage,
+      r = st.rig,
+      narrow = st.upright;
+    st.camera.near = 0.05;
+    st.lens(narrow ? 60 : 40);
+    r.min = r.max = 10 / (2 * Math.tan((st.camera.fov * Math.PI) / 360));
+    r.set({ target: [0, 0, 0], yaw: 0.915, pitch: 0.104, dist: r.min });
+    r.pan = false;
+    r.pitchMin = -0.9;
+    r.pitchMax = 1.1;
+    r.onZoom = (l) => {
+      this.zt = Math.max(BOTTOM, Math.min(TOP, this.zt + l * 0.62));
+      this.intro = null;
+      return true;
+    };
+    st.onRender = (g) => this.draw(g);
+    this.dots = new Cloud(NDOT * 3, { minPx: 1.15, flat: 1 });
+    root.add(this.dots.mesh, this.micro);
+    this.dotSeed = new Float32Array(NDOT * 3);
+    for (let i = 0; i < NDOT * 3; i++) this.dotSeed[i] = this.rng.next() - 0.5;
+    this.buildMicro();
+    this.rebuild();
+    this.buildImages(root);
+    const R = (this.R = {
+      n: readout('Number density', '', { sym: 'n' }),
+      sp: readout('Space between neighbours', '', { sym: 'n^{-1/3}' }),
+      d: readout('Diameter of a nitrogen molecule', 'nm', { sym: 'd' }),
+      l: readout('Mean free path', '', { sym: '\\lambda' }),
+      nu: readout('Collisions of one molecule', 'per second'),
+      v: readout('Mean speed of nitrogen', 'm/s', { sym: '\\bar c' }),
+      room: readout('Molecules in this room (90 m³)'),
+      phi: readout('Volume taken by the molecules themselves', '', { sym: '\\phi' }),
+      pk: readout('All of them packed'),
+      ex: readout('Excluded volume'),
+    });
+    R.ex.el.dataset.min = '3';
+    this.cT = slider({
+      label: 'Temperature',
+      sym: 'T',
+      min: 100,
+      max: 1500,
+      value: this.T,
+      step: 1,
+      format: (v) => `${int(v)} K, ${int(v - 273.15)} °C`,
+      live: false,
+      on: (v) => {
+        this.T = v;
+        this.rebuild();
+        this.facts();
+      },
+    });
+    this.cP = slider({
+      label: 'Pressure',
+      sym: 'p',
+      min: 1e-2,
+      max: 30,
+      value: 1,
+      log: true,
+      format: (v) => `${fmt(v, 2)} atm`,
+      live: false,
+      on: (v) => {
+        this.p = v * ATM;
+        this.rebuild();
+        this.facts();
+      },
+    });
+    this.packBtn = button('Gather the molecules', () => this.gather(!this.packing), 'main');
+    panel.append(
+      group('The gas', this.cT.el, this.cP.el, R.n.el, R.room.el),
+      group('Three lengths', R.d.el, R.sp.el, R.l.el),
+      group('Motion', R.v.el, R.nu.el),
+      group('How empty is a gas?', R.phi.el, R.pk.el, R.ex.el, buttons(this.packBtn)),
+      group(
+        'Layers',
+        toggle({
+          label: 'Nitrogen',
+          value: true,
+          on: (v) => {
+            this.show.N2 = v;
+          },
+        }).el,
+        toggle({
+          label: 'Oxygen',
+          value: true,
+          on: (v) => {
+            this.show.O2 = v;
+          },
+        }).el,
+        toggle({
+          label: 'Argon',
+          value: true,
+          on: (v) => {
+            this.show.Ar = v;
+          },
+        }).el,
+        toggle({
+          label: 'Velocities',
+          value: false,
+          on: (v) => {
+            this.show.v = v;
+          },
+        }).el,
+        toggle({
+          label: 'Distances to neighbours',
+          value: false,
+          on: (v) => {
+            this.show.dist = v;
+          },
+        }).el,
+        toggle({
+          label: 'Mark collisions',
+          value: true,
+          on: (v) => {
+            this.show.hit = v;
+          },
+        }).el,
+      ),
+    );
+    this.buildRuler();
+    this.facts();
+    this.badge = { kind: 'room', text: 'x' };
+    SHARED.uShaft.value = 0.6;
+  }
+  exit(): void {
+    this.apart = this.apartS = 0;
+    this.lead = 150;
+    this.app.root.classList.remove('apart');
+    this.dots.dispose();
+    this.intro = null;
+    this.images = [];
+    this.app.stage.camera.near = 0.02;
+  }
+  reset(): void {
+    this.apart = 0;
+    this.packing = false;
+    this.packBtn.textContent = 'Gather the molecules';
+    this.cT.set(293.15, true);
+    this.cP.set(1, true);
+    this.T = 293.15;
+    this.p = ATM;
+    this.factor = 1;
+    this.app.syncRate();
+    this.rebuild();
+    this.facts();
+    this.go(TOP, 3);
+  }
+  private ps(): number {
+    return this.factor * Math.pow(10, Math.min(1.7, Math.max(-0.15, 1.55 + (this.z + 7) * 0.78)));
+  }
+  /** Travel to a scale in the given time. */
+  go(z: number, seconds = 3): void {
+    if (REDUCED) seconds = 0.01;
+    const a = this.z;
+    this.zt = z;
+    this.intro = { t: 0, T: seconds, done: () => undefined };
+    this.fromZ = a;
+  }
+  private fromZ = TOP;
+  /** The opening: from one molecule outwards to the whole room. */
+  opening(done: () => void): void {
+    this.z = this.zt = -9.12;
+    this.fromZ = -9.12;
+    this.zt = TOP;
+    this.intro = { t: -0.8, T: REDUCED ? 0.02 : 11, done };
+  }
+
+  private buildRuler(): void {
+    const el = this.app.addExtra(
+      h('div', {
+        class: 'ruler',
+        role: 'slider',
+        tabindex: 0,
+        'aria-label': 'Scale of the picture',
+        'aria-valuemin': BOTTOM,
+        'aria-valuemax': TOP,
+      }),
+    );
+    this.ruler = el;
+    const bar = h('div', { class: 'bar' }),
+      y = (z: number) => `${((TOP - z) / (TOP - BOTTOM)) * 100}%`;
+    el.append(bar);
+    for (let e = 0; e >= -9; e--)
+      bar.append(h('i', { class: 'tick', style: `top:${y(e)};width:${e % 3 === 0 ? 11 : 6}px` }));
+    for (const [z, n] of MARKS)
+      el.append(
+        h(
+          'button',
+          {
+            class: 'mk',
+            type: 'button',
+            style: `top:${y(z)}`,
+            onclick: () => this.go(z, 1.4 + Math.abs(z - this.z) * 0.45),
+          },
+          n,
+        ),
+      );
+    this.knob = h('i', { class: 'knob' });
+    this.now = h('span', { class: 'now' });
+    el.append(this.now);
+    bar.append(this.knob);
+    const at = (e: PointerEvent) => {
+      const b = bar.getBoundingClientRect();
+      this.intro = null;
+      this.zt = Math.max(BOTTOM, Math.min(TOP, TOP - ((e.clientY - b.top) / b.height) * (TOP - BOTTOM)));
+    };
+    bar.addEventListener('pointerdown', (e) => {
+      this.drag = true;
+      bar.setPointerCapture(e.pointerId);
+      at(e);
+    });
+    bar.addEventListener('pointermove', (e) => {
+      if (this.drag) at(e);
+    });
+    bar.addEventListener('pointerup', () => {
+      this.drag = false;
+    });
+    el.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowDown' ? -0.25 : e.key === 'ArrowUp' ? 0.25 : 0;
+      if (d) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.intro = null;
+        this.zt = Math.max(BOTTOM, Math.min(TOP, this.zt + d));
+      }
+    });
+  }
+  private obj(
+    geo: THREE.BufferGeometry | THREE.Object3D,
+    at: [number, number, number],
+    size: number,
+    name: string,
+    col: [number, number, number],
+    soft = 0.3,
+    dy = 0.62,
+  ): void {
+    const mats: THREE.RawShaderMaterial[] = [],
+      mk = () => {
+        const m = new THREE.RawShaderMaterial({
+          glslVersion: THREE.GLSL3,
+          vertexShader: OBJ_V,
+          fragmentShader: OBJ_F,
+          transparent: true,
+          side: THREE.DoubleSide,
+          uniforms: {
+            uCol: { value: new THREE.Vector3(...col) },
+            uSunC: { value: new THREE.Vector3(1.25, 1.1, 0.88) },
+            uAmb: { value: new THREE.Vector3(0.5, 0.56, 0.66) },
+            uA: { value: 1 },
+            uSoft: { value: soft },
+          },
+        });
+        mats.push(m);
+        return m;
+      };
+    let o: THREE.Object3D;
+    if (geo instanceof THREE.BufferGeometry) o = new THREE.Mesh(geo, mk());
+    else {
+      o = geo;
+      const m = mk();
+      geo.traverse((q) => {
+        if ((q as THREE.Mesh).isMesh) (q as THREE.Mesh).material = m;
+      });
+    }
+    o.traverse((q) => {
+      q.frustumCulled = false;
+      q.renderOrder = 2;
+    });
+    const g = new THREE.Group();
+    g.add(o);
+    this.micro.add(g);
+    this.objs.push({
+      o: g,
+      at: new THREE.Vector3(...at),
+      size,
+      label: this.app.stage.label(name, new THREE.Vector3()),
+      mats,
+      dy,
+    });
+  }
+  /** Things of known size on the way down. Shapes are illustrative; sizes are real. All geometry has unit size. */
+  private buildMicro(): void {
+    this.objs = [];
+    this.micro.clear();
+    const r = this.rng,
+      noise = (g: THREE.BufferGeometry, a: number, f: number) => {
+        const p = g.getAttribute('position') as THREE.BufferAttribute,
+          v = new THREE.Vector3(),
+          s = Array.from({ length: 5 }, () =>
+            new THREE.Vector3(r.normal(), r.normal(), r.normal()).multiplyScalar(f),
+          );
+        for (let i = 0; i < p.count; i++) {
+          v.fromBufferAttribute(p, i);
+          let q = 0;
+          for (const w of s) q += Math.sin(v.dot(w) * 2 + w.x * 9);
+          v.multiplyScalar(1 + (a * q) / 5);
+          p.setXYZ(i, v.x, v.y, v.z);
+        }
+        g.computeVertexNormals();
+        return g;
+      };
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 14; i++) {
+      const t = i / 14 - 0.5;
+      pts.push(new THREE.Vector3(t, 0.1 * Math.sin(t * 5.2) + 0.02 * r.normal(), 0.08 * Math.cos(t * 4)));
+    }
+    this.obj(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, 0.0105, 12),
+      [0.34e-3, -0.2e-3, -0.35e-3],
+      1.5e-3,
+      'Cotton fibre, 15 µm thick',
+      [0.8, 0.78, 0.74],
+      0.8,
+      0.16,
+    );
+    const pol = new THREE.Group(),
+      core = new THREE.Mesh(noise(new THREE.IcosahedronGeometry(0.42, 24), 0.012, 9));
+    pol.add(core);
+    for (let i = 0; i < 170; i++) {
+      const t = Math.acos(1 - (2 * (i + 0.5)) / 170),
+        f = i * 2.39996,
+        d = new THREE.Vector3(Math.sin(t) * Math.cos(f), Math.cos(t), Math.sin(t) * Math.sin(f)),
+        c = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.085, 9));
+      c.position.copy(d).multiplyScalar(0.455);
+      c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      pol.add(c);
+    }
+    this.obj(pol, [-19e-6, 7e-6, -14e-6], 30e-6, 'Pollen grain, 30 µm', [0.86, 0.66, 0.34], 0.75);
+    this.obj(
+      noise(noise(noise(new THREE.IcosahedronGeometry(0.5, 44), 0.34, 2.2), 0.09, 8), 0.035, 22),
+      [1.9e-6, -0.9e-6, -1.4e-6],
+      2.4e-6,
+      'Mineral dust, 2.4 µm',
+      [0.62, 0.53, 0.44],
+      0.35,
+    );
+    const bac = new THREE.CapsuleGeometry(0.19, 0.62, 12, 28);
+    bac.rotateZ(0.7);
+    noise(bac, 0.05, 3.4);
+    this.obj(bac, [-1.45e-6, 0.55e-6, -0.4e-6], 1.9e-6, 'Airborne bacterium, 2 µm', [0.6, 0.7, 0.55], 0.85);
+    const soot = new THREE.Group(),
+      P: THREE.Vector3[] = [new THREE.Vector3()];
+    while (P.length < 34) {
+      const a = P[Math.floor(Math.pow(r.next(), 0.55) * P.length)],
+        d = new THREE.Vector3(r.normal(), r.normal(), r.normal()).normalize(),
+        q = a.clone().addScaledVector(d, 0.105);
+      if (P.every((w) => w.distanceTo(q) > 0.1)) P.push(q);
+    }
+    const cen = P.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / P.length);
+    for (const q of P) {
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.055, 4));
+      m.position.copy(q).sub(cen);
+      soot.add(m);
+    }
+    this.obj(soot, [0.115e-6, 0.035e-6, -0.06e-6], 0.3e-6, 'Soot, spherules of 30 nm', [0.3, 0.33, 0.38], 0.2);
+  }
+  private rebuild(): void {
+    this.gas = GasBox.air(this.T, this.p, this.app.stage.quality.molecules, 21);
+    this.gas.S = 1;
+    const md = this.gas.md,
+      N = md.n;
+    this.axis = new Float32Array(N * 3);
+    this.spin = new Float32Array(N * 4);
+    this.seen = new Uint32Array(N).fill(0xffffffff);
+    let b = 0,
+      best = 1e9;
+    for (let i = 0; i < N; i++) {
+      const d = Math.hypot(md.x[i] - this.gas.L[0] / 2, md.y[i] - this.gas.L[1] / 2, md.z[i] - this.gas.L[2] / 2);
+      if (md.sp[i] === 0 && d < best) {
+        best = d;
+        b = i;
+      }
+    }
+    this.k = b;
+    this.flash = [];
+    md.onCollision = (i, j, t) => {
+      this.flash.push({ i, j, t });
+      if (this.flash.length > 260) this.flash.shift();
+    };
+    // face-centred cubic packing of N spheres in one corner, ordered from the corner outwards
+    const d = this.gas.d[0],
+      a = d * Math.SQRT2,
+      m = Math.ceil(Math.cbrt(N / 4)) + 1,
+      L: { x: number; y: number; z: number; k: number }[] = [];
+    for (let x = 0; x < m; x++)
+      for (let y = 0; y < m; y++)
+        for (let z = 0; z < m; z++)
+          for (const [u, v, w] of [
+            [0, 0, 0],
+            [0.5, 0.5, 0],
+            [0.5, 0, 0.5],
+            [0, 0.5, 0.5],
+          ]) {
+            const X = (x + u) * a + d / 2,
+              Y = (y + v) * a + d / 2,
+              Z = (z + w) * a + d / 2;
+            L.push({ x: X, y: Y, z: Z, k: Math.max(X, Y, Z) + 1e-3 * (X + Y + Z) });
+          }
+    L.sort((p, q) => p.k - q.k);
+    const id = Array.from({ length: N }, (_, i) => i).sort(
+      (p, q) => md.x[p] + md.y[p] + md.z[p] - md.x[q] - md.y[q] - md.z[q],
+    );
+    this.packPos = new Float32Array(N * 3);
+    let mx = 0;
+    for (let i = 0; i < N; i++) {
+      const o = 3 * id[i],
+        q = L[i];
+      this.packPos[o] = q.x;
+      this.packPos[o + 1] = q.y;
+      this.packPos[o + 2] = q.z;
+      mx = Math.max(mx, q.x, q.y, q.z);
+    }
+    let v = 0;
+    for (let i = 0; i < N; i++) v += (4 / 3) * Math.PI * md.r[i] ** 3;
+    const V = this.gas.L[0] ** 3;
+    this.packInfo = { side: mx + d / 2, solid: v / V, frac: v / V / 0.7405 };
+  }
+  private buildImages(root: THREE.Group): void {
+    this.images = [];
+    if (!this.app.stage.quality.images) return;
+    const w = this.app.world.cloud;
+    for (let x = -1; x <= 1; x++)
+      for (let y = -1; y <= 1; y++)
+        for (let z = -1; z <= 1; z++)
+          if (x || y || z) {
+            const m = new THREE.Mesh(w.geo, w.mat);
+            m.frustumCulled = false;
+            m.renderOrder = 1;
+            m.userData.o = [x, y, z];
+            m.visible = false;
+            m.matrixAutoUpdate = true;
+            root.add(m);
+            this.images.push(m);
+          }
+    root.addEventListener('removed', () => undefined);
+  }
+  private facts(): void {
+    const n = this.p / (KB * this.T),
+      g = this.gas,
+      R = this.R,
+      side = Math.cbrt(this.packInfo.frac * ROOM.volume);
+    R.n.set(`${fmt(n)} m⁻³`);
+    R.sp.set(eng(meanSpacing(n), 'm'));
+    R.d.set(fmt(g.d[0]), 'the hard-sphere size that reproduces its viscosity');
+    R.l.set(eng(g.mfp(0) * 1e-9, 'm'), `${int(g.mfp(0) / g.d[0])} diameters`);
+    R.nu.set(fmt(g.rate(0) * 1e12, 2));
+    R.v.set(int(cMean(g.comps[0].gas.m, this.T)));
+    R.room.set(fmt(n * ROOM.volume, 2));
+    R.phi.set(
+      this.packInfo.solid < 0.01
+        ? `${fmt(this.packInfo.solid * 100, 2)} %`
+        : `${fmt(this.packInfo.solid * 100, 2)} %`,
+    );
+    R.pk.set(
+      `a cube ${fmt(side * 100, 2)} cm wide`,
+      'every molecule of this room, stacked like oranges (74 % filled)',
+    );
+    R.ex.set(`${fmt(this.packInfo.solid * 400, 2)} %`, 'four molecular volumes per molecule, the van der Waals b');
+  }
+  private gather(on: boolean): void {
+    this.packing = on;
+    this.packBtn.textContent = on ? 'Let them go' : 'Gather the molecules';
+    if (on && (this.z > -6.9 || this.z < -7.4)) this.go(-7.02, 2.2);
+  }
+
+  region(): Region | null {
+    if (this.z > -6.5) return null;
+    const S = 1e-8 / Math.pow(10, this.z),
+      h = Math.min(9, (this.gas.L[0] / 2) * S);
+    return {
+      min: [-h, -h, -h],
+      max: [h, h, h],
+      unit: { per: 1 / S, name: 'nm' },
+      pull: 'Draw the three gases apart',
+    };
+  }
+  private apart = 0;
+  private apartS = 0;
+  /** Every molecule keeps its place in the box, but each gas gets a box of its own: partial densities side by side. */
+  onPull(v: number): boolean {
+    this.app.root.classList.toggle('apart', v > 0.01);
+    if (v > 0 !== this.apart > 0) {
+      this.lead = v > 0 ? 372 : 150;
+      this.app.layout();
+    }
+    if (v > 0 && this.apart === 0) {
+      const st = this.app.stage,
+        i = st.inset,
+        wide = (10 * (st.width - i.left - i.right)) / st.height;
+      if (this.packing) this.gather(false);
+      this.go(Math.log10((10 * (st.upright ? 3.9 : 3.45) * this.gas.L[0] * 1e-9) / wide), 1.6);
+      st.rig.flyTo({ target: [0, st.upright ? 0.45 : 0, 0], yaw: 0.16, pitch: 0.14 }, 1.6);
+    } else if (v === 0 && this.apart > 0) this.app.stage.rig.flyTo({ target: [0, 0, 0] }, 1.2);
+    this.apart = v;
+    return true;
+  }
+  frame(dt: number): void {
+    this.apartS += (this.apart - this.apartS) * (1 - Math.exp(-dt / 0.35));
+    if (Math.abs(this.apart - this.apartS) < 0.002) this.apartS = this.apart;
+    const st = this.app.stage;
+    this.frameN++;
+    if (this.intro) {
+      const q = this.intro;
+      q.t += dt;
+      const u = Math.min(1, Math.max(0, q.t / q.T)),
+        e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      this.z = this.fromZ + (this.zt - this.fromZ) * e;
+      if (u >= 1) {
+        this.intro = null;
+        q.done();
+      }
+    } else this.z += (this.zt - this.z) * (1 - Math.exp(-dt / 0.2));
+    if (AirChapter.room?.ready) AirChapter.room.update(dt);
+    this.pack += ((this.packing ? 1 : 0) - this.pack) * (1 - Math.exp(-dt / 0.55));
+    if (!this.packing && this.pack < 0.002) this.pack = 0;
+    if (this.playing && this.pack === 0 && this.z < -5.6) this.gas.advance(this.ps() * dt, 8);
+    if (st.rig.mode === 'fly' && this.z < -6.55 && this.pack === 0 && this.apartS === 0) {
+      const q = (this.gas.L[0] * 1e-8) / Math.pow(10, this.z),
+        p = st.rig.flyPos;
+      p.x -= q * Math.round(p.x / q);
+      p.y -= q * Math.round(p.y / q);
+      p.z -= q * Math.round(p.z / q);
+    }
+    const W = Math.pow(10, this.z),
+      U = 10 / W;
+    this.molecules(dt, U * 1e-9, W);
+    this.dotsLayer(U * 1e-9, W);
+    this.objects(U, W);
+    this.hud(W);
+    SHARED.uFog0.value = 10;
+    SHARED.uFogD.value = 0.05 + 0.02 * smooth(-7.6, -7, this.z);
+    void st;
+  }
+  private molecules(dt: number, S: number, W: number): void {
+    const w = this.app.world,
+      g = this.gas,
+      md = g.md,
+      N = md.n,
+      L = g.L[0],
+      AP = this.apartS,
+      vis = AP > 0.01 ? 1 : 1 - smooth(-6.95, -6.55, this.z);
+    w.lines.clear();
+    w.over.clear();
+    for (const k in this.labels) this.labels[k].show = false;
+    if (vis <= 0.001) {
+      w.commit(dt, 0);
+      w.lines.commit();
+      w.over.commit();
+      w.ghost.commit(0);
+      for (const m of this.images) m.visible = false;
+      return;
+    }
+    const t = md.time,
+      foc = smooth(-7.35, -7.75, this.z) * (1 - this.pack) * (1 - AP),
+      o = md.positionOf(this.k),
+      c = [L / 2 + (o[0] - L / 2) * foc, L / 2 + (o[1] - L / 2) * foc, L / 2 + (o[2] - L / 2) * foc],
+      wrap = this.pack === 0,
+      two = W < 60e-9 || this.app.stage.quality.name !== 'low',
+      P = this.pack,
+      e = P * P * (3 - 2 * P),
+      sh = [this.show.N2, this.show.O2, this.show.Ar],
+      col = ['N2', 'O2', 'Ar'].map((q) => speciesRGB(q));
+    let n = 0;
+    const shift = [-1.16 * L * AP, 0, 1.16 * L * AP];
+    const speed = this.show.v;
+    const mag = 1 + 0.9 * smooth(-8.0, -7.1, this.z) + 1.6 * AP,
+      cap = w.cap - 2;
+    for (let i = 0; i < N && n < cap; i++) {
+      const s = md.sp[i];
+      if (!sh[s]) continue;
+      const q = t - md.tl[i];
+      let x = md.x[i] + md.vx[i] * q,
+        y = md.y[i] + md.vy[i] * q,
+        z = md.z[i] + md.vz[i] * q;
+      if (e > 0) {
+        x += (this.packPos[3 * i] - x) * e;
+        y += (this.packPos[3 * i + 1] - y) * e;
+        z += (this.packPos[3 * i + 2] - z) * e;
+      }
+      x -= c[0];
+      y -= c[1];
+      z -= c[2];
+      if (wrap) {
+        x -= L * Math.round(x / L);
+        y -= L * Math.round(y / L);
+        z -= L * Math.round(z / L);
+      }
+      if (AP > 0) x += shift[s];
+      const gas = g.comps[s].gas;
+      let C = col[s];
+      if (speed) C = SPEED.at(g.speed(i) / g.cbar[s]);
+      if (gas.bond && two && e < 0.5) {
+        // two atoms; the axis turns at a thermal rate that changes at collisions (for the eye only)
+        const A = this.axis,
+          B = this.spin;
+        if (this.seen[i] !== md.nc[i]) {
+          this.seen[i] = md.nc[i];
+          const a = [this.rng.normal(), this.rng.normal(), this.rng.normal()],
+            l = Math.hypot(a[0], a[1], a[2]);
+          A[3 * i] = a[0] / l;
+          A[3 * i + 1] = a[1] / l;
+          A[3 * i + 2] = a[2] / l;
+          const b = [this.rng.normal(), this.rng.normal(), this.rng.normal()],
+            d = (b[0] * a[0] + b[1] * a[1] + b[2] * a[2]) / (l * l),
+            v = [b[0] - d * a[0], b[1] - d * a[1], b[2] - d * a[2]],
+            m = Math.hypot(v[0], v[1], v[2]);
+          B[4 * i] = v[0] / m;
+          B[4 * i + 1] = v[1] / m;
+          B[4 * i + 2] = v[2] / m;
+          const I = (gas.m / 4) * gas.bond * gas.bond;
+          B[4 * i + 3] = Math.sqrt((2 * KB * this.T) / I) * 1e-12 * Math.sqrt(-Math.log(this.rng.open()));
+        }
+        const f = B[4 * i + 3] * (t % 1e4),
+          cs = Math.cos(f),
+          sn = Math.sin(f),
+          h2 = (gas.bond / 2) * 1e9 * S * mag,
+          ax = (A[3 * i] * cs + B[4 * i] * sn) * h2,
+          ay = (A[3 * i + 1] * cs + B[4 * i + 1] * sn) * h2,
+          az = (A[3 * i + 2] * cs + B[4 * i + 2] * sn) * h2,
+          r = gas.rvdw * 1e9 * S * mag;
+        w.put(n, x * S + ax, y * S + ay, z * S + az, r);
+        w.color(n++, C, vis);
+        w.put(n, x * S - ax, y * S - ay, z * S - az, r);
+        w.color(n++, C, vis);
+      } else {
+        w.put(
+          n,
+          x * S,
+          y * S,
+          z * S,
+          (e > 0.5 ? md.r[i] : gas.bond ? md.r[i] : gas.rvdw * 1e9) * S * (e > 0.5 ? 1 : mag),
+        );
+        w.color(n++, C, vis);
+      }
+      if (speed && W < 90e-9) {
+        const f = 1.1 * S * 2.2;
+        w.lines.add(
+          x * S,
+          y * S,
+          z * S,
+          x * S + md.vx[i] * f,
+          y * S + md.vy[i] * f,
+          z * S + md.vz[i] * f,
+          C,
+          0.9 * vis,
+          0.05,
+          2.4,
+          0.6,
+        );
+      }
+    }
+    w.commit(dt, n);
+    for (const m of this.images) {
+      const [a, b, d] = m.userData.o as number[];
+      m.position.set(a * L * S, b * L * S, d * L * S);
+      m.visible = W > 14e-9 && this.pack === 0 && AP < 0.01;
+    }
+    if (AP > 0.01) {
+      const h = (L / 2) * S,
+        nm = ['Nitrogen', 'Oxygen', 'Argon'],
+        k = [0, 0, 0];
+      for (let i = 0; i < N; i++) k[md.sp[i]]++;
+      for (let q = 0; q < 3; q++) {
+        const X = shift[q] * S;
+        w.lines.box(X - h, -h, -h, X + h, h, h, [0.66, 0.76, 0.86], 0.55 * AP, 1.1);
+        this.lab(
+          `ap${q}`,
+          this.app.stage.upright
+            ? `${nm[q]} ${((100 * k[q]) / N).toFixed(q === 2 ? 1 : 0)} %`
+            : `${nm[q]}, ${((100 * k[q]) / N).toFixed(q === 2 ? 1 : 0)} %: ${int(k[q])} molecules`,
+          X,
+          h + 0.42,
+          0,
+          AP > 0.55 && sh[q],
+        );
+      }
+    }
+    if (this.show.hit && this.pack === 0 && AP < 0.01 && W < 160e-9) {
+      this.flash = this.flash.filter((q) => t - q.t < this.ps() * 0.55);
+      let m = 0;
+      for (const q of this.flash) {
+        if (m > 60) break;
+        const a = md.positionOf(q.i),
+          u = (t - q.t) / (this.ps() * 0.55);
+        let x = a[0] - c[0],
+          y = a[1] - c[1],
+          z = a[2] - c[2];
+        x -= L * Math.round(x / L);
+        y -= L * Math.round(y / L);
+        z -= L * Math.round(z / L);
+        w.ghost.put(m, x * S, y * S, z * S, (0.5 + 1.6 * u) * S * mag);
+        w.ghost.setColor(m++, [1, 0.96, 0.88], 1 - u);
+      }
+      w.ghost.commit(m);
+    } else w.ghost.commit(0);
+    if (this.pack > 0.02) {
+      const a = (-L / 2) * S,
+        b = a + this.packInfo.side * S;
+      w.lines.box(a, a, a, a + L * S, a + L * S, a + L * S, [0.66, 0.76, 0.86], 0.7 * e, 1.2);
+      w.lines.box(a, a, a, b, b, b, [1, 0.78, 0.4], e, 1.8);
+      this.lab(
+        'pk',
+        `${int(N)} molecules, packed: ${fmt(this.packInfo.side)} nm wide`,
+        (a + b) / 2,
+        b + 0.35,
+        b,
+        e > 0.6,
+      );
+      this.lab('bx', `The box they came from: ${fmt(L, 3)} nm wide`, 0, a + L * S + 0.3, 0, e > 0.6, 'dim');
+    }
+    if (this.show.dist && this.pack === 0 && AP < 0.01 && W < 24e-9) {
+      const near: { d: number; p: number[] }[] = [];
+      for (let i = 0; i < N; i++) {
+        if (i === this.k) continue;
+        const a = md.positionOf(i);
+        let x = a[0] - o[0],
+          y = a[1] - o[1],
+          z = a[2] - o[2];
+        x -= L * Math.round(x / L);
+        y -= L * Math.round(y / L);
+        z -= L * Math.round(z / L);
+        const d = Math.hypot(x, y, z);
+        if (d < 6) near.push({ d, p: [x * S, y * S, z * S] });
+      }
+      near.sort((a, b) => a.d - b.d);
+      near.slice(0, 5).forEach((q, i) => {
+        w.lines.add(0, 0, 0, q.p[0], q.p[1], q.p[2], [0.93, 0.96, 0.98], 0.8, 0.8, 1.2);
+        this.lab(`d${i}`, `${fmt(q.d, 2)} nm`, q.p[0] / 2, q.p[1] / 2, q.p[2] / 2, true, 'dim');
+      });
+    }
+    if (W < 7e-9 && this.pack === 0)
+      this.lab('one', W < 1.6e-9 ? 'Nitrogen, N₂. Atoms 0.11 nm apart' : 'N₂', 0, 0.3 * S + 0.35, 0, true);
+    w.lines.commit();
+    w.over.commit();
+  }
+  private lab(k: string, s: string, x: number, y: number, z: number, on: boolean, cls = ''): void {
+    let l = this.labels[k];
+    if (!l || !l.el.isConnected) l = this.labels[k] = this.app.stage.label('', new THREE.Vector3(), cls);
+    l.show = on;
+    l.at.set(x, y, z);
+    if (l.el.textContent !== s) l.el.textContent = s;
+  }
+  /** Dots placed at random with a fixed number per octave of scale. Each stands for n V / N molecules. */
+  private dotsLayer(S: number, W: number): void {
+    const D = this.dots,
+      n = this.gas.n * 1e-27,
+      f = Math.log2((W * 1e9) / 64) + 1.15;
+    let c = 0;
+    this.stood = 1;
+    const on = smooth(-5.35, -5.9, this.z) * smooth(-7.35, -6.85, this.z) * (1 - Math.min(1, this.apartS * 4));
+    if (on < 0.004) {
+      D.commit(0);
+      return;
+    }
+    let best = 0;
+    for (let q = Math.floor(f) - 1; q <= Math.floor(f) + 1; q++) {
+      if (q < 0) continue;
+      const w = Math.max(0, 1 - Math.abs(q - f) / 1.5) * on;
+      if (w <= 0.01) continue;
+      const L = 64 * Math.pow(2, q),
+        ro = (q % 3) * NDOT * 0,
+        th = q * 1.7,
+        cs = Math.cos(th),
+        sn = Math.sin(th);
+      if (w > best) {
+        best = w;
+        this.stood = Math.max(1, (n * L ** 3) / NDOT);
+      }
+      for (let i = 0; i < NDOT; i++) {
+        const a = this.dotSeed[3 * i + ro],
+          y = this.dotSeed[3 * i + 1],
+          b = this.dotSeed[3 * i + 2];
+        D.put(c, (a * cs - b * sn) * L * S, y * L * S, (a * sn + b * cs) * L * S, 0.004);
+        D.setColor(c++, [0.72, 0.83, 0.96], w);
+      }
+    }
+    D.commit(c);
+  }
+  private objects(U: number, W: number): void {
+    const night = smooth(-5.6, -6.6, this.z);
+    for (const q of this.objs) {
+      const s = q.size * U,
+        far = q.at.length() * U,
+        on = s > 0.1 && s < 60 && far < 32 && this.apartS < 0.01;
+      q.o.visible = on;
+      const vis = smooth(0.1, 0.35, s) * (1 - smooth(14, 40, s));
+      q.label.show = on && s > 0.9 && s < 9;
+      if (!on) continue;
+      q.o.position.copy(q.at).multiplyScalar(U);
+      q.o.scale.setScalar(s);
+      q.o.rotation.y = this.app.stage.time * 0.05;
+      for (const m of q.mats) {
+        m.uniforms.uA.value = vis;
+        (m.uniforms.uSunC.value as THREE.Vector3).set(1.25 - 0.35 * night, 1.1 - 0.12 * night, 0.88 + 0.12 * night);
+        (m.uniforms.uAmb.value as THREE.Vector3).set(0.5 - 0.2 * night, 0.56 - 0.16 * night, 0.66);
+      }
+      q.label.at.copy(q.o.position);
+      q.label.at.y -= s * q.dy + 0.25;
+    }
+    void W;
+  }
+  private hud(W: number): void {
+    const p = ((TOP - this.z) / (TOP - BOTTOM)) * 100;
+    this.knob.style.top = `${p}%`;
+    this.now.style.top = `${p}%`;
+    const s = `${eng(W, 'm', 2)} high`;
+    if (this.now.textContent !== s) {
+      this.now.textContent = s;
+      this.ruler.setAttribute('aria-valuenow', this.z.toFixed(2));
+      this.ruler.setAttribute('aria-valuetext', s);
+    }
+    for (const m of this.ruler.querySelectorAll<HTMLElement>('.mk')) {
+      const d = Math.abs(parseFloat(m.style.top) - p);
+      m.style.opacity = d < 4.5 ? '0' : '1';
+    }
+    if (this.frameN % 8 !== 0) return;
+    let k: typeof this.badge.kind = 'room',
+      t: string;
+    if (this.z > -2.2) t = '**A room of 90 m³** at 20 °C and 1 atm. The dust in the sunbeam is illustrative.';
+    else if (this.z > -5.75) {
+      k = 'illustration';
+      t = '**Shapes are illustrative, sizes are real.** Molecules are far too small and too many to show yet.';
+    } else if (this.z > -6.85 && this.apart < 0.3) {
+      k = 'dot';
+      const e = Math.floor(Math.log10(this.stood));
+      t =
+        this.stood < 1.5
+          ? '**Each dot is about one molecule**, placed at random.'
+          : `**Each dot stands for about ${this.stood < 1e4 ? int(+this.stood.toPrecision(2)) : `${(this.stood / 10 ** e).toFixed(1)} × 10${sup(e)}`} molecules.** Dots are placed at random and show only how they fill space.`;
+    } else {
+      k = 'molecule';
+      t =
+        this.apart > 0.3
+          ? `**Each sphere is one molecule.** The three gases of the air at the same instant, each drawn in a box of its own, 3.5 times its true size.`
+          : this.pack > 0.3
+            ? `**The same ${int(this.gas.N)} molecules, gathered by hand.** This move is an illustration, not a simulation.`
+            : `**Each ${this.z < -7.2 ? 'pair of atoms' : 'sphere'} is one molecule** of ${int(this.gas.N)} computed one by one, at the true density${this.z > -7.9 ? '; drawn a little larger than life' : ''}.`;
+    }
+    if (t !== this.lastBadge) {
+      this.lastBadge = t;
+      this.badge = { kind: k, text: t };
+      this.app.setBadge(this.badge);
+      this.app.syncRate();
+    }
+  }
+  private draw(r: THREE.WebGLRenderer): boolean {
+    const room = AirChapter.room,
+      st = this.app.stage,
+      z = this.z,
+      night = smooth(-5.3, -6.55, z);
+    r.setRenderTarget(null);
+    if (!room?.ready || night >= 1) {
+      r.setClearColor(0x071226, 1);
+      r.clear();
+      st.renderBack(1);
+      r.render(st.scene, st.camera);
+      return true;
+    }
+    const W = Math.pow(10, z),
+      cam = room.camera,
+      v = st.camera;
+    cam.fov = v.fov;
+    cam.aspect = v.aspect;
+    if (v.view?.enabled)
+      cam.setViewOffset(
+        v.view.fullWidth,
+        v.view.fullHeight,
+        v.view.offsetX,
+        v.view.offsetY,
+        v.view.width,
+        v.view.height,
+      );
+    else cam.clearViewOffset();
+    const dir = v.position.clone().normalize(),
+      F = ROOM.focus;
+    let D = Math.max(0.02, W / (2 * Math.tan((v.fov * Math.PI) / 360)));
+    // stay inside the walls whatever the direction
+    const lim = (f: number, d: number, a: number, b: number) =>
+      d > 1e-4 ? (b - f) / d : d < -1e-4 ? (a - f) / d : 1e9;
+    D = Math.min(D, lim(F.x, dir.x, 0.35, 5.72), lim(F.y, dir.y, 0.3, 2.72), lim(F.z, dir.z, -4.65, -0.34));
+    if (st.rig.mode === 'fly') {
+      const m = W / 10,
+        c = (q: number, a: number, b: number) => Math.min(b, Math.max(a, q));
+      cam.position.set(
+        c(F.x + v.position.x * m, 0.35, 5.72),
+        c(F.y + v.position.y * m, 0.12, 2.9),
+        c(F.z + v.position.z * m, -4.75, -0.3),
+      );
+      st.rig.flyPos.set((cam.position.x - F.x) / m, (cam.position.y - F.y) / m, (cam.position.z - F.z) / m);
+      D = Math.max(D, 0.8);
+    } else cam.position.copy(F).addScaledVector(dir, D);
+    cam.quaternion.copy(v.quaternion);
+    cam.updateProjectionMatrix();
+    const blur = Math.min(0.085, 0.085 * Math.pow(smooth(0.75, 0.004, D), 1.7));
+    room.render(r, {
+      blur,
+      dim: 1 - 0.35 * smooth(-3, -5.5, z),
+      night: smooth(-5.2, -6.0, z),
+      refresh: z > -2.3 || this.frameN % 14 === 0 || this.frameN < 4,
+    });
+    if (night > 0) st.renderBack(night);
+    r.clearDepth();
+    r.render(st.scene, st.camera);
+    return true;
+  }
+  parameters() {
+    return {
+      temperature_K: this.T,
+      pressure_Pa: this.p,
+      number_density_m3: this.p / (KB * this.T),
+      picture_height_m: Math.pow(10, this.z),
+      nitrogen_diameter_nm: this.gas.d[0],
+      mean_free_path_nm: this.gas.mfp(0),
+      volume_fraction: this.packInfo.solid,
+    };
+  }
+}

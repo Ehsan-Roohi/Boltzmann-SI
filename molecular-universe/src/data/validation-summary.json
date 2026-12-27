@@ -1,0 +1,52 @@
+{
+ "checks": [
+  93,
+  93
+ ],
+ "tests": [
+  87,
+  87
+ ],
+ "rows": [
+  [
+   "Molecular dynamics",
+   "kinetic theory: collision rate, free path, molecular chaos",
+   "0.3 %"
+  ],
+  [
+   "DSMC, collision step",
+   "kinetic theory: collision rate",
+   "0.1 %"
+  ],
+  [
+   "DSMC, flows between plates",
+   "this project’s Boltzmann solutions",
+   "0.9 % in friction and heat flux"
+  ],
+  [
+   "DSMC, shock waves",
+   "published profiles",
+   "0.3 % in density and temperature, 3.4 % in stress and heat flux"
+  ],
+  [
+   "DSMC, cavity",
+   "published solution",
+   "3.5 % in velocity, noise included"
+  ],
+  [
+   "Spectral solver of the Boltzmann equation",
+   "exact solution",
+   "1.1 × 10⁻⁴ with 32³ velocities"
+  ],
+  [
+   "Kinetic model (Shakhov)",
+   "this project’s Boltzmann solutions",
+   "3.3 %, the error of the model"
+  ],
+  [
+   "Surrogate networks",
+   "Boltzmann solutions they were not trained on",
+   "0.2 % in friction and heat flux"
+  ]
+ ]
+}
