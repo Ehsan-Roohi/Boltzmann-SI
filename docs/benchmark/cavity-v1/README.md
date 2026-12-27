@@ -1,8 +1,13 @@
 # Boltzmann-SI Cavity Benchmark v1
 
+Version 1.1.1 (27 December 2026): correction of `maps/reference/Delta` in `cav_f1_hs.h5` and `cav_f2_hs.h5` (lid Mach 0.55 and 1.1).
+Version 1.1 held only the antisymmetric part in x of the RaySpec Δ there, while `dvm` and `pinn` held the whole Δ, so a direct comparison
+of the arrays gave too large differences (rms 0.020 U and 0.042 U instead of 0.003 U and 0.005 U for the DVM). All three now hold the whole Δ.
+No other array and none of the scores below changed; `score.py` handles both kinds of file.
+
 Version 1.1 (16 December 2026): δ = 10 added.
 
-Archived on Zenodo: [doi:10.5281/zenodo.25310432](https://doi.org/10.5281/zenodo.25310432) (version 1.1; all versions: 10.5281/zenodo.25310431). Please cite this DOI when using the data.
+Archived on Zenodo: [doi:10.5281/zenodo.25310432](https://doi.org/10.5281/zenodo.25310432) (version 1.1, with the two files as they were before the correction; all versions: 10.5281/zenodo.25310431). Please cite this DOI when using the data.
 
 Reference solutions of the **full nonlinear hard-sphere Boltzmann equation** for the rarefied lid-driven cavity,
 from two independent deterministic solvers, with a physics-informed neural network (PINN) solution and a scoring
@@ -39,7 +44,7 @@ script. Part of [Boltzmann-SI](https://ehsan-roohi.github.io/Boltzmann-SI/).
 `data/<case>.h5`:
 * `grid/x` — 80 cell centres (i + 0.5)/80 (same in y).
 * `maps/{reference,dvm,pinn}/<q>` — 80×80 arrays [iy][ix] of (q − rest)/U, rest = 1 for ρ and T, 0 otherwise:
-  `rho ux uy T sxx syy sxy qx qy mxxy Rxy Delta` (Delta: antisymmetric part in x).
+  `rho ux uy T sxx syy sxy qx qy mxxy Rxy Delta` (Delta: its antisymmetric part in x for the slow lids `d01`, `d1`, `d10`; the whole field for `f1`, `f2`).
 * `f/{reference,dvm,pinn}` — reduced distribution ∫ f dv_z at the 10 points `f/points` (names in `f/names`) on the
   velocity grid `f/vx` × `f/vx`, shape (10, nv, nv) [point][iv_y][iv_x]; NaN where not stored.
 * `native/reference` — primary reference on its own clustered nodes (`xn`, arrays [ix][iy], raw moments).

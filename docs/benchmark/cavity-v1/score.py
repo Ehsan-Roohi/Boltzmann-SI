@@ -29,8 +29,9 @@ print(f"{'quantity':9s} {'rms/U':>8s} {'lid':>8s} {'rest':>8s} {'rel L2 %':>9s} 
 for k in R:
     if k not in S.files: continue
     sub = np.asarray(S[k], dtype=float) - rest.get(k, 0.0)
-    if k == "Delta": sub = 0.5 * (sub - sub[:, ::-1])                                    # antisymmetric part in x, as stored
     ref = np.asarray(R[k]) * U                                                           # stored as (q - rest)/U
+    if k == "Delta" and np.abs(ref + ref[:, ::-1]).max() < 1e-5 * np.abs(ref).max():
+        sub = 0.5 * (sub - sub[:, ::-1])                                                 # slow lids: only the antisymmetric part in x is stored
     d = (sub - ref) / U
     print(f"{k:9s} {np.sqrt(np.mean(d**2)):8.4f} {np.sqrt(np.mean(d[lid]**2)):8.4f} {np.sqrt(np.mean(d[~lid]**2)):8.4f} "
           f"{100*np.linalg.norm(sub-ref)/np.linalg.norm(ref):9.3f} {100*np.abs(sub-ref).max()/np.abs(ref).max():10.3f}")
