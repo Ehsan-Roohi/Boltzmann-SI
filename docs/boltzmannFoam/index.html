@@ -7,7 +7,7 @@
 <meta name="description" content="Explore boltzmannFoam v0.14. Compare Mach 10 cylinder and wedge loads with Lofthouse DSMC, inspect Mach 8 X-38 and Orion fields, and download the OpenFOAM solver.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/">
 <link rel="icon" href="../assets/icon.svg">
-<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/fields-0.14/x38-temperature.png">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/fields-0.14/smooth/x38-temperature.png">
 <style>
 :root{color-scheme:light;--wine:#840028;--muted:#52636a;--ink:#1d282b;--paper:#fcfcf9;--line:#ced7d4;--blue:#165694;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}
@@ -98,6 +98,10 @@ details p{max-width:90ch;margin-top:12px}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);margin:26px 0}
 .dual h3{margin-bottom:9px}.dual>div{border-left:2px solid var(--line);padding-left:20px}
 .dual a{font-weight:600}
+.modes{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 17px;font-size:.84rem;color:var(--muted);padding:13px 0;border-bottom:1px solid var(--line)}
+.modes label{cursor:pointer;display:flex;align-items:center;color:var(--ink);font-weight:600;gap:6px}
+.modes input{width:17px;height:17px;accent-color:var(--wine);margin:0}
+#original-views{scroll-margin-top:320px}
 .methods{background:var(--pale);padding:20px 24px;border-radius:8px}
 .methods .links{margin:10px 0 0}
 .legacy{padding-block:24px}
@@ -128,23 +132,24 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <div class="links"><a href="#source-014">Installation</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.14">Source on GitHub ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14">Release notes ↗</a></div>
 </div>
 <figure class="plate"><div class="fighead">X-38 · Mach 8<small>Kn = 2.75 · 20° · Shakhov</small></div>
-<a class="pic" href="fields-0.14/x38-temperature.png"><img fetchpriority="high" src="fields-0.14/x38-temperature.png" width="1996" height="1248" alt="X-38 · Mach 8 · Gas temperature, Kn = 2.75 · 20° · Shakhov"></a>
-<figcaption><div class="switch" role="group" aria-label="X-38 · Mach 8 display"><a href="fields-0.14/x38-temperature.png" data-alt="X-38 · Mach 8 · Gas temperature, Kn = 2.75 · 20° · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="true">Temperature</a><a href="fields-0.14/x38-mach.png" data-alt="X-38 · Mach 8 · Mach number, Kn = 2.75 · 20° · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="false">Mach</a><a href="fields-0.14/x38-windward.png" data-alt="X-38 · Mach 8 · Wall heat flux, Kn = 2.75 · 20° · Shakhov" data-kind="Wall" data-csv="fields-0.14/x38-wall.csv" aria-current="false">Wall heating</a></div><a class="download" href="fields-0.14/x38-section.csv" download>Section CSV ↓</a></figcaption></figure>
+<a class="pic" href="fields-0.14/smooth/x38-temperature.png"><img fetchpriority="high" src="fields-0.14/smooth/x38-temperature.png" width="1996" height="1248" alt="X-38 · Mach 8 · Gas temperature, Kn = 2.75 · 20° · Shakhov"></a>
+<figcaption><div class="switch" role="group" aria-label="X-38 · Mach 8 display"><a href="fields-0.14/smooth/x38-temperature.png" data-alt="X-38 · Mach 8 · Gas temperature, Kn = 2.75 · 20° · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="true">Temperature</a><a href="fields-0.14/smooth/x38-mach.png" data-alt="X-38 · Mach 8 · Mach number, Kn = 2.75 · 20° · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="false">Mach</a><a href="fields-0.14/smooth/x38-windward.png" data-alt="X-38 · Mach 8 · Wall heat flux, Kn = 2.75 · 20° · Shakhov" data-kind="Wall" data-csv="fields-0.14/x38-wall.csv" aria-current="false">Wall heating</a></div><a class="download" href="fields-0.14/x38-section.csv" download>Section CSV ↓</a></figcaption></figure>
 </section>
 <nav class="guide" aria-label="On this page"><a href="#lofthouse">Lofthouse validation</a><a href="#x38">X-38</a><a href="#capsule">Orion capsule</a><a href="#results-0.14">Grid checks</a><a href="results-0.14/#perspective">Accuracy and cost</a><a href="#install">Install</a></nav>
+<div class="modes"><label><input type="checkbox" id="original-views"> Original contours</label><span id="view-status" aria-live="polite">Smoothed display</span><a href="#display-notes">Plot method</a></div>
 <section id="lofthouse" aria-labelledby="loft-title">
 <p class="eyebrow">DSMC validation · Mach 10 · Argon</p>
 <div class="sectionhead"><h2 id="loft-title">Lofthouse cylinder and wedge</h2><a href="fields-0.14/lofthouse.csv" download>Six comparisons (CSV) ↓</a></div>
 <p class="deck">How does a blunt nose compare with a sharp tip? Select a nominal Knudsen number to see both flow fields and highlight the corresponding drag and peak heating in the table.</p>
 <div class="vtoolbar">
-<div class="switch" data-axis="kn" role="group" aria-label="Nominal Knudsen number"><span>Kn</span><a href="fields-0.14/cylinder01-temperature.png" data-value="01" aria-current="false">0.01</a><a href="fields-0.14/cylinder05-temperature.png" data-value="05" aria-current="true">0.05</a><a href="fields-0.14/cylinder25-temperature.png" data-value="25" aria-current="false">0.25</a></div>
-<div class="switch" data-axis="field" role="group" aria-label="Flow quantity"><a href="fields-0.14/wedge05-temperature.png" data-value="temperature" aria-current="true">Temperature</a><a href="fields-0.14/wedge05-mach.png" data-value="mach" aria-current="false">Mach number</a></div>
+<div class="switch" data-axis="kn" role="group" aria-label="Nominal Knudsen number"><span>Kn</span><a href="fields-0.14/smooth/cylinder01-temperature.png" data-value="01" aria-current="false">0.01</a><a href="fields-0.14/smooth/cylinder05-temperature.png" data-value="05" aria-current="true">0.05</a><a href="fields-0.14/smooth/cylinder25-temperature.png" data-value="25" aria-current="false">0.25</a></div>
+<div class="switch" data-axis="field" role="group" aria-label="Flow quantity"><a href="fields-0.14/smooth/wedge05-temperature.png" data-value="temperature" aria-current="true">Temperature</a><a href="fields-0.14/smooth/wedge05-mach.png" data-value="mach" aria-current="false">Mach number</a></div>
 </div>
 <div class="views"><figure class="plate" data-body="cylinder"><div class="fighead">Circular cylinder<small class="legend" aria-live="polite">Temperature at Kn = 0.05</small></div>
-<a class="pic" href="fields-0.14/cylinder05-temperature.png"><img loading="lazy" width="1996" height="1248" src="fields-0.14/cylinder05-temperature.png" alt="cylinder · Temperature at Kn = 0.05"></a>
+<a class="pic" href="fields-0.14/smooth/cylinder05-temperature.png"><img loading="lazy" width="1996" height="1248" src="fields-0.14/smooth/cylinder05-temperature.png" alt="cylinder · Temperature at Kn = 0.05"></a>
 <figcaption><span>Shakhov · v0.14</span><a class="section-data" href="fields-0.14/cylinder05-section.csv" download>Section CSV ↓</a><a class="wall-data" href="fields-0.14/cylinder05-wall.csv" download>Wall CSV ↓</a></figcaption></figure>
 <figure class="plate" data-body="wedge"><div class="fighead">10° half-angle wedge<small class="legend" aria-live="polite">Temperature at Kn = 0.05</small></div>
-<a class="pic" href="fields-0.14/wedge05-temperature.png"><img loading="lazy" width="1996" height="1248" src="fields-0.14/wedge05-temperature.png" alt="wedge · Temperature at Kn = 0.05"></a>
+<a class="pic" href="fields-0.14/smooth/wedge05-temperature.png"><img loading="lazy" width="1996" height="1248" src="fields-0.14/smooth/wedge05-temperature.png" alt="wedge · Temperature at Kn = 0.05"></a>
 <figcaption><span>Shakhov · v0.14</span><a class="section-data" href="fields-0.14/wedge05-section.csv" download>Section CSV ↓</a><a class="wall-data" href="fields-0.14/wedge05-wall.csv" download>Wall CSV ↓</a></figcaption></figure></div>
 <div class="sheet" tabindex="0" role="region" aria-label="Drag and peak heating versus Lofthouse DSMC">
 <table aria-label="Mach 10 argon, drag per span and peak heat flux">
@@ -158,7 +163,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <tr data-kn="25"><th scope="row">Cylinder</th><td>0.25</td><td data-label="Drag DSMC">2.092</td><td data-label="Drag v0.14">2.075</td><td class="delta" data-label="Δ (%)">−0.81%</td><td data-label="Peak DSMC">5.926</td><td data-label="Peak v0.14">5.834</td><td class="delta" data-label="Δ (%)">−1.56%</td></tr>
 <tr data-kn="25"><th scope="row">Wedge</th><td>0.25</td><td data-label="Drag DSMC">1.709</td><td data-label="Drag v0.14">1.750</td><td class="delta" data-label="Δ (%)">+2.39%</td><td data-label="Peak DSMC">1.902</td><td data-label="Peak v0.14">1.920</td><td class="delta" data-label="Δ (%)">+0.95%</td></tr>
 </tbody></table></div>
-<p class="fine">Drag is in N/m of span and peak heat flux in kW/m². Each difference is 100 × (v0.14 − DSMC) / DSMC, calculated before rounding. The temperature scales differ between panels. The peak is the largest flux into a body face. The CSV also gives the flux at the first face and the location of each maximum.</p>
+<p class="fine">Drag is in N/m of span and peak heat flux in kW/m². Each difference is 100 × (v0.14 − DSMC) / DSMC, calculated before rounding. The temperature scales differ between bodies. The peak is the largest flux into a body face. The CSV also gives the flux at the first face and the location of each maximum.</p>
 <p class="deck">Drag agrees within 1% for all three cylinder cases. At Kn = 0.01, the cylinder peak heating is about 7.8% higher than DSMC and the wedge drag is about 6.0% higher. Agreement in total force alone does not establish local heating accuracy.</p>
 <details><summary>Reference conditions, meshes and convergence</summary>
 <p><a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/58370/ajloft_1.pdf?isAllowed=y&amp;sequence=1">A. J. Lofthouse, University of Michigan dissertation (2008)</a>, Tables 4.3–4.4 and 5.1–5.2. The calculations use the Mach 10 argon densities for Kn = 0.01, 0.05 and 0.25. The reference length is 0.3048 m for both bodies. The wedge is 0.8643 m long.</p>
@@ -169,8 +174,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 </section>
 <section id="x38" class="research" aria-labelledby="x38-title">
 <figure class="plate"><div class="fighead">Wall heating and flow<small>Mach 8 · Shakhov</small></div>
-<a class="pic" href="fields-0.14/x38-windward.png"><img loading="lazy" src="fields-0.14/x38-windward.png" width="1996" height="1248" alt="Wall heating and flow · Wall heat flux, Mach 8 · Shakhov"></a>
-<figcaption><div class="switch" role="group" aria-label="Wall heating and flow display"><a href="fields-0.14/x38-windward.png" data-alt="Wall heating and flow · Wall heat flux, Mach 8 · Shakhov" data-kind="Wall" data-csv="fields-0.14/x38-wall.csv" aria-current="true">Windward</a><a href="fields-0.14/x38-upper.png" data-alt="Wall heating and flow · Upper surface, Mach 8 · Shakhov" data-kind="Wall" data-csv="fields-0.14/x38-wall.csv" aria-current="false">Upper</a><a href="fields-0.14/x38-temperature.png" data-alt="Wall heating and flow · Gas temperature, Mach 8 · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="false">Temperature</a><a href="fields-0.14/x38-mach.png" data-alt="Wall heating and flow · Mach number, Mach 8 · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="false">Mach</a></div><a class="download" href="fields-0.14/x38-wall.csv" download>Wall CSV ↓</a></figcaption></figure>
+<a class="pic" href="fields-0.14/smooth/x38-windward.png"><img loading="lazy" src="fields-0.14/smooth/x38-windward.png" width="1996" height="1248" alt="Wall heating and flow · Wall heat flux, Mach 8 · Shakhov"></a>
+<figcaption><div class="switch" role="group" aria-label="Wall heating and flow display"><a href="fields-0.14/smooth/x38-windward.png" data-alt="Wall heating and flow · Wall heat flux, Mach 8 · Shakhov" data-kind="Wall" data-csv="fields-0.14/x38-wall.csv" aria-current="true">Windward</a><a href="fields-0.14/smooth/x38-upper.png" data-alt="Wall heating and flow · Upper surface, Mach 8 · Shakhov" data-kind="Wall" data-csv="fields-0.14/x38-wall.csv" aria-current="false">Upper</a><a href="fields-0.14/smooth/x38-temperature.png" data-alt="Wall heating and flow · Gas temperature, Mach 8 · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="false">Temperature</a><a href="fields-0.14/smooth/x38-mach.png" data-alt="Wall heating and flow · Mach number, Mach 8 · Shakhov" data-kind="Section" data-csv="fields-0.14/x38-section.csv" aria-current="false">Mach</a></div><a class="download" href="fields-0.14/x38-wall.csv" download>Wall CSV ↓</a></figcaption></figure>
 <div>
 <p class="eyebrow">3D · Mach 8 · Argon · Kn = 2.75</p>
 <h2 id="x38-title">Heating on the X-38</h2>
@@ -193,14 +198,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <div id="wedge"><h3>Mach 10 wedge · Hard-sphere integral</h3>
 <p>Increasing the mesh from 2,461 to 3,905 cells changed drag by 0.165% and the heat-flux profile by 0.424%. Increasing the velocity count separately from 31,616 to 51,932 changed the profile by 0.640%.</p>
 <p>At 3,905 cells and 19,176 velocities, the integral gives 1.41154 N/m of drag and 1,544.38 W/m of heat transfer. This test uses a separate hard-sphere DSMC reference and integrates heating over the body.</p>
-<div class="links"><a href="results-0.14/#wedge">DSMC comparison</a><a href="fields-0.14/wedgeHS-temperature.png">Temperature</a><a href="fields-0.14/wedgeHS-wall.csv">Wall CSV ↓</a></div></div>
+<div class="links"><a href="results-0.14/#wedge">DSMC comparison</a><a href="fields-0.14/smooth/wedgeHS-temperature.png">Temperature</a><a href="fields-0.14/wedgeHS-wall.csv">Wall CSV ↓</a></div></div>
 <div id="cuda-d1"><h3>D1 cavity · CUDA</h3>
 <p>The refined 60-interval, 60³ Fourier calculation differs from RaySpec by 0.103% across the cavity and 0.705% in the row nearest the moving lid. These are relative L² differences in the heat-flux vector sampled directly from the solution.</p>
 <p id="cost">On an NVIDIA A100, iteration and final sampling took 3.60 minutes for compact D1 and 11.45 minutes for the refined run. Both used supplied starting fields. The two runs used different A100 variants.</p>
 <div class="links"><a href="results-0.14/#cavity">Grid comparison</a><a href="results-0.14/#perspective">Cost and accuracy vs. the Perspective</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/cavity-d1.md">CUDA guide ↗</a></div></div>
 </div>
-<div class="methods"><h3>How to read the fields</h3><p>Open a plot for the full-resolution figure. Gas contours interpolate cell values on the cut faces, with adjacent cells weighted by inverse distance at the vertices. Wall maps use the heat flux into each face. The plots mirror half-domains about the symmetry plane where needed. The section and wall CSV files contain samples from the computed half only.</p>
-<p>Temperature and Mach number describe the gas. Wall heat flux measures transfer to the solid. Each color scale carries its own range and units. The X-38 wall scale starts at zero. A small negative minimum of −0.00153 W/m² is shown in the lowest color and retained in the wall data. The tables use loads and fluxes from the solver.</p>
+<div class="methods" id="display-notes"><h3>How to read the fields</h3>
+<p>Open any plot to see the full figure. The default view uses continuous color without isolines. To reduce mesh-scale variation in the display, we average the plotted values along the edges of the triangulated faces. Each pass keeps 25% of the local value and 75% of the mean at adjacent vertices. We use one pass for cylinder, wedge and Orion sections, two for the X-38 section and three for wall maps.</p>
+<p>This display can soften extrema. Select <a href="#original-views">Original contours</a> to see the interpolation before these passes. The original view retains the gas sample at each cut face and uses inverse-distance weights at shared vertices. The wall maps use the flux into each face. The X-38 scale starts at zero. Its small negative minimum (−0.00153 W/m²) is in the lowest color.</p>
+<p>The plots reflect symmetric halves where appropriate. The section and wall CSV files contain the calculated samples from the modeled half. All tables and CSV files use the original data. Display smoothing does not improve numerical convergence.</p>
 <div class="links"><a href="results-0.14/#conservation">Five moments and global balance</a><a href="results-0.14/#data">Grid study CSV files</a></div></div>
 </section>
 <section id="source-014" aria-labelledby="source-014-title">
@@ -230,5 +237,5 @@ cd boltzmannFoam
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
 <script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
-<script src="fields-0.14/views.js"></script>
+<script src="fields-0.14/field-views.js"></script>
 </body></html>
