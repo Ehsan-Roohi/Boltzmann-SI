@@ -18,6 +18,8 @@ Research led by Ehsan Roohi (University of Massachusetts Amherst) on solving the
 
 The site is the static folder `docs/` (GitHub Pages). The earlier Boltzmann-AI site redirects here. Course materials are in [FlowMLLab](https://github.com/Ehsan-Roohi/FlowMLLab).
 
+The search box of the site is the one script `docs/assets/search.js`. It reads the pages themselves when a visitor opens it, so there is no index to rebuild. A new page needs the script line in its head, as on the other pages, and a link from any page of the site.
+
 The small Python package below keeps its import name `boltzmann_ai` for compatibility.
 
 ## Install and run
