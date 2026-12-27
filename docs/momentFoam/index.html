@@ -237,13 +237,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <section class="two" aria-label="Installation and use">
 <div id="install">
 <h3>Install momentFoam</h3>
-<p>You need OpenFOAM from openfoam.com and the headers of Eigen 3 (<code>libeigen3-dev</code>). Version 0.2 was built and tested with v1912, v2412 and v2512.</p>
+<p>You need OpenFOAM from openfoam.com and the headers of Eigen 3 (<code>libeigen3-dev</code>). Version 0.2.1 was built and tested with v1912 and v2412, and version 0.2 with v2512 as well.</p>
 <pre tabindex="0"><code>git clone https://github.com/Ehsan-Roohi/momentFoam.git
 cd momentFoam
 source &lt;OpenFOAM&gt;/etc/bashrc
 applications/Allwmake
 tests/Alltest</code></pre>
-<p>The script builds both programs. The tests compare twenty-one small cases with reference loads and take four to seven minutes on two cores. Then run a first case and open it in ParaView.</p>
+<p>The script builds both programs. The tests compare twenty-three small cases with reference loads and take five to eight minutes on two cores. Then run a first case and open it in ParaView.</p>
 <pre tabindex="0"><code>cd tutorials/particle &amp;&amp; ./Allrun</code></pre>
 <div class="links"><a href="https://github.com/Ehsan-Roohi/momentFoam/archive/refs/heads/main.zip">Download ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/momentFoam/blob/main/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/momentFoam/issues">Report a problem</a></div>
 </div>
