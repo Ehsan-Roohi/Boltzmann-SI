@@ -1,0 +1,47 @@
+{
+  "hs-strict": {
+    "step": "210",
+    "changeRhoN": "0.00031198768",
+    "changeMomentum": "0.0019553352",
+    "changeP": "0.0059532597",
+    "massBalance": "3.1124851e-06",
+    "finished": true,
+    "status": "not accepted"
+  },
+  "x38-coarse": {
+    "step": "190",
+    "changeRhoN": "2.5338412e-05",
+    "changeMomentum": "0.00019502464",
+    "changeP": "0.00085400474",
+    "massBalance": "1.735956e-10",
+    "finished": true,
+    "status": "not accepted"
+  },
+  "x38-medium": {
+    "step": "131",
+    "changeRhoN": "0.0010732486",
+    "changeMomentum": "0.0018293401",
+    "changeP": "0.0063425261",
+    "massBalance": "1.550246e-11",
+    "finished": false,
+    "status": "not accepted"
+  },
+  "x38-damped": {
+    "step": "223",
+    "changeRhoN": "6.1668832e-06",
+    "changeMomentum": "1.4854137e-05",
+    "changeP": "0.00021817907",
+    "massBalance": "6.535621e-11",
+    "finished": false,
+    "status": "not accepted"
+  },
+  "x38-original-timeout": {
+    "step": "36",
+    "changeRhoN": "7.8352044e-05",
+    "changeMomentum": "0.00049809723",
+    "changeP": "0.001050129",
+    "massBalance": "2.1561742e-07",
+    "finished": false,
+    "status": "not accepted"
+  }
+}
