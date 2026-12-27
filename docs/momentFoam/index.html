@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>momentFoam | R13 and R26 moment equations on OpenFOAM meshes | Boltzmann-SI</title>
-<meta name="description" content="momentFoam v0.2 solves the regularized 13- and 26-moment equations (R13, R26) for steady rarefied gas flow on any OpenFOAM mesh. Compare it with published solutions, kinetic theory and DSMC, and start from fifteen ready cases.">
+<meta name="description" content="momentFoam v0.2.1 solves the regularized 13- and 26-moment equations (R13, R26) for steady rarefied gas flow on any OpenFOAM mesh. Compare it with published solutions, kinetic theory and DSMC, and start from fifteen ready cases.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/momentFoam/">
 <link rel="icon" href="../assets/icon.svg">
 <meta property="og:title" content="momentFoam: R13 and R26 moment equations on OpenFOAM meshes">
@@ -107,11 +107,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <main>
 <section class="opening">
 <div>
-<p class="eyebrow">OpenFOAM · Public release v0.2</p>
+<p class="eyebrow">OpenFOAM · Public release v0.2.1</p>
 <h1>momentFoam</h1>
 <p class="lede">Steady rarefied gas flow from the nonlinear regularized moment equations, with 13 moments (R13) or 26 (R26), on OpenFOAM meshes in two or three dimensions. You give a geometry, a mesh and a condition for each patch. The solver returns the flow with its stress and heat flux, and the force and heat on every wall.</p>
-<div class="actions"><a class="btn fill" href="#install">Install v0.2</a><a class="btn" href="https://github.com/Ehsan-Roohi/momentFoam">Source on GitHub ↗</a></div>
-<div class="links"><a href="#r26">R26, new in v0.2</a><a href="#published">Published R13</a><a href="#shocks">Strong shocks</a><a href="#bodies">Supersonic bodies</a><a href="#cases">Ready cases</a><a href="#geometry">Your own geometry</a><a href="#limits">Limits</a></div>
+<div class="actions"><a class="btn fill" href="#install">Install v0.2.1</a><a class="btn" href="https://github.com/Ehsan-Roohi/momentFoam">Source on GitHub ↗</a></div>
+<div class="links"><a href="#r26">R26, new in v0.2</a><a href="#published">Published R13</a><a href="#shocks">Strong shocks</a><a href="#bodies">Bodies, Mach 0.3 to 10</a><a href="#cases">Ready cases</a><a href="#geometry">Your own geometry</a><a href="#limits">Limits</a></div>
 </div>
 <figure><a class="frame" href="grain.jpg"><img width="2160" height="1350" src="grain.jpg" alt="Flow around an irregular grain. Streamlines bend around it, the gas is slowest next to it, and the pressure is highest on the side that faces the stream."></a><figcaption>A grain given as an STL surface, in a slow stream at Kn&nbsp;=&nbsp;0.1, solved with R13. The mesh has 37,067 cells. The solution took 58 seconds on two CPU cores.</figcaption></figure>
 </section>
@@ -147,11 +147,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <tr><th scope="row">Channel, heat flow, Kn&nbsp;=&nbsp;0.2 and 0.7</th><td>Kinetic equation, Shakhov model</td><td data-label="R13">−27%, wrong sign</td><td data-label="R26">0, +53%</td></tr>
 <tr><th scope="row">Sphere in a slow stream, drag, Kn&nbsp;=&nbsp;0.2 and 0.4</th><td>Experiments, <a href="https://doi.org/10.1080/02786828508959055">Allen and Raabe (1985)</a></td><td data-label="R13">−3.5, −17%</td><td data-label="R26">+1.8, +7.0%</td></tr>
 <tr><th scope="row">Sphere, Mach 2, Kn&nbsp;=&nbsp;0.1, drag and heat</th><td>DSMC</td><td data-label="R13">−2.2, −2.4%</td><td data-label="R26">+0.3, −2.3%</td></tr>
-<tr><th scope="row">Cylinder, Mach 1.8, Kn&nbsp;=&nbsp;0.1, drag and heat</th><td>DSMC</td><td data-label="R13">−1.5, +1.4%</td><td data-label="R26">−0.7, −1.5%</td></tr>
+<tr><th scope="row">Cylinder, Mach 1.8, Kn&nbsp;=&nbsp;0.1, drag and heat</th><td>DSMC</td><td data-label="R13">−1.1, +1.0%</td><td data-label="R26">−0.4, −1.5%</td></tr>
+<tr><th scope="row">Cylinder, Mach 1.2, Kn&nbsp;=&nbsp;0.1, drag and heat</th><td>DSMC</td><td data-label="R13">−1.6, −1.0%</td><td data-label="R26">−0.2, −0.7%</td></tr>
 <tr><th scope="row">Normal shocks, thickness, Mach 2 and 4</th><td>DSMC</td><td data-label="R13">+0.9, +7.3%</td><td data-label="R26">−10, −28%</td></tr>
 </tbody></table>
 <div class="two pair"><div><h3>Does it solve the R26 equations?</h3><p>The drag of a sphere agrees with the closed-form solution of <a href="https://doi.org/10.1017/jfm.2021.622">Rana et al. (2021)</a>, read from their figure, within 1.4% from Kn&nbsp;=&nbsp;0.05 to 1. The heat flux in Couette flow agrees within 0.4% with a <a href="https://arxiv.org/abs/2609.27892">separate R26 solver</a>. Balances, closure and wall conditions were also compared with direct integration over the molecular velocity, and the largest difference is 2·10<sup>−13</sup>.</p></div>
-<div><h3>Limits of R26</h3><p>The heat flux along a wall is poor. In Couette flow at Kn&nbsp;=&nbsp;0.1 its ratio to the heat flux into the wall is 40% below DSMC. With the nonlinear closure not every flow has a steady solution. The flow around a cylinder at Kn&nbsp;=&nbsp;0.1 was found up to Mach&nbsp;2.9, and only with thin cells at the wall. R26 takes two to ten times as long as R13 and three to four times the memory.</p></div></div>
+<div><h3>Limits of R26</h3><p>The heat flux along a wall is poor. In Couette flow at Kn&nbsp;=&nbsp;0.1 its ratio to the heat flux into the wall is 40% below DSMC. With the nonlinear closure not every flow has a steady solution. The flow around a cylinder at Kn&nbsp;=&nbsp;0.1 was found up to Mach&nbsp;3, and only with thin cells at the wall. R26 takes two to ten times as long as R13 and three to four times the memory.</p></div></div>
 </section>
 <section id="shocks" aria-labelledby="shock-title">
 <p class="eyebrow">Normal shocks · Mach 2 to 8 · Maxwell molecules</p>
@@ -186,9 +187,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <p class="fine note">Temperature, stress and heat flux are compared by the root mean square of the difference, in percent of the range of each quantity. The thickness comes from the steepest density gradient. The DSMC runs used SPARTA and VHS molecules with viscosity proportional to temperature.</p>
 </section>
 <section id="bodies" aria-labelledby="bodies-title">
-<p class="eyebrow">Supersonic streams · Kn&nbsp;=&nbsp;0.1</p>
-<div class="sectionhead"><h2 id="bodies-title">Cylinder and sphere in a fast stream</h2><a href="https://github.com/Ehsan-Roohi/momentFoam#r13-bodies">All loads and meshes ↗</a></div>
+<p class="eyebrow">Bodies in a stream · Kn&nbsp;=&nbsp;0.1</p>
+<div class="sectionhead"><h2 id="bodies-title">Cylinder and sphere from Mach 0.3 to 10</h2><a href="https://github.com/Ehsan-Roohi/momentFoam#r13-bodies">All loads and meshes ↗</a></div>
 <p class="intro">The walls are diffuse and have the temperature of the stream. DSMC runs with SPARTA give the reference for the gas around the body and for the loads on its surface.</p>
+<div class="panelhead"><h3>New in v0.2.1: a cylinder at any Mach number from 0.3 to 2</h3><a href="https://github.com/Ehsan-Roohi/momentFoam#run">Outer boundary in the README ↗</a></div>
+<p class="intro">The outer boundary now lets waves out. R13 converges for the cylinder at every Mach number tried from 0.3 to 2, and R26 from 0.3 to 1.8. Before, R13 failed between Mach 0.6 and 1.5. At Mach 1.2 the drag of R26 is 0.2% below DSMC, that of R13 1.6%. Near Mach 0.8 the drag depends on how far away the outer boundary is, in DSMC as well. Place it at 40 diameters there. From Mach 1.5 on, 4 diameters are enough.</p>
+<figure><a class="frame" href="mach.png"><img loading="lazy" width="2018" height="1468" src="mach.png" alt="Cylinder at Kn 0.1. Top: maps of the local Mach number at stream Mach numbers 0.8, 1.2 and 1.8, R26 above the axis and DSMC below, with nearly the same sonic lines. Bottom: drag and heat coefficients from Mach 0.3 to 2, where R13, R26 and DSMC lie close together, and the drag at Mach 0.8 for outer boundaries at 4 to 80 diameters."></a><figcaption>Top: local Mach number around the cylinder, R26 above the axis and DSMC below. Black lines mark Mach 1. Bottom: drag and heat against the Mach number, and the drag at Mach 0.8 against the distance of the outer boundary. Select the figure to enlarge it.</figcaption></figure>
+<div class="panelhead"><h3>Mach 2 to 10 with R13</h3></div>
 <figure><a class="frame" href="cylinder.png"><img loading="lazy" width="2400" height="873" src="cylinder.png" alt="Cylinder at Mach 10: temperature from R13 above and from DSMC below. Three plots compare pressure, friction and heat flux on the surface at Mach 2, 5 and 10."></a><figcaption>Left: temperature at Mach 10, R13 above and DSMC below. Right: pressure, friction and heat flux along the surface of the cylinder. Select the figure to enlarge it.</figcaption></figure>
 <div class="two pair"><div><p class="key">Drag within 3.1%, heat within 2.9%</p><p>These bounds hold for the four bodies in the table. Pressure, friction and heat flux on the cylinder follow DSMC up to about 110° from the front.</p></div>
 <div><h3>Behind the body</h3><p>R13 is inaccurate there. At Mach 10 the gas behind the cylinder is much too hot. Beyond 120° the heat flux has the wrong sign, at less than 1% of its value at the front.</p></div></div>
@@ -205,13 +210,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 </section>
 <section id="cases" aria-labelledby="cases-title">
 <p class="eyebrow">Tutorials · Times on two CPU cores</p>
-<div class="sectionhead"><h2 id="cases-title">Fifteen cases to start from</h2><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials">All tutorials ↗</a></div>
+<div class="sectionhead"><h2 id="cases-title">Sixteen cases to start from</h2><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials">All tutorials ↗</a></div>
 <p class="intro">Each folder has the geometry, the mesh settings and the conditions of one flow. Run <code>./Allrun R13</code> or <code>./Allrun R26</code> in it, then change what you need. Times are those of the solver on a cloud machine without a GPU. A dash marks flows that are not for R26.</p>
 <table class="words" aria-label="Tutorial cases of momentFoam">
 <thead><tr><th scope="col">Tutorial</th><th scope="col">Flow</th><th scope="col">Cells</th><th scope="col">R13 / R26</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/particle">particle</a></th><td>A grain given as an STL surface in a slow stream, Kn = 0.1, snappyHexMesh</td><td data-label="Cells">9,988</td><td data-label="R13 / R26">14 / 52 s</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/sphereMach2">sphereMach2</a></th><td>Sphere at Mach 2, Kn = 0.1, snappyHexMesh, compared with DSMC</td><td data-label="Cells">10,464</td><td data-label="R13 / R26">44 s / 4 to 7 min</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach0.8">cylinderMach0.8</a></th><td>Cylinder at Mach 0.8, Kn = 0.1, compared with DSMC</td><td data-label="Cells">3,072</td><td data-label="R13 / R26">5 / 27 s</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach1.8">cylinderMach1.8</a></th><td>Cylinder at Mach 1.8, Kn = 0.1, compared with DSMC</td><td data-label="Cells">3,072</td><td data-label="R13 / R26">4 / 17 s</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach2">cylinderMach2</a></th><td>Cylinder at Mach 2, Kn = 0.1, compared with DSMC</td><td data-label="Cells">2,048</td><td data-label="R13 / R26">3 s / –</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cylinderMach5">cylinderMach5</a></th><td>Cylinder at Mach 5, Kn = 0.1, compared with DSMC</td><td data-label="Cells">3,072</td><td data-label="R13 / R26">13 s / –</td></tr>
@@ -255,14 +261,14 @@ boundary
 </div>
 </section>
 <section id="limits" aria-labelledby="limits-title">
-<p class="eyebrow">Limits · v0.2</p>
+<p class="eyebrow">Limits · v0.2.1</p>
 <h2 id="limits-title">Where not to use it</h2>
 <div class="two">
 <div>
 <h3>Large Knudsen numbers</h3>
 <p>Trust R13 up to about Kn&nbsp;=&nbsp;0.1&nbsp;to&nbsp;0.2, based on the size of the body, and R26 in slow flow up to about 0.4, in channels up to 1. For more rarefied gas, <a href="../boltzmannFoam/">boltzmannFoam</a> solves the Boltzmann equation on the same kind of mesh.</p>
 <h3>Fast and rarefied at once</h3>
-<p>With R13 bodies were run up to Mach 10 at Kn&nbsp;=&nbsp;0.1, with R26 up to Mach 2.9. For R13 at Mach 10 with Kn&nbsp;=&nbsp;0.25, and at Mach 5 with Kn&nbsp;=&nbsp;0.5, the solver did not reach its Mach number within minutes.</p>
+<p>With R13 bodies were run up to Mach 10 at Kn&nbsp;=&nbsp;0.1, with R26 up to Mach 3. For R13 at Mach 10 with Kn&nbsp;=&nbsp;0.25, and at Mach 5 with Kn&nbsp;=&nbsp;0.5, the solver did not reach its Mach number within minutes.</p>
 </div>
 <div>
 <h3>What is not included</h3>
