@@ -53,7 +53,10 @@ a:hover{text-decoration-thickness:2px}
 .research.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
 .research h2+p{margin:16px 0 8px}
 .plate{display:block;border-radius:10px;border:1px solid var(--line);background:white;box-shadow:0 5px 18px #12394c09;overflow:hidden}
-.plate img,.views img{aspect-ratio:1.6;object-fit:contain}
+.plate,.views,.landing>*,.research>*{min-width:0;max-width:100%}
+figure.plate{width:100%;align-self:center}
+.plate a.pic{display:block;width:100%;max-width:100%;margin:0;padding:0;line-height:0}
+main .plate img,main .views img{display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center}
 .plate a.pic{display:block;background:#fff}
 .plate a.pic:hover{outline:2px solid #dae8ed;outline-offset:-2px;cursor:zoom-in}
 .fighead,.plate figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
