@@ -49,7 +49,6 @@ await p.evaluate(() => document.querySelector('.open1 .btn.main')?.click());
 const ids = await p.evaluate(() => window.mu.chapters.map((c) => c.id));
 // chapters whose first choice changes all other instruments
 const MODES = {
-  'boltzmann-equation': 'Look at',
   dsmc: 'Step by step',
   'molecules-to-fluids': 'Flow',
   future: 'Look at',
@@ -69,18 +68,26 @@ for (const level of (process.env.LEVELS || '1,3').split(',').map(Number)) {
       },
       [id, level],
     );
-    const modes = MODES[id]
-      ? await p.evaluate((t) => {
-          const box = [...document.querySelectorAll('.panel fieldset, .panel .ctl')].find((e) =>
-            e.textContent.includes(t),
-          );
-          return [...box.querySelectorAll('label')].map((l) => l.textContent.trim());
-        }, MODES[id])
-      : [''];
+    // chapters with explanations: every step of every topic
+    const steps = await p.evaluate(() =>
+      window.mu.current.topics.flatMap((t) => t.steps.map((_, i) => `${t.id}:${i}`)),
+    );
+    const modes = steps.length
+      ? steps
+      : MODES[id]
+        ? await p.evaluate((t) => {
+            const box = [...document.querySelectorAll('.panel fieldset, .panel .ctl')].find((e) =>
+              e.textContent.includes(t),
+            );
+            return [...box.querySelectorAll('label')].map((l) => l.textContent.trim());
+          }, MODES[id])
+        : [''];
     for (const mode of modes) {
       if (mode)
         await p.evaluate(async (t) => {
-          [...document.querySelectorAll('.panel label')].find((l) => l.textContent.trim() === t).click();
+          const step = /^([\w-]+):(\d+)$/.exec(t);
+          if (step) window.mu.openTopic(step[1], Number(step[2]));
+          else [...document.querySelectorAll('.panel label')].find((l) => l.textContent.trim() === t).click();
           for (let i = 0; i < 4; i++) window.mu.stage.tick(0.03);
           await new Promise((q) => setTimeout(q, 700)); // data files and workers
           for (let i = 0; i < 4; i++) window.mu.stage.tick(0.03);
@@ -94,7 +101,8 @@ for (const level of (process.env.LEVELS || '1,3').split(',').map(Number)) {
               tick = (k) => {
                 for (let i = 0; i < k; i++) app.stage.tick(0.03);
               };
-            const list = '.panel input, .panel select, .panel button:not(.fold), .trans button, .trans input';
+            const list =
+              '.panel input, .panel select, .panel button:not(.fold):not([data-topic]):not(.nav button):not([data-term]), .trans button, .trans input';
             for (const e of document.querySelectorAll(list)) {
               if (e.disabled || !e.offsetParent) continue;
               const label = (

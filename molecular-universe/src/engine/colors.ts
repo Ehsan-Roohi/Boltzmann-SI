@@ -24,6 +24,9 @@ export const C = {
   mean: '#f4f1e8',
   hot: '#ffb23e',
   ember: '#f0602a',
+  // what collisions bring to a velocity and what they take away
+  gain: '#5ad1a8',
+  loss: '#f2607f',
   N2: '#9db8f2',
   O2: '#f2868b',
   Ar: '#8fe0b0',
@@ -147,6 +150,14 @@ export const SIGNED = new Ramp([
   [0, '#12294c'],
   [0.35, '#bb7a2a'],
   [1, '#ffd08a'],
+]);
+/** Collision term: loss (red) to gain (green) through the background navy. */
+export const GAINLOSS = new Ramp([
+  [-1, '#ff9db0'],
+  [-0.4, '#c23f62'],
+  [0, '#17305a'],
+  [0.4, '#2c9c78'],
+  [1, '#a4f0d2'],
 ]);
 /** Colour of a chemical species. */
 export const speciesRGB = (id: string): RGB => hex((C as Record<string, string>)[id] ?? C.ink);

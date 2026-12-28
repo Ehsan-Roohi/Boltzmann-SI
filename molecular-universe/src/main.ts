@@ -7,7 +7,7 @@ import { AirChapter } from './chapters/ch01';
 import { FollowChapter } from './chapters/ch02';
 import { MaxwellChapter } from './chapters/ch03';
 import { CollisionChapter } from './chapters/ch04';
-import { BoltzmannChapter } from './chapters/ch05';
+import { BoltzmannChapter } from './chapters/boltzmann';
 import { EntropyChapter } from './chapters/ch06';
 import { KnudsenChapter } from './chapters/ch07';
 import { SurfaceChapter } from './chapters/ch08';

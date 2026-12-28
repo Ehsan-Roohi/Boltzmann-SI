@@ -38,6 +38,8 @@ export interface LabelHandle {
   dx: number;
   dy: number;
   cell?: boolean;
+  /** where the point lies in the text: -50 in the middle, 0 at its left end, -100 at its right end */
+  ax?: number;
   remove: () => void;
 }
 
@@ -204,7 +206,7 @@ export class Stage {
           l.show && p.z > -1 && p.z < 1 && p.x > -60 && p.x < this.width + 60 && p.y > -40 && p.y < this.height + 40;
       l.el.style.display = on ? '' : 'none';
       if (on)
-        l.el.style.transform = `translate(-50%,-50%) translate(${(p.x + l.dx).toFixed(1)}px,${(p.y + l.dy).toFixed(1)}px)`;
+        l.el.style.transform = `translate(${l.ax ?? -50}%,-50%) translate(${(p.x + l.dx).toFixed(1)}px,${(p.y + l.dy).toFixed(1)}px)`;
     }
   }
   /** called with the length of every frame in milliseconds, for the speed test */

@@ -4,7 +4,7 @@ import katex from 'katex';
 export const tex = (s: string, display = false): string =>
   katex.renderToString(s, { displayMode: display, throwOnError: false, trust: true, strict: false, output: 'html' });
 
-/** Text with $inline math$ and **bold**. */
+/** Text with $inline math$ and **bold**. **+gain** is written in the colour of what comes in, **-loss** in that of what goes out. */
 export function rich(s: string): string {
   const out: string[] = [];
   const parts = s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
@@ -16,7 +16,10 @@ export function rich(s: string): string {
         p
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
-          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(
+            /\*\*([+-]?)([^*]+)\*\*/g,
+            (_, k: string, t: string) => `<strong${k ? ` class="${k === '+' ? 'gain' : 'loss'}"` : ''}>${t}</strong>`,
+          )
           .replace(/_([^_]+)_/g, '<em>$1</em>'),
       );
   }

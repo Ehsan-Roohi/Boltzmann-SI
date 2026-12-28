@@ -118,13 +118,21 @@ describe('precomputed small flows', () => {
   });
 });
 
-describe('text and structure', () => {
-  const files = readdirSync(new URL('../src/chapters', import.meta.url))
+/** The source of every chapter, wherever it lies below src/chapters. */
+function chapterFiles(): string[] {
+  const dir = new URL('../src/chapters/', import.meta.url);
+  return (readdirSync(dir, { recursive: true }) as string[])
     .filter((f) => f.endsWith('.ts'))
-    .map((f) => readFileSync(new URL(`../src/chapters/${f}`, import.meta.url), 'utf8'));
-  it('there are eleven chapters with three levels each', () => {
+    .map((f) => readFileSync(new URL(f.replace(/\\/g, '/'), dir), 'utf8'))
+    .filter((s) => /\n {2}readonly id = '/.test(s));
+}
+
+describe('text and structure', () => {
+  const files = chapterFiles();
+  it('there are eleven chapters, each with explanations in steps or with a text for each level', () => {
     expect(files.length).toBe(11);
-    for (const s of files) for (const l of ['1: `', '2: `', '3: `']) expect(s).toContain(l);
+    for (const s of files)
+      if (!/\n {2}topics = /.test(s)) for (const l of ['1: `', '2: `', '3: `']) expect(s).toContain(l);
   });
   it('the build needs no server, no key and no other host', () => {
     const all =
@@ -139,11 +147,9 @@ describe('text and structure', () => {
 describe('the page', () => {
   it('describes every chapter in words, under the address of the chapter', () => {
     const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-    const dir = new URL('../src/chapters/', import.meta.url);
-    const chapters = readdirSync(dir).filter((f) => /^ch\d\d\.ts$/.test(f));
+    const chapters = chapterFiles();
     expect(chapters.length).toBe(11);
-    for (const f of chapters) {
-      const code = readFileSync(new URL(f, dir), 'utf8');
+    for (const code of chapters) {
       const id = /readonly id = '([^']+)'/.exec(code)![1],
         title = /readonly title = '([^']+)'/.exec(code)![1];
       expect(page).toContain(`<section id="${id}"><h2>${title}</h2>`);

@@ -16,6 +16,28 @@ export interface TourStep {
   pose?: Pose;
   time?: number;
 }
+/** One step of an explanation: a few sentences and the state of the scene that belongs to them. */
+export interface Step {
+  title: string;
+  /** plain words, shown at every level */
+  say: string;
+  /** added for undergraduates and graduates: symbols and formulas */
+  more?: string;
+  /** added for graduates: assumptions, limits, details */
+  deep?: string;
+  do?: () => void;
+  pose?: Pose;
+  time?: number;
+}
+/** One subject of a chapter, explained in a few steps beside the scene. */
+export interface Topic {
+  id: string;
+  /** heading of the explanation */
+  title: string;
+  /** short name in lists */
+  name: string;
+  steps: Step[];
+}
 export interface Transport {
   playing: () => boolean;
   toggle: () => void;
@@ -60,6 +82,10 @@ export abstract class Chapter {
   badge: Badge = { kind: 'molecule', text: '' };
   transport: Transport | null = null;
   tour: TourStep[] = [];
+  /** the explanations beside the scene; a chapter without them shows its story */
+  topics: Topic[] = [];
+  /** width and height in scene units that must fit into the free part of the window, seen from the distance dist */
+  frame3: { w: number; h: number; dist: number } | null = null;
   plots: Plot[] = [];
   constructor(protected app: App) {}
   abstract enter(root: THREE.Group, panel: HTMLElement): void | Promise<void>;
@@ -67,6 +93,8 @@ export abstract class Chapter {
   exit(): void {}
   reset(): void {}
   onLevel(_l: Level): void {}
+  /** The reader has opened a topic or a step of it. */
+  onTopic(_id: string, _step: number, _changed: boolean): void {}
   onQuality(): void {
     this.reset();
   }

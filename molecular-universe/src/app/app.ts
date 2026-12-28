@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { picture } from './picture';
 import { SpeedTest, type SpeedResult } from './speed';
-import { h, Signal, clear } from '../ui/dom';
+import { append, h, Signal, clear } from '../ui/dom';
 import { rich } from '../ui/tex';
 import { Stage, disposeTree, type QualityName } from '../engine/stage';
 import { SHARED } from '../engine/cloud';
@@ -61,6 +61,9 @@ export class App {
   private story!: HTMLElement;
   private levelsEl!: HTMLElement;
   private topEl!: HTMLElement;
+  /** where the reader is in the explanation of the chapter */
+  topic = 0;
+  step = 0;
   narrow = false;
   /** a phone held sideways */
   private side = false;
@@ -365,7 +368,7 @@ export class App {
       this.speedEl,
       h('h3', null, 'Keys'),
       h('p', {
-        html: 'Space starts and stops time. Left and right move through a tour, or between chapters. 1, 2 and 3 set the level. F enters presentation mode, H hides the interface, R resets the experiment, S saves a picture. V opens the view controls, G starts and ends free flight. Drag to turn, scroll to zoom, right-drag or two fingers to pan.',
+        html: 'Space starts and stops time. Left and right move through the steps of an explanation or a tour, Page up and Page down between chapters. 1, 2 and 3 set the level. F enters presentation mode, H hides the interface, R resets the experiment, S saves a picture. V opens the view controls, G starts and ends free flight. Drag to turn, scroll to zoom, right-drag or two fingers to pan.',
       }),
     );
   }
@@ -406,18 +409,26 @@ export class App {
     const want = this.narrow || this.side;
     if (want !== this.inline) {
       this.inline = want;
-      if (want) this.panelScroll.prepend(this.levelsEl, this.story);
+      if (want) this.inlineStory();
       else {
         this.root.insertBefore(this.story, this.badgeEl);
         this.topEl.insertBefore(this.levelsEl, this.topEl.querySelector('.tool'));
       }
     } else if (!want && this.story.parentElement !== this.root) this.root.insertBefore(this.story, this.badgeEl);
+    // the equation stands over the scene; on phones it leads the sheet, except in a tour, which has no sheet
+    const big = this.root.querySelector<HTMLElement>('.bigeq'),
+      sheet = want && !this.touring;
+    if (big && sheet && big.parentElement !== this.panelScroll) this.panelScroll.prepend(big);
+    else if (big && !sheet && big.parentElement !== this.root) this.root.append(big);
     const c = this.root.classList,
       shut = c.contains('shut') || c.contains('present') || c.contains('bare') || c.contains('opening'),
       free = c.contains('opening') || c.contains('bare'),
       still = !!this.current?.immersed,
       I = this.stage.inset;
-    const cap = this.touring ? this.capEl.offsetHeight : 0;
+    const cap = this.touring ? this.capEl.offsetHeight : 0,
+      lesson = !!this.current?.topics.length,
+      eqB = big && !sheet && !c.contains('bare') ? big.offsetTop + big.offsetHeight + 8 : 0;
+    c.toggle('lessons', lesson);
     if (this.narrow) {
       I.left = I.right = 0;
       I.top = 40;
@@ -438,9 +449,38 @@ export class App {
     const wide = (W - I.right) / H / 1.25,
       high = (H - I.top - I.bottom) / H / 0.867;
     this.stage.zoomTo = this.narrow || free || still ? 1 : Math.min(1, Math.max(0.6, Math.min(wide, high)));
+    const f = this.current?.frame3;
+    if (f && !c.contains('opening')) {
+      // the free part of the window between the explanation, the instruments, the equation and the controls
+      const top = Math.max(this.narrow ? 94 : 62, eqB),
+        side = this.touring || c.contains('present') || c.contains('bare');
+      I.top = c.contains('bare') ? 10 : top;
+      if (this.narrow)
+        I.bottom = c.contains('bare') ? 0 : cap ? 60 + cap : (shut ? 128 : 52 + this.sheetHeight()) + 44;
+      else if (this.side) I.top = Math.max(48, eqB);
+      else {
+        I.left = side ? 0 : this.story.offsetWidth + 34;
+        I.bottom = c.contains('bare') ? 10 : cap ? 172 + cap : 140;
+      }
+      const unit = H / (2 * f.dist * Math.tan((this.stage.camera.fov * Math.PI) / 360));
+      this.stage.zoomTo = Math.min(
+        3,
+        Math.max(0.3, Math.min((W - I.left - I.right - 24) / f.w, (H - I.top - I.bottom) / f.h) / unit),
+      );
+    }
+    if (lesson)
+      this.story.classList.toggle('over', !want && this.storyEl.scrollHeight > this.storyEl.clientHeight + 2);
     this.turned();
     this.drawPath();
     this.fitBadge();
+  }
+  /** Phones: the explanation comes first in the sheet; the levels and the instruments follow. */
+  private inlineStory(): void {
+    if (this.current?.topics.length) this.panelScroll.prepend(this.story, this.levelsEl);
+    else this.panelScroll.prepend(this.levelsEl, this.story);
+  }
+  private sheetHeight(): number {
+    return (this.root.querySelector('.panel') as HTMLElement | null)?.offsetHeight ?? window.innerHeight * 0.44;
   }
   private panelWidth(): number {
     return (this.root.querySelector('.panel') as HTMLElement | null)?.offsetWidth || 330;
@@ -591,9 +631,11 @@ export class App {
     SHARED.uShaft.value = 1;
     this.stage.renderer.domElement.classList.remove('pick');
     this.current = c;
-    if (this.inline) this.panelScroll.append(this.levelsEl, this.story);
+    this.topic = this.step = 0;
+    if (this.inline) this.inlineStory();
     this.renderStory();
     await c.enter(this.group, this.panelScroll);
+    if (c.topics.length) this.openTopic(c.topics[0].id);
     this.setBadge(c.badge.text ? c.badge : { kind: 'illustration', text: '' });
     this.syncTransport();
     this.layout();
@@ -608,9 +650,115 @@ export class App {
     document.title = `${c.title} | The Molecular Universe`;
     this.busy = false;
   }
+  /** Open the explanation of a topic at one of its steps and set the scene for it. */
+  openTopic(id: string, step = 0): void {
+    const c = this.current,
+      k = c ? c.topics.findIndex((t) => t.id === id) : -1;
+    if (!c || k < 0) return;
+    const T = c.topics[k],
+      changed = k !== this.topic || !step;
+    this.topic = k;
+    this.step = Math.max(0, Math.min(step, T.steps.length - 1));
+    c.onTopic(id, this.step, changed);
+    const s = T.steps[this.step];
+    s.do?.();
+    if (s.pose && !this.touring) this.stage.rig.flyTo(s.pose, s.time ?? 1.4);
+    this.renderStory();
+    this.layout();
+  }
+  /** One step on or back, across the borders of topics and, at the end, into the next chapter. */
+  moveStep(d: number): void {
+    const c = this.current;
+    if (!c?.topics.length) return;
+    const n = c.topics[this.topic].steps.length;
+    if (this.step + d < n && this.step + d >= 0) this.openTopic(c.topics[this.topic].id, this.step + d);
+    else if (d > 0 && this.topic + 1 < c.topics.length) this.openTopic(c.topics[this.topic + 1].id);
+    else if (d < 0 && this.topic > 0) {
+      const t = c.topics[this.topic - 1];
+      this.openTopic(t.id, t.steps.length - 1);
+    } else if (d > 0) this.next(1);
+  }
+  private renderLesson(c: Chapter): void {
+    const T = c.topics[this.topic],
+      S = T.steps[this.step],
+      n = T.steps.length,
+      lv = this.level.value,
+      box = (t: string, cls = '') =>
+        t
+          .split(/(\$\$[^$]+\$\$)/)
+          .flatMap((p) => (p.startsWith('$$') ? [p] : p.split(/\n\s*\n/)))
+          .filter((p) => p.trim())
+          .map((p) =>
+            p.startsWith('$$')
+              ? h('div', { class: `eq ${cls}`, html: rich(p) })
+              : h('p', { class: cls, html: rich(p.trim().replace(/\n/g, ' ')) }),
+          );
+    this.story.className = 'story lesson';
+    clear(this.storyEl).append(
+      h('h2', { html: rich(S.title) }),
+      ...box(S.say),
+      ...(lv > 1 && S.more ? box(S.more, 'more') : []),
+      ...(lv > 2 && S.deep ? box(S.deep, 'more') : []),
+    );
+    const last = this.step === n - 1,
+      nt = c.topics[this.topic + 1],
+      nc = this.chapters[this.chapters.indexOf(c) + 1],
+      first = !this.topic && !this.step,
+      then = !last ? T.steps[this.step + 1].title : nt ? nt.title : nc ? nc.title : '';
+    append(clear(this.story), [
+      h('h1', { html: rich(T.title) }),
+      this.storyEl,
+      h(
+        'div',
+        { class: 'nav' },
+        h(
+          'button',
+          {
+            class: 'btn quiet',
+            type: 'button',
+            disabled: first,
+            'aria-label': 'One step back',
+            onclick: () => this.moveStep(-1),
+          },
+          'Back',
+        ),
+        n > 1
+          ? h(
+              'div',
+              { class: 'dots', role: 'group', 'aria-label': `Step ${this.step + 1} of ${n}` },
+              T.steps.map((q, i) =>
+                h('button', {
+                  type: 'button',
+                  class: i === this.step ? 'on' : '',
+                  title: q.title.replace(/\$[^$]*\$/g, ''),
+                  'aria-label': `Step ${i + 1}: ${q.title.replace(/\$[^$]*\$/g, '')}`,
+                  'aria-current': i === this.step ? 'step' : null,
+                  onclick: () => this.openTopic(T.id, i),
+                }),
+              ),
+            )
+          : null,
+        then
+          ? h(
+              'button',
+              { class: 'btn main', type: 'button', onclick: () => this.moveStep(1) },
+              last ? (nt ? 'Next topic' : 'Next chapter') : 'Next',
+            )
+          : null,
+      ),
+      then ? h('p', { class: 'then', html: rich(then) }) : null,
+    ]);
+    this.storyEl.scrollTop = 0;
+    if (this.inline) this.panelScroll.scrollTop = 0;
+  }
   private renderStory(): void {
     const c = this.current;
     if (!c) return;
+    if (c.topics.length) {
+      this.renderLesson(c);
+      return;
+    }
+    this.story.classList.remove('lesson');
     const lv = this.level.value,
       i = this.chapters.indexOf(c),
       nx = this.chapters[i + 1],
@@ -841,9 +989,11 @@ export class App {
       this.current?.transport?.toggle();
     } else if ((k === 'ArrowRight' || k === 'PageDown') && !inRange) {
       if (this.touring) this.moveTour(1);
+      else if (k === 'ArrowRight' && this.current?.topics.length) this.moveStep(1);
       else this.next(1);
     } else if ((k === 'ArrowLeft' || k === 'PageUp') && !inRange) {
       if (this.touring) this.moveTour(-1);
+      else if (k === 'ArrowLeft' && this.current?.topics.length) this.moveStep(-1);
       else this.next(-1);
     } else if ('123'.includes(k)) this.level.value = Number(k) as Level;
     else if (k === 'f' || k === 'F') this.present(!this.root.classList.contains('present'));
