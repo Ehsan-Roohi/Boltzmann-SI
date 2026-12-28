@@ -2,4 +2,5 @@ model,Kn,Mach,incidence_deg,drag_coefficient,source
 DSMC,2.75,8,20,1.187,Long et al. Table 6 (Li et al.)
 UGKS,2.75,8,20,1.209,Long et al. Table 6 (Li et al.)
 UGKWP,2.75,8,20,1.209,Long et al. Table 6
-Boltzmann full VHS v0.14,2.75,8,20,1.2272,0.012 m2 half area at step 66 (load plateau only)
+SPARTA DSMC on reconstructed wall,2.75,8,20,1.23180875,mean of 5 blocks (block SD 0.00233979)
+Boltzmann full VHS v0.14,2.75,8,20,1.2272,integral audit passed on 28388 cells at step 66

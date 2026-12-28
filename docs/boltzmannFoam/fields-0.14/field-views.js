@@ -8,7 +8,7 @@
   original.addEventListener('change',()=>{
     document.querySelectorAll('figure.plate').forEach(fig=>{
       const img=fig.querySelector('img');
-      if(img.src.includes('-streamlines.png'))return;
+      if(fig.hasAttribute('data-direct')||img.src.includes('-streamlines.png'))return;
       const src=img.src.replace('/smooth/','/').replace('fields-0.14/','fields-0.14/smooth/');
       display(fig,src,img.alt);
     });
@@ -16,7 +16,7 @@
   });
   function display(figure, file, alt) {
     const image=figure.querySelector('img');
-    file=variant(file);
+    if(!figure.hasAttribute('data-direct')) file=variant(file);
     image.alt=alt;
     image.src=file;
     figure.querySelector('.pic').href=file;
