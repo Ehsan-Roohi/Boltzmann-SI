@@ -7,3 +7,6 @@ Boltzmann full VHS v0.14,2.75,8,20,1.2272,integral audit passed on 28388 cells a
 Boltzmann full VHS v0.14 spatial refinement,2.75,8,20,1.2284,57442 spatial cells and 6704 velocities at step 97
 Boltzmann full VHS v0.14 velocity refinement,2.75,8,20,1.2311,28388 spatial cells and 13096 velocities at step 49
 Boltzmann full VHS v0.14 velocity refinement,2.75,8,20,1.2303,28388 spatial cells and 19952 velocities at step 56
+SPARTA DSMC original medium wall,2.75,8,20,1.23253648,mean of 5 blocks (block SD 0.00231409) on the original 57442 cell case
+SPARTA DSMC Fig9-constrained medium wall,2.75,8,20,1.2302223545741422,mean of 5 blocks (block SD 0.00246656) on the revised 57533 cell case
+Boltzmann full VHS v0.14 Fig9-constrained medium wall,2.75,8,20,1.2259754270473002,57533 cells and 6704 velocities at step 75
