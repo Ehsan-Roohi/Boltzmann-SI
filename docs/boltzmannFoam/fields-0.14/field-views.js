@@ -46,6 +46,9 @@
       for (const panel of fig.querySelectorAll('[data-panel]')) {
         panel.hidden=panel.dataset.panel!==a.dataset.case;
       }
+      for (const row of fig.closest('.loft-pair').querySelectorAll('[data-row]')) {
+        row.setAttribute('opacity',row.dataset.row===a.dataset.case?'1':'0');
+      }
       field=fig.querySelector('a[data-kind][aria-current="true"]');
     }
     display(fig,field.href,field.dataset.alt);
