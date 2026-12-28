@@ -8,26 +8,29 @@
 
 The visitor starts in a quiet room, falls into a sunbeam, passes a pollen grain and soot, and arrives among single molecules of nitrogen, oxygen and argon. From there eleven connected chapters lead to the Boltzmann equation, to DSMC, and to networks that learn the equation. Almost everything that moves is computed while you watch.
 
-| | Chapter | What runs in it |
-|---|---|---|
-| 1 | The air around you | Continuous zoom from 3 m to half a nanometre; hard-sphere molecular dynamics of air at the chosen temperature and pressure |
-| 2 | Follow a single molecule | The same dynamics from the outside, from behind and from on board; collision history with replay |
-| 3 | The Maxwell–Boltzmann distribution | Relaxation of four starting distributions; molecules arranged in space, by speed or by velocity |
-| 4 | Binary molecular collisions | HS, VHS and VSS scattering, Lennard-Jones paths, conservation to round-off |
-| 5 | The Boltzmann equation | Every term can be clicked; physical, velocity and phase space side by side; the full collision operator |
-| 6 | Entropy and the arrow of time | Free expansion, coarse-grained entropy, Boltzmann's H, reversal of all velocities |
-| 7 | The Knudsen number | DSMC and kinetic-model solutions between plates from continuum to free flight |
-| 8 | Gas and surface | Specular, diffuse, Maxwell and Cercignani–Lampis–Lord reflection |
-| 9 | How DSMC works | Nine operations one at a time, then a working solver with cells and time steps you can spoil; NTC, MFS and SBT |
-| 10 | From molecules to fluid mechanics | Couette flow, heat transfer, shock wave, cavity, expansion into vacuum, thermal transpiration, radiometer; each by several methods |
-| 11 | The future of kinetic theory | A physics-informed network trained in the browser, a learned collision operator, surrogate networks, published results, and up to four million simulators on the graphics card |
+| | Chapter | Explained step by step | What runs in it |
+|---|---|---|---|
+| 1 | The air around you | From the room to a molecule; How empty?; Motion; Three gases (12 steps) | A continuous zoom from 3 m to half a nanometre; hard-sphere molecular dynamics of air at the chosen temperature and pressure |
+| 2 | Follow a single molecule | Flight and collision; Averages (7 steps) | The same dynamics from the outside, from behind and from on board; collision history with replay |
+| 3 | The Maxwell–Boltzmann distribution | By speed; Temperature, mass; Equilibrium; Direction (12 steps) | Relaxation of very different starting distributions; molecules arranged in space, by speed or by velocity |
+| 4 | Binary molecular collisions | Encounter; Centre of mass; Models; Chance (15 steps) | HS, VHS and VSS scattering, Lennard-Jones paths, conservation to round-off |
+| 5 | The Boltzmann equation | The equation; Distribution f; Phase space; Change in time; Streaming; Force; Collisions; Gain and loss; Equilibrium; Moments; Invariants; Molecular chaos (43 steps) | Every term can be touched; live DSMC and molecular dynamics beside the full collision operator |
+| 6 | Entropy and the arrow of time | Spreading; Entropy; Reversal; Mixing (11 steps) | Free expansion, entropy of the gas in cells, Boltzmann’s H, reversal of all velocities |
+| 7 | The Knudsen number | Knudsen number; Slip; Heat; Whole range (13 steps) | DSMC and kinetic-model solutions between plates from continuum to free flight |
+| 8 | Gas and surface | Reflection; Velocities; Accommodation; Friction, heat (12 steps) | Specular, diffuse, Maxwell and Cercignani–Lampis–Lord reflection |
+| 9 | How DSMC works | The idea; One time step; Averaging; What can go wrong? (16 steps) | One time step, one operation after the other, then a working solver with cells and time steps you can spoil; NTC, MFS and SBT |
+| 10 | From molecules to fluid mechanics | Sliding plates; Heat; Shock wave; Cavity; Into vacuum; Two chambers; Light mill (28 steps) | Couette flow, heat transfer, shock wave, cavity, expansion into vacuum, thermal transpiration, radiometer; each by several methods |
+| 11 | The future of kinetic theory | Train a network; Learn the collisions; Learn the solutions; Shocks up to Mach 30; Your graphics card (21 steps) | A physics-informed network trained in the browser, a learned collision operator, a surrogate network, published results, and up to four million simulators on the graphics card |
 
-Three levels (everyone, undergraduate, graduate) change the text, the equations and some of the instruments. A guided tour of 56 steps runs through all chapters. The presentation mode shows it in large type for a lecture hall.
+**It explains, step by step.** Each chapter has a list of topics, and each topic is a short lesson: 54 explanations in 190 steps altogether. A step says one thing in a few plain sentences, and the scene shows exactly that, with the words written beside the things they mean. Next leads on, and after every step the scene is yours: turn it, change the sliders, see what happens. The words for everyone need no mathematics. The levels for undergraduates and graduates add the formulas, the assumptions behind them, more instruments and more plots.
+
+A guided tour of 60 steps runs through all chapters. The presentation mode shows it in large type for a lecture hall.
 
 | | |
 |---|---|
-| ![Single molecules of air](docs/screens/molecules.jpg) | ![The Boltzmann equation](docs/screens/boltzmann.jpg) |
-| ![Averaging in DSMC](docs/screens/dsmc.jpg) | ![The inside of a shock wave](docs/screens/shock.jpg) |
+| ![A molecule of air and its nearest neighbours, with the distances](docs/screens/molecules.jpg) | ![Gain minus loss: the collision term of the Boltzmann equation as a landscape over the velocities](docs/screens/boltzmann.jpg) |
+| ![Averaging in DSMC: the temperature of each cell](docs/screens/dsmc.jpg) | ![The inside of a shock wave: two crowds of molecules at the same place](docs/screens/shock.jpg) |
+| ![Phase space, explained with one molecule in a box and its point in the diagram below](docs/screens/phase-space.jpg) | ![A small neural network that learns a kinetic equation, above its answer](docs/screens/networks.jpg) |
 
 ## Run it on your own computer
 
@@ -138,6 +141,6 @@ tools/                  programs that made the precomputed data, the networks, t
 
 ## Licence
 
-The code and the texts are published under the [MIT licence](LICENSE), © 2026 Ehsan Roohi. You may use, change and pass them on, also in a course or in a product, if the copyright notice stays with them. If the program helps your teaching or research, please name it: *E. Roohi, The Molecular Universe, version 1.0, 2026, https://ehsan-roohi.github.io/Boltzmann-SI/molecular-universe/*.
+The code and the texts are published under the [MIT licence](LICENSE), © 2026 Ehsan Roohi. You may use, change and pass them on, also in a course or in a product, if the copyright notice stays with them. If the program helps your teaching or research, please name it: *E. Roohi, The Molecular Universe, version 1.1, 2026, https://ehsan-roohi.github.io/Boltzmann-SI/molecular-universe/*.
 
 Parts by others keep their own licences, listed in [public/licenses.txt](public/licenses.txt): three.js and KaTeX (MIT licence), the typeface Commissioner and the handwriting fonts Caveat and Kalam (SIL Open Font License), PocketFFT (BSD licence). The published shock and cavity data come from Dr. Roohi's open benchmark [Boltzmann-SI](https://ehsan-roohi.github.io/Boltzmann-SI/).

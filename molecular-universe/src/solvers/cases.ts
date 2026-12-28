@@ -351,12 +351,17 @@ export function transpiration(p: {
   cells: number;
   seed?: number;
   slit?: number;
+  /** pressure of the cold side over that of the hot side at the start; without it both sides start with the same density */
+  start?: number;
 }): { sim: Dsmc; L: number; a: number } {
   const g = GASES.Ar,
     lam = lambdaOf(g, 'VHS', N0, T0),
     a = lam / p.Kn,
     L = a / (p.slit ?? 0.2),
     dt = Math.min((0.2 * lam) / cMean(g.m, T0), (0.35 * L) / p.cells / Math.sqrt((2 * KB * p.T2) / g.m));
+  // the mean density stays N0, whatever the densities of the two sides are at the start
+  const k = p.start ? (p.start * p.T2) / p.T1 : 1,
+    up = (2 * k) / (1 + k);
   const W = (T: number): Side => ({ kind: 'wall', T }),
     sim = new Dsmc({
       gas: g,
@@ -364,8 +369,8 @@ export function transpiration(p: {
       L: [2 * L, L],
       depth: a,
       cells: [2 * p.cells, p.cells],
-      particles: p.N,
-      n0: N0,
+      particles: Math.round(p.N * up),
+      n0: N0 * up,
       T0,
       dt,
       seed: p.seed ?? 7,
@@ -377,9 +382,11 @@ export function transpiration(p: {
       init: (rng, x, _y, v) => {
         const T = x < L ? p.T1 : p.T2,
           s = Math.sqrt((KB * T) / g.m);
+        if (k > 1 && x >= L && rng.next() > 1 / k) return false;
         v[0] = s * rng.normal();
         v[1] = s * rng.normal();
         v[2] = s * rng.normal();
+        return true;
       },
     });
   return { sim, L, a };

@@ -51,7 +51,7 @@ export class Pen {
     html: string,
     at: P3,
     cls = '',
-    o: { dx?: number; dy?: number; align?: 'l' | 'r' | 'c' } = {},
+    o: { dx?: number; dy?: number; align?: 'l' | 'r' | 'c'; cell?: boolean } = {},
   ): void {
     let q = this.labels.get(key);
     if (q && (q.cls !== cls || !q.l.el.isConnected)) {
@@ -69,6 +69,8 @@ export class Pen {
     q.l.ax = o.align === 'l' ? 0 : o.align === 'r' ? -100 : -50;
     q.l.dx = o.dx ?? 0;
     q.l.dy = o.dy ?? 0;
+    // the label belongs to a cell and moves with it when the scene is pulled apart
+    q.l.cell = !!o.cell;
     q.seen = true;
   }
   line(a: P3, b: P3, c: Ink = LINE, alpha = 0.8, w = 1.4, seg = this.over): void {

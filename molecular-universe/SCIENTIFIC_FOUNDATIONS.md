@@ -11,7 +11,7 @@ The project keeps three things apart, and a label at the lower left of the scree
 | **Molecule** | One physical molecule. Its path is computed by molecular dynamics at the number density that a gas has at the stated temperature and pressure. | Chapters 1, 2, 3, 6; the molecular-dynamics parts of 5 and 10 |
 | **Simulator** | A computational particle of DSMC that stands for many molecules. It has the right statistics; no real molecule follows its path. | Chapters 5, 7, 9, 10, 11 |
 | **Dot** | A mark that stands for a stated number of molecules and only shows how they fill space. | Chapter 1, between 1.8 µm and 140 nm of picture height |
-| **Illustration** | A shape or a motion drawn by hand, or molecules moved for a demonstration. | The room and the objects of chapter 1, "Gather the molecules" |
+| **Illustration** | A shape or a motion drawn by hand, a few particles placed so that one idea can be seen, or molecules moved for a demonstration. Where such particles fly and collide, their motion is computed exactly. | The room and the objects of chapter 1, "Gather them all", and the steps of chapters 4, 5, 6 and 8 that show single particles or a map of velocities |
 
 No view shows all molecules of a macroscopic volume. The room of chapter 1 holds about $2.3\times10^{27}$; the largest molecular dynamics run here holds a few thousand.
 
@@ -78,13 +78,15 @@ $$\frac{\partial f}{\partial t}+\mathbf v\cdot\nabla_{\negthinspace\mathbf x}f+\
 
 $f(\mathbf x,\mathbf v,t)\thinspace d\mathbf x\thinspace d\mathbf v$ is the number of molecules in a cell of the six-dimensional phase space. The equation holds for a dilute gas ($nd^3\ll1$) in which collisions involve two molecules, happen at a point, and find partners whose velocities are uncorrelated before they meet. That last assumption is **molecular chaos**. Lanford (1975) proved it from mechanics for hard spheres in the dilute limit, for a fraction of a mean free time.
 
-- **Gain and loss.** $Q=Q^+-\nu f$. The loss term removes molecules with velocity $\mathbf v$ at the rate $\nu(\mathbf v)=\int c_r\sigma_Tf_1\thinspace d\mathbf v_1$.
+- **Gain and loss.** $Q=Q^+-\nu f$. The loss term removes molecules with velocity $\mathbf v$ at the rate $\nu(\mathbf v)=\int c_r\sigma_Tf_1\thinspace d\mathbf v_1$, and the gain term $Q^+$ is the integral over $f'f_1'$. Both are counts per second and cannot be negative; both have the same integral over all velocities. In the program gain is always green and loss always red.
 - **Invariants.** $\int\psi\thinspace Q\thinspace d\mathbf v=0$ for $\psi=1,\ \mathbf v,\ v^2$. These integrals are shown as computed and after a projection that removes the discretisation error.
 - **Moments.** $n=\int f$, $n\mathbf u=\int\mathbf vf$, $\tfrac32nkT=\tfrac12m\int C^2f$, $P_{ij}=m\int C_iC_jf$, $q_i=\tfrac12m\int C^2C_if$ with $\mathbf C=\mathbf v-\mathbf u$.
 - **Equilibrium.** $Q=0$ exactly when $\ln f$ is a combination of the invariants, that is, for a Maxwellian.
 - **H-theorem.** $H=\int f\ln f\thinspace d\mathbf v$ cannot rise in a uniform gas.
 
-What the views of chapter 5 compute: the sheared and heated layer and the released slab are live DSMC; the surfaces of $f$, $Q$, gain and loss come from the full operator (section 11.4); the test of molecular chaos counts collisions in molecular dynamics and compares them with $\tfrac12Nn\pi d^2\langle c_r\rangle$, evaluated from the velocities of random pairs.
+What the views of chapter 5 compute: the sheared and heated layer and the released slab are live DSMC; the surfaces of $f$, $Q$, gain and loss come from the full operator (section 11.4); the test of molecular chaos counts collisions in molecular dynamics and compares them with $\tfrac12Nn\pi d^2\langle c_r\rangle$, evaluated from the velocities of random pairs. The first steps on phase space, streaming, force, collisions, gain and loss show one to five particles whose motion follows from the exact laws of flight and impact.
+
+Phase space is drawn as one plane, position $x$ sideways and velocity $v_x$ upwards. The other four coordinates are summed over. The balance of a marked cell ("Three ways in, three ways out") is measured, not evaluated: in every time step the program counts the simulators in the cell after the push, after the flight and after the collisions, and the three differences are the three bars.
 
 ## 6. Entropy and time
 
@@ -146,11 +148,13 @@ $F$ is the number of molecules per simulator.
 |---|---|---|
 | Couette | Plates at $T_0$ sliding with $\mp0.5\thinspace v_0$, hard spheres, diffuse | Navier–Stokes, free flight |
 | Heat between plates | Plates at $T_0$ and $1.5\thinspace T_0$ | Navier–Stokes, free flight |
-| Shock wave | Hard spheres, Mach 2 to 10; the frame follows the shock, whose position is computed from the mass in the domain | Rankine–Hugoniot states |
+| Shock wave | Hard spheres, Mach 2 to 10; the frame follows the shock, whose position is computed from the mass in the domain. The landscape is $f(x,v_x)$, summed over $v_y$ and $v_z$. Thickness $\delta=(\rho_2-\rho_1)/\max(d\rho/dx)$ | Rankine–Hugoniot states |
 | Driven cavity | Square, walls at $T_0$, lid velocity $U\sin^2(\pi x/L)$, hard spheres | |
-| Into the vacuum | Slab of length $L_0$ released at $t=0$ next to a closed end | Free flight; rarefaction wave of the Euler equations |
+| Into the vacuum | Slab of length $L_0$ released at $t=0$ next to a closed end; temperatures along and across the flow from the spread of $v_x$ and of $v_y,v_z$ | Free flight; rarefaction wave of the Euler equations |
 | Thermal transpiration | Two chambers at 250 K and 500 K joined by a slit | $p_1/p_2=\sqrt{T_1/T_2}$ in free flight, for a very small slit |
 | Radiometer | Thin vane, one face at 450 K, the other at 300 K, in a square chamber at 300 K | $F/p_0A=\tfrac12(\sqrt{T_h/T_c}-1)$ in free flight |
+
+The motion of the gas around the vane is a hundred times slower than the molecules, and the push along its height is a small difference of two large pressures. Neither can be seen in a live run of some minutes. The arrows for them come from long runs of the same solver at Kn = 0.1, 0.5 and 3, and the scene says so.
 
 The molecular dynamics of the two plate flows uses argon at several atmospheres in a gap of some tens of nanometres. The Knudsen number is the same as in the other methods; the pressure is the price for a gap that holds enough molecules. Above Kn = 2 the gap would be only a few dozen atoms wide, and the interface says that no run is available.
 
@@ -165,8 +169,8 @@ The flows with two space dimensions (cavity, transpiration, radiometer) are infi
 5. **Isotropic gas.** For distributions that depend only on speed the collision integral of hard spheres reduces to two integrals over energy, which the project solves on a grid that maps onto itself. Density and energy are conserved to round-off, and $H$ falls monotonically.
 6. **Navier–Stokes.** Plate flows with $\mu\propto T^\omega$ and variable conductivity, with and without slip; the structure of a shock as a boundary-value problem.
 7. **Physics-informed network.** The equation $\partial_tf=\nu(M[f]-f)$ in one velocity dimension, starting from two humps. The network receives no solution data. Its loss is the mean square of the residual, with the time derivative from automatic differentiation, plus terms for the initial state and for the conserved moments if chosen. "Built in" means $f=f_0+(1-e^{-t})\thinspace g(v)\thinspace N(t,v)$, which satisfies the initial state by construction. The exact solution $M+(f_0-M)e^{-\nu t}$ is used only to measure the error.
-8. **Learned collision operator.** A network of 48–96–96–48 units is trained on states and exact collision terms of the isotropic hard-sphere gas and predicts the correction to BGK. The projection removes the density and energy that it would create.
-9. **Surrogates.** Two small networks map the Knudsen number and the position to velocity, temperature, density and flux. They are trained on full Boltzmann solutions at eight Knudsen numbers and tested at seven others.
+8. **Learned collision operator.** A network of 48–96–96–48 units is trained on states and exact collision terms of the isotropic hard-sphere gas and predicts the correction to BGK. The projection removes the density and energy that it would create, together with those that appear where a negative value is cut off, so that both stay constant to round-off.
+9. **Surrogates.** Two small networks map the Knudsen number and the position to velocity, temperature, density and flux. They are trained on full Boltzmann solutions at eight Knudsen numbers and tested at seven others. Chapter 11 also shows the velocity network outside its training range and divides its friction by a reference: Navier–Stokes with slip below Kn = 0.085, the Boltzmann solutions in between, free flight above Kn = 45.
 10. **Solver on the graphics card.** Up to several million simulators past a cylinder in WebGL 2. Collisions follow the BGK model, so the Prandtl number is 1, and momentum and energy are conserved on average rather than exactly. The interface states both.
 
 ## 12. Where each result comes from
@@ -177,14 +181,14 @@ The flows with two space dimensions (cavity, transpiration, radiometer) are infi
 | Chapter 1, molecules; chapters 2, 3, 6 | Live molecular dynamics |
 | Chapter 3, curve; levels of the plots | Analytical; for isotropic starts also a live deterministic Boltzmann solution |
 | Chapter 4 | Exact kinematics; Lennard-Jones paths integrated live |
-| Chapter 5, layers and phase space | Live DSMC; reference moments from the live kinetic model |
+| Chapter 5, layers and phase space | Live DSMC; reference moments from the live kinetic model; steps with single particles: exact flight and impact |
 | Chapter 5, collision integral | Precomputed with the full operator; can be repeated on the reader's device on a smaller grid |
 | Chapter 7 | Live DSMC, live kinetic model, analytical Navier–Stokes |
 | Chapter 8 | Live sampling of the wall models; analytical densities |
 | Chapter 9 | Live DSMC; reference from a finely resolved DSMC run computed beforehand |
 | Chapter 10, Couette and heat | Live molecular dynamics, live DSMC, live kinetic model, precomputed full Boltzmann, analytical Navier–Stokes, trained network evaluated live |
 | Chapter 10, shock and cavity | Live DSMC; deterministic Boltzmann and network curves published in Boltzmann-SI, repacked without change |
-| Chapter 10, vacuum, transpiration, radiometer | Live DSMC; curves against Kn precomputed with the same solver; analytical limits |
+| Chapter 10, vacuum, transpiration, radiometer | Live DSMC; curves against Kn, and the motion around the vane, precomputed with the same solver; analytical limits |
 | Chapter 11 | Networks trained live or beforehand as stated; published results from Boltzmann-SI |
 
 ## 13. Simplifications to keep in mind

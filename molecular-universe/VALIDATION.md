@@ -2,7 +2,7 @@
 
 This report says how well the solvers of The Molecular Universe reproduce results that are known independently: exact solutions, kinetic theory, published data, and other methods. The equations are in [SCIENTIFIC_FOUNDATIONS.md](SCIENTIFIC_FOUNDATIONS.md), the sources in [REFERENCES.md](REFERENCES.md).
 
-**93 of 93 checks pass. 88 of 88 automated tests pass.** The file is written by `tools/validation_report.py` from the output of the runs; no number in the tables was typed by hand. Last run: 2026-12-27.
+**93 of 93 checks pass. 112 of 112 automated tests pass.** The file is written by `tools/validation_report.py` from the output of the runs; no number in the tables was typed by hand. Last run: 2026-12-27.
 
 | Solver | Used in chapters | Compared with | Largest difference |
 |---|---|---|---|
@@ -68,7 +68,7 @@ They run in about a minute with `npm test`.
 - pass: published data of the Boltzmann-SI benchmark: the binary files have the size that their descriptions announce
 - pass: precomputed small flows: thermal transpiration approaches the square root of the temperature ratio from above
 - pass: precomputed small flows: the force on the vane rises to its free-flight value
-- pass: text and structure: there are eleven chapters with three levels each
+- pass: text and structure: there are eleven chapters, each with explanations in steps or with a text for each level
 - pass: text and structure: the build needs no server, no key and no other host
 - pass: the page: describes every chapter in words, under the address of the chapter
 - pass: the documents: write formulas in a way that GitHub does not change
@@ -127,6 +127,33 @@ They run in about a minute with `npm test`.
 - pass: random sampling: draws the molecules of a stream that enter through a surface
 - pass: random sampling: is reproducible
 
+**lessons.test.ts**
+
+- pass: the explanations beside the scenes: air: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: air: every formula can be typeset
+- pass: the explanations beside the scenes: follow-a-molecule: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: follow-a-molecule: every formula can be typeset
+- pass: the explanations beside the scenes: maxwell-boltzmann: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: maxwell-boltzmann: every formula can be typeset
+- pass: the explanations beside the scenes: collisions: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: collisions: every formula can be typeset
+- pass: the explanations beside the scenes: boltzmann-equation: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: boltzmann-equation: every formula can be typeset
+- pass: the explanations beside the scenes: entropy: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: entropy: every formula can be typeset
+- pass: the explanations beside the scenes: knudsen: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: knudsen: every formula can be typeset
+- pass: the explanations beside the scenes: surfaces: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: surfaces: every formula can be typeset
+- pass: the explanations beside the scenes: dsmc: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: dsmc: every formula can be typeset
+- pass: the explanations beside the scenes: molecules-to-fluids: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: molecules-to-fluids: every formula can be typeset
+- pass: the explanations beside the scenes: future: every topic has steps with a title and plain words for everyone
+- pass: the explanations beside the scenes: future: every formula can be typeset
+- pass: the explanations beside the scenes: every button in the history opens an explanation that exists
+- pass: the explanations beside the scenes: the page in words and the README list them all (scripts/outline.ts writes both)
+
 **molecular-dynamics.test.ts**
 
 - pass: molecular dynamics of air, 6,500 molecules: conserves mass: every molecule stays in the box and none overlap
@@ -159,7 +186,7 @@ They run in about a minute with `npm test`.
 
 ## 1. Molecular dynamics
 
-Chapters 1, 2, 3, 6 and the left box of chapter 10 use event-driven hard-sphere dynamics. Between collisions the motion is exact, so there is no time step and no integration error. The run below has 6,500 molecules of air at 20 °C and 1 atm in a periodic box.
+Chapters 1, 2, 3 and 6, the test of molecular chaos in chapter 5 and the atoms between sliding plates in chapter 10 use event-driven hard-sphere dynamics. Between collisions the motion is exact, so there is no time step and no integration error. The run below has 6,500 molecules of air at 20 °C and 1 atm in a periodic box.
 
 | Check | Result | Reference | Tolerance | |
 |---|---|---|---|---|

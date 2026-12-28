@@ -2255,6 +2255,12 @@ table.tab {
 .label.loss {
   color: var(--loss);
 }
+/* a name that stands on particles */
+.label.bk {
+  background: rgba(9, 22, 46, 0.8);
+  border-radius: 4px;
+  padding: 1px 7px 2px;
+}
 .label.warm {
   color: var(--hot);
 }

@@ -97,7 +97,17 @@ export class OperatorLab {
     F(g, a);
     for (let i = 0; i < N; i++) t[i] = g[i] + 0.5 * dt * a[i];
     F(t, b);
-    for (let i = 0; i < N; i++) g[i] = Math.max(0, g[i] + dt * b[i]);
+    for (let i = 0; i < N; i++) {
+      const x = g[i] + dt * b[i];
+      g[i] = Math.max(0, x);
+      // what cutting off at zero adds
+      a[i] = g[i] - x;
+    }
+    if (how !== 'projected') return;
+    // the projection takes that away as well, so that number and energy hold to round-off
+    for (let i = 0; i < N; i++) t[i] = a[i];
+    this.project(t);
+    for (let i = 0; i < N; i++) g[i] += t[i] - a[i];
   }
   moments(g: Float64Array): { n: number; e: number; H: number } {
     let n = 0,

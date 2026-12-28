@@ -259,7 +259,9 @@ export class App {
                       type: 'button',
                       onclick: () => {
                         this.close();
-                        void this.goto(e.see!.id).then(() => e.see!.do?.(this));
+                        void this.goto(e.see!.id).then(
+                          () => e.see!.topic && this.openTopic(e.see!.topic, e.see!.step),
+                        );
                       },
                     },
                     e.see.label,
@@ -628,6 +630,7 @@ export class App {
     r.max = 60;
     this.tool.reset();
     if (r.mode !== 'orbit') r.setMode('orbit');
+    r.onTap = null;
     this.stage.onRender = null;
     this.stage.lens();
     this.stage.camera.near = 0.02;

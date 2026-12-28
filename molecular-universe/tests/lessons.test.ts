@@ -13,6 +13,9 @@ import { SurfaceChapter } from '../src/chapters/ch08';
 import { DsmcChapter } from '../src/chapters/ch09';
 import { FluidsChapter } from '../src/chapters/ch10';
 import { FutureChapter } from '../src/chapters/ch11';
+import { history } from '../src/content/history';
+import { outlineOf, topicsOf, totals } from '../src/content/outline';
+import { readFileSync } from 'fs';
 
 // the texts are part of the chapters; nothing is drawn here
 const ALL: Chapter[] = [
@@ -60,4 +63,28 @@ describe('the explanations beside the scenes', () => {
           }
     });
   }
+  it('every button in the history opens an explanation that exists', () => {
+    for (const { see } of history) {
+      if (!see) continue;
+      const c = ALL.find((q) => q.id === see.id);
+      expect(c, see.id).toBeDefined();
+      if (see.topic) {
+        const t = c!.topics.find((q) => q.id === see.topic);
+        expect(t, `${see.id}: ${see.topic}`).toBeDefined();
+        expect(t!.steps.length).toBeGreaterThan(see.step ?? 0);
+      }
+    }
+  });
+  it('the page in words and the README list them all (scripts/outline.ts writes both)', () => {
+    const at = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'),
+      page = at('index.html'),
+      readme = at('README.md'),
+      n = totals(ALL);
+    for (const c of ALL) {
+      expect(page).toContain(outlineOf(c));
+      expect(readme).toContain(` | ${topicsOf(c)} | `);
+    }
+    expect(readme).toContain(`${n.topics} explanations in ${n.steps} steps`);
+    expect(readme).toContain(`guided tour of ${n.tour} steps`);
+  });
 });

@@ -214,13 +214,14 @@ export class Plot {
     c.textBaseline = 'middle';
     const ticks = (ax: Axis, r: [number, number], n: number) => {
       if (!ax.log) return niceTicks(r[0], r[1], ax.ticks ?? n);
-      const out: number[] = [],
-        d = Math.log10(r[1] / r[0]),
-        st = Math.max(1, Math.ceil(d / (ax.ticks ?? n)));
-      for (let e = Math.ceil(Math.log10(r[0]) - 1e-9); e <= Math.log10(r[1]) + 1e-9; e++)
-        if (e % st === 0) out.push(Math.pow(10, e));
-      if (out.length < 2) return niceTicks(r[0], r[1], 4);
-      return out;
+      // powers of ten, as many as fit; closer together if that would leave fewer than two
+      for (let st = Math.max(1, Math.ceil(Math.log10(r[1] / r[0]) / (ax.ticks ?? n))); st > 0; st--) {
+        const out: number[] = [];
+        for (let e = Math.ceil(Math.log10(r[0]) - 1e-9); e <= Math.log10(r[1]) + 1e-9; e++)
+          if (e % st === 0) out.push(Math.pow(10, e));
+        if (out.length > 1) return out;
+      }
+      return niceTicks(r[0], r[1], 4);
     };
     const tx = ticks(this.o.x, this.rx, Math.max(3, Math.floor(W / 74))),
       ty = ticks(this.o.y, this.ry, Math.max(3, Math.floor(H / 44)));

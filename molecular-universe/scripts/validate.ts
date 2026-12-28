@@ -56,7 +56,7 @@ const interp = (X: ArrayLike<number>, Y: ArrayLike<number>, x: number) => {
 const done = (name: string, checks: Check[], curves: Record<string, unknown> = {}) => {
   writeFileSync(
     here(`${name}.json`),
-    JSON.stringify({ name, date: new Date().toISOString().slice(0, 10), checks, curves }),
+    JSON.stringify({ name, date: new Date().toLocaleDateString('sv'), checks, curves }),
   );
   for (const c of checks) console.log(`${c.pass ? 'pass' : 'FAIL'}  ${c.what}: ${c.got} (${c.ref}, ${c.limit})`);
 };

@@ -47,12 +47,6 @@ await p.goto(`http://localhost:${srv.address().port}/?still`);
 await p.waitForFunction(() => window.mu?.current, null, { timeout: 120000 });
 await p.evaluate(() => document.querySelector('.open1 .btn.main')?.click());
 const ids = await p.evaluate(() => window.mu.chapters.map((c) => c.id));
-// chapters whose first choice changes all other instruments
-const MODES = {
-  dsmc: 'Step by step',
-  'molecules-to-fluids': 'Flow',
-  future: 'Look at',
-};
 // too slow on a software renderer
 const HEAVY = ['1 million', '4 million', 'Steps per picture'];
 let used = 0;
@@ -72,22 +66,12 @@ for (const level of (process.env.LEVELS || '1,3').split(',').map(Number)) {
     const steps = await p.evaluate(() =>
       window.mu.current.topics.flatMap((t) => t.steps.map((_, i) => `${t.id}:${i}`)),
     );
-    const modes = steps.length
-      ? steps
-      : MODES[id]
-        ? await p.evaluate((t) => {
-            const box = [...document.querySelectorAll('.panel fieldset, .panel .ctl')].find((e) =>
-              e.textContent.includes(t),
-            );
-            return [...box.querySelectorAll('label')].map((l) => l.textContent.trim());
-          }, MODES[id])
-        : [''];
+    const modes = steps.length ? steps : [''];
     for (const mode of modes) {
       if (mode)
         await p.evaluate(async (t) => {
-          const step = /^([\w-]+):(\d+)$/.exec(t);
-          if (step) window.mu.openTopic(step[1], Number(step[2]));
-          else [...document.querySelectorAll('.panel label')].find((l) => l.textContent.trim() === t).click();
+          const [topic, step] = t.split(':');
+          window.mu.openTopic(topic, Number(step));
           for (let i = 0; i < 4; i++) window.mu.stage.tick(0.03);
           await new Promise((q) => setTimeout(q, 700)); // data files and workers
           for (let i = 0; i < 4; i++) window.mu.stage.tick(0.03);

@@ -56,7 +56,8 @@ void main(){
     vec3 c3 = col * mix(lit, 1., uFlat) + vec3(spec) * (1. - uFlat) + col * rim * .10 * (1. - uFlat);
     float fog = 1. - exp(-pow(max(0., length(p) - uFog0) * uFogD, 1.35));
     vec3 bg = sky(rd); c3 = mix(c3, bg, clamp(fog, 0., .985)); c3 = mix(bg, c3, clamp(vDim * 1.35 + .12, 0., 1.));
-    o = vec4(c3, cov * vCol.a);
+    // faint spheres fade into the sky behind them; coverage alone would need multisampling
+    o = vec4(mix(bg, c3, clamp(vCol.a, 0., 1.)), cov);
   }
   vec4 cp = projectionMatrix * vec4(p, 1.); gl_FragDepth = clamp((cp.z / cp.w) * .5 + .5, 0., 1.);
 }`;

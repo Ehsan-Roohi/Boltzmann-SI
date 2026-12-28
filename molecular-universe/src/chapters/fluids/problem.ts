@@ -1,11 +1,11 @@
-import * as THREE from 'three';
+import type * as THREE from 'three';
 import type { App } from '../../app/app';
-import type { Badge, Level, Region } from '../../app/chapter';
-import type { Pose } from '../../engine/rig';
+import type { Badge, Region } from '../../app/chapter';
+import { INK, LINE, type P3, type Pen } from '../../app/pen';
 import type { Plot } from '../../ui/plot';
-import type { LabelHandle } from '../../engine/stage';
-import { C } from '../../engine/colors';
+import { C, hex } from '../../engine/colors';
 
+export { INK, LINE };
 /** The six ways of describing the same gas, in the order from molecules to equations. */
 export type Method = 'md' | 'dsmc' | 'boltz' | 'kin' | 'ns' | 'ai';
 export const METHOD: Record<Method, { name: string; color: string; dash?: boolean }> = {
@@ -23,22 +23,42 @@ export interface Row {
   note: string;
   value?: string;
 }
+/** Where the camera looks, and the size of what has to be seen, in scene units. */
+export interface Shot {
+  at: P3;
+  yaw: number;
+  pitch: number;
+  w: number;
+  h: number;
+}
+/** Values that follow each other by themselves until the reader takes over. */
+export interface Tries<T> {
+  list: T[];
+  every: number;
+  k: number;
+  t: number;
+}
 
-export abstract class Problem {
+/** One flow. A is what a step of the explanation can ask for. */
+export abstract class Problem<A = unknown> {
   plots: Plot[] = [];
   rate = 1;
   root!: THREE.Group;
-  private labs: Record<string, LabelHandle> = {};
   constructor(
     readonly app: App,
+    readonly pen: Pen,
+    /** something in the table of the methods or in the badge has changed */
     readonly refresh: () => void,
+    /** the picture has a new shape: look at it again */
+    readonly aim: () => void,
   ) {}
   abstract readonly name: string;
-  abstract readonly text: Record<Level, string>;
+  /** Prepare what a step of the explanation is about. */
+  abstract ask(o: A): void;
   abstract badge(): Badge;
   abstract rows(): Row[];
   abstract panel(): HTMLElement[];
-  abstract pose(narrow: boolean): Pose;
+  abstract shot(narrow: boolean): Shot;
   abstract frame(dt: number, playing: boolean): void;
   ui(): void {}
   start(): void {}
@@ -55,27 +75,85 @@ export abstract class Problem {
   region(): Region | null {
     return null;
   }
-  protected tag(k: string, html: string, x: number, y: number, z: number, cls = ''): LabelHandle {
-    let l = this.labs[k];
-    if (!l || !l.el.isConnected) {
-      l = this.labs[k] = this.app.stage.label(html, new THREE.Vector3(x, y, z), cls);
-      l.el.dataset.k = html;
-    }
-    if (l.el.dataset.k !== html) {
-      l.el.innerHTML = html;
-      l.el.dataset.k = html;
-    }
-    l.at.set(x, y, z);
-    l.show = html !== '';
-    return l;
+  /** A click or a tap on the scene. */
+  tap(_x: number, _y: number): void {}
+}
+
+/** A small diagram drawn into the scene, in line with the gas above it. */
+export class Chart {
+  constructor(
+    private pen: Pen,
+    /** place in the scene: left, right, bottom, top, depth */
+    readonly at: [number, number, number, number, number],
+    /** values at these borders */
+    readonly of: [number, number, number, number],
+  ) {}
+  X(v: number): number {
+    const [a, b] = this.at;
+    return a + ((v - this.of[0]) / (this.of[1] - this.of[0])) * (b - a);
   }
-  clearTags(): void {
-    for (const k in this.labs) this.labs[k].remove();
-    this.labs = {};
+  Y(v: number): number {
+    const [, , a, b] = this.at;
+    return a + ((v - this.of[2]) / (this.of[3] - this.of[2])) * (b - a);
+  }
+  p(x: number, y: number): P3 {
+    return [this.X(x), this.Y(y), this.at[4]];
+  }
+  /** Base line with ticks; labels below it. */
+  axis(key: string, ticks: [number, string][], name: string, o: { left?: boolean } = {}): void {
+    const { pen } = this,
+      [a, b, c, , z] = this.at,
+      l = 5 * pen.px;
+    pen.line([a, c, z], [b, c, z], LINE, 0.75, 1.3);
+    for (const [v, t] of ticks) {
+      const x = this.X(v);
+      pen.line([x, c, z], [x, c - l, z], LINE, 0.75, 1.3);
+      if (t) pen.text(`${key}t${v}`, t, [x, c, z], 'ax', { dy: 14 });
+    }
+    if (name)
+      pen.text(`${key}n`, name, [o.left ? a : (a + b) / 2, c, z], 'ax', { dy: 31, align: o.left ? 'l' : 'c' });
+  }
+  curve(
+    x: ArrayLike<number>,
+    y: ArrayLike<number>,
+    color: ArrayLike<number> | string,
+    w = 2.4,
+    o: { dash?: boolean; alpha?: number } = {},
+  ): void {
+    const c = typeof color === 'string' ? hex(color) : color,
+      [x0, x1] = this.of,
+      n = x.length;
+    let last: P3 | null = null,
+      run = 0;
+    for (let i = 0; i < n; i++) {
+      if (x[i] < x0 || x[i] > x1 || !Number.isFinite(y[i])) {
+        last = null;
+        continue;
+      }
+      const q = this.p(x[i], y[i]);
+      if (last) {
+        const l = Math.hypot(q[0] - last[0], q[1] - last[1]);
+        // dashes of 7 and gaps of 5 pixels, carried over from one piece to the next
+        if (!o.dash || run % (12 * this.pen.px) < 7 * this.pen.px) this.pen.line(last, q, c, o.alpha ?? 1, w);
+        run += l;
+      }
+      last = q;
+    }
+  }
+  dots(x: ArrayLike<number>, y: ArrayLike<number>, color: ArrayLike<number> | string, size = 5): void {
+    const c = typeof color === 'string' ? hex(color) : color,
+      [x0, x1] = this.of,
+      d = (size / 2) * this.pen.px;
+    for (let i = 0; i < x.length; i++) {
+      if (x[i] < x0 || x[i] > x1 || !Number.isFinite(y[i])) continue;
+      const q = this.p(x[i], y[i]);
+      this.pen.line([q[0] - d, q[1], q[2]], [q[0] + d, q[1], q[2]], c, 1, size);
+    }
   }
 }
-export const INK = [0.93, 0.96, 0.98],
-  LINE = [0.62, 0.72, 0.84];
+/** A word in the colour of the curve that it names. */
+export const ink = (color: string, t: string): string => `<b style="color:${color}">${t}</b>`;
+
 /** Linear interpolation in a table with increasing x. */
 export function lerp(X: ArrayLike<number>, Y: ArrayLike<number>, x: number): number {
   const n = X.length;

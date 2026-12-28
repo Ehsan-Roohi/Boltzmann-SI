@@ -6,7 +6,7 @@ Usage: npx tsx scripts/validate.ts              (about 25 minutes on one core; w
        python3 tools/validation_report.py
 """
 
-import glob, json, os, re
+import datetime, glob, json, os, re
 import numpy as np
 import matplotlib
 
@@ -45,6 +45,11 @@ plt.rcParams.update(
         'figure.facecolor': 'white',
     }
 )
+
+
+def day(t):
+    """The day of a run where it was made; the files hold universal time."""
+    return datetime.datetime.fromisoformat(t.replace('Z', '+00:00')).astimezone().date().isoformat()
 
 
 def fig(n, w=9.6, h=3.3):
@@ -331,7 +336,7 @@ def img(n, alt):
 S = {
     'md': (
         'Molecular dynamics',
-        'Chapters 1, 2, 3, 6 and the left box of chapter 10 use event-driven hard-sphere dynamics. Between collisions the motion is exact, so there is no time step and no integration error. The run below has 6,500 molecules of air at 20 °C and 1 atm in a periodic box.',
+        'Chapters 1, 2, 3 and 6, the test of molecular chaos in chapter 5 and the atoms between sliding plates in chapter 10 use event-driven hard-sphere dynamics. Between collisions the motion is exact, so there is no time step and no integration error. The run below has 6,500 molecules of air at 20 °C and 1 atm in a periodic box.',
         'molecular-dynamics',
         'Free paths and collision counts of the molecular dynamics',
         'The measured mean free path and collision rate agree with theory within the statistical error. The lengths of free flights follow an exponential law only approximately: a fast molecule has a longer mean free path than a slow one.',
@@ -434,7 +439,7 @@ o = [
     '',
     f'This report says how well the solvers of The Molecular Universe reproduce results that are known independently: exact solutions, kinetic theory, published data, and other methods. The equations are in [SCIENTIFIC_FOUNDATIONS.md](SCIENTIFIC_FOUNDATIONS.md), the sources in [REFERENCES.md](REFERENCES.md).',
     '',
-    f'**{ok} of {len(ALL)} checks pass. {TESTS["numPassedTests"]} of {TESTS["numTotalTests"]} automated tests pass.** The file is written by `tools/validation_report.py` from the output of the runs; no number in the tables was typed by hand. Last run: {max(P[k]["date"][:10] for k in ORDER)}.',
+    f'**{ok} of {len(ALL)} checks pass. {TESTS["numPassedTests"]} of {TESTS["numTotalTests"]} automated tests pass.** The file is written by `tools/validation_report.py` from the output of the runs; no number in the tables was typed by hand. Last run: {max(day(P[k]["date"]) for k in ORDER)}.',
     '',
     '| Solver | Used in chapters | Compared with | Largest difference |',
     '|---|---|---|---|',

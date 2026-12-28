@@ -90,12 +90,12 @@ const TOPICS = (c: AirChapter): Topic[] => [
         more: 'The mean distance is $n^{-1/3}=3.4$ nm, the diameter 0.37 nm.',
         do: () => {
           c.view({ dist: true, calm: true });
-          c.go(-8.05, 3);
+          c.go(c.close, 3);
         },
       },
       {
         title: 'Gather them all',
-        say: 'All molecules of this box have been put into one corner and stacked like oranges. They fill less than a thousandth of the box. Everything else was empty space. The air of the whole room, gathered like this, would be a cube only 44 centimetres wide.',
+        say: 'All molecules of this box have been put into one corner and stacked like oranges. They fill less than a thousandth of the box. Everything else was empty space. The air of the whole room, gathered like this, would be a cube only 43 centimetres wide.',
         more: 'The molecules themselves take up the fraction $\\phi=n\\pi d^3/6\\approx7\\times10^{-4}$ of the volume.',
         deep: 'Equal spheres fill at most 74 % of a space. The **excluded volume** is something else: the centre of one sphere is kept out of a sphere of radius $d$ around another one. That is four molecular volumes per molecule, van der Waals’ $b$.',
         do: () => c.view({ pack: true }),
@@ -270,7 +270,7 @@ export class AirChapter extends Chapter {
       do: () => this.app.openTopic('zoom', 3),
     },
     {
-      say: 'Between neighbours there is about ten times the size of a molecule of nothing at all.',
+      say: 'The next neighbour is about nine diameters away. In between there is nothing at all.',
       do: () => this.app.openTopic('empty', 0),
     },
     {
@@ -1004,7 +1004,8 @@ export class AirChapter extends Chapter {
       near.sort((a, b) => a.d - b.d);
       near.slice(0, 5).forEach((q, i) => {
         w.lines.add(0, 0, 0, q.p[0], q.p[1], q.p[2], [0.93, 0.96, 0.98], 0.8, 0.8, 1.2);
-        this.lab(`d${i}`, `${fmt(q.d, 2)} nm`, q.p[0] / 2, q.p[1] / 2, q.p[2] / 2, true, 'dim');
+        // nearer to the neighbour than to the middle, where the lines meet and the numbers would cover each other
+        this.lab(`d${i}`, `${fmt(q.d, 2)} nm`, 0.68 * q.p[0], 0.68 * q.p[1], 0.68 * q.p[2], true, 'bk');
       });
     }
     if (W < 7e-9 && this.pack === 0)
@@ -1025,6 +1026,10 @@ export class AirChapter extends Chapter {
       axis: (I.left + st.width - I.right) / 2,
       unit: st.height / 10,
     };
+  }
+  /** The scale at which the nearest neighbours fit into the picture, beside the scale on a phone too. */
+  get close(): number {
+    return this.app.narrow ? -7.82 : -8.05;
   }
   /** The scale at which a length, in metres, fills the free part of the picture. */
   across(length: number): number {
