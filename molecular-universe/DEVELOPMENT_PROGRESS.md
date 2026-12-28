@@ -35,6 +35,7 @@ Version 1.1, 27 December 2026. All eleven chapters work at three levels and expl
 - One idea starts with one particle. Phase space starts with one molecule in a box and its point in the diagram right below it. Loss starts with five molecules of which one is hit. The thousand particles and the surfaces come after that.
 - Words before symbols. The text for everyone holds no formula. Formulas and assumptions are added below it for undergraduates and graduates, so that a class can share one screen.
 - Scenes that compare something run through the cases by themselves (a series of tries), and stop doing so as soon as the visitor moves a slider.
+- A curve in a plot also runs over the landscape beside it, as a white line. The reader knows the bell curve; the line shows where it sits in the surface, and how far the loss reaches below the plane.
 - Gain is green and loss is red everywhere, also in the text and in the equation. Up and down, left and right always mean what the labels at the axes say.
 - What a text claims was measured first, in the program or in the data. Several sentences were changed because the numbers said something else.
 

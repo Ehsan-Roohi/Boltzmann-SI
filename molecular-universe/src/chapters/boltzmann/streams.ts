@@ -485,6 +485,19 @@ export class StreamsScene extends Scene {
         return map.at(x, y, v * H);
       };
     if (map.k < 0.9) return n;
+    // the cut from left to right that the plot shows, drawn over the landscape
+    if (m !== 'gain') {
+      const N = 84,
+        at = (i: number): P3 => {
+          const q = peak(V * ((2 * i) / N - 1), 0);
+          return [q[0], q[1] + 0.03, q[2] + 0.03];
+        };
+      for (let i = 1; i <= N; i++) {
+        pen.line(at(i - 1), at(i), INK, 0.9, 2.2, pen.lines);
+        // where a hill stands in front of it, it shines through a little
+        if (kind === 'net') pen.line(at(i - 1), at(i), INK, 0.3, 1.6);
+      }
+    }
     const tag = (k: string, x: number, y: number, t: string, cls: string, up = 0.3) => {
       const p = peak(x, y);
       pen.line([p[0], p[1] + 0.03, p[2]], [p[0], p[1] + up - 0.08, p[2]], INK, 0.7, 1.2);
@@ -513,7 +526,9 @@ export class StreamsScene extends Scene {
           q = peak(U0 * Math.cos(u), U0 * Math.sin(u));
         p.push([q[0], q[1] + 0.04, q[2]]);
       }
-      pen.path(p, INK, 0.85, 1.8, pen.lines);
+      pen.path(p, INK, 0.95, 2.2, pen.lines);
+      const b = peak(0, -U0);
+      pen.text('g1', this.app.narrow ? 'the circle' : 'the circle between the streams', b, 'sm', { dy: 13 });
     }
     if (kind === 'net' && this.tau < 1.2) {
       tag('n0', 0, 0, 'more arrive than leave', '', 1.0);

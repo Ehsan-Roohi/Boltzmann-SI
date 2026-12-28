@@ -25,6 +25,8 @@ const KN = 0.12,
   KEEP = 4000,
   FEW = 34;
 export type Moment = 'n' | 'u' | 'T' | 'P' | 'q';
+/** the greatest height of the hill, in scene units: it then ends just below the gas */
+const HIGHEST = 4.1;
 const MOMENTS = ['n', 'u', 'T', 'P', 'q'];
 
 export class LayerScene extends Scene {
@@ -78,7 +80,7 @@ export class LayerScene extends Scene {
     });
     startFrom(this.S.sim, v0, this.ref);
     this.map = new VelMap(R, LOW.r / R, 3.55 / R, LOW.y, BACK_Y);
-    this.map.high = 4.1;
+    this.map.high = 6.8;
     host.root.add(this.map.field.mesh);
     const n = this.map.n;
     this.H = new Float32Array(n * n);
@@ -269,6 +271,9 @@ export class LayerScene extends Scene {
         this.cy?.set(this.P.y, true);
       }
     }
+    // in the middle of the gap the hill may be taller; other places are compared on one scale
+    const tall = mode === 'hill' && Math.abs(this.P.y - 0.5) < 0.03 ? 6.8 : HIGHEST / 0.82;
+    map.high += (tall - map.high) * Math.min(1, dt * 2.5);
     map.update(dt);
     pen.begin();
     // the gas between its walls
@@ -389,12 +394,20 @@ export class LayerScene extends Scene {
       cb = cMean(s.gas.m, 320),
       long = !this.app.narrow;
     this.smooth();
+    // as tall as the space below the gas allows, from dark at the foot to white at the top
     map.hills(
       (x, y) => this.hillAt(x, y),
       DENSITY,
-      (q) => 0.12 + 0.95 * q,
+      (q) => 0.1 + (0.92 * q * map.high) / HIGHEST,
     );
     map.axes(pen, { right: 'flies right', left: 'flies left', up: 'up', down: 'down' });
+    // the white curve of the plot, drawn over the hill from left to right
+    if (map.k > 0.3) {
+      const m = map.n,
+        j = (m - 1) >> 1,
+        at = (i: number) => map.at(R * ((2 * i) / (m - 1) - 1), 0, this.Hs[j * m + i] * map.high * map.k + 0.035);
+      for (let i = 1; i < m; i++) pen.line(at(i - 1), at(i), INK, 0.95 * map.k, 2.6, pen.lines);
+    }
     // the molecules that are in the volume now, each at its velocity
     const show = Math.min(110, this.nr);
     for (let k = 0; k < show; k++) {
@@ -413,18 +426,23 @@ export class LayerScene extends Scene {
         p = map.at(q.u, q.v, top + 0.12);
       pen.dash([px, py, 0], [p[0], p[1] + 0.1, p[2]], INK, 0.45);
       if (this.mode === 'hill') {
-        const e: P3 = [Math.max(p[0] + 1.5, 1.9), p[1] + 0.42, 0];
+        // to the right of the top, below the name of the cold wall
+        const e: P3 = [Math.max(p[0] + 1.6, 2.0), Math.min(p[1] - 0.05, long ? 0.95 : 0.55), 0];
         pen.line([p[0] + 0.12, p[1] - 0.05, p[2]], [e[0] - 0.08, e[1], e[2]], INK, 0.8, 1.2);
-        pen.text('top', 'High: many molecules<br>have this velocity', e, '', { align: 'l' });
+        pen.text('top', long ? 'High: many molecules<br>have this velocity' : 'high:<br>many have it', e, '', {
+          align: 'l',
+        });
         const f = map.at(R * 0.86, -R * 0.4, 0.08);
-        pen.text('flat', 'Flat: hardly any<br>are this fast', [f[0], f[1], f[2]], 'dim', { dy: -20 });
+        pen.text('flat', long ? 'Flat: hardly any<br>are this fast' : 'flat: hardly any', [f[0], f[1], f[2]], 'dim', {
+          dy: long ? -20 : -2,
+        });
       } else
         pen.text(
           'mv',
           long
             ? `mean velocity ${sgn(q.u)} m/s<br>temperature ${q.T.toFixed(0)} K`
             : `mean ${sgn(q.u)} m/s<br>${q.T.toFixed(0)} K`,
-          [Math.max(p[0] + 1.3, 1.9), Math.min(long ? 0.75 : 0.5, p[1] + 0.1), 0],
+          [Math.max(p[0] + 1.3, 1.9), Math.min(long ? 0.75 : 0.42, p[1] + 0.1), 0],
           'num',
           { align: 'l' },
         );
@@ -541,7 +559,7 @@ export class LayerScene extends Scene {
       ];
     if (m === 'hill' || m === 'move') {
       this.pf = new Plot({
-        title: 'Cut through the hill',
+        title: 'The hill from the front',
         x: { label: 'Velocity component (m/s)', min: -1000, max: 1000 },
         y: { label: 'Probability per m/s', min: 0 },
         height: 150,
@@ -552,7 +570,7 @@ export class LayerScene extends Scene {
         T: readout('Temperature', 'K', { sym: 'T' }),
       };
       return [
-        group(null, this.host.plot(this.pf)),
+        group(null, this.host.plot(this.pf), para('The white curve also runs over the hill.', 'hint')),
         group(null, height(), para('Or tap the gas to place the volume.', 'hint')),
         group(null, this.R.n.el, this.R.u.el, this.R.T.el),
       ];
