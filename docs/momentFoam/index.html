@@ -113,7 +113,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <div class="actions"><a class="btn fill" href="#install">Install v0.2.2</a><a class="btn" href="https://github.com/Ehsan-Roohi/momentFoam">Source on GitHub ↗</a></div>
 <div class="links"><a href="#r26">R26, new in v0.2</a><a href="#published">Published R13</a><a href="#range">Where R13 and R26 break down</a><a href="#cavities">Cavities, duct, step, grain</a><a href="#shocks">Strong shocks</a><a href="#bodies">Bodies, Mach 0.3 to 10</a><a href="#cases">Ready cases</a><a href="#geometry">Your own geometry</a><a href="#limits">Limits</a></div>
 </div>
-<figure><a class="frame" href="grain.jpg"><img width="2160" height="1350" src="grain.jpg" alt="Flow around an irregular grain. Streamlines bend around it, the gas is slowest next to it, and the pressure is highest on the side that faces the stream."></a><figcaption>A grain given as an STL surface, in a slow stream at Kn&nbsp;=&nbsp;0.1, solved with R13. The mesh has 37,067 cells. The solution took 58 seconds on two CPU cores.</figcaption></figure>
+<figure><a class="frame" href="grain.jpg"><img width="2160" height="1350" src="grain.jpg" alt="Flow around an irregular grain. Streamlines bend around it, the gas is slowest next to it, and the pressure is highest on the side that faces the stream."></a><figcaption>A grain given as an STL surface, in a slow stream at Kn&nbsp;=&nbsp;0.1, solved with R13. The mesh has 37,067 cells. The solution took 58 seconds on two CPU cores. In a <a href="#cavities">comparison with DSMC</a>, where the same grain is held hot in a sliding tube, the drag of R13 is 0.5% too small and its heat 5.4% too large.</figcaption></figure>
 </section>
 <section id="published" aria-labelledby="published-title">
 <p class="eyebrow">Verification · Published R13 solutions</p>
@@ -173,7 +173,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <tr><th scope="row">Mach 2</th><td>Kn&nbsp;1</td><td data-label="Drag, DSMC">8.132</td><td data-label="Drag, R13">−20%</td><td data-label="Drag, R26">–</td><td data-label="Heat, DSMC">6.982</td><td data-label="Heat, R13">−39%</td><td data-label="Heat, R26">–</td></tr>
 <tr><th scope="row">Mach 5</th><td>Kn&nbsp;0.25</td><td data-label="Drag, DSMC">37.77</td><td data-label="Drag, R13">−5.5%</td><td data-label="Drag, R26">–</td><td data-label="Heat, DSMC">79.28</td><td data-label="Heat, R13">−7.6%</td><td data-label="Heat, R26">–</td></tr>
 </tbody></table>
-<p class="fine note">Drag is divided by <i>pD</i> and heat by <i>p</i>(<i>RT</i>)<sup>1/2</sup><i>D</i>, per unit length, with pressure and temperature of the stream. The columns R13 and R26 give the difference from DSMC. Kn is based on the diameter <i>D</i>. R26 reaches Kn&nbsp;=&nbsp;0.4 in steps from its solution at 0.25. R13 at Kn&nbsp;=&nbsp;0.5 and more needs v0.2.2, or <code>preconditioner lu;</code> in an earlier version.</p>
+<p class="fine note">Drag is divided by <i>pD</i> and heat by <i>p</i>(<i>RT</i>)<sup>1/2</sup><i>D</i>, per unit length, with pressure and temperature of the stream. The columns R13 and R26 give the difference from DSMC. Kn is based on the diameter <i>D</i>. R26 reaches Kn&nbsp;=&nbsp;0.4 in steps from its solution at 0.25. R13 needs its outer boundary at five diameters or more at Kn&nbsp;=&nbsp;0.5, and at ten at Kn&nbsp;=&nbsp;1.</p>
 </section>
 <section id="cavities" aria-labelledby="cavities-title">
 <p class="eyebrow">Validation · Cavities, duct, step and grain</p>
