@@ -84,6 +84,8 @@ export abstract class Chapter {
   tour: TourStep[] = [];
   /** the explanations beside the scene; a chapter without them shows its story */
   topics: Topic[] = [];
+  /** headings for the list of topics, with the topics below them */
+  groups: [string, string[]][] | null = null;
   /** width and height in scene units that must fit into the free part of the window, seen from the distance dist */
   frame3: { w: number; h: number; dist: number } | null = null;
   plots: Plot[] = [];

@@ -4,7 +4,10 @@ import katex from 'katex';
 export const tex = (s: string, display = false): string =>
   katex.renderToString(s, { displayMode: display, throwOnError: false, trust: true, strict: false, output: 'html' });
 
-/** Text with $inline math$ and **bold**. **+gain** is written in the colour of what comes in, **-loss** in that of what goes out. */
+/**
+ * Text with $inline math$ and **bold**. **+gain** is written in the colour of what comes in, **-loss** in that of
+ * what goes out, and [[#9db8f2|nitrogen]] puts a dot of that colour before the word, as a key to the scene.
+ */
 export function rich(s: string): string {
   const out: string[] = [];
   const parts = s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
@@ -20,7 +23,8 @@ export function rich(s: string): string {
             /\*\*([+-]?)([^*]+)\*\*/g,
             (_, k: string, t: string) => `<strong${k ? ` class="${k === '+' ? 'gain' : 'loss'}"` : ''}>${t}</strong>`,
           )
-          .replace(/_([^_]+)_/g, '<em>$1</em>'),
+          .replace(/_([^_]+)_/g, '<em>$1</em>')
+          .replace(/\[\[(#[0-9a-f]{6})\|([^\]]+)\]\]/gi, '<span class="key"><i style="background:$1"></i>$2</span>'),
       );
   }
   return out.join('');

@@ -1,8 +1,19 @@
 import * as THREE from 'three';
-import { Chapter, type Level, type Region, type TourStep } from '../app/chapter';
+import { Chapter, type Region, type Topic, type TourStep } from '../app/chapter';
 import { GasBox } from '../app/gasbox';
 import { SPEED, speciesRGB, C } from '../engine/colors';
-import { button, buttons, choice, colorbar, group, readout, slider, toggle, type Readout } from '../ui/controls';
+import {
+  button,
+  buttons,
+  choice,
+  colorbar,
+  group,
+  only,
+  readout,
+  slider,
+  toggle,
+  type Readout,
+} from '../ui/controls';
 import { Plot } from '../ui/plot';
 import { fmt, h, int, clear } from '../ui/dom';
 import { KB, ATM } from '../physics/constants';
@@ -21,27 +32,77 @@ export class FollowChapter extends Chapter {
   readonly short = 'One molecule';
   readonly blurb =
     'Ride with one molecule of air. Straight flights, sudden collisions, and the averages that come out of them.';
-  readonly story: Record<Level, string> = {
-    1: `Pick a molecule and ride with it. It flies in a straight line until it meets another one, and then both leave in new directions.
-
-In the air around you this happens about **seven billion times each second**. Between two collisions a molecule covers some 66 nanometres, roughly 180 times its own size.
-
-Turn on **slow near collisions** to see each encounter. The next partner is marked before it arrives, because the computer has already solved for the moment of contact.`,
-    2: `Between collisions no force acts, so the path is a chain of straight segments. The average length of a segment is the **mean free path** $\\lambda$, and the average number per second is the **collision frequency** $\\nu=\\bar c/\\lambda$.
-
-$$\\lambda=\\frac{1}{\\sqrt2\\,\\pi d^2 n}\\qquad(\\text{one gas of hard spheres})$$
-
-The panel compares the running averages of your molecule with theory. After ten collisions they scatter widely. After a few hundred they settle.
-
-Collisions partner by partner are listed on the right. Choose one to replay it.`,
-    3: `This is event-driven molecular dynamics of a hard-sphere mixture, not DSMC: every sphere is one molecule, every contact time is the root of a quadratic, and nothing is drawn at random after the initial state.
-
-For species $p$ in a mixture in equilibrium,
-
-$$\\nu_p=\\sum_q n_q\\,\\pi d_{pq}^2\\sqrt{\\frac{8kT}{\\pi m_{pq}}},\\qquad \\lambda_p=\\bar c_p/\\nu_p .$$
-
-Free paths of hard spheres are close to exponential, not exactly so: the collision rate grows with speed, so a fast molecule has a longer mean path than a slow one. Diameters are fixed by the viscosity at 20 °C. At this density the Enskog correction to the rate is under 0.2 %.`,
-  };
+  readonly story = { 1: '', 2: '', 3: '' };
+  topics: Topic[] = [
+    {
+      id: 'flight',
+      name: 'Flight and collision',
+      title: 'Follow a single molecule',
+      steps: [
+        {
+          title: 'This is your molecule',
+          say: 'The sphere with the ring is one nitrogen molecule of ordinary air. It stays in the middle of the picture and everything else moves past it. The arrow is its velocity, the line behind it is the way it has come. Colours show the speed: [[#45bfe6|slow]], [[#f4f1e8|average]], [[#ffb23e|fast]]. Tap another molecule to follow that one.',
+          deep: 'This is event-driven molecular dynamics of a mixture of hard spheres. Every sphere is one molecule, and nothing is drawn at random after the start. Spheres are drawn at twice their true size.',
+          do: () => this.ask('orbit', 25),
+          pose: { yaw: 0.7, pitch: 0.32, dist: 13 },
+        },
+        {
+          title: 'Straight on, until it hits another one',
+          say: 'Nothing pushes a molecule while it flies, so its path is a straight line. Then it touches the partner with the bright rim. The label counts down the time to the contact. In the collision both change direction and speed. Press **Next collision** for the next one.',
+          more: 'Between collisions there is no force. The moment of contact is the root of a quadratic equation, so the computer knows the next partner before it arrives. Momentum and energy of the pair stay the same.',
+          do: () => {
+            this.ask('orbit', 25);
+            this.next();
+          },
+          pose: { yaw: 0.7, pitch: 0.25, dist: 7.5 },
+        },
+        {
+          title: 'The path is a zigzag',
+          say: 'From far away you see many flights in a row. The cloud in the middle is the box of molecules, now quite small. Every collision sends the molecule somewhere else, forwards as often as backwards. It flies nearly 500 metres in one second, and yet after this second it is only about a centimetre away from its starting point.',
+          more: 'The distance grows with the square root of time, $\\langle r^2\\rangle=6Dt$, with the diffusion coefficient $D\\approx2\\times10^{-5}\\ \\mathrm{m^2/s}$. To cross a still room, a molecule needs most of a day.',
+          do: () => this.ask('orbit', 300, 50),
+          pose: { yaw: 0.7, pitch: 0.4, dist: 185 },
+        },
+        {
+          title: 'On board',
+          say: 'Now you sit on the molecule and look ahead. Others come towards you, and almost all of them pass by. What looked crowded from outside is mostly empty. The marked one will hit you: then the direction of the ride changes at a stroke.',
+          do: () => this.ask('first', 14),
+        },
+      ],
+    },
+    {
+      id: 'averages',
+      name: 'Averages',
+      title: 'From one molecule to a law',
+      steps: [
+        {
+          title: 'How far, how often?',
+          say: 'The instruments add up what your molecule has done so far: how long its flights were and how often it collided. After ten collisions the averages still jump about. After a few hundred they settle near **66 nanometres** and **seven collisions per nanosecond**. Theory gives the same numbers.',
+          more: '$$\\lambda=\\frac{1}{\\sqrt2\\,\\pi d^2 n},\\qquad \\nu=\\frac{\\bar c}{\\lambda}$$ $\\lambda$ is the mean free path, $\\nu$ the collision frequency. The formula holds for one gas of hard spheres.',
+          deep: 'For species $p$ of a mixture, $\\nu_p=\\sum_q n_q\\,\\pi d_{pq}^2\\sqrt{8kT/\\pi m_{pq}}$ and $\\lambda_p=\\bar c_p/\\nu_p$. At this density the Enskog correction to the rate is below 0.2 %.',
+          do: () => this.ask('orbit', 700, 80),
+          pose: { yaw: 0.7, pitch: 0.35, dist: 120 },
+        },
+        {
+          title: 'Most flights are short',
+          say: 'The plot counts the flights of all molecules in the box by their length. Short ones are the most common. Only one in twenty is longer than three times the average. A molecule has no memory: however far it has already flown, its chance of a collision in the next nanometre is the same.',
+          more: 'This leads to the exponential law, $p(l)=e^{-l/\\lambda}/\\lambda$.',
+          deep: 'For hard spheres the law is close to exponential, not exactly so. The collision rate grows with speed, so a fast molecule has a longer mean path than a slow one.',
+          do: () => this.ask('orbit', 700, 80),
+          pose: { yaw: 0.9, pitch: 0.35, dist: 120 },
+        },
+        {
+          title: 'See a collision again',
+          say: 'The table lists the last collisions of your molecule: when, with whom, by how much it was turned, and how fast it was afterwards. Press **Replay** in one of the rows. The computation is exact and repeats to the last digit.',
+          do: () => {
+            this.ask('orbit', 25);
+            this.replayIndex(this.hist.length - 1);
+          },
+          pose: { yaw: 0.7, pitch: 0.25, dist: 7.5 },
+        },
+      ],
+    },
+  ];
   private gas!: GasBox;
   private k = 0;
   private view: View = 'orbit';
@@ -58,6 +119,8 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
   private replay: { stop: number; back: EdmdState; hist: CollisionRecord[]; trail: FollowChapter['trail'] } | null =
     null;
   private hold = 0;
+  /** run ahead until the path has this many flights */
+  private rush = 0;
   private R: Record<string, Readout> = {};
   private listEl!: HTMLElement;
   private plot!: Plot;
@@ -72,6 +135,7 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
   private lab: LabelHandle | null = null;
   private labN: LabelHandle | null = null;
   private labV: LabelHandle | null = null;
+  private labP: LabelHandle | null = null;
   private tUI = 0;
   private nPath = 0;
   private nHits = 0;
@@ -93,7 +157,7 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
     backTitle: 'Replay the last collision',
     rate: {
       min: 0.2,
-      max: 400,
+      max: 3000,
       get: () => this.rate,
       set: (v: number) => {
         this.rate = v;
@@ -105,37 +169,35 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
   tour: TourStep[] = [
     {
       say: 'This sphere in the middle is one nitrogen molecule of ordinary air. Everything around it is drawn in proportion, apart from the size of the spheres, which is doubled so that you can see them.',
-      do: () => {
-        this.setView('orbit');
-        this.rate = 25;
-        this.playing = true;
-        this.app.syncRate();
-      },
+      do: () => this.app.openTopic('flight', 0),
       pose: { yaw: 0.7, pitch: 0.35, dist: 15 },
     },
     {
       say: 'It flies straight until it touches another molecule. Watch the marked partner arrive. Both change direction, and together they keep the same momentum and energy.',
-      do: () => this.next(),
+      do: () => this.app.openTopic('flight', 1),
       pose: { dist: 7, pitch: 0.25 },
     },
     {
-      say: 'From further away its path is a zigzag. The segments average about 66 nanometres. A molecule that moves at nearly 500 metres per second therefore needs hours to wander across a still room.',
-      do: () => {
-        this.rate = 300;
-        this.app.syncRate();
-        this.playing = true;
-      },
-      pose: { dist: 48, pitch: 0.4 },
+      say: 'From further away its path is a zigzag. The segments average about 66 nanometres. After a flight of nearly 500 metres in one second the molecule is about a centimetre away from its starting point.',
+      do: () => this.app.openTopic('flight', 2),
+      pose: { dist: 185, pitch: 0.4 },
     },
     {
       say: 'This is the same flight as the molecule would see it. What looked crowded from outside is mostly empty.',
-      do: () => {
-        this.rate = 14;
-        this.app.syncRate();
-        this.setView('first');
-      },
+      do: () => this.app.openTopic('flight', 3),
     },
   ];
+  /** Camera and speed for a step of the explanation. */
+  private ask(v: View, rate: number, flights = 0): void {
+    if (this.replay) this.endReplay();
+    this.ff = false;
+    this.hold = 0;
+    this.rush = flights;
+    this.playing = true;
+    this.rate = rate;
+    this.app.syncRate();
+    this.setView(v);
+  }
 
   enter(root: THREE.Group, panel: HTMLElement): void {
     const N = this.app.stage.quality.molecules;
@@ -144,7 +206,7 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
     this.warm();
     const r = this.app.stage.rig;
     r.min = 1.2;
-    r.max = 70;
+    r.max = 260;
     r.set({ target: [0, 0, 0], yaw: 0.7, pitch: 0.3, dist: 16 });
     r.pan = false;
     r.onTap = (x, y) => this.tap(x, y);
@@ -179,18 +241,14 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
     });
     this.plots.push(this.plot);
     this.listEl = h('div');
+    const layer = (label: string, value: boolean, on: (v: boolean) => void) => toggle({ label, value, on }).el;
     panel.append(
+      only('averages', group('Its averages', R.n.el, R.lam.el, R.nu.el, R.th.el)),
+      only('averages', group(null, this.plot.el)),
+      only('averages', group('Its last collisions', this.listEl)),
       group('Your molecule', R.sp.el, R.v.el, R.e.el, R.s.el, R.nx.el),
       group(
         null,
-        this.viewCtl.el,
-        toggle({
-          label: 'Slow near collisions',
-          value: this.slowNear,
-          on: (v) => {
-            this.slowNear = v;
-          },
-        }).el,
         buttons(
           button('Next collision', () => this.next(), 'main'),
           button('Another molecule', () => {
@@ -200,40 +258,15 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
             this.begin();
           }),
         ),
+        this.viewCtl.el,
+        layer('Slow near collisions', this.slowNear, (v) => (this.slowNear = v)),
       ),
-      group('Its averages', R.n.el, R.lam.el, R.nu.el, R.th.el),
-      group(null, this.plot.el),
-      group('Collision history', this.listEl),
       group(
-        'Layers',
-        toggle({
-          label: 'Path flown',
-          value: true,
-          on: (v) => {
-            this.show.trail = v;
-          },
-        }).el,
-        toggle({
-          label: 'Velocity vector',
-          value: true,
-          on: (v) => {
-            this.show.vector = v;
-          },
-        }).el,
-        toggle({
-          label: 'Other molecules',
-          value: true,
-          on: (v) => {
-            this.show.others = v;
-          },
-        }).el,
-        toggle({
-          label: 'Colour by species',
-          value: false,
-          on: (v) => {
-            this.species = v;
-          },
-        }).el,
+        'Show',
+        layer('Path flown', true, (v) => (this.show.trail = v)),
+        layer('Velocity vector', true, (v) => (this.show.vector = v)),
+        layer('Other molecules', true, (v) => (this.show.others = v)),
+        layer('Colour by species', false, (v) => (this.species = v)),
         slider({
           label: 'Drawn size of the spheres',
           min: 1,
@@ -542,13 +575,14 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
           this.endReplay();
           this.playing = false;
         }
-      } else if (this.ff) {
+      } else if (this.nPath < this.rush) r = 9000;
+      else if (this.ff) {
         if (ev < 3.5) {
           this.ff = false;
           this.hold = 9;
         } else r = 6000;
       }
-      if (!this.replay && !this.ff) {
+      if (!this.replay && !this.ff && this.nPath >= this.rush) {
         const near = this.hold > 5 ? true : this.slowNear && r > 3 && (ev < 0.1 * r || this.hold > 0);
         if (near) {
           const s = this.hold > 5 ? 2.2 : Math.max(2.2, r * 0.09);
@@ -565,7 +599,7 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
           this.hold = 0;
       }
       const want = this.ff ? Math.min(40, Math.max(0.5, ev < 1e8 ? ev - 3 : 6)) : r * dt;
-      g.advance(want, this.ff ? 14 : 9);
+      g.advance(want, this.ff || this.nPath < this.rush ? 14 : 9);
       if (!this.replay && md.time - this.lastSnap > 30) {
         this.snaps.push(md.snapshot());
         this.lastSnap = md.time;
@@ -590,7 +624,10 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
       t = md.time,
       u = md.positionOf(k, [0, 0, 0], true),
       nc = md.nextCollision(k),
-      H = L[0] / 2;
+      H = L[0] / 2,
+      far = this.app.stage.rig.distance;
+    // seen from far away the whole path has to stay visible
+    SHARED.uFog0.value = far < 30 ? 9 : 9 + (far - 30) * 2.4;
     w.lines.clear();
     w.over.clear();
     for (let i = 0; i < g.N; i++) {
@@ -662,8 +699,9 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
     if (!this.lab) {
       this.ring = stage.label('', new THREE.Vector3(), 'ring');
       this.lab = stage.label('', new THREE.Vector3(), '', 0, -30);
-      this.labN = stage.label('', new THREE.Vector3(), 'dim', 0, -20);
+      this.labN = stage.label('', new THREE.Vector3(), 'pill', 0, -26);
       this.labV = stage.label('', new THREE.Vector3(), '', 0, -14);
+      this.labP = stage.label('its path', new THREE.Vector3(), 'dim', 0, -12);
     }
     if (!this.lab.el.isConnected) {
       this.lab = null;
@@ -678,6 +716,23 @@ Free paths of hard spheres are close to exponential, not exactly so: the collisi
     this.ring!.el.style.width = this.ring!.el.style.height = `${rp.toFixed(0)}px`;
     this.lab.dy = -rp / 2 - 12;
     this.lab.el.textContent = this.name(k);
+    // the path is named at the middle of a flight that is on the screen
+    const T = this.trail,
+      m = T.length - (far > 60 ? 9 : far > 25 ? 4 : 1);
+    this.labP!.show = this.show.trail && !inside && m > 0;
+    if (m > 0) {
+      const a = T[m],
+        b = T[m + 1] ?? { x: u[0], y: u[1], z: u[2] },
+        q = Math.min(
+          0.5,
+          (0.32 * stage.rig.distance) / Math.max(1e-6, S * Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)),
+        );
+      this.labP!.at.set(
+        (b.x + (a.x - b.x) * q - u[0]) * S,
+        (b.y + (a.y - b.y) * q - u[1]) * S,
+        (b.z + (a.z - b.z) * q - u[2]) * S,
+      );
+    }
     this.labV!.show = this.show.vector && !inside;
     this.labV!.at.set(v[0] * A, v[1] * A, v[2] * A);
     this.labV!.el.textContent = `${int(sp * 1000)} m/s`;

@@ -161,13 +161,30 @@ export function select<T extends string>(o: {
   };
 }
 
-/** A switch with a label. */
-export function toggle(o: { label: string; value: boolean; on: (v: boolean) => void; title?: string }) {
+/** Show a block of the instruments only while one of these topics is open. */
+export function only<T extends HTMLElement>(topics: string, e: T): T {
+  e.dataset.for = topics;
+  return e;
+}
+
+/** A switch with a label; color adds a dot in the colour that the thing has in the scene. */
+export function toggle(o: {
+  label: string;
+  value: boolean;
+  on: (v: boolean) => void;
+  title?: string;
+  color?: string;
+}) {
   const id = `t${++uid}`;
   const i = h('input', { type: 'checkbox', id, checked: o.value, role: 'switch' });
   i.addEventListener('change', () => o.on(i.checked));
   return {
-    el: h('div', { class: 'ctl toggle', title: o.title }, i, h('label', { for: id }, o.label)),
+    el: h(
+      'div',
+      { class: 'ctl toggle', title: o.title },
+      i,
+      h('label', { for: id }, o.color ? h('i', { class: 'swatch', style: `background:${o.color}` }) : null, o.label),
+    ),
     get: () => i.checked,
     set: (v: boolean, silent = false) => {
       i.checked = v;

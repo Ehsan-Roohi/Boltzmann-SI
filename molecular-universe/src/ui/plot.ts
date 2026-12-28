@@ -300,8 +300,8 @@ export class Plot {
     }
     c.restore();
     // reference lines carry their names, staggered so that near neighbours stay readable
-    let k = 0;
-    const taken: { x0: number; x1: number; y: number }[] = [];
+    const taken: { x0: number; x1: number; y: number }[] = [],
+      names: [string, number, number, number][] = [];
     for (const q of this.refs) {
       c.strokeStyle = q.color ?? DIM;
       c.lineWidth = 1.5;
@@ -325,11 +325,7 @@ export class Plot {
           let y = t + 8;
           while (taken.some((z) => Math.abs(z.y - y) < 12 && x0 < z.x1 + 3 && x0 + w > z.x0 - 3)) y += 13;
           taken.push({ x0, x1: x0 + w, y });
-          c.fillStyle = 'rgba(11,26,53,.72)';
-          c.fillRect(x0 - 1, y - 7, w + 2, 13);
-          c.fillStyle = INK;
-          c.textAlign = 'left';
-          c.fillText(q.label, x0, y);
+          names.push([q.label, x0, y, w]);
         }
       } else {
         const y = this.Y(q.at);
@@ -371,14 +367,18 @@ export class Plot {
             }
           }
           taken.push({ x0: best[0], x1: best[0] + w, y: best[1] });
-          c.fillStyle = 'rgba(11,26,53,.72)';
-          c.fillRect(best[0] - 1, best[1] - 7, w + 2, 13);
-          c.fillStyle = INK;
-          c.textAlign = 'left';
-          c.fillText(q.label, best[0], best[1]);
+          names.push([q.label, best[0], best[1], w]);
         }
       }
-      k++;
+    }
+    // the names come last, so that no line runs through them
+    c.font = `500 11px ${FONT}`;
+    c.textAlign = 'left';
+    for (const [name, x, y, w] of names) {
+      c.fillStyle = 'rgba(11,26,53,.82)';
+      c.fillRect(x - 1, y - 7, w + 2, 13);
+      c.fillStyle = INK;
+      c.fillText(name, x, y);
     }
     this.crosshair();
     this.legend();

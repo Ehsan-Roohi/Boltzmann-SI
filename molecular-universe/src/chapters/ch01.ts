@@ -1,12 +1,13 @@
 /** Chapter 1. The air around you: a continuous zoom from a room to single molecules. */
 import * as THREE from 'three';
-import { Chapter, type Level, type Region, type TourStep } from '../app/chapter';
+import { Chapter, type Region, type Topic, type TourStep } from '../app/chapter';
+import { Pen, INK } from '../app/pen';
 import { GasBox } from '../app/gasbox';
 import { Cloud, SHARED } from '../engine/cloud';
 import { Room, ROOM } from '../engine/room';
 import { REDUCED } from '../engine/rig';
-import { SPEED, speciesRGB } from '../engine/colors';
-import { button, buttons, group, readout, slider, toggle, type Control, type Readout } from '../ui/controls';
+import { C, SPEED, speciesRGB } from '../engine/colors';
+import { button, buttons, group, only, readout, slider, toggle, type Control, type Readout } from '../ui/controls';
 import { eng, fmt, h, int, sup } from '../ui/dom';
 import { ATM, KB, meanSpacing } from '../physics/constants';
 import { cMean } from '../physics/gases';
@@ -36,6 +37,133 @@ const OBJ_V =
 const OBJ_F =
   'precision highp float; in vec3 vN, vP; uniform vec3 uCol, uSunC, uAmb; uniform float uA, uSoft; out vec4 o; void main(){ vec3 n = normalize(vN), v = normalize(-vP); if (dot(n, v) < 0.) n = -n; float d = max(dot(n, normalize(vec3(-.55, .62, .35))), 0.); float w = max(0., dot(n, normalize(vec3(-.55, .62, .35))) * .5 + .5); float rim = pow(1. - max(dot(n, v), 0.), 2.5); vec3 c = uCol * (uAmb * (.55 + .45 * n.y) + uSunC * mix(d, w * w, uSoft)) + uSunC * rim * .16; o = vec4(c, uA); }';
 
+/** The explanations. Each step travels to its scale and switches on what it talks about. */
+const TOPICS = (c: AirChapter): Topic[] => [
+  {
+    id: 'zoom',
+    name: 'From the room to a molecule',
+    title: 'The air around you',
+    steps: [
+      {
+        title: 'An empty room?',
+        say: 'The air of this room looks empty and still. It is neither. It holds about two billion billion billion molecules, and none of them rests. Press **Next** to fall into the sunbeam. You can also scroll, pinch, or drag the scale beside the picture.',
+        more: 'The number of molecules per volume follows from pressure and temperature alone, $n=p/kT$. At 20 °C and one atmosphere it is $2.50\\times10^{25}$ per cubic metre.',
+        do: () => c.go(TOP, 3),
+        pose: { yaw: 0.915, pitch: 0.104 },
+      },
+      {
+        title: 'A grain of pollen',
+        say: 'The picture is now a tenth of a millimetre high. The round grain is pollen, 30 micrometres across, less than half as wide as a hair. It looks like nothing, and yet the air that would fit into its place contains 350 billion molecules.',
+        do: () => c.go(-3.95, 4),
+      },
+      {
+        title: 'Where light ends',
+        say: 'This picture is as high as one wave of green light is long, half a thousandth of a millimetre. No microscope can show anything smaller with light. From here on you see a **calculation**. Each pale dot stands for many molecules and is placed at random.',
+        do: () => c.go(-6.25, 4),
+      },
+      {
+        title: 'Every sphere is a molecule',
+        say: 'Now each sphere is one molecule: [[#9db8f2|nitrogen]], [[#f2868b|oxygen]] or [[#8fe0b0|argon]]. The computer follows every one of them, at the true distances and speeds of air. Only their size is exaggerated a little, or you would hardly see them.',
+        more: 'In this view the molecules are hard spheres. A real molecule has no edge. The diameter is the one that gives the measured viscosity of the gas.',
+        deep: 'Event-driven molecular dynamics: the program computes the moment of the next collision exactly and goes from collision to collision. The hard-sphere diameter follows from the viscosity, $d^2=\\tfrac5{16}\\sqrt{mkT/\\pi}/\\mu$. Collision models with other angle laws give 4.1 Å for the same nitrogen.',
+        do: () => c.go(-7.12, 4),
+      },
+      {
+        title: 'One molecule',
+        say: 'A nitrogen molecule is a pair of atoms, a tenth of a billionth of a metre apart. While it flies it turns about a thousand billion times per second. From the room to here you have come down ten powers of ten. An orange enlarged as much as this molecule would be as big as the Earth.',
+        deep: 'The dumb-bells use van der Waals radii and are only for the eye. Their turning is drawn at thermal speed and has no effect on the collisions computed here.',
+        do: () => {
+          c.view({ calm: true });
+          c.go(-8.92, 4);
+        },
+      },
+    ],
+  },
+  {
+    id: 'empty',
+    name: 'How empty?',
+    title: 'How empty is a gas?',
+    steps: [
+      {
+        title: 'The nearest neighbours',
+        say: 'The lines lead from one molecule to its nearest neighbours, with the distances. On average every molecule has a cube of 3.4 nanometres to itself, nine times its own diameter. Between the molecules there is nothing at all.',
+        more: 'The mean distance is $n^{-1/3}=3.4$ nm, the diameter 0.37 nm.',
+        do: () => {
+          c.view({ dist: true, calm: true });
+          c.go(-8.05, 3);
+        },
+      },
+      {
+        title: 'Gather them all',
+        say: 'All molecules of this box have been put into one corner and stacked like oranges. They fill less than a thousandth of the box. Everything else was empty space. The air of the whole room, gathered like this, would be a cube only 44 centimetres wide.',
+        more: 'The molecules themselves take up the fraction $\\phi=n\\pi d^3/6\\approx7\\times10^{-4}$ of the volume.',
+        deep: 'Equal spheres fill at most 74 % of a space. The **excluded volume** is something else: the centre of one sphere is kept out of a sphere of radius $d$ around another one. That is four molecular volumes per molecule, van der Waals’ $b$.',
+        do: () => c.view({ pack: true }),
+      },
+      {
+        title: 'Squeeze it, heat it',
+        say: 'Change pressure and temperature. Twice the pressure puts twice as many molecules into the same space. Heating at the same pressure drives them apart. Watch the number per volume and the space between neighbours.',
+        more: 'This is the ideal gas law, $n=p/kT$. It does not ask what the molecules are made of. At equal pressure and temperature every gas has the same number of molecules per volume.',
+        do: () => c.go(-7.4, 2.5),
+      },
+    ],
+  },
+  {
+    id: 'motion',
+    name: 'Motion',
+    title: 'They never rest',
+    steps: [
+      {
+        title: 'How fast do they fly?',
+        say: 'The tails show the velocities: [[#45bfe6|slow]], [[#f4f1e8|average]] and [[#ffb23e|fast]]. The mean speed of nitrogen is 470 metres per second, faster than sound. You see it in extreme slow motion: the scale below tells how little time passes in one second of the film.',
+        more: 'The mean speed is $\\bar c=\\sqrt{8kT/\\pi m}$. Heavy molecules are slower than light ones at the same temperature.',
+        do: () => {
+          c.view({ v: true, calm: true });
+          c.go(-7.55, 3);
+        },
+      },
+      {
+        title: 'They collide all the time',
+        say: 'Each flash is a collision. A single molecule has about seven billion of them per second. That is why a smell does not cross a room at once, although its molecules are faster than a jet plane: every collision sends them in a new direction.',
+        do: () => c.go(-7.3, 2.5),
+      },
+      {
+        title: 'Three lengths',
+        say: 'Three lengths describe the gas. The molecule: 0.37 nm. The way to its neighbour: 3.4 nm, nine times as long. The flight from one collision to the next: 66 nm, again twenty times as long. The last one is called the **mean free path**. Much of what follows depends on it.',
+        more: 'Because the three are so different, two molecules meet now and then, and three hardly ever. This is what makes a gas a gas.',
+        deep: 'For hard spheres $\\lambda=1/(\\sqrt2\\,\\pi d^2n)$. The mean free path is inversely proportional to the density. At constant density it does not depend on temperature.',
+        do: () => {
+          c.view({ rule: true, calm: true });
+          c.go(c.across(66e-9), 2.5);
+        },
+      },
+    ],
+  },
+  {
+    id: 'mix',
+    name: 'Three gases',
+    title: 'Three gases in one box',
+    steps: [
+      {
+        title: 'Each gas has the whole box',
+        say: 'The same molecules at the same instant, but each gas is drawn in a box of its own: [[#9db8f2|nitrogen]] 78 %, [[#f2868b|oxygen]] 21 %, [[#8fe0b0|argon]] 1 %. Each gas fills the whole box as if the others were not there, and each adds its share to the pressure.',
+        more: 'This is Dalton’s law, $p=\\sum_i p_i$ with $p_i=n_ikT$. Water vapour, carbon dioxide (0.04 %) and other traces are left out.',
+        do: () => c.view({ apart: true }),
+      },
+    ],
+  },
+];
+/** What a step switches on; everything else is off. */
+interface AirView {
+  v?: boolean;
+  dist?: boolean;
+  pack?: boolean;
+  rule?: boolean;
+  apart?: boolean;
+  /** no flashes at the collisions */
+  calm?: boolean;
+}
+
 /** Chapter 1: from a sunlit room to a single molecule in one uninterrupted zoom. */
 export class AirChapter extends Chapter {
   readonly id = 'air';
@@ -44,27 +172,8 @@ export class AirChapter extends Chapter {
   readonly short = 'Air';
   readonly blurb =
     'Start in a quiet room and keep zooming, through dust and past the limit of light, until single molecules of nitrogen, oxygen and argon come into view.';
-  readonly story: Record<Level, string> = {
-    1: `The air of this room looks empty and still. It holds about two billion billion billion molecules, and none of them is still.
-
-**Scroll, pinch or drag the scale** to fall into the sunbeam. You pass a pollen grain, then smoke. Below half a micrometre light is too coarse to show anything, and the picture becomes a calculation.
-
-At the bottom are the molecules of air: nitrogen, oxygen, now and then an argon atom. They fly at hundreds of metres per second. What surprises most people is the space between them.`,
-    2: `The number of molecules in a volume follows from pressure and temperature alone:
-
-$$n=\\frac{p}{kT}.$$
-
-At 20 °C and one atmosphere this is $2.50\\times10^{25}$ per cubic metre, so each molecule has a cube of side $n^{-1/3}=3.4$ nm to itself. The molecules are about 0.37 nm across.
-
-Three lengths are well separated: **diameter** 0.37 nm, **spacing** 3.4 nm, **mean free path** 66 nm. That separation is what makes a gas a gas.
-
-Press **Gather the molecules** to pack them together. They fill less than a thousandth of the box.`,
-    3: `Below about 70 nm of picture height every molecule in view is computed, one to one, by event-driven molecular dynamics at the true number density. Above it, dots stand for a stated number of molecules.
-
-**What the diameter means.** A molecule has no edge. The value used is the hard-sphere diameter that reproduces the measured viscosity at this temperature, $d^2=\\tfrac{5}{16}\\sqrt{mkT/\\pi}/\\mu$. Collision models with other angle laws give 4.1 Å for the same nitrogen. The dumbbells use van der Waals radii and are only for the eye.
-
-**Volume fraction** is $\\phi=n\\pi d^3/6\\approx7\\times10^{-4}$. **Excluded volume** is another matter: the centre of one sphere is kept out of a sphere of radius $d$ around another, eight molecular volumes for a pair, four per molecule, which is van der Waals’ $b$. **Packing** wastes room: equal spheres fill at most 74 %.`,
-  };
+  readonly story = { 1: '', 2: '', 3: '' };
+  topics = TOPICS(this);
   static room: Room | null = null;
   static loading: Promise<void> | null = null;
   static load(app: App, progress: (p: number) => void): Promise<void> {
@@ -107,6 +216,10 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
   private knob!: HTMLElement;
   private now!: HTMLElement;
   private show = { N2: true, O2: true, Ar: true, v: false, dist: false, hit: true };
+  private layers: Partial<Record<string, { set: (v: boolean, silent?: boolean) => void }>> = {};
+  /** the three lengths of the gas drawn to scale */
+  private rule = false;
+  private pen!: Pen;
   private pack = 0;
   private packing = false;
   private packPos!: Float32Array;
@@ -141,35 +254,28 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
   tour: TourStep[] = [
     {
       say: 'A room of ninety cubic metres, at 20 degrees Celsius and normal pressure. It holds about 2 × 10²⁷ molecules of air. We go down into the sunbeam.',
-      do: () => {
-        this.go(TOP);
-      },
+      do: () => this.app.openTopic('zoom', 0),
       pose: { yaw: 0.915, pitch: 0.104 },
     },
     {
       say: 'A pollen grain, thirty micrometres across. The room behind it is out of focus, as it would be under a microscope.',
-      do: () => this.go(-3.95, 5),
+      do: () => this.app.openTopic('zoom', 1),
     },
     {
       say: 'Particles smaller than the wavelength of light cannot be seen with light. From here on the picture is calculated.',
-      do: () => this.go(-6.25, 4),
+      do: () => this.app.openTopic('zoom', 2),
     },
     {
       say: 'Every sphere is now one molecule, at the true density of air. There are more than six thousand in a cube 64 nanometres wide.',
-      do: () => this.go(-7.12, 4),
+      do: () => this.app.openTopic('zoom', 3),
     },
     {
       say: 'Between neighbours there is about ten times the size of a molecule of nothing at all.',
-      do: () => {
-        this.go(-8.35, 4);
-      },
+      do: () => this.app.openTopic('empty', 0),
     },
     {
       say: 'If we gather all of them into one corner, they fill less than a thousandth of the box. The rest is empty space.',
-      do: () => {
-        this.go(-7.02, 3);
-        setTimeout(() => this.gather(true), 2600);
-      },
+      do: () => this.app.openTopic('empty', 1),
     },
   ];
 
@@ -191,6 +297,7 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
       return true;
     };
     st.onRender = (g) => this.draw(g);
+    this.pen = new Pen(this.app);
     this.dots = new Cloud(NDOT * 3, { minPx: 1.15, flat: 1 });
     root.add(this.dots.mesh, this.micro);
     this.dotSeed = new Float32Array(NDOT * 3);
@@ -242,55 +349,31 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
       },
     });
     this.packBtn = button('Gather the molecules', () => this.gather(!this.packing), 'main');
+    const layer = (label: string, k: keyof typeof this.show, color?: string) => {
+      const t = toggle({
+        label,
+        color,
+        value: this.show[k],
+        on: (v) => {
+          this.show[k] = v;
+        },
+      });
+      this.layers[k] = t;
+      return t.el;
+    };
     panel.append(
-      group('The gas', this.cT.el, this.cP.el, R.n.el, R.room.el),
-      group('Three lengths', R.d.el, R.sp.el, R.l.el),
-      group('Motion', R.v.el, R.nu.el),
-      group('How empty is a gas?', R.phi.el, R.pk.el, R.ex.el, buttons(this.packBtn)),
+      only('empty', group('How empty?', R.phi.el, R.pk.el, R.ex.el, buttons(this.packBtn))),
+      only('motion', group('Motion', R.v.el, R.nu.el, R.l.el)),
+      only('zoom empty motion', group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el)),
+      only('zoom', group(null, R.room.el)),
       group(
-        'Layers',
-        toggle({
-          label: 'Nitrogen',
-          value: true,
-          on: (v) => {
-            this.show.N2 = v;
-          },
-        }).el,
-        toggle({
-          label: 'Oxygen',
-          value: true,
-          on: (v) => {
-            this.show.O2 = v;
-          },
-        }).el,
-        toggle({
-          label: 'Argon',
-          value: true,
-          on: (v) => {
-            this.show.Ar = v;
-          },
-        }).el,
-        toggle({
-          label: 'Velocities',
-          value: false,
-          on: (v) => {
-            this.show.v = v;
-          },
-        }).el,
-        toggle({
-          label: 'Distances to neighbours',
-          value: false,
-          on: (v) => {
-            this.show.dist = v;
-          },
-        }).el,
-        toggle({
-          label: 'Mark collisions',
-          value: true,
-          on: (v) => {
-            this.show.hit = v;
-          },
-        }).el,
+        'Show',
+        layer('Nitrogen', 'N2', C.N2),
+        layer('Oxygen', 'O2', C.O2),
+        layer('Argon', 'Ar', C.Ar),
+        layer('Velocities', 'v'),
+        layer('Distances to neighbours', 'dist'),
+        layer('Flash at every collision', 'hit'),
       ),
     );
     this.buildRuler();
@@ -298,7 +381,24 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
     this.badge = { kind: 'room', text: 'x' };
     SHARED.uShaft.value = 0.6;
   }
+  /** Switch on what a step talks about and everything else off. */
+  view(v: AirView): void {
+    this.show.v = !!v.v;
+    this.show.dist = !!v.dist;
+    this.layers.v?.set(!!v.v, true);
+    this.layers.dist?.set(!!v.dist, true);
+    this.rule = !!v.rule;
+    this.show.hit = !v.calm;
+    this.layers.hit?.set(!v.calm, true);
+    if (v.apart) this.app.tool.pullTo(1);
+    if (!!v.pack !== this.packing) this.gather(!!v.pack);
+  }
+  onTopic(): void {
+    this.view({});
+  }
   exit(): void {
+    this.pen.clear();
+    this.rule = false;
     this.apart = this.apartS = 0;
     this.lead = 150;
     this.app.root.classList.remove('apart');
@@ -636,7 +736,11 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
   private gather(on: boolean): void {
     this.packing = on;
     this.packBtn.textContent = on ? 'Let them go' : 'Gather the molecules';
-    if (on && (this.z > -6.9 || this.z < -7.4)) this.go(-7.02, 2.2);
+    if (!on) return;
+    // the whole box has to fit into the picture
+    const st = this.app.stage,
+      z = Math.max(-7.02, Math.log10((15.5 * this.gas.L[0] * 1e-9 * (st.height / 10)) / (st.width - st.inset.right)));
+    if (this.z > z + 0.12 || this.z < z - 0.38) this.go(z, 2.2);
   }
 
   region(): Region | null {
@@ -714,14 +818,13 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
       N = md.n,
       L = g.L[0],
       AP = this.apartS,
-      vis = AP > 0.01 ? 1 : 1 - smooth(-6.95, -6.55, this.z);
-    w.lines.clear();
-    w.over.clear();
+      vis = AP > 0.01 || this.pack > 0.01 ? 1 : 1 - smooth(-6.95, -6.55, this.z);
+    this.pen.begin();
+    if (this.rule && this.pack < 0.02 && AP < 0.01) this.lengths(S);
     for (const k in this.labels) this.labels[k].show = false;
     if (vis <= 0.001) {
       w.commit(dt, 0);
-      w.lines.commit();
-      w.over.commit();
+      this.pen.end();
       w.ghost.commit(0);
       for (const m of this.images) m.visible = false;
       return;
@@ -906,8 +1009,56 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
     }
     if (W < 7e-9 && this.pack === 0)
       this.lab('one', W < 1.6e-9 ? 'Nitrogen, N₂. Atoms 0.11 nm apart' : 'N₂', 0, 0.3 * S + 0.35, 0, true);
-    w.lines.commit();
-    w.over.commit();
+    this.pen.end();
+  }
+  /** The part of the picture that nothing covers: left end, width and optical axis in pixels, and pixels per unit. */
+  private free(): { left: number; width: number; axis: number; unit: number } {
+    const st = this.app.stage,
+      I = st.inset,
+      nar = this.app.narrow,
+      story = nar ? 0 : (this.app.root.querySelector<HTMLElement>('.story')?.offsetWidth ?? 0) + 34,
+      left = 14 + story,
+      right = st.width - I.right - (nar ? 66 : 150);
+    return {
+      left,
+      width: Math.max(120, right - left),
+      axis: (I.left + st.width - I.right) / 2,
+      unit: st.height / 10,
+    };
+  }
+  /** The scale at which a length, in metres, fills the free part of the picture. */
+  across(length: number): number {
+    const f = this.free();
+    return Math.log10((length * 10 * f.unit) / f.width);
+  }
+  /** Diameter, distance to the neighbour and mean free path as bars of true length, parallel to the screen. */
+  private lengths(S: number): void {
+    const q = this.app.stage.camera.quaternion,
+      a = new THREE.Vector3(1, 0, 0).applyQuaternion(q),
+      b = new THREE.Vector3(0, 1, 0).applyQuaternion(q),
+      g = this.gas,
+      l = g.mfp(0) * S,
+      f = this.free(),
+      x0 = (f.left - f.axis) / f.unit,
+      gap = this.app.narrow ? 0.85 : 1.2,
+      at = (x: number, y: number): [number, number, number] => [
+        a.x * x + b.x * y,
+        a.y * x + b.y * y,
+        a.z * x + b.z * y,
+      ],
+      bar = (k: string, len: number, y: number, name: string) => {
+        this.pen.line(at(x0, y), at(x0 + Math.max(len, 0.03), y), INK, 1, 3.4);
+        for (const x of [x0, x0 + Math.max(len, 0.03)]) this.pen.line(at(x, y - 0.09), at(x, y + 0.09), INK, 1, 2);
+        this.pen.text(k, name, at(x0, y), 'pill', { align: 'l', dy: -18 });
+      };
+    bar('l3', l, -gap - 0.1, `${fmt(g.mfp(0), 2)} nm: flight between two collisions`);
+    bar(
+      'l2',
+      Math.cbrt(1 / (g.n * 1e-27)) * S,
+      -0.1,
+      `${fmt(Math.cbrt(1 / (g.n * 1e-27)), 2)} nm: way to the neighbour`,
+    );
+    bar('l1', g.d[0] * S, gap - 0.1, `${fmt(g.d[0], 2)} nm: size of a molecule`);
   }
   private lab(k: string, s: string, x: number, y: number, z: number, on: boolean, cls = ''): void {
     let l = this.labels[k];
@@ -923,7 +1074,11 @@ Press **Gather the molecules** to pack them together. They fill less than a thou
       f = Math.log2((W * 1e9) / 64) + 1.15;
     let c = 0;
     this.stood = 1;
-    const on = smooth(-5.35, -5.9, this.z) * smooth(-7.35, -6.85, this.z) * (1 - Math.min(1, this.apartS * 4));
+    const on =
+      smooth(-5.35, -5.9, this.z) *
+      smooth(-7.35, -6.85, this.z) *
+      (1 - Math.min(1, this.apartS * 4)) *
+      (1 - Math.min(1, this.pack * 3));
     if (on < 0.004) {
       D.commit(0);
       return;

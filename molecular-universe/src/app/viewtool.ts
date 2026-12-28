@@ -203,6 +203,12 @@ export class ViewTool {
     }
     this.sync();
   }
+  /** Pull the scene apart from a step of an explanation. */
+  pullTo(v: number): void {
+    if (v === this.pull) return;
+    this.cPull.set(v, true);
+    this.setPull(v);
+  }
   private setPull(v: number): void {
     const c = this.app.current,
       r = this.app.stage.rig,

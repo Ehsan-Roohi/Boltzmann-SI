@@ -132,7 +132,7 @@ describe('text and structure', () => {
   it('there are eleven chapters, each with explanations in steps or with a text for each level', () => {
     expect(files.length).toBe(11);
     for (const s of files)
-      if (!/\n {2}topics = /.test(s)) for (const l of ['1: `', '2: `', '3: `']) expect(s).toContain(l);
+      if (!/\n {2}topics\b/.test(s)) for (const l of ['1: `', '2: `', '3: `']) expect(s).toContain(l);
   });
   it('the build needs no server, no key and no other host', () => {
     const all =

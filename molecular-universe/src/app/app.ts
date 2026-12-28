@@ -64,6 +64,10 @@ export class App {
   /** where the reader is in the explanation of the chapter */
   topic = 0;
   step = 0;
+  /** name of the open topic */
+  get topicId(): string {
+    return this.current?.topics[this.topic]?.id ?? '';
+  }
   narrow = false;
   /** a phone held sideways */
   private side = false;
@@ -429,6 +433,7 @@ export class App {
       lesson = !!this.current?.topics.length,
       eqB = big && !sheet && !c.contains('bare') ? big.offsetTop + big.offsetHeight + 8 : 0;
     c.toggle('lessons', lesson);
+    c.toggle('immersed', still);
     if (this.narrow) {
       I.left = I.right = 0;
       I.top = 40;
@@ -634,6 +639,7 @@ export class App {
     this.topic = this.step = 0;
     if (this.inline) this.inlineStory();
     this.renderStory();
+    this.buildList(c);
     await c.enter(this.group, this.panelScroll);
     if (c.topics.length) this.openTopic(c.topics[0].id);
     this.setBadge(c.badge.text ? c.badge : { kind: 'illustration', text: '' });
@@ -650,6 +656,39 @@ export class App {
     document.title = `${c.title} | The Molecular Universe`;
     this.busy = false;
   }
+  /** The list of topics at the head of the instruments. */
+  private buildList(c: Chapter): void {
+    if (c.topics.length < 2) return;
+    const row = (ids: string[]) =>
+      h(
+        'div',
+        null,
+        ids.map((id) =>
+          h(
+            'button',
+            { type: 'button', 'data-topic': id, onclick: () => this.openTopic(id) },
+            c.topics.find((q) => q.id === id)!.name,
+          ),
+        ),
+      );
+    this.panelScroll.append(
+      h(
+        'section',
+        { class: 'grp topics', 'aria-label': 'Topics of this chapter' },
+        c.groups ? c.groups.map(([g, ids]) => [h('p', null, g), row(ids)]) : row(c.topics.map((t) => t.id)),
+      ),
+    );
+  }
+  /** Mark the topic in the list and show only the instruments that belong to it. */
+  private syncList(id: string): void {
+    for (const b of this.panelScroll.querySelectorAll<HTMLElement>('[data-topic]')) {
+      const on = b.dataset.topic === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-current', String(on));
+    }
+    for (const e of this.panelScroll.querySelectorAll<HTMLElement>('[data-for]'))
+      e.hidden = !e.dataset.for!.split(' ').includes(id);
+  }
   /** Open the explanation of a topic at one of its steps and set the scene for it. */
   openTopic(id: string, step = 0): void {
     const c = this.current,
@@ -659,6 +698,8 @@ export class App {
       changed = k !== this.topic || !step;
     this.topic = k;
     this.step = Math.max(0, Math.min(step, T.steps.length - 1));
+    this.syncList(id);
+    this.tool.pullTo(0);
     c.onTopic(id, this.step, changed);
     const s = T.steps[this.step];
     s.do?.();

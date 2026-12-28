@@ -2,7 +2,6 @@
 import type * as THREE from 'three';
 import { Chapter, type Badge, type Region, type TourStep } from '../../app/chapter';
 import type { Plot } from '../../ui/plot';
-import { group } from '../../ui/controls';
 import { clear, fmt, h } from '../../ui/dom';
 import { tex } from '../../ui/tex';
 import { SHARED } from '../../engine/cloud';
@@ -42,11 +41,11 @@ export class BoltzmannChapter extends Chapter {
     'The centre of the whole subject. Touch any term of the equation and see what it does to the molecules.';
   readonly story = { 1: '', 2: '', 3: '' };
   topics = LESSONS;
+  groups = GROUPS;
   frame3 = { w: 10.6, h: 9.1, dist: 22.5 };
   private scenes: Partial<Record<SceneName, Scene>> = {};
   private at: SceneName | null = null;
   private eq!: HTMLElement;
-  private list!: HTMLElement;
   private body!: HTMLElement;
   private host!: Host;
   private tUI = 0;
@@ -150,26 +149,8 @@ export class BoltzmannChapter extends Chapter {
         h('div', { class: 'side' }, op('='), term('gain'), op('-'), term('loss')),
       ),
     );
-    this.list = h(
-      'div',
-      { class: 'topics' },
-      GROUPS.map(([g, ids]) => [
-        h('p', null, g),
-        h(
-          'div',
-          null,
-          ids.map((id) =>
-            h(
-              'button',
-              { type: 'button', 'data-topic': id, onclick: () => this.app.openTopic(id) },
-              LESSONS.find((q) => q.id === id)!.name,
-            ),
-          ),
-        ),
-      ]),
-    );
     this.body = h('div');
-    panel.append(group(null, this.list), this.body);
+    panel.append(this.body);
   }
   private get scene(): Scene | null {
     return this.at ? (this.scenes[this.at] ?? null) : null;
@@ -197,11 +178,6 @@ export class BoltzmannChapter extends Chapter {
     }
     this.make(name).open(mode);
     this.playing = this.host.playing = true;
-    for (const b of this.list.querySelectorAll<HTMLElement>('[data-topic]')) {
-      const on = b.dataset.topic === id;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-current', String(on));
-    }
     for (const b of this.eq.querySelectorAll<HTMLElement>('[data-term]')) {
       const on = !!s.terms?.includes(b.dataset.term as TermName) && id !== 'equation';
       b.classList.toggle('on', on);

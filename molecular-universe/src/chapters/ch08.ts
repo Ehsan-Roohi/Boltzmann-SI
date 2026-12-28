@@ -1,9 +1,22 @@
+/** Chapter 8. Gas and surface: what a wall does to the molecules that hit it, seen in space and as velocities. */
 import * as THREE from 'three';
-import { Chapter, type Level, type TourStep } from '../app/chapter';
+import { Chapter, type Topic, type TourStep } from '../app/chapter';
+import { INK, LINE, Pen, type P3 } from '../app/pen';
 import { C, SPEED, hex } from '../engine/colors';
 import { solid } from '../engine/surface';
 import { SHARED } from '../engine/cloud';
-import { choice, colorbar, group, para, readout, select, slider, type Control, type Readout } from '../ui/controls';
+import {
+  choice,
+  colorbar,
+  group,
+  only,
+  para,
+  readout,
+  select,
+  slider,
+  type Control,
+  type Readout,
+} from '../ui/controls';
 import { Plot, type Series } from '../ui/plot';
 import { fmt, int } from '../ui/dom';
 import { tex } from '../ui/tex';
@@ -12,13 +25,41 @@ import { reflect, cllNormalPdf, cllTangentPdf, type GsiKind, type GsiModel } fro
 import { sampleFluxNormal } from '../physics/maxwell';
 import { KB } from '../physics/constants';
 import { GASES } from '../physics/gases';
-import type { LabelHandle } from '../engine/stage';
 
-const CAP = 4000,
-  H = 4.6,
-  PX = -4.4,
-  VX = 5.0; // stored reflections, height of the box, centres of the two views
+/** stored reflections and height of the box over the wall */
+const CAP = 16000,
+  H = 4.6;
 type Src = 'beam' | 'gas';
+/** settings of the wall and of the arriving molecules */
+interface Set8 {
+  kind: GsiKind;
+  al: number;
+  an: number;
+  st: number;
+  src: Src;
+  Uw: number;
+  Tw: number;
+  Tg: number;
+  V: number;
+  th: number;
+  gas: string;
+  said: string;
+}
+const NORMAL: Set8 = {
+  kind: 'diffuse',
+  al: 0.6,
+  an: 0.4,
+  st: 0.4,
+  src: 'beam',
+  Uw: 0,
+  Tw: 300,
+  Tg: 300,
+  V: 900,
+  th: 45,
+  gas: 'Ar',
+  said: '',
+};
+type Mark = 'angles' | 'lobe' | 'mirror' | 'wins' | 'shift';
 
 /** Chapter 8: what a wall does to the molecules that hit it. */
 export class SurfaceChapter extends Chapter {
@@ -27,30 +68,141 @@ export class SurfaceChapter extends Chapter {
   readonly short = 'Surfaces';
   readonly blurb =
     'Send molecules against a wall. Does it act as a mirror, does it forget them, or something in between?';
-  readonly story: Record<Level, string> = {
-    1: `A molecule that hits a wall may bounce like a ball from a mirror. More often it is trapped for a moment, takes up the temperature of the wall and leaves in a new direction, having forgotten where it came from.
-
-On the left you see the molecules, on the right their velocities: those that arrive below the line, those that leave above it.
-
-Change the wall and see how much the molecules remember.`,
-    2: `**Specular** reflection reverses the normal velocity. It exerts pressure but no friction. **Diffuse** reflection draws a new velocity from the Maxwellian of the wall, and the directions follow the cosine law.
-
-**Maxwell** (1879) mixed the two: a share $\\alpha$ of molecules is reflected diffusely. The **accommodation coefficient** of a quantity $\\varphi$ measures how far the wall gets its way,
-
-$$\\alpha_\\varphi=\\frac{\\varphi_i-\\varphi_r}{\\varphi_i-\\varphi_w},$$
-
-zero for a mirror and one for complete accommodation.`,
-    3: `The **Cercignani–Lampis–Lord** kernel accommodates normal energy and tangential momentum separately and obeys reciprocity, so a gas in equilibrium with the wall stays in equilibrium. Lord’s algorithm samples it exactly. The curves are its analytic densities.
-
-Compare a beam under Maxwell’s model and under CLL with equal coefficients. The first gives a sharp specular spike on a diffuse background, the second one broad lobe, closer to what molecular-beam experiments show.
-
-The accommodation coefficients in the panel are measured from the reflected molecules, not copied from the sliders.`,
-  };
-  readonly compact = true;
+  readonly story = { 1: '', 2: '', 3: '' };
+  frame3 = { w: 15.8, h: 9.4, dist: 24 };
+  /** middle and half width of the wall, and middle of the picture of velocities; a hidden one is far away */
+  private px = -4.1;
+  private hw = 3.1;
+  private vx = 4;
+  private look: 'left' | 'right' | 'both' = 'both';
+  topics: Topic[] = [
+    {
+      id: 'wall',
+      name: 'Reflection',
+      title: 'What does a wall do to a molecule?',
+      steps: [
+        {
+          title: 'A perfect mirror',
+          say: 'A beam of argon atoms comes in from above and hits a wall. The simplest wall would be a mirror. Each atom leaves at the angle at which it came, and with the same speed. Only its motion towards the wall is turned round. Such a wall pushes the gas back, but it never slows it down along the wall.',
+          more: '**Specular** reflection: $v_n\\to-v_n$ and $v_t\\to v_t$, with $n$ for the direction away from the wall and $t$ along it.',
+          do: () => this.ask({ kind: 'specular' }, ['angles'], 'left'),
+        },
+        {
+          title: 'A real wall makes them forget',
+          say: 'Seen by a molecule, most walls are rough and never at rest. The atom is caught for a moment, takes up the temperature of the wall and leaves in a direction of its own. It has forgotten where it came from and how fast it was. The colour shows the speed, from [[#45bfe6|blue]] for slow over [[#f4f1e8|white]] to [[#f0602a|red]] for very fast.',
+          more: '**Diffuse** reflection: the new velocity is drawn from the Maxwell distribution of the wall. The stay at the surface is not shown, only its result.',
+          do: () => this.ask({}, [], 'left'),
+        },
+        {
+          title: 'Which directions are likely?',
+          say: 'The white curve at the spot counts the directions in which the atoms leave. The farther it reaches, the more of them fly that way. Most leave steeply, and only a few skim along the wall. The curve is a circle that stands on the wall. The beam now swings from steep to flat, but the curve stays the same: the atoms really have forgotten.',
+          more: 'This is the **cosine law**: the number of molecules per solid angle is proportional to $\\cos\\theta$, with $\\theta$ measured from the normal of the wall.',
+          do: () =>
+            this.ask(
+              {},
+              ['lobe'],
+              'left',
+              [45, 15, 70, 30].map((th) => ({ th })),
+            ),
+        },
+      ],
+    },
+    {
+      id: 'map',
+      name: 'Velocities',
+      title: 'The same as a picture of velocities',
+      steps: [
+        {
+          title: 'How to read it',
+          say: 'The second picture shows no places, only velocities. Each dot is one atom. Above the line it flies away from the wall, below the line towards it, and the farther from the centre, the faster. All atoms of the beam arrive with the same velocity: the white point below the line. From a mirror they all leave with one velocity too: the point above it.',
+          more: 'The axes are the velocity along the wall, $v_t$, and away from the wall, $v_n$. The third axis is the other direction along the wall.',
+          do: () => this.ask({ kind: 'specular' }, ['mirror'], 'both'),
+        },
+        {
+          title: 'The cloud belongs to the wall',
+          say: 'A real wall sends the atoms off with all kinds of velocities. They fill the upper half of a round cloud. The cloud knows nothing of the white point, the beam. It depends only on the temperature of the wall. The wall now becomes hot and cold in turns, and the cloud grows and shrinks with it.',
+          more: 'The density of the dots is the flux that leaves a gas in equilibrium with the wall, proportional to $v_n\\,e^{-mv^2/2kT_w}$ for $v_n>0$.',
+          do: () =>
+            this.ask({}, ['mirror'], 'both', [
+              { Tw: 300, said: 'Wall at 300 K' },
+              { Tw: 1000, said: 'Wall at 1000 K' },
+            ]),
+        },
+      ],
+    },
+    {
+      id: 'between',
+      name: 'Accommodation',
+      title: 'Between mirror and forgetting',
+      steps: [
+        {
+          title: 'Maxwell’s mixture',
+          say: 'No real wall is a perfect mirror, and not every wall makes the molecules forget everything. In 1879 Maxwell proposed a mixture. Some atoms are reflected as from a mirror, all others forget everything. In the picture of velocities you see both: a cloud, and many dots on a single point. Here 60 percent belong to the cloud.',
+          more: 'The share of the diffuse reflections is the **accommodation coefficient** $\\alpha$.',
+          do: () => this.ask({ kind: 'maxwell', al: 0.6 }, ['mirror'], 'right'),
+        },
+        {
+          title: 'Every molecule remembers a little',
+          say: 'A smoother model comes from Cercignani, Lampis and Lord. Here every atom keeps a part of its old velocity. There is only one cloud, and it leans towards the mirror point. Experiments with molecular beams look more like this than like Maxwell’s mixture.',
+          more: 'The **CLL** model has two numbers: one for the energy of the motion away from the wall, $\\alpha_n$, and one for the momentum along it, $\\sigma_t$.',
+          deep: 'The kernel obeys reciprocity, so a gas in equilibrium with the wall stays in equilibrium. Lord’s algorithm samples it exactly. The curves in the plots are its analytic densities.',
+          do: () => this.ask({ kind: 'cll' }, ['mirror'], 'right'),
+        },
+        {
+          title: 'How far does the wall get its way?',
+          say: 'The scale below the cloud shows the mean velocity along the wall. At its right end the atoms fly on as fast as they came, as from a mirror. At its left end they have taken over the velocity of the wall, which is at rest. The pointer shows where they really are. The share of the way that they have gone is the **accommodation**.',
+          more: '$$\\alpha_\\varphi=\\frac{\\varphi_i-\\varphi_r}{\\varphi_i-\\varphi_w}$$ compares any quantity $\\varphi$ of the arriving, the reflected and the wall’s own molecules. The table gives it for energy and momentum, measured from the dots.',
+          do: () =>
+            this.ask(
+              { kind: 'maxwell' },
+              ['mirror', 'wins'],
+              'right',
+              [0, 0.25, 0.5, 0.75, 1].map((al) => ({ al })),
+            ),
+        },
+        {
+          title: 'What was measured',
+          say: 'And real surfaces? On ordinary metals and silicon, argon gives up about 95 percent of the difference in energy, nitrogen 85, but helium only 45. Helium is light. It bounces off the heavy atoms of the wall like a table tennis ball off a bowling ball and hands over little energy. The scene shows the three gases in turn.',
+          more: 'Thermal accommodation, measured by Trott and co-workers (2011) on untreated metals and silicon. Here the values are used as the diffuse share of Maxwell’s model.',
+          do: () =>
+            this.ask({ kind: 'maxwell' }, ['mirror', 'wins'], 'right', [
+              { gas: 'Ar', al: 0.95, said: 'Argon: 95 %' },
+              { gas: 'N2', al: 0.85, said: 'Nitrogen: 85 %' },
+              { gas: 'He', al: 0.45, said: 'Helium: 45 %' },
+            ]),
+        },
+      ],
+    },
+    {
+      id: 'friction',
+      name: 'Friction, heat',
+      title: 'Friction, one molecule at a time',
+      steps: [
+        {
+          title: 'A moving wall drags the gas along',
+          say: 'Now a gas at rest lies over a wall that moves to the right. The molecules that arrive come from all sides, and their cloud below the line lies in the middle. Those that leave have taken over the motion of the wall: the cloud above the line is shifted to the right. Each of them has taken some momentum from the wall. This is **friction**.',
+          more: 'The momentum that one molecule takes along is $m\\,U_w$ on average, for complete accommodation. Multiply by the number that hit the wall per second, and you have the friction force.',
+          do: () => this.ask({ src: 'gas', Uw: 300 }, ['shift'], 'both'),
+        },
+        {
+          title: 'A mirror knows no friction',
+          say: 'The same gas and the same moving wall, but now the wall is a perfect mirror. The upper cloud is not shifted. No molecule takes anything of the wall’s motion with it, and the wall slides along without any resistance. There is friction between a gas and a wall only because the molecules forget.',
+          more: 'The mirror still feels the full pressure. Pressure needs only that the molecules are turned back.',
+          do: () => this.ask({ kind: 'specular', src: 'gas', Uw: 300 }, ['shift'], 'both'),
+        },
+        {
+          title: 'A hot wall heats the gas',
+          say: 'Here the wall is at rest but much hotter than the gas. The molecules arrive slowly, in [[#45bfe6|blue]], and leave fast, in [[#ffb23e|amber]]. The upper cloud is much wider than the lower one. Each molecule carries a little energy away from the wall. This is how heat passes from a wall into a gas. With a mirror it would not work either.',
+          more: 'The mean energy that is carried to or from a wall is $2kT$ per molecule, not $\\tfrac32kT$, because fast molecules hit the wall more often.',
+          do: () => this.ask({ src: 'gas', Tw: 1000 }, [], 'both'),
+        },
+      ],
+    },
+  ];
   private kind: GsiKind = 'diffuse';
-  private al = 0.8;
-  private an = 0.6;
-  private st = 0.6;
+  private al = 0.6;
+  private an = 0.4;
+  private st = 0.4;
   private Tw = 300;
   private Tg = 300;
   private Uw = 0;
@@ -74,7 +226,14 @@ The accommodation coefficients in the panel are measured from the reflected mole
   private pa!: Plot;
   private tUI = 0;
   private sl: Record<string, Control> = {};
-  private lab: Record<string, LabelHandle> = {};
+  private pen!: Pen;
+  private marks: Mark[] = [];
+  /** settings that follow each other until the reader takes over */
+  private cycle: Partial<Set8>[] | null = null;
+  private turn = { k: 0, t: 0 };
+  private said = '';
+  /** share of the molecules that leave in each direction of the plane, per radian */
+  private lobe: Float64Array | null = null;
   private plate!: THREE.Mesh;
   private shift = 0;
   private preset!: { set: (v: string, s?: boolean) => void };
@@ -96,38 +255,74 @@ The accommodation coefficients in the panel are measured from the reflected mole
   };
   tour: TourStep[] = [
     {
-      say: 'A beam of argon meets a perfect mirror. Every molecule leaves at the angle at which it came, and with the same speed. On the right, all reflected velocities fall on one point.',
-      do: () => this.put({ kind: 'specular', src: 'beam' }),
+      say: 'A beam of argon meets a perfect mirror. Every atom leaves at the angle at which it came, and with the same speed.',
+      do: () => this.app.openTopic('wall', 0),
     },
     {
-      say: 'Diffuse reflection. The molecules leave with the temperature of the wall and in random directions. Nothing in the cloud on the right tells you where the beam came from.',
-      do: () => this.put({ kind: 'diffuse', src: 'beam' }),
+      say: 'A real wall makes the atoms forget. They leave with the temperature of the wall, in directions of their own. The curve counts them. It does not depend on the beam.',
+      do: () => this.app.openTopic('wall', 2),
     },
     {
-      say: 'Maxwell’s compromise: part mirror, part diffuse. The spike and the cloud exist side by side.',
-      do: () => this.put({ kind: 'maxwell', al: 0.6, src: 'beam' }),
+      say: 'The same as velocities. Maxwell’s compromise is part mirror, part forgetting: a sharp point and a cloud, side by side.',
+      do: () => this.app.openTopic('between', 0),
     },
     {
-      say: 'The model of Cercignani, Lampis and Lord. One smooth lobe, because each molecule keeps a part of its velocity.',
-      do: () => this.put({ kind: 'cll', an: 0.4, st: 0.4, src: 'beam' }),
+      say: 'In the model of Cercignani, Lampis and Lord every molecule keeps a part of its velocity. There is one smooth cloud.',
+      do: () => this.app.openTopic('between', 1),
     },
     {
-      say: 'A gas at rest in front of a moving wall. Molecules leave with a share of the wall’s velocity. That is friction, seen one molecule at a time.',
-      do: () => this.put({ kind: 'diffuse', src: 'gas', Uw: 250 }),
+      say: 'A gas at rest in front of a moving wall. The molecules that leave carry a share of the wall’s velocity with them. That is friction, seen one molecule at a time.',
+      do: () => this.app.openTopic('friction', 0),
     },
   ];
+  /** Prepare one of the prepared experiments and look at the part that matters. */
+  private ask(o: Partial<Set8>, marks: Mark[], look: 'left' | 'right' | 'both', cycle?: Partial<Set8>[]): void {
+    this.marks = marks;
+    this.cycle = null;
+    this.set({ ...NORMAL, ...o, ...cycle?.[0] });
+    this.cycle = cycle ?? null;
+    this.turn = { k: 0, t: 0 };
+    this.playing = true;
+    // a phone shows one picture at a time
+    this.look = this.app.narrow && look === 'both' ? 'right' : look;
+    const both = this.look === 'both';
+    this.px = both ? -4.1 : 0;
+    this.vx = both ? 4 : 0;
+    this.hw = both ? 3.1 : 4.3;
+    this.plate.visible = this.look !== 'right';
+    this.plate.position.x = this.px;
+    this.plate.scale.x = this.hw / 4.3;
+    this.fly = [];
+    const wins = marks.includes('wins');
+    [this.frame3.w, this.frame3.h] = both ? [15.8, 9.4] : [this.look === 'left' ? 12 : 10.4, wins ? 11 : 9.6];
+    this.app.stage.rig.flyTo({ target: [both ? 0.2 : 0, wins ? -0.4 : 0.2, 0], yaw: 0, pitch: 0.14, dist: 24 }, 1.2);
+    this.app.world.depart(0.8);
+  }
+  private set(o: Partial<Set8>): void {
+    const { gas, said, ...rest } = o;
+    Object.assign(this, rest);
+    if (gas) this.gas = GASES[gas];
+    this.said = said ?? '';
+    this.preset?.set('', true);
+    this.syncAll();
+    this.app.setBadge(this.mkBadge());
+  }
 
   enter(root: THREE.Group, panel: HTMLElement): void {
-    const r = this.app.stage.rig,
-      nar = this.app.stage.width < this.app.stage.height;
-    r.flyTo({ target: [0, nar ? 0.2 : 1.2, 0], yaw: 0.0, pitch: 0.16, dist: nar ? 40 : 22 }, 1.5);
+    const r = this.app.stage.rig;
+    this.pen = new Pen(this.app);
     r.min = 6;
     r.max = 60;
     SHARED.uFog0.value = 28;
     this.plate = solid(new THREE.BoxGeometry(8.6, 0.3, 5.6), '#8ea6c0');
-    this.plate.position.set(PX, -2.45, 0);
+    this.plate.position.set(this.px, -2.45, 0);
     root.add(this.plate);
-    const upd = () => this.clear();
+    // the reader has changed something: leave the prepared series
+    const upd = () => {
+      this.cycle = null;
+      this.said = '';
+      this.clear();
+    };
     const S = (k: string, o: Parameters<typeof slider>[0]) => (this.sl[k] = slider(o));
     const km = choice<GsiKind>({
       label: 'Reflection',
@@ -271,9 +466,9 @@ The accommodation coefficients in the panel are measured from the reflected mole
       value: '',
       on: (v) => {
         if (!v) return;
-        this.gas = GASES[v];
-        this.put({ kind: 'maxwell', al: v === 'Ar' ? 0.95 : v === 'N2' ? 0.85 : 0.45 }, false);
-        this.app.setBadge(this.mkBadge());
+        this.cycle = null;
+        this.set({ gas: v, kind: 'maxwell', al: v === 'Ar' ? 0.95 : v === 'N2' ? 0.85 : 0.45 });
+        this.preset.set(v, true);
       },
     });
     this.R = {
@@ -301,26 +496,27 @@ The accommodation coefficients in the panel are measured from the reflected mole
       y: { label: 'Flux per solid angle', min: 0 },
       height: 150,
     });
-    this.pa.el.dataset.min = '2';
     this.plots.push(this.pt, this.pn, this.pa);
     panel.append(
-      group(
-        null,
-        km.el,
-        this.sl.al.el,
-        this.sl.an.el,
-        this.sl.st.el,
-        this.sl.Tw.el,
-        this.sl.Uw.el,
-        (this.preset as unknown as { el: HTMLElement }).el,
-        para(
-          'Thermal accommodation near 0.95, 0.85 and 0.45 was measured for argon, nitrogen and helium on untreated metals and silicon (Trott and co-workers, 2011). Here it is used as the diffuse share of Maxwell’s model.',
-          'hint',
+      only('wall', group(null, this.pa.el)),
+      only('map between friction', group(null, this.pt.el, this.pn.el)),
+      only(
+        'between friction',
+        group('Accommodation, measured', this.R.t.el, this.R.E.el, this.R.n.el, this.R.p.el, this.R.N.el),
+      ),
+      group(null, km.el, this.sl.al.el, this.sl.an.el, this.sl.st.el, this.sl.Tw.el, this.sl.Uw.el),
+      group(null, cs.el, this.sl.V.el, this.sl.th.el, this.sl.Tg.el),
+      only(
+        'between',
+        group(
+          null,
+          (this.preset as unknown as { el: HTMLElement }).el,
+          para(
+            'Thermal accommodation near 0.95, 0.85 and 0.45 was measured for argon, nitrogen and helium on untreated metals and silicon (Trott and co-workers, 2011). Here it is used as the diffuse share of Maxwell’s model.',
+            'hint',
+          ),
         ),
       ),
-      group(null, cs.el, this.sl.V.el, this.sl.th.el, this.sl.Tg.el),
-      group('Accommodation, measured', this.R.E.el, this.R.t.el, this.R.n.el, this.R.p.el, this.R.N.el),
-      group(null, this.pt.el, this.pn.el, this.pa.el),
       group(
         'Colour',
         colorbar(
@@ -347,34 +543,12 @@ The accommodation coefficients in the panel are measured from the reflected mole
     };
   }
   exit(): void {
-    this.lab = {};
+    this.pen.clear();
+    this.cycle = null;
     this.fly = [];
   }
   reset(): void {
-    Object.assign(this, {
-      kind: 'diffuse',
-      al: 0.8,
-      an: 0.6,
-      st: 0.6,
-      Tw: 300,
-      Tg: 300,
-      Uw: 0,
-      src: 'beam',
-      V: 900,
-      th: 45,
-      gas: GASES.Ar,
-    });
-    this.syncAll();
-    this.playing = true;
-    this.app.setBadge(this.mkBadge());
-  }
-  private put(
-    o: Partial<{ kind: GsiKind; al: number; an: number; st: number; src: Src; Uw: number }>,
-    clearPreset = true,
-  ): void {
-    Object.assign(this, { Uw: 0 }, o);
-    if (clearPreset) this.preset.set('', true);
-    this.syncAll();
+    this.clear();
     this.playing = true;
   }
   private syncAll(): void {
@@ -399,6 +573,12 @@ The accommodation coefficients in the panel are measured from the reflected mole
     this.n = this.h = 0;
     this.sum.fill(0);
     this.fly = [];
+    this.lobe = null;
+    // the wall shows its temperature
+    const t = Math.max(0, Math.min(1, (this.Tw - 300) / 900));
+    (this.plate?.material as THREE.RawShaderMaterial | undefined)?.uniforms.uC.value
+      .set('#8ea6c0')
+      .lerp(new THREE.Color('#d9824a'), t);
   }
   private get model(): GsiModel {
     return { kind: this.kind, alpha: this.al, alphaN: this.an, sigmaT: this.st };
@@ -440,18 +620,23 @@ The accommodation coefficients in the panel are measured from the reflected mole
       scale = 3.1 / 1000,
       slow = this.src === 'beam' ? this.V : Math.sqrt((8 * KB * this.Tg) / Math.PI / this.gas.m),
       u = 5.2 / Math.max(400, slow); // scene units per (m/s) per second, so that a crossing stays comfortable to watch
+    if (this.cycle && this.playing && (this.turn.t += dt) > 5) {
+      this.turn = { k: this.turn.k + 1, t: 0 };
+      const q = this.cycle;
+      this.set(q[this.turn.k % q.length]);
+    }
     if (this.playing) {
-      for (let i = 0; i < 24 && this.n < CAP; i++) this.event();
+      for (let i = 0; i < 110 && this.n < CAP; i++) this.event();
       this.due += dt * 34 * this.rate;
       while (this.due > 1) {
         this.due--;
         const e = this.event(),
           t = Math.min(1.6, (H * 1.05) / (-e.v[0] * u)),
-          spread = this.src === 'beam' ? 0.55 : 3.2;
+          spread = this.src === 'beam' ? 0.4 : 0.85 * this.hw;
         this.fly.push({
           ...e,
           t: -t,
-          x: PX + (this.rng.next() - 0.5) * 2 * spread,
+          x: this.px + (this.rng.next() - 0.5) * 2 * spread,
           z: (this.rng.next() - 0.5) * 2 * Math.min(2, spread),
           tag: this.rng.next(),
         });
@@ -459,20 +644,27 @@ The accommodation coefficients in the panel are measured from the reflected mole
       const d = dt * this.rate;
       for (const q of this.fly) q.t += d;
       this.fly = this.fly.filter(
-        (q) => q.t < 0 || (q.w[0] * u * q.t < H && Math.abs(q.x + q.w[1] * u * q.t - PX) < 5.2 && q.t < 5),
+        (q) =>
+          q.t < 0 ||
+          (q.w[0] * u * q.t < H &&
+            Math.abs(q.x + q.w[1] * u * q.t - this.px) < this.hw + 1.6 &&
+            Math.abs(q.z + q.w[2] * u * q.t) < 3.4 &&
+            q.t < 5),
       );
       this.shift += d * this.Uw * u;
     }
-    w.lines.clear();
-    w.over.clear();
+    this.pen.begin();
     let n = 0;
     const cb = Math.sqrt((8 * KB * this.Tw) / Math.PI / this.gas.m);
-    for (const q of this.fly) {
+    const wall = this.look !== 'right',
+      map = this.look !== 'left',
+      far = this.look === 'both' ? this.hw + 0.25 : this.src === 'beam' ? this.hw + 1.6 : this.hw + 0.3;
+    for (const q of wall ? this.fly : []) {
       const v = q.t < 0 ? q.v : q.w,
         X = q.x + v[1] * u * q.t,
         Y = y0 + 0.09 + v[0] * u * q.t,
         Z = q.z + v[2] * u * q.t;
-      if (Math.abs(X - PX) > 4.6 || Y > y0 + H + 0.4) continue;
+      if (Math.abs(X - this.px) > far || Y > y0 + H + 0.4 || Math.abs(Z) > 3.4) continue;
       w.put(n, X, Y, Z, 0.085);
       const sp = Math.hypot(v[0], v[1], v[2]) / cb;
       SPEED.put(sp, w.tc, 4 * n);
@@ -485,64 +677,194 @@ The accommodation coefficients in the panel are measured from the reflected mole
         w.lines.add(X - v[1] * u * L, Y - v[0] * u * L, Z - v[2] * u * L, X, Y, Z, [c[0], c[1], c[2]], 0, 0.7, 1.4);
       }
     }
-    const m = Math.min(this.n, 3000);
+    const m = map ? Math.min(this.n, 4500) : 0;
     for (let i = 0; i < m; i++) {
       const k = 6 * ((this.h - 1 - i + 2 * CAP) % CAP),
         e = this.ev;
       for (const o of this.src === 'gas' ? [0, 3] : [3]) {
-        w.put(n, VX + e[k + o + 1] * scale, e[k + o] * scale, e[k + o + 2] * scale, 0.036);
+        w.put(n, this.vx + e[k + o + 1] * scale, e[k + o] * scale, e[k + o + 2] * scale, 0.04);
         SPEED.put(Math.hypot(e[k + o], e[k + o + 1], e[k + o + 2]) / cb, w.tc, 4 * n);
         w.tc[4 * n + 3] = o === 0 ? 0.55 : 1;
         n++;
       }
     }
-    if (this.src === 'beam') {
-      const a = (this.th * Math.PI) / 180;
-      w.put(n, VX + this.V * Math.sin(a) * scale, -this.V * Math.cos(a) * scale, 0, 0.11);
+    if (this.src === 'beam' && map) {
+      const a = (this.th * Math.PI) / 180,
+        x = this.vx + this.V * Math.sin(a) * scale,
+        y = this.V * Math.cos(a) * scale;
+      w.put(n, x, -y, 0, 0.13);
       w.color(n++, hex(C.ink), 1);
+      if (this.kind === 'specular' || (this.kind === 'maxwell' && this.al < 0.995)) {
+        // all reflections of a mirror fall on one point
+        w.put(n, x, y, 0, 0.13);
+        SPEED.put(this.V / cb, w.tc, 4 * n);
+        w.tc[4 * n++ + 3] = 1;
+      }
     }
     w.commit(dt, n);
-    const ink = [0.93, 0.96, 0.98],
-      dim = [0.66, 0.75, 0.85];
-    for (let i = 0; i < 9; i++) {
-      let f = i / 9 + this.shift / 8.6;
-      f -= Math.floor(f);
-      const x = PX - 4.3 + 8.6 * f;
-      w.lines.add(x, y0 + 0.012, -2.8, x, y0 + 0.012, 2.8, ink, 0.4, 0.4, 1.3);
-      w.lines.add(x, y0, 2.805, x, y0 - 0.3, 2.805, ink, 0.55, 0.55, 1.3);
-    }
-    w.lines.add(VX - 3.7, 0, 0, VX + 3.7, 0, 0, ink, 0.7, 0.7, 1.3);
-    w.lines.add(VX, -3.2, 0, VX, 3.4, 0, dim, 0.7, 0.7, 1.1);
-    w.lines.add(VX, 0, -3.2, VX, 0, 3.2, dim, 0.5, 0.5, 1.1);
-    for (const [a, b] of [
-      [-3.7, -3.2],
-      [3.7, -3.2],
-    ])
-      w.lines.add(VX + a, 0, b, VX + a, 0, 3.2, dim, 0.25, 0.25, 1);
-    w.lines.add(VX - 3.7, 0, 3.2, VX + 3.7, 0, 3.2, dim, 0.25, 0.25, 1);
-    w.lines.add(VX - 3.7, 0, -3.2, VX + 3.7, 0, -3.2, dim, 0.25, 0.25, 1);
-    if (this.Uw) {
-      const x = VX + this.Uw * scale;
-      w.over.add(x, -0.2, 0, x, 0.2, 0, ink, 1, 1, 2);
-    }
-    w.lines.commit();
-    w.over.commit();
     w.ghost.commit(0);
-    this.L('a', 'Molecules at the wall', PX, 3.0, 0);
-    this.L('b', 'Their velocities', VX, 3.95, 0);
-    this.L('c', 'leaving', VX - 3.6, 0.42, 3.2, 'dim');
-    this.L('d', 'arriving', VX - 3.6, -0.55, 3.2, 'dim');
-    this.L('e', tex('v_n'), VX + 0.3, 3.35, 0, 'dim');
-    this.L('f', tex('v_t'), VX + 4.0, 0, 0, 'dim');
+    if (this.said) this.pen.text('said', `<b>${this.said}</b>`, [this.look === 'both' ? 0 : this.vx, 4.95, 0], 'big');
+    if (wall) this.drawWall(y0);
+    if (map) this.drawMap(scale);
+    this.pen.end();
     this.tUI += dt;
     if (this.tUI > 0.2) {
       this.tUI = 0;
       this.ui();
     }
   }
-  private L(k: string, html: string, x: number, y: number, z: number, cls = ''): void {
-    const l = this.lab[k];
-    if (!l || !l.el.isConnected) this.lab[k] = this.app.stage.label(html, new THREE.Vector3(x, y, z), cls);
+  /** Left: the wall, the direction of the beam, and how many leave in which direction. */
+  private drawWall(y0: number): void {
+    const pen = this.pen,
+      w = this.app.world,
+      warm = hex(C.hot),
+      nar = this.app.narrow,
+      has = (m: Mark) => this.marks.includes(m);
+    const hw = this.hw,
+      nl = Math.round(hw * 2.1);
+    for (let i = 0; i < nl; i++) {
+      let f = i / nl + this.shift / (2 * hw);
+      f -= Math.floor(f);
+      const x = this.px - hw + 2 * hw * f;
+      w.lines.add(x, y0 + 0.012, -2.8, x, y0 + 0.012, 2.8, INK, 0.4, 0.4, 1.3);
+      w.lines.add(x, y0, 2.805, x, y0 - 0.3, 2.805, INK, 0.55, 0.55, 1.3);
+    }
+    if (this.look === 'both') pen.text('t1', '<b>In space</b>', [this.px, 4.35, 0], '');
+    if (this.Uw) {
+      const d = Math.sign(this.Uw);
+      pen.arrow([this.px - 1.4 * d, y0 - 0.62, 2.9], [this.px + 1.6 * d, y0 - 0.62, 2.9], warm, 1, 3.6, 15);
+      pen.text('uw', `the wall moves, <b>${int(Math.abs(this.Uw))} m/s</b>`, [this.px, y0 - 0.62, 2.9], 'num', {
+        dy: 17,
+      });
+    } else pen.text('tw', `wall at <b>${int(this.Tw)} K</b>`, [this.px, y0 - 0.45, 2.9], 'num', { dy: 14 });
+    if (this.src !== 'beam') return;
+    const a = (this.th * Math.PI) / 180,
+      O: P3 = [this.px, y0 + 0.02, 0],
+      dir = (q: number, r: number): P3 => [this.px + r * Math.sin(q), y0 + 0.02 + r * Math.cos(q), 0];
+    pen.dash(O, dir(0, 4.4), LINE, 0.8, 1.2);
+    // the beam comes in from the left, along the direction -a as seen from the spot
+    const rb = this.look === 'both' ? 4.1 : 5.6;
+    pen.arrow(dir(-a, rb), dir(-a, rb - 1.5), INK, 1, 3, 14);
+    pen.text('in', `arriving<br><b>${int(this.V)} m/s</b>`, dir(-a, rb), 'num', {
+      dy: this.th > 55 ? -20 : -8,
+      dx: nar ? 4 : -30,
+      align: nar ? 'l' : 'c',
+    });
+    if (has('angles')) {
+      const arc = (p: number, q: number, r: number): P3[] =>
+        Array.from({ length: 21 }, (_, i) => dir(p + ((q - p) * i) / 20, r));
+      pen.path(arc(-a, 0, 2.0), INK, 1, 2);
+      pen.path(arc(0, a, 2.0), INK, 1, 2);
+      pen.text('a1', `${Math.round(this.th)}°`, dir(-a / 2, 2.4), 'num');
+      pen.text('a2', `${Math.round(this.th)}°`, dir(a / 2, 2.4), 'num');
+      pen.arrow(dir(a, 4.1), dir(a, 5.6), INK, 1, 3, 14);
+      pen.text('out', `leaving<br><b>${int(this.V)} m/s</b>`, dir(a, 5.6), 'num', { dy: -8, dx: nar ? -30 : 26 });
+    }
+    if (has('lobe') && this.lobe) {
+      const n = this.lobe.length,
+        p: P3[] = [O];
+      for (let i = 0; i < n; i++) p.push(dir(((i + 0.5) / n - 0.5) * Math.PI, 3.3 * 2 * this.lobe[i]));
+      p.push(O);
+      pen.path(p, INK, 1, 2.8);
+      const c: P3[] = [];
+      for (let i = 0; i <= 60; i++) {
+        const q = (i / 60 - 0.5) * Math.PI;
+        c.push(dir(q, 3.3 * Math.cos(q)));
+      }
+      pen.path(c, hex(C.boltz), 0.95, 1.8);
+      pen.text('lob', 'how many leave<br>in which direction', dir(0.72, 3.1), '', { align: 'l', dx: 8 });
+      pen.text('cos', 'cosine law', dir(-0.62, 2.9), 'warm', { align: 'r', dx: -8, dy: 6 });
+    }
+  }
+  /** Right: velocities, with the beam, the mirror point and the mean of those that leave. */
+  private drawMap(f: number): void {
+    const pen = this.pen,
+      L = 3.5,
+      has = (m: Mark) => this.marks.includes(m),
+      S = this.sum,
+      N = S[0],
+      beam = this.src === 'beam',
+      a = (this.th * Math.PI) / 180,
+      vt = beam ? this.V * Math.sin(a) : 0,
+      vn = beam ? this.V * Math.cos(a) : 0;
+    if (this.look === 'both') pen.text('t2', '<b>Velocities</b>', [this.vx, 4.35, 0], '');
+    // the plane between coming and going
+    for (const [p, q] of [
+      [
+        [this.vx - L, 0, -3.2],
+        [this.vx + L, 0, -3.2],
+      ],
+      [
+        [this.vx + L, 0, -3.2],
+        [this.vx + L, 0, 3.2],
+      ],
+      [
+        [this.vx + L, 0, 3.2],
+        [this.vx - L, 0, 3.2],
+      ],
+      [
+        [this.vx - L, 0, 3.2],
+        [this.vx - L, 0, -3.2],
+      ],
+    ] as [P3, P3][])
+      pen.line(p, q, LINE, 0.4, 1.1, pen.lines);
+    pen.arrow([this.vx - L, 0, 0], [this.vx + L, 0, 0], INK, 0.75, 1.5, 10, pen.lines);
+    pen.arrow([this.vx, -3.1, 0], [this.vx, 3.4, 0], INK, 0.75, 1.5, 10, pen.lines);
+    pen.text('up', 'away from the wall', [this.vx, 3.4, 0], 'ax', { dy: -11 });
+    pen.text('dn', 'towards the wall', [this.vx, -3.1, 0], 'ax', { dy: 12 });
+    pen.text('rt', 'along the<br>wall', [this.vx + L, 0, 0], 'ax', { dy: 24, align: 'r', dx: 8 });
+    if (beam) {
+      pen.text('ar', '<b>the beam arrives</b>', [this.vx + vt * f, -vn * f, 0], '', { dy: 18 });
+      if (has('mirror')) {
+        pen.ring([this.vx + vt * f, vn * f, 0], 0.2, INK, 1, 2.2);
+        pen.text('mi', 'as from a mirror', [this.vx + vt * f, vn * f, 0], '', { dy: -20 });
+      }
+    }
+    if (N < 30) return;
+    if (has('wins') && beam) {
+      // from the velocity of the wall to that of a mirror reflection
+      const y = -4.1,
+        x0 = this.vx - 3,
+        x1 = this.vx + 3,
+        share = (vt - S[4] / N) / (vt - this.Uw),
+        m = x1 + (x0 - x1) * Math.max(-0.02, Math.min(1.02, share));
+      pen.line([x0, y, 0], [x1, y, 0], LINE, 1, 2);
+      for (const x of [x0, x1]) pen.line([x, y - 0.12, 0], [x, y + 0.12, 0], LINE, 1, 2);
+      pen.arrow([m, y + 0.55, 0], [m, y + 0.06, 0], hex(C.hot), 1, 3, 13);
+      pen.text('w0', 'like the wall', [x0, y, 0], share > 0.8 ? 'b' : 'dim', { dy: 15 });
+      pen.text('w1', 'like a mirror', [x1, y, 0], share < 0.2 ? 'b' : 'dim', { dy: 15 });
+      pen.text('wm', `<b>${Math.round(100 * Math.max(0, share))} %</b> of the way`, [m, y, 0], 'num', {
+        dy: 33,
+        align: share > 0.8 ? 'l' : share < 0.2 ? 'r' : 'c',
+        dx: share > 0.8 ? -20 : share < 0.2 ? 20 : 0,
+      });
+    }
+    if (has('shift')) {
+      // mean motion along the wall of those that come and those that go
+      const up = S[4] / N,
+        dn = S[3] / N,
+        w1 = hex(C.hot);
+      pen.dash([this.vx + this.Uw * f, -0.4, 0], [this.vx + this.Uw * f, 3.0, 0], w1, 0.9, 1.6);
+      pen.text('uwm', 'speed of the wall', [this.vx + this.Uw * f, 3.0, 0], 'warm', { align: 'l', dx: 6 });
+      const X = this.vx - (this.look === 'both' ? 1.75 : 2.1);
+      if (Math.abs(up) > 25) pen.arrow([this.vx, 1.2, 0], [this.vx + up * f, 1.2, 0], INK, 1, 4.5, 16);
+      pen.text(
+        'mu',
+        Math.abs(up) > 25
+          ? `<b>leaving:</b><br>${int(Math.abs(up))} m/s<br>to the ${up > 0 ? 'right' : 'left'}`
+          : '<b>leaving:</b><br>no shift',
+        [X, 2.2, 0],
+        'num',
+        { align: 'r' },
+      );
+      pen.text(
+        'md',
+        Math.abs(dn) > 25 ? `<b>arriving:</b><br>${int(dn)} m/s` : '<b>arriving:</b><br>no shift',
+        [X, -1.9, 0],
+        'num',
+        { align: 'r' },
+      );
+    }
   }
   private ui(): void {
     const S = this.sum,
@@ -654,7 +976,7 @@ The accommodation coefficients in the panel are measured from the reflected mole
         b = this.ev[6 * i + 4],
         c = this.ev[6 * i + 5],
         v = Math.hypot(a0, b, c);
-      if (Math.abs(c) > 0.17 * v) continue;
+      if (Math.abs(c) > (this.kind === 'diffuse' ? 0.35 : 0.17) * v) continue;
       const q = Math.atan2(b, a0) * (180 / Math.PI),
         j = Math.floor(((q + 90) / 180) * na);
       if (j >= 0 && j < na) {
@@ -667,6 +989,8 @@ The accommodation coefficients in the panel are measured from the reflected mole
     if (tot > 40) {
       const d = Math.PI / na,
         sum = tot * d;
+      // the curve in the scene: neighbours averaged, so that chance does not hide the shape
+      this.lobe = y.map((_, i) => ((y[i - 1] ?? y[i]) + 2 * y[i] + (y[i + 1] ?? y[i])) / 4 / sum);
       const S2: Series[] = [
         {
           id: 'h',
