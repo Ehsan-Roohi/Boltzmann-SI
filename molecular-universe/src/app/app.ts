@@ -10,7 +10,7 @@ import { ViewTool } from './viewtool';
 import { ICON, KIND } from './icons';
 import type { Chapter, Level, TourStep } from './chapter';
 import { history as HISTORY } from '../content/history';
-import { aboutHtml } from '../content/about';
+import { aboutHtml, scienceHtml, validationHtml } from '../content/about';
 
 const store = {
   get(k: string): string | null {
@@ -86,9 +86,13 @@ export class App {
     this.tool = new ViewTool(this);
     this.storyEl = h('div', { class: 'body' });
     this.panelScroll = h('div', { class: 'scroll' });
-    this.badgeEl = h('button', { class: 'badge', type: 'button', onclick: () => this.open('about') });
+    this.badgeEl = h('button', { class: 'badge', type: 'button', onclick: () => this.open('science') });
     this.transEl = h('div', { class: 'trans', role: 'group', 'aria-label': 'Time' });
-    this.pathEl = h('nav', { class: 'path', 'aria-label': 'Chapters' });
+    this.pathEl = h(
+      'nav',
+      { class: 'path', 'aria-label': 'Chapters' },
+      h('button', { type: 'button', title: 'Open chapters', onclick: () => this.open('index') }),
+    );
     this.capEl = h('div', { class: 'cap', role: 'status' });
     this.build();
     this.stage.onFrame = (dt, t) => this.frame(dt, t);
@@ -101,7 +105,6 @@ export class App {
       }
     });
     window.addEventListener('resize', () => this.layout());
-    new ResizeObserver(() => this.drawPath()).observe(this.pathEl);
     window.addEventListener('keydown', (e) => this.key(e));
     window.addEventListener('hashchange', () => this.fromHash());
     document.addEventListener('fullscreenchange', () => {
@@ -165,11 +168,10 @@ export class App {
       lv,
       tool(ICON.index, 'Chapters', () => this.open('index')),
       tool(ICON.tour, 'Tour', () => this.startTour()),
-      tool(ICON.history, 'History', () => this.open('history')),
       tool(ICON.view, 'View', () => this.tool.open(!this.tool.isOpen)),
       tool(ICON.present, 'Present', () => this.present(!this.root.classList.contains('present')), true),
       tool(ICON.data, 'Export', () => this.open('export')),
-      tool(ICON.more, 'More', () => this.open('about')),
+      tool(ICON.more, 'More', () => this.open('more')),
     ));
     // the share control of claude.ai, for the copy of the page that runs there; it does not exist on any other site
     void window.customElements
@@ -234,48 +236,36 @@ export class App {
       return body;
     };
     sheet('index', 'Chapters', h('ul', { class: 'idx' }));
-    sheet(
-      'history',
-      'How the theory was found',
-      h(
-        'ol',
-        { class: 'time' },
-        HISTORY.map((e) =>
-          h(
-            'li',
-            null,
-            h('span', { class: 'yr' }, e.year),
-            h(
-              'div',
-              { class: 'bd' },
-              h('h3', null, e.who),
-              h('p', { html: rich(e.text) }),
-              e.see
-                ? h(
-                    'button',
-                    {
-                      class: 'btn',
-                      type: 'button',
-                      onclick: () => {
-                        this.close();
-                        void this.goto(e.see!.id).then(
-                          () => e.see!.topic && this.openTopic(e.see!.topic, e.see!.step),
-                        );
-                      },
-                    },
-                    e.see.label,
-                  )
-                : null,
-              h('p', { class: 'src', html: e.src }),
-            ),
-          ),
+    const pages = [
+      ['science', 'Scientific Background', h('div', { html: scienceHtml })],
+      ['validation', 'Validation', h('div', { html: validationHtml })],
+      ['graphics', 'Graphics', this.settings()],
+      ['keys', 'Keyboard Shortcuts', this.shortcuts()],
+      ['about', 'About', h('div', { html: aboutHtml })],
+    ] as const;
+    const menu = h('div', { class: 'more-list' });
+    sheet('more', 'More', menu);
+    for (const [id, title, body] of pages) {
+      const item = h('button', { type: 'button', onclick: () => this.open(id) }, title);
+      menu.append(item);
+      sheet(id, title, body);
+      this.sheets[id].querySelector('h2')!.before(
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn back-menu',
+            onclick: () => {
+              this.open('more');
+              item.focus();
+            },
+          },
+          '‹ More',
         ),
-      ),
-    );
-    sheet('about', 'What you are looking at', h('div', { html: aboutHtml }));
+      );
+    }
     sheet('export', 'Save a picture or the data', h('div', { class: 'exp' }));
     this.fillSpeed(null);
-    this.sheets.about.append(this.settings());
   }
   private qualitySelect: HTMLSelectElement | null = null;
   private speedEl = h('div', { class: 'speed' });
@@ -337,7 +327,7 @@ export class App {
     }
     await this.goto(back, true);
     if (result) this.fillSpeed(result);
-    this.open('about');
+    this.open('graphics');
     if (result) this.speedEl.scrollIntoView({ block: 'center' });
     return result;
   }
@@ -363,7 +353,6 @@ export class App {
     return h(
       'section',
       null,
-      h('h3', null, 'Graphics'),
       h(
         'p',
         null,
@@ -371,7 +360,12 @@ export class App {
       ),
       h('p', null, q),
       this.speedEl,
-      h('h3', null, 'Keys'),
+    );
+  }
+  private shortcuts(): HTMLElement {
+    return h(
+      'section',
+      null,
       h('p', {
         html: 'Space starts and stops time. Left and right move through the steps of an explanation or a tour, Page up and Page down between chapters. 1 selects Everyone and 2 selects Advanced. F enters presentation mode, H hides the interface, R resets the experiment, S saves a picture. V opens the view controls, G starts and ends free flight. Drag to turn, scroll to zoom, right-drag or two fingers to pan.',
       }),
@@ -510,74 +504,9 @@ export class App {
       : `${Math.round(Math.min(560, Math.max(this.side ? 150 : 280, window.innerWidth - (open ? (p?.offsetWidth ?? 330) : 0) - (this.transEl.offsetWidth || 260) - 62)))}px`;
   }
   private drawPath(): void {
-    if (!this.chapters.length) return;
-    const n = this.chapters.length,
-      W = Math.max(this.pathEl.clientWidth || 800, this.narrow ? n * 104 : 0),
-      H = this.pathEl.clientHeight || 92,
-      pad = this.narrow ? 54 : 62,
-      x = (i: number) => pad + ((W - 2 * pad) * i) / (n - 1);
-    const jig = [0.1, -0.7, 0.55, -0.35, 0.8, -0.6, 0.35, -0.8, 0.5, -0.45, 0.2],
-      cy = H * 0.36,
-      y = (i: number) => cy + jig[i % 11] * H * 0.15;
-    const k = this.current ? this.chapters.indexOf(this.current) : -1;
-    const pts = this.chapters.map((_, i) => `${x(i).toFixed(1)},${y(i).toFixed(1)}`);
-    const ns = 'http://www.w3.org/2000/svg',
-      svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('width', String(W));
-    svg.setAttribute('height', String(H));
-    if (!this.narrow && (W - 2 * pad) / (n - 1) < 82) svg.classList.add('tight');
-    svg.innerHTML = `<polyline class="leg" points="${pts.join(' ')}"/><polyline class="done" points="${pts.slice(0, Math.max(0, k + 1)).join(' ')}"/>`;
-    this.chapters.forEach((c, i) => {
-      const g = document.createElementNS(ns, 'g');
-      g.setAttribute('class', `ch${i === k ? ' on' : ''}`);
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', c.title);
-      if (i === k) g.setAttribute('aria-current', 'page');
-      g.innerHTML = `<title>${c.title}</title><rect x="${x(i) - 48}" y="0" width="96" height="${H}" fill="transparent"/><circle cx="${x(i)}" cy="${y(i)}" r="${i === k ? 7 : 5}"/><text x="${x(i)}" y="${H * 0.74}">${c.short}</text>`;
-      g.addEventListener('click', () => void this.goto(c.id));
-      g.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          void this.goto(c.id);
-        }
-      });
-      svg.append(g);
-    });
-    clear(this.pathEl).append(svg);
-    if (this.narrow && k >= 0) this.pathEl.scrollLeft = x(k) - this.pathEl.clientWidth / 2;
-  }
-  private rover(a: number, b: number): void {
-    const svg = this.pathEl.querySelector('svg');
-    if (!svg || a < 0 || a === b) return;
-    const c = [...svg.querySelectorAll('circle')].map((q) => [
-      Number(q.getAttribute('cx')),
-      Number(q.getAttribute('cy')),
-    ]);
-    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    dot.setAttribute('r', '4.5');
-    dot.setAttribute('class', 'rover');
-    svg.append(dot);
-    const st = Math.sign(b - a),
-      legs = Math.abs(b - a),
-      T = Math.min(1500, 420 * legs),
-      t0 = performance.now();
-    const go = () => {
-      const s = Math.min(1, (performance.now() - t0) / T) * legs,
-        i = Math.min(legs - 1, Math.floor(s)),
-        f = s - i,
-        p = c[a + st * i],
-        q = c[a + st * (i + 1)];
-      if (!p || !q) {
-        dot.remove();
-        return;
-      }
-      dot.setAttribute('cx', String(p[0] + (q[0] - p[0]) * f));
-      dot.setAttribute('cy', String(p[1] + (q[1] - p[1]) * f));
-      if (s < legs) requestAnimationFrame(go);
-      else dot.remove();
-    };
-    go();
+    if (!this.current) return;
+    const n = this.chapters.indexOf(this.current) + 1;
+    this.pathEl.querySelector('button')!.textContent = 'Chapter ' + n + ' / ' + this.chapters.length;
   }
 
   // ---- chapters -----------------------------------------------------------------------------------
@@ -590,17 +519,15 @@ export class App {
     }
     return !!c;
   }
-  async goto(id: string, quiet = false): Promise<void> {
+  async goto(id: string, _quiet = false): Promise<void> {
     const c = this.chapters.find((q) => q.id === id);
     if (!c || c === this.current || this.busy) return;
     this.busy = true;
     this.root.classList.remove('opening');
-    const a = this.current ? this.chapters.indexOf(this.current) : -1,
-      b = this.chapters.indexOf(c);
+    const initial = !this.current;
     this.current?.exit();
     for (const p of this.current?.plots ?? []) p.dispose();
     if (this.current) this.current.plots = [];
-    if (!quiet) this.rover(a, b);
     this.stage.clearLabels();
     disposeTree(this.group);
     clear(this.panelScroll);
@@ -612,7 +539,7 @@ export class App {
     w.over.clear();
     w.over.commit();
     w.ghost.commit(0);
-    w.depart(a < 0 ? 0.01 : 1.6);
+    w.depart(initial ? 0.01 : 1.6);
     w.n = 0;
     const r = this.stage.rig;
     r.follow = null;
@@ -748,6 +675,30 @@ export class App {
       ...box(S.say),
       ...(lv > 1 && S.more ? box(S.more, 'more') : []),
       ...(lv > 2 && S.deep ? box(S.deep, 'more') : []),
+      ...HISTORY.filter((e) => e.lesson === c.id + '/' + T.id).map((e) => {
+        const target = e.see;
+        return h(
+          'details',
+          { class: 'history-note' },
+          h('summary', null, e.year + ' · ' + e.who),
+          h('p', { html: rich(e.text) }),
+          h('p', { class: 'src', html: e.src }),
+          target
+            ? h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'btn',
+                  onclick: async () => {
+                    await this.goto(target.id);
+                    if (target.topic && this.current?.id === target.id) this.openTopic(target.topic, target.step);
+                  },
+                },
+                target.label,
+              )
+            : null,
+        );
+      }),
     );
     const last = this.step === n - 1,
       nt = c.topics[this.topic + 1],
@@ -1033,7 +984,7 @@ export class App {
     if (this.tool.flying && 'wasdqeWASDQE'.includes(k)) return;
     if (this.root.classList.contains('opening')) return;
     const inRange = el.matches?.('input');
-    if (k === ' ' && !el.matches?.('button, a, g, input')) {
+    if (k === ' ' && !el.matches?.('button, a, g, input, summary')) {
       e.preventDefault();
       this.current?.transport?.toggle();
     } else if ((k === 'ArrowRight' || k === 'PageDown') && !inRange) {
