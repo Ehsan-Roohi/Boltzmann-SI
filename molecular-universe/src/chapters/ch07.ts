@@ -79,7 +79,7 @@ export class KnudsenChapter extends Chapter {
       steps: [
         {
           title: 'Two lengths',
-          say: 'A gas between two plates. Two lengths matter here. The first is the width of the gap, shown on the left. The second is the **free path**: how far a molecule flies on average from one collision to the next, the [[#ffb23e|amber]] bar on the right. The free path divided by the gap is the **Knudsen number**. The white lines follow a few of the molecules.',
+          say: 'You measured how far a molecule travels between collisions. Now compare that **mean free path** (the [[#ffb23e|amber]] bar on the right) with the gap between two plates (on the left). Divide the mean free path by the gap to get the **Knudsen number**. The white lines follow a few of the molecules.',
           more: '$$\\mathrm{Kn}=\\lambda/L$$ Here it is 0.2: five free paths fit into the gap.',
           do: () => this.ask({ kn: 0.2 }),
         },
@@ -117,6 +117,18 @@ export class KnudsenChapter extends Chapter {
           do: () =>
             this.ask({
               cycle: [0.02, 0.1, 0.5, 3, 20].map((k) => [(ATM * K1) / k, 1e-6, '']),
+            }),
+        },
+        {
+          title: 'Where do we meet this?',
+          say: 'Rarefied does not only mean thin air. In a room the Knudsen number is tiny. For a satellite at a height of 100 kilometres it is large enough to matter. But the same holds in a gap of a few nanometres at full atmospheric pressure, as under the head of a hard disk. The scene goes through some examples. Choose one from the list, or set your own values.',
+          more: 'In the room and at every very small Knudsen number the picture shows the particles at Kn = 0.02, the smallest value that it can resolve. The numbers and the lines use the true value.',
+          do: () =>
+            this.ask({
+              cycle: ['room', 'chan', 'alt', 'vac', 'head'].map((id) => {
+                const q = PRE.find((z) => z.id === id)!;
+                return [q.p, q.L, q.label, q.T];
+              }),
             }),
         },
       ],
@@ -186,18 +198,6 @@ export class KnudsenChapter extends Chapter {
             this.ask({
               cycle: [0.02, 0.1, 0.5, 2, 10].map((k) => [(ATM * K1) / k, 1e-6, '']),
               note: 'slip',
-            }),
-        },
-        {
-          title: 'Where do we meet this?',
-          say: 'Rarefied does not only mean thin air. In a room the Knudsen number is tiny. For a satellite at a height of 100 kilometres it is large enough to matter. But the same holds in a gap of a few nanometres at full atmospheric pressure, as under the head of a hard disk. The scene goes through some examples. Choose one from the list, or set your own values.',
-          more: 'In the room and at every very small Knudsen number the picture shows the particles at Kn = 0.02, the smallest value that it can resolve. The numbers and the lines use the true value.',
-          do: () =>
-            this.ask({
-              cycle: ['room', 'chan', 'alt', 'vac', 'head'].map((id) => {
-                const q = PRE.find((z) => z.id === id)!;
-                return [q.p, q.L, q.label, q.T];
-              }),
             }),
         },
       ],
