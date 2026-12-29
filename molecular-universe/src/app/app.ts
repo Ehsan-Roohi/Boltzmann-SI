@@ -721,6 +721,12 @@ export class App {
       this.openTopic(t.id, t.steps.length - 1);
     } else if (d > 0) this.next(1);
   }
+  private chapterHeading(c: Chapter, title = c.title): HTMLElement {
+    const number = this.chapters.indexOf(c) + 1;
+    const label = title === c.title ? `Chapter ${number}` : `Chapter ${number} · ${c.title}`;
+    return h('h1', null, h('span', { class: 'chapter-label' }, label), h('span', { html: rich(title) }));
+  }
+
   private renderLesson(c: Chapter): void {
     const T = c.topics[this.topic],
       S = T.steps[this.step],
@@ -749,7 +755,7 @@ export class App {
       first = !this.topic && !this.step,
       then = !last ? T.steps[this.step + 1].title : nt ? nt.title : nc ? nc.title : '';
     append(clear(this.story), [
-      h('h1', { html: rich(T.title) }),
+      this.chapterHeading(c, T.title),
       this.storyEl,
       h(
         'div',
@@ -831,7 +837,7 @@ export class App {
       'Read on',
     );
     clear(this.story).append(
-      h('h1', null, c.title),
+      this.chapterHeading(c),
       this.storyEl,
       h(
         'div',
