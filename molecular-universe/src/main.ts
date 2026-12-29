@@ -50,19 +50,20 @@ function start(): void {
     new FluidsChapter(app),
     new FutureChapter(app),
   ]);
-  const done = () => {
-    boot.style.opacity = '0';
-    setTimeout(() => boot.remove(), 900);
-    if (!still) app.stage.start();
-  };
+  const progress = (p: number) => boot.style.setProperty('--p', String(p)),
+    done = () => {
+      boot.style.opacity = '0';
+      setTimeout(() => boot.remove(), 900);
+      if (!still) app.stage.start();
+    };
   const id = location.hash.slice(1);
   if (app.chapters.some((c) => c.id === id)) {
     void app.goto(id, true).then(done);
     return;
   }
-  void app
-    .goto('air', true)
-    .then(() => {
+  void AirChapter.load(app, progress)
+    .then(async () => {
+      await app.goto('air', true);
       host.classList.add('opening');
       app.layout();
       const gone = () => {

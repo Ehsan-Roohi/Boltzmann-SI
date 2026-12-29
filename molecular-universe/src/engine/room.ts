@@ -41,13 +41,13 @@ float noise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); float n
 float lit(vec3 p){ float t = (p.x - uWinX) / uSun.x; vec3 q = p - uSun * t; float y = -q.z, z = q.y; float a = smoothstep(uWin.x, uWin.x + .02, y) * smoothstep(uWin.y, uWin.y - .02, y) * smoothstep(uWin.z, uWin.z + .02, z) * smoothstep(uWin.w, uWin.w - .02, z); float w = uWin.y - uWin.x, h = uWin.w - uWin.z; a *= smoothstep(.024, .04, abs(y - uWin.x - w * .5)); a *= smoothstep(.01, .022, abs(y - uWin.x - w * .25)) * smoothstep(.01, .022, abs(y - uWin.x - w * .75)); a *= smoothstep(.01, .022, abs(z - uWin.z - h / 3.)) * smoothstep(.01, .022, abs(z - uWin.z - 2. * h / 3.)); return a; }
 void main(){
   vec4 c = texture(uColor, vUv); float d = texture(uDepth, vUv).r; vec4 q = uInvPV * vec4(vUv * 2. - 1., d * 2. - 1., 1.); vec3 e = q.xyz / q.w; vec3 r = e - uEye; float L = min(length(r), 9.); r = normalize(r);
-  float s = 0., n = float(uSteps), j = hash(gl_FragCoord.xy + uTime); for (int i = 0; i < uSteps; i++) { float t = (float(i) + j) / n * L; vec3 p = uEye + r * t; if (p.x < 0. || p.x > 6. || p.z > 0. || p.z < -5. || p.y < 0.) continue; float light = lit(p); if (light <= 0.) continue; s += light * (.72 + .56 * noise(p * 3.1 + vec3(uTime * .03, -uTime * .02, uTime * .025))); }
+  float s = 0., n = float(uSteps), j = hash(gl_FragCoord.xy + uTime); for (int i = 0; i < uSteps; i++) { float t = (float(i) + j) / n * L; vec3 p = uEye + r * t; if (p.x < 0. || p.x > 6. || p.z > 0. || p.z < -5. || p.y < 0.) continue; s += lit(p) * (.72 + .56 * noise(p * 3.1 + vec3(uTime * .03, -uTime * .02, uTime * .025))); }
   s *= L / n; float mu = dot(r, uSun); float ph = .55 + .9 * pow(max(0., .5 - .5 * mu), 2.) + .5 * pow(max(mu, 0.), 6.); o = vec4(1. - (1. - c.rgb) * exp(-vec3(1., .86, .66) * s * ph * uAmt), 1.);
 }`;
 /** Final picture of the room: defocus grows as the camera closes in on a point in the air, as in macro photography. */
 const BLUR = /* glsl */ `
 precision highp float; in vec2 vUv; out vec4 o; uniform sampler2D uT; uniform float uR, uDim, uAspect; uniform vec3 uNight; uniform float uNightAmt;
-void main(){ vec3 c = vec3(0.); if (uR < .0006) c = texture(uT, vUv).rgb; else { float lod = max(0., log2(uR * float(textureSize(uT, 0).y)) - 1.3); float w = 0.; for (int i = 0; i < 8; i++) { float a = float(i) * 2.39996, r = sqrt((float(i) + .5) / 8.); vec2 k = vec2(cos(a) / uAspect, sin(a)) * r * uR; c += textureLod(uT, clamp(vUv + k, .002, .998), lod).rgb; w++; } c /= w; } c = mix(c * uDim, uNight, uNightAmt); o = vec4(c, 1.); }`;
+void main(){ vec3 c = vec3(0.); if (uR < .0006) c = texture(uT, vUv).rgb; else { float lod = max(0., log2(uR * float(textureSize(uT, 0).y)) - 1.3); float w = 0.; for (int i = 0; i < 28; i++) { float a = float(i) * 2.39996, r = sqrt((float(i) + .5) / 28.); vec2 k = vec2(cos(a) / uAspect, sin(a)) * r * uR; c += textureLod(uT, clamp(vUv + k, .002, .998), lod).rgb; w++; } c /= w; } c = mix(c * uDim, uNight, uNightAmt); o = vec4(c, 1.); }`;
 const QUAD_V =
   'in vec3 position; out vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }';
 
@@ -164,12 +164,7 @@ export class Room {
     this.dust.frustumCulled = false;
   }
   async load(base: string, small: boolean, progress: (p: number) => void): Promise<void> {
-    const asset = async (name: string) => {
-      const response = await fetch(base + name);
-      if (!response.ok) throw new Error(name + ' returned HTTP ' + response.status);
-      return response;
-    };
-    const meta = (await (await asset('room.json')).json()) as {
+    const meta = (await (await fetch(`${base}room.json`)).json()) as {
       groups: Record<
         string,
         {
@@ -185,7 +180,7 @@ export class Room {
         }
       >;
     };
-    const buf = await (await asset('room.bin')).arrayBuffer();
+    const buf = await (await fetch(`${base}room.bin`)).arrayBuffer();
     progress(0.25);
     let done = 0;
     const names = Object.keys(meta.groups),
@@ -197,7 +192,7 @@ export class Room {
       t.flipY = true;
       t.generateMipmaps = mip;
       t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
-      t.anisotropy = small ? 2 : 8;
+      t.anisotropy = 8;
       progress(0.25 + (0.75 * ++done) / total);
       return t;
     };
@@ -326,24 +321,17 @@ export class Room {
     g.add(this.vanes, bulb);
     this.scene.add(g);
   }
-  private size(r: THREE.WebGLRenderer): boolean {
+  private size(r: THREE.WebGLRenderer): void {
     const v = r.getDrawingBufferSize(new THREE.Vector2()),
-      // Bound the cost of the offscreen light integration on high-DPI screens.
-      maxPixels = this.steps <= 6 ? 230400 : this.steps <= 10 ? 518400 : this.steps <= 16 ? 1440000 : 3840000,
-      scale = Math.min(this.scale, Math.sqrt(maxPixels / Math.max(1, v.x * v.y))),
-      w = Math.max(64, Math.round(v.x * scale)),
-      h = Math.max(64, Math.round(v.y * scale));
-    if (w === this.w && h === this.h) return false;
+      w = Math.max(64, Math.round(v.x * this.scale)),
+      h = Math.max(64, Math.round(v.y * this.scale));
+    if (w === this.w && h === this.h) return;
     this.w = w;
     this.h = h;
     this.rt?.dispose();
     this.rt2?.dispose();
     const depth = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
-    this.rt = new THREE.WebGLRenderTarget(w, h, {
-      samples: this.steps <= 10 ? 0 : 2,
-      depthTexture: depth,
-      colorSpace: THREE.NoColorSpace,
-    });
+    this.rt = new THREE.WebGLRenderTarget(w, h, { samples: 4, depthTexture: depth, colorSpace: THREE.NoColorSpace });
     this.rt2 = new THREE.WebGLRenderTarget(w, h, {
       depthBuffer: false,
       generateMipmaps: true,
@@ -351,7 +339,6 @@ export class Room {
       magFilter: THREE.LinearFilter,
       colorSpace: THREE.NoColorSpace,
     });
-    return true;
   }
   update(dt: number): void {
     this.time.value += dt;
@@ -359,9 +346,9 @@ export class Room {
   }
   /** Draw the room to the current target. blur in fractions of the picture height, night mixes in the computed world. */
   render(r: THREE.WebGLRenderer, o: { blur: number; dim: number; night: number; refresh?: boolean }): void {
-    const resized = this.size(r);
+    this.size(r);
     const u = this.beam.uniforms;
-    if (resized || o.refresh !== false) {
+    if (o.refresh !== false) {
       this.camera.updateMatrixWorld();
       (this.dust.material as THREE.RawShaderMaterial).uniforms.uH.value = this.h;
       r.setRenderTarget(this.rt);

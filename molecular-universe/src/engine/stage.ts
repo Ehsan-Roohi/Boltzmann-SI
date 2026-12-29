@@ -66,7 +66,6 @@ export class Stage {
   width = 1;
   height = 1;
   private last = 0;
-  private stalls = 0;
   private slow = 0;
   private fast = 0;
   fps = 60;
@@ -215,7 +214,7 @@ export class Stage {
   /** Full resolution and no adaptation while the computer is measured. */
   hold(on: boolean): void {
     this.auto = !on;
-    this.stalls = this.slow = this.fast = 0;
+    this.slow = this.fast = 0;
     this.scale = 1;
     this.resize();
   }
@@ -270,16 +269,7 @@ export class Stage {
   /** Lower the resolution when frames are slow, raise it again when there is room. */
   private adapt(dt: number): void {
     this.fps += (1 / Math.max(dt, 1e-3) - this.fps) * 0.05;
-    if (!this.auto || document.hidden || (!this.onRender && dt > 0.5)) return;
-    // A very slow device used to miss adaptation entirely above 500 ms per frame.
-    // Require consecutive stalls so one shader compilation or tab switch is harmless.
-    this.stalls = this.onRender && dt > 0.095 ? this.stalls + 1 : 0;
-    if (this.stalls >= 3 && this.scale > 0.5) {
-      this.scale = Math.max(0.5, this.scale * 0.68);
-      this.stalls = this.fast = this.slow = 0;
-      this.resize();
-      return;
-    }
+    if (!this.auto || document.hidden || dt > 0.5) return;
     if (dt > 1 / 38) {
       this.slow++;
       this.fast = 0;
