@@ -180,9 +180,12 @@ export class AirChapter extends Chapter {
     if (!AirChapter.loading) {
       const r = (AirChapter.room = new Room());
       const small = app.stage.quality.name === 'low' || app.stage.quality.name === 'medium';
-      r.steps = small ? 16 : 32;
-      r.scale = app.stage.quality.name === 'low' ? 0.7 : 1;
-      AirChapter.loading = r.load('./room/', small, progress);
+
+      AirChapter.loading = r.load('./room/', small, progress).catch((error) => {
+        AirChapter.loading = null;
+        AirChapter.room = null;
+        throw error;
+      });
     }
     return AirChapter.loading;
   }
@@ -279,8 +282,23 @@ export class AirChapter extends Chapter {
     },
   ];
 
-  async enter(root: THREE.Group, panel: HTMLElement): Promise<void> {
-    await AirChapter.load(this.app, () => undefined);
+  enter(root: THREE.Group, panel: HTMLElement): void {
+    // The molecular dynamics and navigation do not depend on the decorative background.
+    if (!AirChapter.room?.ready) {
+      const status = h('div', { class: 'hint', role: 'status' });
+      panel.append(status);
+      const load = () => {
+        status.textContent = 'Loading the room… You can already explore the other scales.';
+        void AirChapter.load(this.app, () => {}).then(
+          () => status.remove(),
+          () => {
+            status.textContent = 'Room background unavailable. The molecular simulation is still active. ';
+            status.append(button('Retry room', load));
+          },
+        );
+      };
+      load();
+    }
     const st = this.app.stage,
       r = st.rig,
       narrow = st.upright;
@@ -1228,6 +1246,11 @@ export class AirChapter extends Chapter {
     cam.quaternion.copy(v.quaternion);
     cam.updateProjectionMatrix();
     const blur = Math.min(0.085, 0.085 * Math.pow(smooth(0.75, 0.004, D), 1.7));
+    const quality = st.quality.name;
+    const low = quality === 'low',
+      medium = quality === 'medium';
+    room.steps = low ? 6 : medium ? 10 : quality === 'high' ? 16 : 24;
+    room.scale = low ? 0.5 : medium ? 0.7 : 1;
     room.render(r, {
       blur,
       dim: 1 - 0.35 * smooth(-3, -5.5, z),
