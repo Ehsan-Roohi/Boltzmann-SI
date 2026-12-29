@@ -367,14 +367,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/cavity3D">cavity3D</a></th><td>Lid-driven flow in a cube, Kn = 0.1</td><td data-label="Cells">4,000</td><td data-label="R13 / R26">6 / 25 s</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/backwardStep">backwardStep</a></th><td>Backward-facing step between two pressures</td><td data-label="Cells">4,352</td><td data-label="R13 / R26">3 / 8 s</td></tr>
 <tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/ductSI">ductSI</a></th><td>Argon through a square duct, in SI units</td><td data-label="Cells">1,536</td><td data-label="R13 / R26">1 / 6 s</td></tr>
+<tr><th scope="row"><a href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/rampMach3.2">rampMach3.2</a></th><td>Channel with a ramp that chokes a stream at Mach 3.2, compared with boltzmannFoam and DSMC</td><td data-label="Cells">4,320</td><td data-label="R13 / R26">8 / 25 s</td></tr>
 </tbody></table>
-<p class="fine note">The speed of this machine changes. At other hours it was up to twice as slow. R13 took 95 seconds and 3.4 GB of memory for a sphere in 78,214 cells, with a million unknowns.</p>
+<p class="fine note">The times are with Intel’s MKL. Without it sphereSlow takes R26 42 seconds and rampMach3.2 two minutes. The speed of this machine changes. At other hours it was up to twice as slow. R13 took 95 seconds and 3.4 GB of memory for a sphere in 78,214 cells, with a million unknowns.</p>
 </section>
 <section class="two" aria-label="Installation and use">
 <div id="install">
 <h3>Install momentFoam</h3>
-<p>You need OpenFOAM from openfoam.com and the headers of Eigen 3 (<code>libeigen3-dev</code>). Version 0.2.3 was built and tested with v1912 and v2412, and version 0.2 with v2512 as well.</p>
-<pre tabindex="0"><code>git clone https://github.com/Ehsan-Roohi/momentFoam.git
+<p>You need OpenFOAM from openfoam.com and the headers of Eigen 3 (<code>libeigen3-dev</code>). Install Intel’s MKL as well. The build finds it, and the direct factorisation for planar flow is then about 20 times faster. Version 0.2.3 was built and tested with v1912 and v2412, and version 0.2 with v2512 as well.</p>
+<pre tabindex="0"><code>pip install mkl mkl-include
+git clone https://github.com/Ehsan-Roohi/momentFoam.git
 cd momentFoam
 source &lt;OpenFOAM&gt;/etc/bashrc
 applications/Allwmake
