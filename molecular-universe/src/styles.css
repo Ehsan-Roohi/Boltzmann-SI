@@ -2503,3 +2503,39 @@ strong.loss {
 .label.ax.cool {
   color: var(--cold);
 }
+
+.departure {
+  border-left: 2px solid #61c9f8;
+  padding: 6px 12px;
+  margin: 10px 0;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.departure-count {
+  font-size: 1.05rem;
+}
+.departure span {
+  color: #ffd273;
+}
+.departure summary {
+  cursor: pointer;
+  margin: 10px 0 4px;
+}
+.departure small {
+  display: block;
+  opacity: 0.82;
+}
+.angle-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 4px 12px;
+  font-size: 12px;
+}
+.angle-counts div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff24;
+}
+.angle-counts b {
+  color: #84d7ff;
+}

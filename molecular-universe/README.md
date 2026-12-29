@@ -17,12 +17,12 @@ The visitor starts in a quiet room, falls into a sunbeam, passes a pollen grain 
 | 5 | The Boltzmann equation | The equation; Distribution f; Phase space; Change in time; Streaming; Force; Collisions; Gain and loss; Equilibrium; Moments; Invariants; Molecular chaos (43 steps) | Every term can be touched; live DSMC and molecular dynamics beside the full collision operator |
 | 6 | Entropy and the arrow of time | Spreading; Entropy; Reversal; Mixing (11 steps) | Free expansion, entropy of the gas in cells, Boltzmann’s H, reversal of all velocities |
 | 7 | The Knudsen number | Knudsen number; Slip; Heat; Whole range (13 steps) | DSMC and kinetic-model solutions between plates from continuum to free flight |
-| 8 | Gas and surface | Reflection; Velocities; Accommodation; Friction, heat (12 steps) | Specular, diffuse, Maxwell and Cercignani–Lampis–Lord reflection |
+| 8 | Gas and surface | Reflection; Velocities; Accommodation; Friction, heat (14 steps) | Specular, diffuse, Maxwell and Cercignani–Lampis–Lord reflection |
 | 9 | How DSMC works | The idea; One time step; Averaging; What can go wrong? (16 steps) | One time step, one operation after the other, then a working solver with cells and time steps you can spoil; NTC, MFS and SBT |
 | 10 | From molecules to fluid mechanics | Sliding plates; Heat; Shock wave; Cavity; Into vacuum; Two chambers; Light mill (28 steps) | Couette flow, heat transfer, shock wave, cavity, expansion into vacuum, thermal transpiration, radiometer; each by several methods |
 | 11 | The future of kinetic theory | Train a network; Learn the collisions; Learn the solutions; Shocks up to Mach 30; Your graphics card (21 steps) | A physics-informed network trained in the browser, a learned collision operator, a surrogate network, published results, and up to four million simulators on the graphics card |
 
-**It explains, step by step.** Each chapter has a list of topics, and each topic is a short lesson: 54 explanations in 190 steps altogether. A step says one thing in a few plain sentences, and the scene shows exactly that, with the words written beside the things they mean. Next leads on, and after every step the scene is yours: turn it, change the sliders, see what happens. The words for everyone need no mathematics. The levels for undergraduates and graduates add the formulas, the assumptions behind them, more instruments and more plots.
+**It explains, step by step.** Each chapter has a list of topics, and each topic is a short lesson: 54 explanations in 192 steps altogether. A step says one thing in a few plain sentences, and the scene shows exactly that, with the words written beside the things they mean. Next leads on, and after every step the scene is yours: turn it, change the sliders, see what happens. The words for everyone need no mathematics. Advanced adds the formulas, the assumptions behind them, more instruments and more plots.
 
 A guided tour of 60 steps runs through all chapters. The presentation mode shows it in large type for a lecture hall.
 
@@ -68,7 +68,7 @@ Look at the changes, commit and push them. The site is up to date a minute or tw
 | Pan | right-drag, or Shift and drag | two fingers |
 | Start and stop time | Space | button |
 | Chapters, tour steps | arrow keys | the path at the bottom |
-| Level | 1, 2, 3 | tabs |
+| Level | 1, 2 | tabs |
 | View: slices, exploded view, layers | V | button |
 | Free flight | G, then W A S D Q E and drag | on-screen pad |
 | Presentation, bare picture | F, H | |

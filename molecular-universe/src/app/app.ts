@@ -31,7 +31,7 @@ const store = {
 
 /** The frame around the chapters: layout, story, instruments, transport, chapter path, tours, sheets, keys and export. */
 export class App {
-  readonly level = new Signal<Level>((Number(store.get('level')) || 1) as Level);
+  readonly level = new Signal<Level>(Number(store.get('level')) > 1 ? 3 : 1);
   readonly stage: Stage;
   readonly world: World;
   chapters: Chapter[] = [];
@@ -135,8 +135,7 @@ export class App {
       (
         [
           [1, 'Everyone', 'All'],
-          [2, 'Undergraduate', 'BSc'],
-          [3, 'Graduate', 'PhD'],
+          [3, 'Advanced', 'Adv.'],
         ] as [Level, string, string][]
       ).map(([v, n, s]) => {
         const i = h('input', { type: 'radio', name: 'level', id: `lv${v}`, checked: this.level.value === v });
@@ -374,7 +373,7 @@ export class App {
       this.speedEl,
       h('h3', null, 'Keys'),
       h('p', {
-        html: 'Space starts and stops time. Left and right move through the steps of an explanation or a tour, Page up and Page down between chapters. 1, 2 and 3 set the level. F enters presentation mode, H hides the interface, R resets the experiment, S saves a picture. V opens the view controls, G starts and ends free flight. Drag to turn, scroll to zoom, right-drag or two fingers to pan.',
+        html: 'Space starts and stops time. Left and right move through the steps of an explanation or a tour, Page up and Page down between chapters. 1 selects Everyone and 2 selects Advanced. F enters presentation mode, H hides the interface, R resets the experiment, S saves a picture. V opens the view controls, G starts and ends free flight. Drag to turn, scroll to zoom, right-drag or two fingers to pan.',
       }),
     );
   }
@@ -1039,7 +1038,7 @@ export class App {
       if (this.touring) this.moveTour(-1);
       else if (k === 'ArrowLeft' && this.current?.topics.length) this.moveStep(-1);
       else this.next(-1);
-    } else if ('123'.includes(k)) this.level.value = Number(k) as Level;
+    } else if (k === '1' || k === '2') this.level.value = k === '1' ? 1 : 3;
     else if (k === 'f' || k === 'F') this.present(!this.root.classList.contains('present'));
     else if (k === 'h' || k === 'H') {
       this.root.classList.toggle('bare');

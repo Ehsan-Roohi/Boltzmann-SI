@@ -6,6 +6,7 @@ import { C, SPEED, hex } from '../engine/colors';
 import { solid } from '../engine/surface';
 import { SHARED } from '../engine/cloud';
 import {
+  button,
   choice,
   colorbar,
   group,
@@ -18,7 +19,8 @@ import {
   type Readout,
 } from '../ui/controls';
 import { Plot, type Series } from '../ui/plot';
-import { fmt, int } from '../ui/dom';
+import { Departure } from '../physics/departure';
+import { fmt, h, int } from '../ui/dom';
 import { tex } from '../ui/tex';
 import { Rng } from '../physics/rng';
 import { reflect, cllNormalPdf, cllTangentPdf, type GsiKind, type GsiModel } from '../physics/gsi';
@@ -90,20 +92,26 @@ export class SurfaceChapter extends Chapter {
         {
           title: 'A real wall makes them forget',
           say: 'Seen by a molecule, most walls are rough and never at rest. The atom is caught for a moment, takes up the temperature of the wall and leaves in a direction of its own. It has forgotten where it came from and how fast it was. The colour shows the speed, from [[#45bfe6|blue]] for slow over [[#f4f1e8|white]] to [[#f0602a|red]] for very fast.',
-          more: '**Diffuse** reflection: the new velocity is drawn from the Maxwell distribution of the wall. The stay at the surface is not shown, only its result.',
+          more: '**Diffuse** reflection: the outgoing velocity follows the flux-weighted Maxwell distribution at the wall temperature. The stay at the surface is not shown, only its result.',
           do: () => this.ask({}, [], 'left'),
         },
         {
           title: 'Which directions are likely?',
-          say: 'The white curve at the spot counts the directions in which the atoms leave. The farther it reaches, the more of them fly that way. Most leave steeply, and only a few skim along the wall. The curve is a circle that stands on the wall. The beam now swings from steep to flat, but the curve stays the same: the atoms really have forgotten.',
-          more: 'This is the **cosine law**: the number of molecules per solid angle is proportional to $\\cos\\theta$, with $\\theta$ measured from the normal of the wall.',
-          do: () =>
-            this.ask(
-              {},
-              ['lobe'],
-              'left',
-              [45, 15, 70, 30].map((th) => ({ th })),
-            ),
+          say: 'Each reflection adds one count to a 10° sector. The dashed line is the wall normal. Follow a blue ray from the impact point: the farther the white outline reaches, the more often atoms leave in that direction. The yellow circle predicts the pattern. Reset the counts and watch the uneven white outline settle towards it. Change the incoming angle and repeat.',
+          more: 'For a stationary diffuse wall the probability per unit solid angle is $dP/d\\Omega=\\cos\\theta/\\pi$, measured from the normal. We project every velocity onto the incidence plane. Its signed angle has density $p(q)=\\cos(q)/2$ on $[-\\pi/2,\\pi/2]$. Counting full 3D rings instead gives $p(\\theta)=\\sin(2\\theta)$.',
+          do: () => this.ask({}, ['lobe'], 'left'),
+        },
+        {
+          title: 'Maxwell: two ways to bounce',
+          say: 'Look for a narrow reflected beam inside a broad spray. At each impact the Maxwell model makes a random choice. Here 60% of atoms on average leave with a new velocity set by the wall. The other 40% bounce like light from a mirror. Move the diffuse fraction from zero to one and watch the sharp beam disappear.',
+          more: 'Maxwell combines two scattering kernels: $K=(1-\\alpha)K_s+\\alpha K_d$. The diffuse fraction $\\alpha$ is a probability per impact, not a fraction of speed lost by each atom. For a stationary wall the mean outgoing tangential velocity is $(1-\\alpha)v_{t,i}$.',
+          do: () => this.ask({ kind: 'maxwell', al: 0.6 }, [], 'left'),
+        },
+        {
+          title: 'CLL: two components of motion',
+          say: 'The Cercignani–Lampis–Lord model spreads the reflected beam into a cloud. Instead of choosing between two types of bounce, it samples each outgoing velocity using the incoming one. Change normal energy accommodation to vary motion away from the wall. Then change tangential momentum accommodation and watch the cloud shift along the wall.',
+          more: 'Relative to the wall, $\\langle v_{t,r}\\rangle=(1-\\sigma_t)v_{t,i}$ and $\\langle v_{n,r}^2\\rangle=(1-\\alpha_n)v_{n,i}^2+2\\alpha_n k_B T_w/m$. The pair $(\\alpha_n,\\sigma_t)=(0,0)$ gives specular reflection and $(1,1)$ gives fully diffuse reflection.',
+          do: () => this.ask({ kind: 'cll', an: 0.4, st: 0.4 }, [], 'left'),
         },
       ],
     },
@@ -233,7 +241,14 @@ export class SurfaceChapter extends Chapter {
   private turn = { k: 0, t: 0 };
   private said = '';
   /** share of the molecules that leave in each direction of the plane, per radian */
-  private lobe: Float64Array | null = null;
+  private sampleLimit = 1000000;
+  private readonly departure = new Departure();
+  private counter!: HTMLElement;
+  private stats!: HTMLElement;
+  private cells: HTMLElement[] = [];
+  private get sampling() {
+    return this.marks.includes('lobe') && this.kind === 'diffuse' && !this.Uw && this.src === 'beam';
+  }
   private plate!: THREE.Mesh;
   private shift = 0;
   private preset!: { set: (v: string, s?: boolean) => void };
@@ -493,11 +508,46 @@ export class SurfaceChapter extends Chapter {
     this.pa = new Plot({
       title: 'Direction of departure',
       x: { label: 'Angle in the plane of incidence (degrees)', min: -90, max: 90 },
-      y: { label: 'Flux per solid angle', min: 0 },
+      y: { label: 'Probability per radian', min: 0 },
       height: 150,
     });
     this.plots.push(this.pt, this.pn, this.pa);
+    this.counter = h('strong', { class: 'departure-count' });
+    const target = select({
+      label: 'Sample limit',
+      value: String(this.sampleLimit),
+      options: [100, 1000, 10000, 100000, 1000000].map((n) => ({ id: String(n), label: n.toLocaleString('en-US') })),
+      on: (v) => {
+        this.sampleLimit = Number(v);
+        this.clear();
+      },
+    });
+    this.cells = Array.from(this.departure.bins, () => h('b'));
+    this.stats = h(
+      'div',
+      { class: 'departure' },
+      this.counter,
+      h('p', {}, 'White: measured directions · ', h('span', {}, 'Yellow: cosine law')),
+      target.el,
+      button('Reset Statistics', () => this.clear()),
+      h(
+        'details',
+        {},
+        h('summary', {}, 'Counts by projected angle'),
+        h(
+          'div',
+          { class: 'angle-counts' },
+          this.cells.map((cell, i) => h('div', {}, 10 * i - 90 + '° to ' + (10 * i - 80) + '°', cell)),
+        ),
+      ),
+      h(
+        'small',
+        {},
+        'Only a few sampled paths are animated. Changing settings starts a new count. The paths continue after the count stops.',
+      ),
+    );
     panel.append(
+      this.stats,
       only('wall', group(null, this.pa.el)),
       only('map between friction', group(null, this.pt.el, this.pn.el)),
       only(
@@ -573,12 +623,29 @@ export class SurfaceChapter extends Chapter {
     this.n = this.h = 0;
     this.sum.fill(0);
     this.fly = [];
-    this.lobe = null;
+    this.plotted = 0;
+    this.lastCount = -1;
+    this.departure.reset();
+    this.departure.limit = this.sampling ? this.sampleLimit : Number.MAX_SAFE_INTEGER;
+    this.stats.hidden = !this.sampling;
+    this.refreshCounts();
+    this.pa.set([], []);
+    this.tUI = 0;
     // the wall shows its temperature
     const t = Math.max(0, Math.min(1, (this.Tw - 300) / 900));
     (this.plate?.material as THREE.RawShaderMaterial | undefined)?.uniforms.uC.value
       .set('#8ea6c0')
       .lerp(new THREE.Color('#d9824a'), t);
+  }
+  private plotted = 0;
+  private lastCount = -1;
+  private refreshCounts() {
+    const a = this.departure;
+    if (!this.sampling || this.lastCount === a.count) return;
+    this.lastCount = a.count;
+    this.counter.textContent =
+      a.count.toLocaleString('en-US') + ' / ' + a.limit.toLocaleString('en-US') + ' reflections';
+    this.cells.forEach((cell, i) => (cell.textContent = a.bins[i].toLocaleString('en-US')));
   }
   private get model(): GsiModel {
     return { kind: this.kind, alpha: this.al, alphaN: this.an, sigmaT: this.st };
@@ -595,6 +662,7 @@ export class SurfaceChapter extends Chapter {
       w = [v[0], v[1] - this.Uw, v[2]];
     reflect(this.model, r, w, s);
     w[1] += this.Uw;
+    this.departure.add(w[0], w[1]);
     const k = 6 * this.h,
       S = this.sum;
     for (let i = 0; i < 3; i++) {
@@ -626,7 +694,14 @@ export class SurfaceChapter extends Chapter {
       this.set(q[this.turn.k % q.length]);
     }
     if (this.playing) {
-      for (let i = 0; i < 110 && this.n < CAP; i++) this.event();
+      if (this.sampling) {
+        // Grow the batch gradually so early fluctuations remain visible.
+        const a = this.departure;
+        const batch = Math.min(a.limit - a.count, 5000, Math.ceil(dt * this.rate * (50 + a.count * 0.7)));
+        for (let i = 0; i < batch; i++) this.event();
+      } else {
+        for (let i = 0; i < 110 && this.n < CAP; i++) this.event();
+      }
       this.due += dt * 34 * this.rate;
       while (this.due > 1) {
         this.due--;
@@ -708,7 +783,11 @@ export class SurfaceChapter extends Chapter {
     if (map) this.drawMap(scale);
     this.pen.end();
     this.tUI += dt;
-    if (this.tUI > 0.2) {
+    if (this.sampling) this.refreshCounts();
+    if (
+      this.tUI > 0.2 ||
+      (this.sampling && this.departure.count === this.departure.limit && this.plotted !== this.departure.count)
+    ) {
       this.tUI = 0;
       this.ui();
     }
@@ -760,20 +839,37 @@ export class SurfaceChapter extends Chapter {
       pen.arrow(dir(a, 4.1), dir(a, 5.6), INK, 1, 3, 14);
       pen.text('out', `leaving<br><b>${int(this.V)} m/s</b>`, dir(a, 5.6), 'num', { dy: -8, dx: nar ? -30 : 26 });
     }
-    if (has('lobe') && this.lobe) {
-      const n = this.lobe.length,
+    if (this.sampling) {
+      const a = this.departure,
+        density = a.density(),
+        scale = Math.min(6.6, 5 / Math.max(0.5, ...density)),
         p: P3[] = [O];
-      for (let i = 0; i < n; i++) p.push(dir(((i + 0.5) / n - 0.5) * Math.PI, 3.3 * 2 * this.lobe[i]));
+      for (let i = 0; i < density.length; i++) {
+        const q = (i + 0.5) * a.width - Math.PI / 2;
+        const tip = dir(q, scale * density[i]);
+        pen.path([O, tip], hex('#61c9f8'), 0.65, 1.3);
+        p.push(tip);
+      }
       p.push(O);
-      pen.path(p, INK, 1, 2.8);
+      if (a.count > 0) pen.path(p, INK, 1, 2.8);
+      pen.path(
+        Array.from({ length: 16 }, (_, i) => dir((i * Math.PI) / 60, 1.15)),
+        hex('#61c9f8'),
+        1,
+        2,
+      );
+      pen.text('theta', '45°', dir(Math.PI / 8, 1.55), 'num');
       const c: P3[] = [];
       for (let i = 0; i <= 60; i++) {
         const q = (i / 60 - 0.5) * Math.PI;
-        c.push(dir(q, 3.3 * Math.cos(q)));
+        c.push(dir(q, 0.5 * scale * Math.cos(q)));
       }
       pen.path(c, hex(C.boltz), 0.95, 1.8);
-      pen.text('lob', 'how many leave<br>in which direction', dir(0.72, 3.1), '', { align: 'l', dx: 8 });
-      pen.text('cos', 'cosine law', dir(-0.62, 2.9), 'warm', { align: 'r', dx: -8, dy: 6 });
+      pen.text('lob', `measured<br><b>${a.count.toLocaleString('en-US')}</b>`, dir(0.72, 3.1), '', {
+        align: 'l',
+        dx: 8,
+      });
+      pen.text('cos', 'cosine law', dir(-1.12, 3.0), 'warm', { align: 'r', dx: -8, dy: 6 });
     }
   }
   /** Right: velocities, with the beam, the mirror point and the mean of those that leave. */
@@ -869,7 +965,7 @@ export class SurfaceChapter extends Chapter {
   private ui(): void {
     const S = this.sum,
       N = S[0];
-    if (N < 30) return;
+    if (!N) return;
     const m = this.gas.m,
       s = Math.sqrt((KB * this.Tw) / m),
       vm = Math.SQRT2 * s,
@@ -967,30 +1063,10 @@ export class SurfaceChapter extends Chapter {
     const beam = this.src === 'beam';
     this.pt.set(mk(T, ft, X), beam ? [{ axis: 'x', at: vt, label: 'arriving' }] : []);
     this.pn.set(mk(Q, fn, Y), beam ? [{ axis: 'x', at: vn, label: 'arriving' }] : []);
-    const na = 36,
-      y = new Float64Array(na),
-      sol = new Float64Array(na);
-    let tot = 0;
-    for (let i = 0; i < this.n; i++) {
-      const a0 = this.ev[6 * i + 3],
-        b = this.ev[6 * i + 4],
-        c = this.ev[6 * i + 5],
-        v = Math.hypot(a0, b, c);
-      if (Math.abs(c) > (this.kind === 'diffuse' ? 0.35 : 0.17) * v) continue;
-      const q = Math.atan2(b, a0) * (180 / Math.PI),
-        j = Math.floor(((q + 90) / 180) * na);
-      if (j >= 0 && j < na) {
-        y[j]++;
-        tot++;
-      }
-    }
-    for (let i = 0; i < na; i++) sol[i] = 1;
-    const x = Float64Array.from(y, (_, i) => -90 + ((i + 0.5) * 180) / na);
-    if (tot > 40) {
-      const d = Math.PI / na,
-        sum = tot * d;
-      // the curve in the scene: neighbours averaged, so that chance does not hide the shape
-      this.lobe = y.map((_, i) => ((y[i - 1] ?? y[i]) + 2 * y[i] + (y[i + 1] ?? y[i])) / 4 / sum);
+    const aStats = this.departure;
+    this.plotted = aStats.count;
+    const x = Float64Array.from(aStats.bins, (_, i) => -90 + ((i + 0.5) * 180) / aStats.bins.length);
+    if (aStats.count) {
       const S2: Series[] = [
         {
           id: 'h',
@@ -998,7 +1074,7 @@ export class SurfaceChapter extends Chapter {
           mark: 'bars',
           color: 'rgba(238,244,250,.6)',
           x,
-          y: y.map((q) => q / sum),
+          y: aStats.density(),
           source: 'live sampling',
         },
       ];
