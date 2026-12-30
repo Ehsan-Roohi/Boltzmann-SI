@@ -45,6 +45,7 @@ export interface Transport {
   stepTitle?: string;
   back?: () => void;
   backTitle?: string;
+  showRate?: () => boolean;
   rate?: { min: number; max: number; get: () => number; set: (v: number) => void; label: (v: number) => string };
   clock?: () => string;
 }

@@ -746,7 +746,7 @@ export class App {
             )
           : null,
       ),
-      then ? h('p', { class: 'then', html: rich(then) }) : null,
+      then && !(c.id === 'air' && first) ? h('p', { class: 'then', html: rich(then) }) : null,
     ]);
     this.storyEl.scrollTop = 0;
     if (this.inline) this.panelScroll.scrollTop = 0;
@@ -830,7 +830,7 @@ export class App {
       this.bBack.title = t.backTitle;
       this.bBack.setAttribute('aria-label', t.backTitle);
     }
-    this.rateBox.style.display = t.rate ? '' : 'none';
+    this.rateBox.style.display = t.rate && (t.showRate?.() ?? true) ? '' : 'none';
     this.clock.style.display = t.clock ? '' : 'none';
     this.lastPlay = !t.playing();
     this.syncRate();

@@ -46,8 +46,8 @@ const TOPICS = (c: AirChapter): Topic[] => [
     steps: [
       {
         title: 'An empty room?',
-        say: 'The air of this room looks empty and still. It is neither. It holds about two billion billion billion molecules, and none of them rests. Press **Next** to fall into the sunbeam. You can also scroll, pinch, or drag the scale beside the picture.',
-        more: 'The number of molecules per volume follows from pressure and temperature alone, $n=p/kT$. At 20 °C and one atmosphere it is $2.50\\times10^{25}$ per cubic metre.',
+        say: 'The air in this room looks still. Yet at **20 °C** and **1 atm**, this **90 m³** room holds about $2.25\\times10^{27}$ air molecules, all in motion. Press **Next** to zoom into the sunbeam. You can also scroll, pinch, or drag the scale beside the picture.',
+        more: 'The **ideal gas law** gives the number of molecules per unit volume: $n=N/V=p/(k_{\\mathrm B}T)$, where $k_{\\mathrm B}$ is the Boltzmann constant and $T$ is the absolute temperature. At 293.15 K and 1 atm, $n\\approx2.50\\times10^{25}\\,\\mathrm{m}^{-3}$.',
         do: () => c.go(TOP, 3),
         pose: { yaw: 0.915, pitch: 0.104 },
       },
@@ -236,7 +236,11 @@ export class AirChapter extends Chapter {
   private packBtn!: HTMLButtonElement;
   private drag = false;
 
+  private get movingGas(): boolean {
+    return this.z < -5.6 && this.pack === 0;
+  }
   transport = {
+    showRate: () => this.movingGas,
     playing: () => this.playing,
     toggle: () => {
       this.playing = !this.playing;
@@ -378,7 +382,8 @@ export class AirChapter extends Chapter {
     );
     this.buildRuler();
     this.facts();
-    this.badge = { kind: 'room', text: 'x' };
+    this.lastBadge = '';
+    this.badge = { kind: 'room', text: '' };
     SHARED.uShaft.value = 0.6;
   }
   /** Switch on what a step talks about and everything else off. */
@@ -778,6 +783,7 @@ export class AirChapter extends Chapter {
     this.apartS += (this.apart - this.apartS) * (1 - Math.exp(-dt / 0.35));
     if (Math.abs(this.apart - this.apartS) < 0.002) this.apartS = this.apart;
     const st = this.app.stage;
+    const wasMoving = this.movingGas;
     this.frameN++;
     if (this.intro) {
       const q = this.intro;
@@ -793,7 +799,8 @@ export class AirChapter extends Chapter {
     if (AirChapter.room?.ready) AirChapter.room.update(dt);
     this.pack += ((this.packing ? 1 : 0) - this.pack) * (1 - Math.exp(-dt / 0.55));
     if (!this.packing && this.pack < 0.002) this.pack = 0;
-    if (this.playing && this.pack === 0 && this.z < -5.6) this.gas.advance(this.ps() * dt, 8);
+    if (wasMoving !== this.movingGas) this.app.syncTransport();
+    if (this.playing && this.movingGas) this.gas.advance(this.ps() * dt, 8);
     if (st.rig.mode === 'fly' && this.z < -6.55 && this.pack === 0 && this.apartS === 0) {
       const q = (this.gas.L[0] * 1e-8) / Math.pow(10, this.z),
         p = st.rig.flyPos;
@@ -1152,7 +1159,7 @@ export class AirChapter extends Chapter {
     if (this.frameN % 8 !== 0) return;
     let k: typeof this.badge.kind = 'room',
       t: string;
-    if (this.z > -2.2) t = '**A room of 90 m³** at 20 °C and 1 atm. The dust in the sunbeam is illustrative.';
+    if (this.z > -2.2) t = '';
     else if (this.z > -5.75) {
       k = 'illustration';
       t = '**Shapes are illustrative, sizes are real.** Molecules are far too small and too many to show yet.';
