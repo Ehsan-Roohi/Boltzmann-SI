@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space station · Mach 25 reference case | boltzmannFoam</title>
+<meta name="description" content="An approximate space station geometry for boltzmannFoam v0.14, with the inlet conditions, kinetic model and published GSIS, DIG and IAUGKS comparisons.">
+<style>
+:root{--ink:#102e42;--soft:#456172;--line:#ccdbdf;--teal:#006660;--paper:#f2f7f8;--rust:#944617;font:17px/1.58 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body,figure,h1,h2,h3,p,dl,dd{margin:0}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{color:#004142}
+a:focus-visible,button:focus-visible{outline:3px solid #d2782b;outline-offset:4px}
+header,main,footer{max-width:1140px;margin:auto;padding:0 clamp(16px,4vw,52px)}
+nav,footer div{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.2rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+nav a:first-child{font-size:1.2rem;font-weight:750;color:var(--ink);text-decoration:none}
+.kicker{color:var(--teal);font-size:.78rem;font-weight:740;letter-spacing:.11em;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,5.5vw,4.4rem);line-height:1.08;letter-spacing:-.045em;margin:.5rem 0 .8rem}
+.lead{max-width:770px;font-size:clamp(1rem,1.9vw,1.23rem);color:var(--soft)}
+.intro{padding:clamp(2rem,6vw,4rem) 0 1.5rem}
+.status{display:inline-block;margin-top:1rem;color:var(--rust);font-weight:680;border-left:3px solid #ba6a31;padding:4px 0 4px 12px}
+.metrics{margin:0 0 2rem;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:1.2rem;padding:1rem 0}
+dt{font-size:.85rem;color:var(--soft)}
+dd{font-size:clamp(1.35rem,3vw,2rem);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:clamp(20px,3.5vw,42px);align-items:start}
+figure{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figcaption{border-top:1px solid var(--line);color:var(--soft);font-size:.9rem;padding:14px 18px}
+svg{display:block;width:100%;height:auto;background:#f4f8fa}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.17;letter-spacing:-.025em;margin:0 0 .85rem}
+h3{font-size:1.12rem;margin-bottom:.4rem}
+.bodycopy p,.notes p{margin-bottom:.9rem}
+section+section{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.notes p,.bodycopy p{color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:1rem}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:.85rem .55rem}
+thead th{background:var(--paper)}
+tbody th{width:24%}
+small{font-size:.84rem;color:var(--soft)}
+footer div{border-top:1px solid var(--line);border-bottom:none;margin-top:2.7rem;padding-bottom:2rem}
+@media(max-width:790px){.layout,.notes{grid-template-columns:1fr;gap:1.4rem}.metrics{grid-template-columns:repeat(2,1fr)}.intro{padding-top:2rem}}
+@media(max-width:635px){:root{font-size:16px}thead{display:none}tbody,table,td,tbody th,tr{display:block;width:100%;padding:0;border:none}tr{padding:1rem 0;border-top:1px solid var(--line)}td{margin-top:.35rem}tbody th{font-size:1.08rem}nav{gap:.35rem}section+section{margin-top:1.6rem;padding-top:1.6rem}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="../../">Boltzmann-SI</a><a href="../#station">← boltzmannFoam v0.14</a></nav></header>
+<main>
+<div class="intro">
+<p class="kicker">Rarefied flow &nbsp; / &nbsp; Mach 25 reference case</p>
+<h1>Space station</h1>
+<p class="lead">How do the solar arrays and the central modules shape the wake? This boltzmannFoam pilot uses the inlet speed of the Mach 25 case in <a href="https://doi.org/10.1016/j.compfluid.2024.106374">Zhang et al., §5.4</a>.</p>
+<p class="status">Approximate geometry · Case setup only · No validated flow field</p>
+</div>
+<dl class="metrics">
+<div><dt>Reference Knudsen number</dt><dd>0.01</dd></div>
+<div><dt>Free-stream temperature</dt><dd>142.2 K</dd></div>
+<div><dt>Diffuse wall</dt><dd>500 K</dd></div>
+<div><dt>Reference length</dt><dd>10 mm</dd></div>
+</dl>
+<section class="layout" aria-labelledby="shape">
+<figure>
+<svg viewBox="-560 -425 1120 773" xmlns="http://www.w3.org/2000/svg" aria-labelledby="st-title st-desc" role="img">
+<title id="st-title">Approximate plan view of the space station</title>
+<desc id="st-desc">The stream moves down the page in the positive Z direction. Eight solar strips flank a mirrored central structure. The model uses a ten-millimetre strip width.</desc>
+<defs>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" stroke="#dde8ec" fill="none" stroke-width="1.6"/></pattern>
+<pattern id="pv" width="21" height="22" patternUnits="userSpaceOnUse"><rect width="21" height="22" fill="#1b587c"/><path d="M21 0H0V22" fill="none" stroke="#6d98ac" stroke-width="1.5"/></pattern>
+<g id="array" fill="url(#pv)" stroke="#103c56" stroke-width="2.5">
+<rect x="230" y="-174" width="42" height="348"/><rect x="288" y="-174" width="42" height="348"/><rect x="346" y="-174" width="42" height="348"/><rect x="404" y="-174" width="42" height="348"/>
+</g>
+<g id="wing" stroke="#184458" stroke-width="2">
+<use href="#array"/>
+<path d="M12 -32H113V-16H12Z M0 -256H149V-222H0Z M101 -219H158V-22H101Z" fill="#68b0a9"/>
+<path d="M120 -218V-22 M139 -218V-22" stroke="#287774"/>
+<path d="M245 -60H265V-4H245Z M357 -60H377V-4H357Z M212 -10H455V10H212Z" fill="#bcd0d8"/>
+<rect x="0" y="-14" width="227" height="28" fill="#91adb9"/>
+<path d="M10 13L34 -13L58 13L82 -13L106 13L130 -13L154 13L178 -13L202 13L226 -13" fill="none" stroke="#4d6c80"/>
+<path d="M0 125H99V165H0Z M72 122H100V168H72Z" fill="#c1d3dc"/>
+</g>
+</defs>
+<rect width="1120" height="773" x="-560" y="-425" fill="url(#grid)"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="28" fill="#153b52">
+<path d="M-488 -362V-248M-500 -266L-488 -244L-476 -266" fill="none" stroke="#006660" stroke-width="6"/>
+<text x="-456" y="-320" fill="#006660" font-weight="650">Inflow (+Z)</text>
+<text x="480" y="-360" text-anchor="end">Plan view</text>
+<use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+<g stroke="#21485a" stroke-width="2.5" fill="#d3e1e7">
+<rect x="-11" y="-323" width="22" height="528"/>
+<path d="M-21 -323H21V-261H-21Z M-15 -262H15V-211H-15Z M-18 -194H18V-177H-18Z M-19 -165H19V-69H-19Z M-26 -26H26V28H-26Z M-23 28H23V111H-23Z M-21 123H21V190H-21Z"/>
+<g fill="#91adb9"><circle cy="-203" r="12"/><circle cy="-76" r="13"/><circle cy="2" r="21"/><circle cy="158" r="14"/></g>
+</g>
+<path d="M0 -383V298" stroke="#a35319" stroke-dasharray="10 8" stroke-width="3"/>
+<path d="M404 192V215M446 192V215M405 204H445" fill="none" stroke="#153b52" stroke-width="3"/>
+<text x="425" y="250" text-anchor="middle">10 mm*</text>
+<path d="M-446 232H-250L-185 274" fill="none" stroke="#153b52" stroke-width="2"/>
+<text x="-446" y="280">Solar arrays</text>
+<text x="22" y="298" fill="#944617">X = 0</text>
+</g>
+</svg>
+<figcaption>Plan view of the reconstructed model, mirrored about the dashed symmetry plane. The blue strips mark solar arrays. The drawing shows geometry only.</figcaption>
+</figure>
+<div class="bodycopy">
+<h2 id="shape">Reconstructing the station</h2>
+<p>The central profile follows the section in <a href="https://arxiv.org/abs/2501.02245">Zhang et al., Fig. 10</a>. The arrangement of four solar strips on each side follows the station views in the original paper and <a href="https://arxiv.org/abs/2607.08195">Huang et al., Fig. 13</a>.</p>
+<p><strong>* Scale assumption.</strong> Long et al. associate 10 mm with the solar panel. We assign it to one strip’s width. The resulting span is about 217 mm. The 34° panel tilt, component thicknesses and off-axis details are estimates.</p>
+<p>The model uses one half of the station. Its dimensions describe a scaled test body. The authors’ original CAD and mesh were unavailable for this reconstruction.</p>
+<p><a href="station-approx-mm.stl" download>Download the approximate surface (STL)</a><br><small>Full mirrored body · 8,458 triangles · millimetres</small></p>
+</div>
+</section>
+<section aria-labelledby="model">
+<h2 id="model">What the pilot can compare</h2>
+<div class="notes">
+<div><h3>Matching the inlet speed</h3>
+<p>The reference treats nitrogen with rotational energy. The pilot uses nitrogen molecular mass and variable hard sphere (VHS) collision parameters, with three translational degrees of freedom. The speed is 25√(1.4 RT<sub>∞</sub>), about 6.08 km/s. That same speed gives Mach 22.91 using the solver’s translational heat capacity ratio of 5/3.</p>
+<p>Pressure follows Eq. 3 of Zhang et al., with Kn = (μ<sub>∞</sub> / p<sub>∞</sub>L<sub>0</sub>) √(πRT<sub>∞</sub>/2). This gives p<sub>∞</sub> = 26.465 Pa for the pilot and a reference mean free path of 0.10 mm. Using the separate VHS collision-length convention gives Kn ≈ 0.00821 for the same inlet.</p></div>
+<div><h3>Resolving the gas distribution</h3>
+<p>The pilot specifies the full VHS collision integral with a Shakhov initial stage. In units of √(RT<sub>∞</sub>), the velocity sphere has radius 21, centre 15 along the stream and uniform spacing 1.5. The published grid refines the neighbourhoods of the incoming beam and the stagnation state.</p>
+<p>The first useful comparisons are normalized density and wake structure on the central plane. Temperature comparisons must distinguish translational, rotational and total temperature. A quantitative error estimate requires matched geometry, gas physics and independent grid checks.</p></div>
+</div>
+</section>
+<section aria-labelledby="checks">
+<h2 id="checks">How agreement will be assessed</h2>
+<p>The preliminary half-domain mesh contains 14,289 tetrahedra. Its mirrored surface has matching edges, and the volume mesh passed OpenFOAM’s topology check. There are still 204 faces with non-orthogonality above 70°. These checks establish connectivity only.</p>
+<p style="margin-top:.8rem">For a controlled DSMC comparison, both solvers need the same triangulated surface, inlet state, collision law, internal degrees of freedom and wall model. Drag and net wall heating will be compared separately from the relative L² differences in density, velocity, translational temperature and wall pressure profiles. Statistical uncertainty and grid sensitivity must be reported alongside each difference.</p>
+</section>
+<section aria-labelledby="papers">
+<h2 id="papers">Four studies of the station</h2>
+<p>These papers report 5,640,776 spatial cells. A shared cell count alone does not establish that every surface or boundary condition is identical.</p>
+<table aria-label="Reference conditions for station studies">
+<thead><tr><th scope="col">Study</th><th scope="col">Conditions</th><th scope="col">Most useful comparison</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.compfluid.2024.106374">Zhang et al. · GSIS</a></th><td>Kn 0.01 · 500 K wall</td><td>Section 5.4, Figs. 14–15. Reference geometry, density, Mach number and separate translational and rotational temperatures.</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2607.08195">Huang et al. · DIG–DSMC</a></th><td>Kn 0.01 and 1 · 500 K wall</td><td>Section 5.4, Fig. 13. Particle-based comparison of the compression region and wake. The temperature contours show total temperature.</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2407.15541">Long et al. · IAUGKS</a></th><td>Kn 0.01 · 500 K wall</td><td>Section 3.4, Fig. 25. Solar panel reference scale and a second set of density and Mach contours.</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2501.02245">Zhang et al. · Adaptive GSIS</a></th><td>Kn 0.01 · 300 K wall</td><td>Section 4.4, Fig. 10. Central section and coordinate axes. The cooler wall changes the thermal boundary condition.</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<footer><div><a href="../">← All boltzmannFoam cases</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14">Solver release v0.14 ↗</a></div></footer>
+</body>
+</html>
