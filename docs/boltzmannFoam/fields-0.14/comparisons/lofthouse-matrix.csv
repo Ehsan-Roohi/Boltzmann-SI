@@ -1,33 +1,33 @@
-gas,body,Mach_nominal,Kn_nominal,DSMC_drag_N_per_m,DSMC_peak_kW_m2,v014_drag_N_per_m,v014_peak_kW_m2,status,thesis_tables
-Ar,cylinder,10,0.25,2.092,5.926,2.0614864254988072,5.781755696,converged full VHS,4.3 4.4
-Ar,wedge,10,0.25,1.709,1.902,1.7076478866283595,1.8656650830000001,converged full VHS,5.1 5.2
-Ar,cylinder,10,0.05,8.866,15.85,8.820094933151367,15.74822168,converged full VHS,4.3 4.4
-Ar,wedge,10,0.05,5.091,9.451,5.146279896668344,9.257591467000001,converged full VHS,5.1 5.2
-Ar,cylinder,10,0.01,40.02,39.13,39.787375237480596,41.920418330000004,converged full VHS,4.3 4.4
-Ar,wedge,10,0.01,13.66,47.48,14.563352467115893,45.55024177,converged full VHS,5.1 5.2
-Ar,cylinder,25,0.25,13.19,108.2,13.324636347691536,104.7017124,converged full VHS,4.3 4.4
-Ar,cylinder,25,0.05,56.92,304.5,,,reference only,4.3 4.4
-Ar,cylinder,25,0.01,250.8,749.6,,,reference only,4.3 4.4
-Ar,cylinder,25,0.002,1171,1746,,,reference only,4.3 4.4
-Ar,cylinder,10,0.002,187.6,89.8,189.3748758016963,129.8407072,converged full VHS,4.3 4.4
-Ar,wedge,10,0.002,38.89,239.5,46.68508269319093,220.8426524,converged full VHS,5.1 5.2
-Ar,wedge,25,0.25,10.35,31.76,,,reference only,5.1 5.2
-Ar,wedge,25,0.05,34.39,151,,,reference only,5.1 5.2
-Ar,wedge,25,0.01,92.74,754.2,,,reference only,5.1 5.2
-Ar,wedge,25,0.002,252.3,3807,,,reference only,5.1 5.2
-N2,cylinder,10,0.25,1.714,5.173,,,nitrogen reference only,4.6 4.7
-N2,cylinder,10,0.05,7.346,13.28,,,nitrogen reference only,4.6 4.7
-N2,cylinder,10,0.01,34.23,31.2,,,nitrogen reference only,4.6 4.7
-N2,cylinder,10,0.002,162.4,69.88,,,nitrogen reference only,4.6 4.7
-N2,cylinder,25,0.25,10.94,91.87,,,nitrogen reference only,4.6 4.7
-N2,cylinder,25,0.05,46.36,258.1,,,nitrogen reference only,4.6 4.7
-N2,cylinder,25,0.01,210.1,585,,,nitrogen reference only,4.6 4.7
-N2,cylinder,25,0.002,1020,1348,,,nitrogen reference only,4.6 4.7
-N2,wedge,10,0.25,1.364,1.694,,,nitrogen reference only,5.4 5.5
-N2,wedge,10,0.05,3.946,8.329,,,nitrogen reference only,5.4 5.5
-N2,wedge,10,0.01,10.48,41.84,,,nitrogen reference only,5.4 5.5
-N2,wedge,10,0.002,29.92,209.7,,,nitrogen reference only,5.4 5.5
-N2,wedge,25,0.25,8.488,27.31,,,nitrogen reference only,5.4 5.5
-N2,wedge,25,0.05,26.1,132.8,,,nitrogen reference only,5.4 5.5
-N2,wedge,25,0.01,67.82,663.1,,,nitrogen reference only,5.4 5.5
-N2,wedge,25,0.002,183.8,3333,,,nitrogen reference only,5.4 5.5
+gas,body,Mach_nominal,Kn_nominal,DSMC_drag_N_per_m,DSMC_peak_kW_m2,v014_drag_N_per_m,v014_peak_kW_m2,status,thesis_tables,SPARTA_drag_N_per_m,SPARTA_stagnation_kW_m2,fitted_mesh_drag_N_per_m,fitted_mesh_stagnation_or_tip_kW_m2,fitted_mesh_collision_term
+Ar,cylinder,10,0.25,2.092,5.926,2.0614864254988072,5.781755696,converged full VHS,4.3 4.4,2.0616,5.80,2.0607,5.774,full VHS integral
+Ar,wedge,10,0.25,1.709,1.902,1.7076478866283595,1.8656650830000001,converged full VHS,5.1 5.2,1.7096,,,,
+Ar,cylinder,10,0.05,8.866,15.85,8.820094933151367,15.74822168,converged full VHS,4.3 4.4,8.775,15.62,8.8088,15.553,full VHS integral
+Ar,wedge,10,0.05,5.091,9.451,5.146279896668344,9.257591467000001,converged full VHS,5.1 5.2,,,5.1451,9.855,Shakhov
+Ar,cylinder,10,0.01,40.02,39.13,39.787375237480596,41.920418330000004,converged full VHS,4.3 4.4,39.1,37.6,39.572,37.645,full VHS integral
+Ar,wedge,10,0.01,13.66,47.48,14.563352467115893,45.55024177,converged full VHS,5.1 5.2,,,13.766,48.687,Shakhov
+Ar,cylinder,25,0.25,13.19,108.2,13.324636347691536,104.7017124,converged full VHS,4.3 4.4,13.318,104.5,,,
+Ar,cylinder,25,0.05,56.92,304.5,,,reference only,4.3 4.4,,,,,
+Ar,cylinder,25,0.01,250.8,749.6,,,reference only,4.3 4.4,,,,,
+Ar,cylinder,25,0.002,1171,1746,,,reference only,4.3 4.4,,,,,
+Ar,cylinder,10,0.002,187.6,89.8,189.3748758016963,129.8407072,converged full VHS,4.3 4.4,184.2,86.4,186.168,87.283,full VHS integral
+Ar,wedge,10,0.002,38.89,239.5,46.68508269319093,220.8426524,converged full VHS,5.1 5.2,,,39.125,224.06,Shakhov
+Ar,wedge,25,0.25,10.35,31.76,,,reference only,5.1 5.2,,,,,
+Ar,wedge,25,0.05,34.39,151,,,reference only,5.1 5.2,,,,,
+Ar,wedge,25,0.01,92.74,754.2,,,reference only,5.1 5.2,,,,,
+Ar,wedge,25,0.002,252.3,3807,,,reference only,5.1 5.2,,,,,
+N2,cylinder,10,0.25,1.714,5.173,,,nitrogen reference only,4.6 4.7,,,,,
+N2,cylinder,10,0.05,7.346,13.28,,,nitrogen reference only,4.6 4.7,,,,,
+N2,cylinder,10,0.01,34.23,31.2,,,nitrogen reference only,4.6 4.7,,,,,
+N2,cylinder,10,0.002,162.4,69.88,,,nitrogen reference only,4.6 4.7,,,,,
+N2,cylinder,25,0.25,10.94,91.87,,,nitrogen reference only,4.6 4.7,,,,,
+N2,cylinder,25,0.05,46.36,258.1,,,nitrogen reference only,4.6 4.7,,,,,
+N2,cylinder,25,0.01,210.1,585,,,nitrogen reference only,4.6 4.7,,,,,
+N2,cylinder,25,0.002,1020,1348,,,nitrogen reference only,4.6 4.7,,,,,
+N2,wedge,10,0.25,1.364,1.694,,,nitrogen reference only,5.4 5.5,,,,,
+N2,wedge,10,0.05,3.946,8.329,,,nitrogen reference only,5.4 5.5,,,,,
+N2,wedge,10,0.01,10.48,41.84,,,nitrogen reference only,5.4 5.5,,,,,
+N2,wedge,10,0.002,29.92,209.7,,,nitrogen reference only,5.4 5.5,,,,,
+N2,wedge,25,0.25,8.488,27.31,,,nitrogen reference only,5.4 5.5,,,,,
+N2,wedge,25,0.05,26.1,132.8,,,nitrogen reference only,5.4 5.5,,,,,
+N2,wedge,25,0.01,67.82,663.1,,,nitrogen reference only,5.4 5.5,,,,,
+N2,wedge,25,0.002,183.8,3333,,,nitrogen reference only,5.4 5.5,,,,,
