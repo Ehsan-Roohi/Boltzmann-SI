@@ -55,7 +55,8 @@
 <div class="notes">
 <div><h3>Scale and topology</h3><p>The source is the <a href="https://science.nasa.gov/3d-resources/mir/">Mir model from NASA Science</a>. We retained its component positions, centred the bounding box and set its full Y extent to L = 1. Coordinates in the STL are dimensionless. The model represents a single assembly configuration.</p>
 <p>Two of the 5,836 source triangles had zero area. After removing them, we aligned the face normals and merged intersecting solids. The 52 shells have no open edges, but a tetrahedral mesher detected intersecting faces at some joints. Use the STL for visualization and projected-area measurements. A flow mesh needs separate repairs and checks.</p></div>
-<div><h3>Relation to the Gallis case</h3><p><a href="https://www.sandia.gov/labnews/2014/08/08/14-08-08/">Gallis and Plimpton used SPARTA</a> to simulate a point in Mir’s deorbit. Our comparison with the 2014 RGD29 presentation suggests a different panel layout. The original SPARTA surface and matched flight conditions are unavailable here.</p>
+<div><h3>Relation to the Gallis case</h3><p><a href="https://sparta.github.io/pictures.html#flow-around-mir-space-station">SPARTA’s Mir study</a> by Michael Gallis used a separate surface from NASA’s Jay LeBeau with about 53,000 triangles. At 91.44 km altitude, the simulation used 10 million cells and 1.6 billion particles at steady state.</p>
+<p>In the <a href="https://sparta.github.io/images/mir.png">SPARTA figure</a>, surface colours show heat flux and the cut plane shows gas temperature. Our views encode geometry. The LeBeau surface and the complete input conditions are unavailable here.</p>
 <p>This geometry study makes no claim about agreement with DSMC. A comparison requires a common configuration, orientation, atmosphere and gas–surface interaction model.</p></div>
 </div></section>
 <section aria-labelledby="axes"><span class="num">Orientation</span><h2 id="axes">Two orthogonal views</h2>
