@@ -1,10 +1,10 @@
-gas,body,Mach_nominal,Kn_nominal,DSMC_drag_N_per_m,DSMC_peak_kW_m2,v014_drag_N_per_m,v014_peak_kW_m2,status,thesis_tables,SPARTA_drag_N_per_m,SPARTA_stagnation_kW_m2,fitted_mesh_drag_N_per_m,fitted_mesh_stagnation_or_tip_kW_m2,fitted_mesh_collision_term
+gas,body,Mach_nominal,Kn_nominal,DSMC_drag_N_per_m,DSMC_peak_kW_m2,v014_drag_N_per_m,v014_peak_kW_m2,status,thesis_tables,SPARTA_drag_N_per_m,SPARTA_stagnation_or_tip_kW_m2,fitted_mesh_drag_N_per_m,fitted_mesh_stagnation_or_tip_kW_m2,fitted_mesh_collision_term
 Ar,cylinder,10,0.25,2.092,5.926,2.0614864254988072,5.781755696,converged full VHS,4.3 4.4,2.0616,5.80,2.0607,5.774,full VHS integral
-Ar,wedge,10,0.25,1.709,1.902,1.7076478866283595,1.8656650830000001,converged full VHS,5.1 5.2,1.7096,,,,
+Ar,wedge,10,0.25,1.709,1.902,1.7076478866283595,1.8656650830000001,converged full VHS,5.1 5.2,1.7005,1.845,1.7073,1.8503,full VHS integral
 Ar,cylinder,10,0.05,8.866,15.85,8.820094933151367,15.74822168,converged full VHS,4.3 4.4,8.775,15.62,8.8088,15.553,full VHS integral
-Ar,wedge,10,0.05,5.091,9.451,5.146279896668344,9.257591467000001,converged full VHS,5.1 5.2,,,5.1451,9.855,Shakhov
+Ar,wedge,10,0.05,5.091,9.451,5.146279896668344,9.257591467000001,converged full VHS,5.1 5.2,5.0683,9.262,5.1137,9.2864,full VHS integral
 Ar,cylinder,10,0.01,40.02,39.13,39.787375237480596,41.920418330000004,converged full VHS,4.3 4.4,39.1,37.6,39.572,37.645,full VHS integral
-Ar,wedge,10,0.01,13.66,47.48,14.563352467115893,45.55024177,converged full VHS,5.1 5.2,,,13.766,48.687,Shakhov
+Ar,wedge,10,0.01,13.66,47.48,14.563352467115893,45.55024177,converged full VHS,5.1 5.2,13.626,47.12,13.789,45.981,full VHS integral
 Ar,cylinder,25,0.25,13.19,108.2,13.324636347691536,104.7017124,converged full VHS,4.3 4.4,13.318,104.5,,,
 Ar,cylinder,25,0.05,56.92,304.5,,,reference only,4.3 4.4,,,,,
 Ar,cylinder,25,0.01,250.8,749.6,,,reference only,4.3 4.4,,,,,

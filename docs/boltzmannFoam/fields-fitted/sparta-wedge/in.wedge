@@ -1,0 +1,39 @@
+# Lofthouse's wedge (half angle 10 degrees, base 0.3048 m), half of the flow, argon as his variable hard spheres; no cell weights
+seed            ${seed}
+dimension       2
+global          gridcut 0.0 nrho ${n} fnum ${fnum}
+boundary        o ro p
+create_box      ${xlo} ${xhi} 0.0 ${yhi} -0.5 0.5
+# strips along the slant face: below a plane at the distance d from it, and between two values of x
+variable        nxx equal 0.17364818
+variable        nyy equal -0.98480775
+variable        ax equal -${d2}*0.17364818
+variable        ay equal ${d2}*0.98480775
+variable        bx equal -${d3}*0.17364818
+variable        by equal ${d3}*0.98480775
+region          p2 plane ${ax} ${ay} 0 ${nxx} ${nyy} 0
+region          b2 block -${e2} 0.92 0 INF INF INF
+region          s2 intersect 2 p2 b2
+region          p3 plane ${bx} ${by} 0 ${nxx} ${nyy} 0
+region          b3 block -${e3} 0.875 0 INF INF INF
+region          s3 intersect 2 p3 b3
+region          s4 cylinder z 0 0 ${r4} INF INF
+create_grid     ${nx} ${ny} 1 levels 4 region 2 s2 2 2 1 region 3 s3 2 2 1 region 4 s4 2 2 1
+species         ar.species Ar
+mixture         gas Ar nrho ${n} vstream ${U} 0 0 temp 200.0
+mixture         gas Ar frac 1.0
+read_surf       wedge.surf
+surf_collide    1 diffuse ${Tw} 1.0
+surf_modify     all collide 1
+collide         vss gas ar.vss
+collide_modify  nearcp yes 16 vremax 0 no
+fix             in emit/face gas xlo xhi yhi
+create_particles gas n 0
+stats           500
+stats_style     step cpu np ncoll nscoll
+timestep        ${dt}
+run             ${trans}
+compute         s surf all all n press shx shy fx fy etot
+fix             s ave/surf all 1 ${samp} ${samp} c_s[*] ave one
+dump            s surf all ${samp} surf.${name}.*.dat id v1x v1y v2x v2y f_s[*]
+run             ${total}
