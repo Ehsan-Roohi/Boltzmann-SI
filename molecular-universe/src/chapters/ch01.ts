@@ -46,7 +46,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
     steps: [
       {
         title: 'An empty room?',
-        say: 'The air in this room looks still. Yet at **20 °C** and **1 atm**, this **90 m³** room holds about $2.25\\times10^{27}$ air molecules, all in motion. Press **Next** to zoom into the sunbeam. You can also scroll, pinch, or drag the scale beside the picture.',
+        say: 'The air of this room looks empty and still. It is neither. At **20 °C** and **1 atm**, this **90 m³** room holds about $2.25\\times10^{27}$ air molecules, all in motion. Press **Next** to zoom into the sunbeam. You can also scroll, pinch, or drag the scale beside the picture.',
         more: 'The **ideal gas law** gives the number of molecules per unit volume: $n=N/V=p/(k_{\\mathrm B}T)$, where $k_{\\mathrm B}$ is the Boltzmann constant and $T$ is the absolute temperature. At 293.15 K and 1 atm, $n\\approx2.50\\times10^{25}\\,\\mathrm{m}^{-3}$.',
         do: () => c.go(TOP, 3),
         pose: { yaw: 0.915, pitch: 0.104 },

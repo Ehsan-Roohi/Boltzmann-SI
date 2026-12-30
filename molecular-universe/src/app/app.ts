@@ -519,9 +519,44 @@ export class App {
     }
     return !!c;
   }
-  async goto(id: string, _quiet = false): Promise<void> {
+  private returns: {
+    chapter: Chapter;
+    topic: string;
+    step: number;
+    notes: boolean[];
+    bodyScroll: number;
+    panelScroll: number;
+  }[] = [];
+
+  private async returnToLesson(): Promise<void> {
+    if (this.busy || this.touring) return;
+    const saved = this.returns.pop();
+    if (!saved) return;
+    await this.goto(saved.chapter.id, true);
+    if (this.current !== saved.chapter) return;
+    if (saved.topic !== this.topicId || saved.step !== this.step) this.openTopic(saved.topic, saved.step);
+    this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note').forEach((note, i) => {
+      note.open = !!saved.notes[i];
+    });
+    this.layout();
+    this.storyEl.scrollTop = saved.bodyScroll;
+    this.panelScroll.scrollTop = saved.panelScroll;
+  }
+
+  async goto(id: string, quiet = false): Promise<void> {
     const c = this.chapters.find((q) => q.id === id);
     if (!c || c === this.current || this.busy) return;
+    if (this.current && !quiet && !this.touring) {
+      this.returns.push({
+        chapter: this.current,
+        topic: this.topicId,
+        step: this.step,
+        notes: Array.from(this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note'), (note) => note.open),
+        bodyScroll: this.storyEl.scrollTop,
+        panelScroll: this.panelScroll.scrollTop,
+      });
+      if (this.returns.length > 50) this.returns.shift();
+    }
     this.busy = true;
     this.root.classList.remove('opening');
     const initial = !this.current;
@@ -647,6 +682,7 @@ export class App {
       const t = c.topics[this.topic - 1];
       this.openTopic(t.id, t.steps.length - 1);
     } else if (d > 0) this.next(1);
+    else if (d < 0) void this.returnToLesson();
   }
   private chapterHeading(c: Chapter, title = c.title): HTMLElement {
     const number = this.chapters.indexOf(c) + 1;
@@ -704,6 +740,8 @@ export class App {
       nt = c.topics[this.topic + 1],
       nc = this.chapters[this.chapters.indexOf(c) + 1],
       first = !this.topic && !this.step,
+      origin = this.returns[this.returns.length - 1],
+      backLabel = origin ? 'Back to Chapter ' + (this.chapters.indexOf(origin.chapter) + 1) : '',
       then = !last ? T.steps[this.step + 1].title : nt ? nt.title : nc ? nc.title : '';
     append(clear(this.story), [
       this.chapterHeading(c, T.title),
@@ -716,8 +754,9 @@ export class App {
           {
             class: 'btn quiet',
             type: 'button',
-            disabled: first,
-            'aria-label': 'One step back',
+            disabled: first && !origin,
+            title: first && origin ? backLabel : 'One step back',
+            'aria-label': first && origin ? backLabel : 'One step back',
             onclick: () => this.moveStep(-1),
           },
           'Back',
@@ -746,6 +785,13 @@ export class App {
             )
           : null,
       ),
+      origin && !first
+        ? h(
+            'button',
+            { type: 'button', class: 'btn quiet return-lesson', onclick: () => void this.returnToLesson() },
+            '← ' + backLabel,
+          )
+        : null,
       then && !(c.id === 'air' && first) ? h('p', { class: 'then', html: rich(then) }) : null,
     ]);
     this.storyEl.scrollTop = 0;

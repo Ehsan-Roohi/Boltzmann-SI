@@ -2158,6 +2158,14 @@ table.tab {
   margin: 5px 0 0;
   flex: none;
 }
+.story .return-lesson {
+  align-self: flex-start;
+  font-size: 13px;
+  color: #a6daff;
+  padding: 5px 0;
+  flex: none;
+}
+.touring .story .return-lesson,
 .touring .story .nav,
 .touring .story .then,
 .touring .story.lesson::before {
