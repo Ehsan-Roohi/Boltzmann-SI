@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Why a Crookes radiometer can reverse after the lamp goes out. MIE 402 video, free-molecular theory, 3D DSMC and a deterministic Boltzmann solution.">
+<meta name="description" content="Why the wheel of a Crookes radiometer turns, and why it can turn backwards after the lamp goes out: lab films, molecular simulation, the Boltzmann equation, and a hollow star-shaped rotor that should turn two to three times as hard.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/radiometer/">
 <title>Crookes Radiometer | Boltzmann-SI</title>
 <style>
@@ -17,47 +17,13 @@ h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;
 h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
 p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
-.pubs{list-style:none;margin:14px 0 0;padding:0;max-width:96ch}
-.pubs li{padding:14px 0 14px 18px;border-bottom:1px solid #e4e9e7;position:relative}
-.pubs li:last-child{border-bottom:0}
-.pubs li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--line)}
-.pubs .t{display:block;font-weight:650;line-height:1.4;font-size:1rem;margin-bottom:4px}
-.pubs .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}.pubs .t a:hover{color:var(--wine);text-decoration-color:var(--wine)}
-.pubs .a,.pubs .v{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
-.pubs .a strong{color:var(--ink);font-weight:650}
-.pubs .v i{color:var(--ink)}
-.pubs .s{color:var(--wine);font-weight:550}
-.chips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.chip{display:inline-block;font:600 .66rem/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:#eef2f1;color:var(--muted)}
-.chip.ml{background:#f3e6ea;color:var(--wine)}.chip.shock{background:#e7eef7;color:#2b5d94}.chip.cavity{background:#e4efe7;color:#256b3a}.chip.cyl{background:#fbeee2;color:#9a4a12}.chip.kin{background:#efecf5;color:#5a4a86}
-@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}.pubs li{padding-left:14px}}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
 @media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
 /* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
 header{flex-wrap:wrap;row-gap:6px}
 nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
 nav[aria-label="Main"] a{white-space:nowrap}
 @media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
-.bar{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:18px 0 10px;max-width:76ch}.bar span{background:var(--wine)}.bar span+span{background:#49758c}.bar span:last-child{background:#bfad88}
-.cases{max-width:760px;margin:18px 0}.case{display:grid;grid-template-columns:88px 1fr 124px;align-items:center;gap:12px;padding:9px 0;font-variant-numeric:tabular-nums}.axis{position:relative;background:linear-gradient(90deg,transparent 39.8%,#59676d 39.8% 40.2%,transparent 40.2%);height:30px}.axis b{position:absolute;top:6px;height:18px;background:var(--wine)}.axis b.neg{background:#356782}.case span:last-child{text-align:right}.case:first-child{font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--line)}@media(max-width:520px){.case{grid-template-columns:70px 1fr 98px;font-size:.82rem;gap:5px}}
-.eyetag{color:var(--wine);font-size:.79rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
-.jump,.resources{display:flex;flex-wrap:wrap;gap:10px 22px;line-height:1.55;margin:18px 0 25px}
-.jump a,.resources a,main a{color:var(--wine);text-underline-offset:4px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,58px);align-items:start;margin-top:20px}
-main figure{margin:0}main video{display:block;width:100%;height:auto;max-height:65vh;background:#15232b;border-radius:6px}
-main figcaption,.note{color:var(--muted);font-size:.92rem;line-height:1.55;margin:10px 0}
-main h3{font-size:1.1rem;margin:0 0 10px}main h2{margin-bottom:16px}
-.panel{background:#edf2f2;border-radius:8px;padding:clamp(14px,2vw,26px)}
-.panel p:last-child{margin-bottom:0}
-.eq{font:1.28rem Georgia,serif;margin:14px 0 18px}
-main table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
-main td,main th{padding:10px 4px;text-align:right;border-bottom:1px solid #bdcbcb}
-main th:first-child,main td:first-child{text-align:left}
-main caption{font-weight:bold;text-align:left;line-height:1.45;padding:0 0 12px}
-.slope{display:grid;grid-template-columns:1fr 3.2em;align-items:center;gap:10px;margin:7px 0 15px;font-variant-numeric:tabular-nums}
-.slope i{display:block;background:#356782;height:12px}.slope i.ac{background:var(--wine)}
-.slope span{text-align:right}
-.pair .cases{margin-top:0}.pair .case{grid-template-columns:56px 1fr 112px;gap:7px}
-@media(max-width:820px){.pair{grid-template-columns:1fr}.panel{max-width:100%}main table{font-size:.85rem}.pair .case{grid-template-columns:52px 1fr 94px;font-size:.82rem}}
 </style>
 <link rel="stylesheet" href="../assets/method.css">
 <style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
@@ -68,73 +34,381 @@ main caption{font-weight:bold;text-align:left;line-height:1.45;padding:0 0 12px}
 <style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 <link rel="stylesheet" href="../assets/support-nav.css">
 <script defer src="../assets/search.js"></script>
+<style>
+.eyetag{color:var(--wine);font-size:.79rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
+main a{color:var(--wine);text-underline-offset:4px}main h2{margin-bottom:14px}main h3{font-size:1.1rem;line-height:1.3;margin:26px 0 8px}
+figure{margin:0}figure img,figure video{display:block;width:100%;height:auto}video{background:#15232b;border-radius:4px;max-height:70vh}
+figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:9px;max-width:100ch}figcaption b{color:var(--wine)}
+.small{color:var(--muted);font-size:.9rem;line-height:1.55}
+.card,.ex{max-width:1068px;border:1px solid var(--line);background:#fff;border-radius:3px;margin:18px 0 20px;padding:clamp(10px,1.6vw,20px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(22px,3.4vw,44px);align-items:start;max-width:1068px;margin:14px 0}.pair h3:first-child{margin-top:0}
+ul.plain{line-height:1.6;max-width:78ch;padding-left:1.2em;margin:0 0 12px}ul.plain li{margin-bottom:7px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 34px;align-items:center;max-width:1068px}.hero .wheel{max-width:290px}.state{display:flex;justify-content:center;align-items:center;gap:9px;margin:2px 0 14px;font-size:.88rem;font-weight:600;color:var(--muted);max-width:none}.state::before{content:"";width:12px;height:12px;border-radius:50%;background:#59676d}.state.on::before{background:#ffc02e;box-shadow:0 0 0 4px #ffeebc}
+.short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;max-width:1068px;margin:4px 0 34px;padding:0;list-style:none}
+.short li{border-top:3px solid var(--line);padding-top:10px;font-size:.96rem;line-height:1.55}.short b{display:block;margin-bottom:4px;font-size:1.03rem}
+.short li:nth-child(1){border-color:#e0a030}.short li:nth-child(2){border-color:#3a7cc4}.short li:nth-child(3){border-color:var(--wine)}
+.photos{display:grid;grid-template-columns:2.45fr 1fr 1fr;gap:16px 18px;max-width:1068px;margin:18px 0 8px}.photos figure:first-child{grid-row:span 2}.photos img{border-radius:3px}.photos figcaption{font-size:.86rem;line-height:1.42;padding-top:7px}
+.photos figure:first-child figcaption{font-size:.95rem;line-height:1.55}
+.count{display:flex;height:24px;border-radius:4px;overflow:hidden;margin:14px 0 8px;max-width:560px}.count i{display:block;background:var(--wine)}.count i+i{background:#49758c}.count i:last-child{background:#bfad88}
+.scroll{overflow-x:auto;max-width:1068px}main table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0 6px}
+main th,main td{border-bottom:1px solid var(--line);padding:8px 14px;text-align:right;font-size:.92rem;line-height:1.4;vertical-align:top}main thead th{color:var(--muted);font-weight:600;vertical-align:bottom}main tbody th{font-weight:500}
+main th:first-child,main td:first-child{text-align:left;padding-left:2px}main caption{caption-side:top;text-align:left;font-weight:650;line-height:1.4;padding:0 0 8px}
+table.words td,table.words th{text-align:left}table.words .ok{color:#256b3a;font-weight:600}table.words .no{color:#b3261e;font-weight:600}table.words td span{display:block;color:var(--muted);font-weight:450}
+.eq{font:clamp(1.12rem,2.3vw,1.4rem)/1.5 Georgia,"Times New Roman",serif;margin:16px 0 14px;max-width:none}.eq span{white-space:nowrap}.eq .f{color:#c0502a}.eq .a{color:#5a4a86}
+.idea svg{display:block;width:100%;height:auto}.idea text{font:500 14.5px Inter,"Segoe UI",Arial,sans-serif;fill:#1d282b}.idea .b{font-weight:650}.idea .q{fill:#52636a}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:14px}.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.grp>span{font-size:.9rem;font-weight:600;color:var(--muted);margin-right:4px}
+.grp button,.go{font:600 .9rem/1.2 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;font-variant-numeric:tabular-nums}
+.grp button:hover,.go:hover{border-color:var(--wine);color:var(--wine)}.grp button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.go{background:var(--ink);border-color:var(--ink);color:#fff;min-width:88px}.go:hover{background:var(--wine);color:#fff}
+.grp button:focus-visible,.go:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.duo{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:16px clamp(16px,3vw,40px);align-items:center}
+.wheel{position:relative;max-width:430px;margin:0 auto;width:100%;aspect-ratio:1}.wheel img,.wheel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.read{margin:0 0 6px;max-width:none;font-size:1rem;line-height:1.45;min-height:3em}.read b{font-size:1.35rem;font-variant-numeric:tabular-nums}.read .back{color:var(--wine)}
+.trace{display:block;width:100%;height:auto}.trace text{font:15px Inter,"Segoe UI",Arial,sans-serif;fill:#1d282b}.trace .m{fill:#52636a}
+.run{display:flex;align-items:center;gap:14px;margin-top:8px}input[type=range]{flex:1;width:100%;accent-color:#840028;height:28px;margin:0}
+.set{margin:0 0 14px}.set label{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;line-height:1.35}.set output{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 5.2em;gap:7px 12px;align-items:center;font-size:.92rem;margin:6px 0 8px}.bars output{text-align:right;font-variant-numeric:tabular-nums}.bars .ax{position:relative;height:16px;background:#f2f5f4}.bars .ax::before{content:"";position:absolute;left:33.333%;top:-3px;bottom:-3px;width:1px;background:#59676d}.bars .ax i{position:absolute;top:0;bottom:0;left:33.333%;width:0;background:#c0502a}.bars .ax.a i{background:#5a4a86}.bars .ax.n i{background:var(--ink)}.bars .hd{color:var(--muted);font-size:.84rem}
+.bars .dir{display:grid;grid-template-columns:33.333% 1fr;color:var(--muted);font-size:.84rem}.bars .dir span:first-child{text-align:right;padding-right:8px}.bars .dir span:last-child{padding-left:8px}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}.maps.four{grid-template-columns:repeat(4,minmax(0,1fr))}.maps figcaption{font-size:.88rem;line-height:1.45}.maps b{color:var(--ink)}
+.cbar{font-size:.8rem;color:var(--muted);margin-top:10px;max-width:360px}.cbar i{display:block;height:11px;border-radius:2px;margin:4px 0 3px}.cbar div{position:relative;height:1.4em;font-variant-numeric:tabular-nums}.cbar div span{position:absolute;transform:translateX(-50%);white-space:nowrap}.cbar div span:first-child{transform:none}.cbar div span:last-child{transform:translateX(-100%)}
+.shapes{list-style:none;margin:16px 0 10px;padding:0;max-width:1068px}.shapes li{display:grid;grid-template-columns:150px minmax(0,1.05fr) minmax(0,1fr);gap:6px 26px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.shapes li:last-child{border-bottom:1px solid var(--line)}
+.shapes img{display:block;width:150px;height:auto}.shapes h3{margin:0 0 4px}.shapes h3 span{font-weight:450;color:var(--muted)}.shapes p{margin:0;font-size:.95rem;line-height:1.5}.shapes svg{display:block;width:100%;max-width:440px;height:auto}.shapes svg text{font:600 15px Inter,"Segoe UI",Arial,sans-serif;fill:#1d282b}.shapes svg .q{font-weight:450;fill:#52636a}
+.shapes li.best{background:linear-gradient(90deg,#f6ecef,#fff 70%)}
+.air{display:grid;grid-template-columns:.86fr .52fr 1.2fr;gap:18px 26px;align-items:start;max-width:1068px;margin:14px 0}.heat{display:grid;gap:10px}.heat img{border-radius:3px}
+td.mid{text-align:center!important}
+.more{max-width:1068px;border:1px solid var(--line);border-radius:3px;background:#fff;margin:16px 0;padding:0 clamp(12px,1.6vw,20px)}.more summary{cursor:pointer;font-weight:600;color:var(--wine);padding:13px 0;line-height:1.4}.more summary:focus-visible{outline:3px solid var(--wine);outline-offset:3px}.more[open]{padding-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;max-width:780px;margin:auto}.two figcaption{text-align:center;max-width:none}.two .wheel{max-width:350px}
+@media(max-width:900px){.photos{grid-template-columns:1fr 1fr}.photos figure:first-child{grid-column:span 2;grid-row:auto}.shapes li{grid-template-columns:130px minmax(0,1fr)}.shapes img{width:130px}.shapes svg{grid-column:1/-1}}
+@media(max-width:820px){.top{grid-template-columns:1fr}.hero .wheel{max-width:230px}.state{margin-bottom:18px}.pair,.duo{grid-template-columns:1fr}.air{grid-template-columns:1fr}.heat{grid-template-columns:1fr 1fr}.short{grid-template-columns:1fr}.maps{grid-template-columns:1fr 1fr}.maps:not(.four) figure:first-child{grid-column:span 2;max-width:420px}.maps.four{grid-template-columns:1fr 1fr}.wheel{max-width:330px}}
+@media(max-width:560px){main th,main td{padding:7px 8px;font-size:.84rem}.photos{gap:14px 12px}.maps,.maps.four{gap:14px 12px}.shapes li{grid-template-columns:104px minmax(0,1fr);gap:8px 14px}.shapes img{width:104px}.two{gap:8px 10px}.two .wheel{max-width:none}}
+</style>
+<noscript><style>.ctl,.run,.set,#rp-read,.js{display:none!important}</style></noscript>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a><a href="../molecular-universe/">The Molecular Universe</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../benchmark/shock-tube/">Shock tube</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/">Deep cavity PINNs</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../step/">Backward-facing step</a><a href="../ramp/">Choked ramp channel</a><a href="../radiometer/" aria-current="page">Crookes radiometer</a></span></span><a href="../benchmark/">Benchmark</a><a href="../boltzmannFoam/">boltzmannFoam</a><a href="../momentFoam/">momentFoam</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
-<h1>Why does a Crookes radiometer reverse?</h1>
-<p class="lede">Switch off the lamp and the rotor coasts to a stop. Sometimes it starts turning backwards. The gas can already be pushing it backwards while the vanes are still moving forwards.</p>
-<p class="muted">Yuyuan Zhang, Nazila Emamdoost and Ehsan Roohi · University of Massachusetts Amherst</p>
-<div class="jump"><a href="#experiments">01 Experiments</a><a href="#theory">02 Kinetic theory</a><a href="#dsmc">03 3D DSMC</a><a href="#boltzmann">04 Boltzmann solution</a></div>
-<section id="experiments"><p class="eyetag">01 · Experiments and high-speed imaging</p>
-<h2>Watch two rotors change direction</h2>
+<div class="top"><div><h1>Why does a Crookes radiometer reverse?</h1>
+<p class="lede">Under a lamp the rotor turns with its black sides trailing. Switch the lamp off and it often stops and turns backwards. We follow both motions in experiments on real bulbs, in molecular simulations and in solutions of the Boltzmann equation. The same calculations point to a rotor that should turn two to three times as hard.</p>
+<p class="muted">Yuyuan Zhang, Nazila Emamdoost and Ehsan Roohi · University of Massachusetts Amherst</p></div>
+<div class="hero" id="hero"><div class="wheel" data-rotor="flat"><img src="fig/bulb-flat.webp" width="600" height="600" alt="Computer drawing of a Crookes radiometer: four vanes, black on one side and blue on the other, on a needle in a glass bulb"><canvas width="600" height="600" aria-hidden="true"></canvas></div><p class="state on js" id="hero-state" aria-hidden="true">Lamp on</p></div></div>
+<div class="toc"><a href="#experiments">01 Experiments</a><a href="#theory">02 The two torques</a><a href="#dsmc">03 Molecular simulation</a><a href="#boltzmann">04 Boltzmann equation</a><a href="#reversal">05 Why it turns back</a><a href="#next-rotor">06 A stronger rotor</a></div>
+<ul class="short">
+<li><b>Lamp on: the black sides trail</b>The speed tells us that the black sides are about 6 to 8 K warmer than the bare ones, and the gas pushes a warmer side harder. This gives 60 to 65&nbsp;% of the torque. The rest arises because the whole vane is warmer than the glass and its two sides exchange heat with the gas differently.</li>
+<li><b>Lamp off: the push turns round</b>In 39 of 65 recordings the rotor turned backwards. Within 20 s of switch-off the gas already pushes backwards, with a few per cent of the torque under the lamp. The rotor coasts on, stops after about a minute and then turns the other way.</li>
+<li><b>Next: two separate sheets</b>Black and bare sheets that do not touch keep a much larger temperature difference. A hollow star of such sheets should give two to three times the torque under the same lamp. This is a prediction. It has not been tested yet.</li>
+</ul>
+
+<section id="experiments"><p class="eyetag">01 · Experiments</p>
+<h2>Switch off the lamp and watch</h2>
+<div class="photos">
+<figure><img src="fig/bench.webp" width="1500" height="1000" alt="Laboratory bench: a glass radiometer stands between a bright LED work light on the right and a phone on a stand that films it"><figcaption><b>One run on the bench.</b> The LED light drives the rotor in the glass bulb, and a phone films the vanes at 30 to 120 pictures per second. We count the vanes that pass to get the speed. The data are 72 documented runs on 15 bulbs, with 65 recordings of the time after switch-off and 330 thermal images. The spherical bulbs are 80 mm wide. Each carries four mica vanes of 17 × 17 mm, black on one side and bare on the other.</figcaption></figure>
+<figure><img src="fig/fourteen-bulbs.webp" width="800" height="600" loading="lazy" alt="Two rows of spherical radiometers with coloured stands in front of two LED work lights"><figcaption>Bulbs lined up in front of two LED lights.</figcaption></figure>
+<figure><img src="fig/high-speed-camera.webp" width="800" height="600" loading="lazy" alt="A high-speed camera with a ring light films the radiometer beside the phone"><figcaption>A high-speed camera checks the phone. The speeds differ by 0.12 rpm (median).</figcaption></figure>
+<figure><img src="fig/vane-black.webp" width="800" height="600" loading="lazy" alt="Electron microscope picture of the black side: a rough, granular layer with holes"><figcaption>Black side in the electron microscope: a porous layer rich in carbon.</figcaption></figure>
+<figure><img src="fig/vane-bare.webp" width="800" height="600" loading="lazy" alt="Electron microscope picture of the bare side: a smooth surface with a few scratches"><figcaption>Bare side: smooth mica.</figcaption></figure>
+</div>
+
+<h3>What happened in 65 recordings</h3>
 <div class="pair"><figure>
-<video controls muted playsinline preload="none" poster="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-paired-lamp-reversal.jpg" aria-label="Two radiometers after lamp-off, with the reversal times described below"><source src="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-paired-lamp-reversal.mp4" type="video/mp4"><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#nov20-3046">Watch the paired experiment</a></video>
-<figcaption>In this MIE 402 recording, the tall rotor reverses about 25 seconds after lamp-off. The green-base rotor takes about 70 seconds. <a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#nov20-3046">View the full recording and stills</a>.</figcaption>
+<video controls muted playsinline preload="none" width="896" height="518" poster="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-paired-lamp-reversal.jpg" aria-label="Two radiometers after lamp-off, with the reversal times described below"><source src="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-paired-lamp-reversal.mp4" type="video/mp4"><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#nov20-3046">Watch the paired experiment</a></video>
+<figcaption>Two rotors after the same lamp goes out. The tall one turns back after about 25 seconds, the one with the green base after about 70. <a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#nov20-3046">Full recording and stills</a></figcaption>
 </figure><div>
-<h3>What happened in 65 recordings?</h3>
-<p>Frame-by-frame analysis identified a reversal in 39 recordings (60%). In 24 the rotor stopped with no visible reversal before recording ended. Two were inconclusive.</p>
-<div class="bar" aria-hidden="true"><span style="flex:39"></span><span style="flex:24"></span><span style="flex:2"></span></div>
-<p class="note"><strong style="color:var(--wine)">39 reversed</strong> · <strong style="color:#356782">24 stopped</strong> · 2 inconclusive</p>
-<p>In separate tests on bulb A4, coast-down measurements gave a drag time of 19–20 s. After 2–6 minutes of light, the speed records indicate a backward thermal torque within 20 s of switch-off. At peak reverse speed, accounting for pivot friction gives a torque about 1.5–3% of the lamp-on value.</p>
+<div class="count" aria-hidden="true"><i style="flex:39"></i><i style="flex:24"></i><i style="flex:2"></i></div>
+<p class="small"><strong style="color:var(--wine)">39 turned back</strong> · <strong style="color:#356782">24 stopped</strong> · 2 undecided</p>
+<p>The turn came 21 to 128 seconds after switch-off. It was seen with the lamp up to 17 cm from the glass. At 18 cm and more every rotor just stopped. The lamps were not equally bright in all runs, so this is only a trend.</p>
+<p>An AI model reviewed every recording twice, frame by frame. The measured speeds confirm the result: 21 of 23 turning times agree within one second.</p>
+<p><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html">MIE 402 · Lab 6: Radiometer</a> has the <a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#controlled-runs">protocol</a> and the <a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#thermal-images">thermal images</a>. Students of the course recorded many of the films in Fall 2026.</p>
 </div></div>
-<div class="resources"><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html"><strong>MIE 402 · Lab 6: Radiometer ↗</strong></a><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#controlled-runs">Protocol and run sheet</a><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html#thermal-images">Thermal images</a></div>
-<p class="note">MIE 402 students recorded many of the videos in Fall 2026. The counts are preliminary. The draft calls for additional human checks of a subset of the recordings.</p></section>
-<section id="theory"><p class="eyetag">02 · Free-molecular theory and the first collision</p>
+
+<h3>Replay: the longer the lamp was on, the stronger the turn back</h3>
+<p>The lamp stood 2.5 cm from one spherical bulb, A4. Choose how long it had been on. The rotor turns as the recorded speed says, five times faster than in the lab.</p>
+<div class="ex" id="replay">
+<div class="ctl"><div class="grp" role="group" aria-label="Time the lamp had been on"><span>Lamp had been on for</span><button type="button" data-k="0" aria-pressed="false">30 s</button><button type="button" data-k="1" aria-pressed="false">60 s</button><button type="button" data-k="2" aria-pressed="false">119 s</button><button type="button" data-k="3" aria-pressed="true">6 min</button></div></div>
+<div class="duo"><div class="wheel" data-rotor="flat"><img src="fig/bulb-flat.webp" width="600" height="600" loading="lazy" alt="Computer drawing of the radiometer: four flat vanes, black on one side and blue on the other, in a glass bulb"><canvas width="600" height="600" aria-hidden="true"></canvas></div>
+<div><p class="read" id="rp-read" aria-live="off"><b>620 rpm</b> forwards<br>0 s after switch-off</p>
+<svg class="trace" id="rp-plot" viewBox="0 0 500 330" role="img" aria-label="Speed of bulb A4 against the time after switch-off, for four times the lamp had been on. After 30 seconds of light the rotor hardly turns back, after 60 seconds it stops, after 119 seconds it turns back at up to 6.7 rpm and after 6 minutes at up to 13.6 rpm."><rect x="46" y="217.0" width="440" height="67.0" fill="#f8eef1"/><path d="M46 284.0H486" stroke="#dfe6e4"/><text x="39" y="289.0" text-anchor="end">−20</text><path d="M46 217.0H486" stroke="#6d7c82"/><text x="39" y="222.0" text-anchor="end">0</text><path d="M46 150.0H486" stroke="#dfe6e4"/><text x="39" y="155.0" text-anchor="end">20</text><path d="M46 83.0H486" stroke="#dfe6e4"/><text x="39" y="88.0" text-anchor="end">40</text><path d="M46 16.0H486" stroke="#dfe6e4"/><text x="39" y="21.0" text-anchor="end">60</text><path d="M46.0 284.0v6" stroke="#6d7c82"/><text x="46.0" y="305.0" text-anchor="middle">0</text><path d="M134.0 284.0v6" stroke="#6d7c82"/><text x="134.0" y="305.0" text-anchor="middle">30</text><path d="M222.0 284.0v6" stroke="#6d7c82"/><text x="222.0" y="305.0" text-anchor="middle">60</text><path d="M310.0 284.0v6" stroke="#6d7c82"/><text x="310.0" y="305.0" text-anchor="middle">90</text><path d="M398.0 284.0v6" stroke="#6d7c82"/><text x="398.0" y="305.0" text-anchor="middle">120</text><path d="M486.0 284.0v6" stroke="#6d7c82"/><text x="486.0" y="305.0" text-anchor="middle">150</text><text class="m" x="266" y="327" text-anchor="middle">Time after switch-off (s)</text><text class="m" x="480" y="32" text-anchor="end">Speed (rpm)</text><text class="m" x="480" y="276.0" text-anchor="end">backwards</text><polyline class="c" data-k="0" points="166.3,16.0 169.2,27.6 172.1,38.3 175.1,49.0 178.0,59.0 180.9,68.3 183.9,77.5 186.8,86.0 189.7,94.1 192.7,102.0 195.6,109.4 198.5,116.2 201.5,122.7 204.4,129.0 207.3,135.0 210.3,140.7 213.2,145.9 216.1,151.1 219.1,155.8 222.0,160.5 224.9,164.9 227.9,169.1 230.8,173.1 233.7,176.8 236.7,180.3 239.6,183.7 242.5,186.8 245.5,189.8 248.4,192.7 251.3,195.3 254.3,197.9 257.2,200.7 260.1,203.4 263.1,206.1 266.0,208.7 268.9,211.0 271.9,213.1 274.8,214.8 277.7,216.1 280.7,216.9 283.6,217.3 286.5,217.7 289.5,218.0 292.4,218.3 295.3,218.7 298.3,219.0 301.2,219.2 304.1,219.5 307.1,219.7 310.0,220.0 312.9,220.2 315.9,220.4 318.8,220.5 321.7,220.7 324.7,220.8 327.6,220.9 330.5,221.0 333.5,221.1 336.4,221.2 339.3,221.2 342.3,221.2 345.2,221.2 348.1,221.2 351.1,221.2 354.0,221.1 356.9,221.1 359.9,221.0 362.8,220.9 365.7,220.8 368.7,220.7 371.6,220.6 374.5,220.4 377.5,220.3 380.4,220.2 383.3,220.1 386.3,220.0 389.2,219.9 392.1,219.7 395.1,219.6 398.0,219.4 400.9,219.2 403.9,219.0 406.8,218.8 409.7,218.6 412.7,218.4 415.6,218.2 418.5,218.0 421.5,217.8 424.4,217.7 427.3,217.5 430.3,217.4 433.2,217.2 436.1,217.1 439.1,217.1 442.0,217.0 444.9,217.0 447.9,217.0 450.8,217.0 453.7,217.0 456.7,217.0 459.6,217.0 462.5,217.0 465.5,217.0 468.4,217.0 471.3,217.0 474.3,217.0 477.2,217.0 480.1,217.0 483.1,217.0 486.0,217.0" fill="none" stroke="#b9c4c7" stroke-width="2" stroke-linejoin="round"/><polyline class="c" data-k="1" points="160.2,16.0 160.4,17.3 163.3,31.2 166.3,45.0 169.2,58.0 172.1,70.4 175.1,81.9 178.0,92.7 180.9,103.0 183.9,112.9 186.8,122.1 189.7,130.9 192.7,139.3 195.6,147.2 198.5,155.0 201.5,162.2 204.4,169.2 207.3,175.8 210.3,182.1 213.2,188.5 216.1,196.0 219.1,203.6 222.0,210.3 224.9,215.2 227.9,217.0 227.9,217.0 339.3,217.0" fill="none" stroke="#b9c4c7" stroke-width="2" stroke-linejoin="round"/><polyline class="c" data-k="2" points="164.3,16.0 166.3,25.4 169.2,38.8 172.1,51.6 175.1,63.6 178.0,75.0 180.9,85.7 183.9,95.5 186.8,105.2 189.7,114.8 192.7,123.4 195.6,131.5 198.5,139.2 201.5,146.5 204.4,153.5 207.3,160.0 210.3,166.2 213.2,172.0 216.1,177.6 219.1,182.8 222.0,187.7 224.9,192.3 227.9,196.8 230.8,201.4 233.7,205.8 236.7,210.0 239.6,213.6 242.5,216.4 245.5,218.6 248.4,220.4 251.3,222.0 254.3,223.4 257.2,224.6 260.1,225.8 263.1,226.9 266.0,228.0 268.9,229.0 271.9,229.9 274.8,230.8 277.7,231.6 280.7,232.4 283.6,233.2 286.5,233.9 289.5,234.6 292.4,235.2 295.3,235.8 298.3,236.3 301.2,236.8 304.1,237.2 307.1,237.5 310.0,237.9 312.9,238.2 315.9,238.4 318.8,238.6 321.7,238.8 324.7,239.0 327.6,239.2 330.5,239.3 333.5,239.4 336.4,239.5 339.3,239.6 342.3,239.7 345.2,239.7 348.1,239.7 351.1,239.7 354.0,239.7 356.9,239.7 359.9,239.7 362.8,239.6 365.7,239.5 368.7,239.3 371.6,239.2 374.5,239.1 377.5,239.0 380.4,238.9 383.3,238.7 386.3,238.6 389.2,238.5 392.1,238.3 395.1,238.2 398.0,238.0 400.9,237.9 403.9,237.7 406.8,237.5 409.7,237.3 412.7,237.2 415.6,237.0 418.5,236.8 421.5,236.6 424.4,236.3 427.3,236.1 430.3,235.9 433.2,235.6 436.1,235.4 439.1,235.1 442.0,234.9 444.9,234.6 447.9,234.3 450.8,234.1 453.7,234.0 456.7,233.8 459.6,233.7 462.5,233.6 465.5,233.5 468.4,233.4 471.3,233.2 474.3,232.9 477.2,232.2 480.1,231.1 483.1,230.4 486.0,230.3" fill="none" stroke="#b9c4c7" stroke-width="2" stroke-linejoin="round"/><polyline class="c" data-k="3" points="149.4,16.0 151.6,28.0 154.5,43.2 157.5,57.5 160.4,70.9 163.3,83.6 166.3,95.7 169.2,107.3 172.1,118.2 175.1,128.6 178.0,138.5 180.9,147.8 183.9,156.6 186.8,165.0 189.7,173.0 192.7,180.3 195.6,187.2 198.5,193.9 201.5,200.8 204.4,207.5 207.3,213.3 210.3,217.7 213.2,221.3 216.1,224.5 219.1,227.4 222.0,230.1 224.9,232.5 227.9,234.8 230.8,237.0 233.7,239.0 236.7,241.1 239.6,243.1 242.5,244.9 245.5,246.5 248.4,248.0 251.3,249.4 254.3,250.7 257.2,252.0 260.1,253.1 263.1,254.2 266.0,255.1 268.9,256.0 271.9,256.8 274.8,257.6 277.7,258.3 280.7,258.9 283.6,259.5 286.5,260.0 289.5,260.4 292.4,260.8 295.3,261.1 298.3,261.4 301.2,261.7 304.1,261.9 307.1,262.0 310.0,262.2 312.9,262.3 315.9,262.4 318.8,262.4 321.7,262.4 324.7,262.5 327.6,262.5 330.5,262.4 333.5,262.4 336.4,262.3 339.3,262.2 342.3,262.1 345.2,262.0 348.1,261.8 351.1,261.7 354.0,261.5 356.9,261.4 359.9,261.2 362.8,261.0 365.7,260.8 368.7,260.7 371.6,260.5 374.5,260.2 377.5,260.0 380.4,259.7 383.3,259.5 386.3,259.2 389.2,258.9 392.1,258.6 395.1,258.3 398.0,258.0 400.9,257.7 403.9,257.4 406.8,257.1 409.7,256.8 412.7,256.5 415.6,256.2 418.5,255.9 421.5,255.5 424.4,255.2 427.3,254.9 430.3,254.6 433.2,254.2 436.1,253.9 439.1,253.6 442.0,253.2 444.9,252.9 447.9,252.5 450.8,252.1 453.7,251.8 456.7,251.4 459.6,251.0 462.5,250.6 465.5,250.1 468.4,249.7 471.3,249.3 474.3,249.0 477.2,248.6 480.1,248.3 483.1,248.0 486.0,247.7" fill="none" stroke="#840028" stroke-width="3" stroke-linejoin="round"/><g id="rp-mark" class="js"><path d="M0 16.0V284.0" stroke="#840028" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="0" cy="0" r="6.5" fill="#fff" stroke="#840028" stroke-width="3"/></g></svg>
+<div class="run"><button type="button" class="go" id="rp-go">Play</button><input type="range" id="rp-time" min="0" max="150" step="0.5" value="0" aria-label="Time after switch-off in seconds"></div></div></div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Lamp on for</th><th scope="col">Speed at switch-off (rpm)</th><th scope="col">Stops after (s)</th><th scope="col">Fastest turn back (rpm)</th><th scope="col">Torque backwards<br>(% of that under the lamp)</th></tr></thead>
+<tbody><tr><td>30 s</td><td>634</td><td>80</td><td>≈ 1</td><td>0.8–1.2</td></tr>
+<tr><td>60 s</td><td>675</td><td>62</td><td>none</td><td>≤ 0.6–1.0</td></tr>
+<tr><td>119 s</td><td>724</td><td>67</td><td>6.7</td><td>1.5–1.9</td></tr>
+<tr><td>6 min</td><td>634</td><td>56</td><td>13.6</td><td>2.8–3.2</td></tr></tbody></table></div>
+<p class="small">The last column includes the friction of the pivot. It equals the gas drag at 4 to 7 rpm and was measured without light, on a turntable.</p>
+
+<h3>Without a lamp: warm and cool air</h3>
+<div class="air"><figure>
+<video controls muted playsinline preload="none" width="420" height="410" poster="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-tall-cold-air-turnaround.jpg" aria-label="The tall rotor slows down, stops and turns backwards while cool air blows on its bulb"><source src="https://ehsan-roohi.github.io/MIE402-Lab/assets/lab6/nov20-tall-cold-air-turnaround.mp4" type="video/mp4"><a href="https://ehsan-roohi.github.io/MIE402-Lab/lab6.html">Watch the film on the course page</a></video>
+<figcaption>The tall rotor in cool air stops and turns back. Film in real time.</figcaption></figure>
+<div class="heat"><figure><img src="fig/glass-warm-air.webp" width="640" height="446" loading="lazy" alt="Thermal image of the tall bulb in warm air, red, with a maximum of 51.7 degrees Celsius"><figcaption>Warm air: glass up to 51.7&nbsp;°C.</figcaption></figure>
+<figure><img src="fig/glass-cool-air.webp" width="640" height="446" loading="lazy" alt="Thermal image of the same bulb in cool air, green, with a maximum of 30.5 degrees Celsius"><figcaption>Cool air: up to 30.5&nbsp;°C.</figcaption></figure></div>
+<figure><img src="fig/warm-cool-air.svg" width="480" height="340" loading="lazy" alt="Speed of the tall rotor against time. It turns forwards at up to 77 rpm in warm air, stops 35 seconds after the switch to cool air and turns backwards at up to 15 rpm.">
+<figcaption>A hair dryer replaces the lamp. Warm air on the glass drives the rotor forwards. Cool air turns it back after 35 seconds. When the warm air was only switched off, the rotor coasted to rest.</figcaption></figure></div>
+</section>
+
+<section id="theory"><p class="eyetag">02 · The two torques</p>
 <h2>Two temperature differences drive the rotor</h2>
-<div class="pair"><div><h3>From the walls to the vanes</h3>
-<p>In the free-molecular limit, molecules travel between surfaces without colliding with one another. In a closed bulb the glass sends molecules back to the rotor. We determine the outgoing molecular flux from the incoming flux at each surface.</p>
-<p>The first-collision correction includes the change in wall emission caused by collisions along those paths. For the plate studied by Taguchi and Aoki (2012), holding wall emission fixed would give the wrong sign for the correction.</p></div>
-<div class="panel"><h3>How the contributions combine</h3>
-<p class="eq">τ ≈ S<sub>f</sub> (T<sub>b</sub> − T<sub>s</sub>) + S<sub>α</sub> (T̄<sub>v</sub> − T<sub>w</sub>)</p>
-<p><strong>Face term.</strong> The black and bare faces differ in temperature. The warmer face transfers more momentum to the gas.</p>
-<p><strong>Accommodation term.</strong> Even at equal face temperatures, the surfaces can exchange energy differently with the gas. This contribution depends on the mean vane temperature relative to the glass.</p>
-<p class="note">The sensitivities depend on pressure and surface properties. S<sub>α</sub> includes the accommodation contrast and vanishes for identical accommodation.</p></div></div></section>
-<section id="dsmc"><p class="eyetag">03 · Three-dimensional DSMC</p><h2>When do the two torques cancel?</h2>
-<div class="pair"><div><h3>Nitrogen in a closed bulb</h3>
-<p>In this direct simulation Monte Carlo sweep, the pressure is 0.30 Pa, the glass is at 296 K and the mean vane temperature is 326 K. At equal face temperatures the rotor still experiences a forward torque. When the bare face is 4 K warmer, the net torque is consistent with zero.</p>
-<p>Two independent DSMC codes agree within 0.1% for the same validation case. The pressure difference extends across the vane and grows towards its tip, where the longer lever arm increases the torque.</p></div>
-<figure><div class="cases"><div class="case"><span>ΔT (K)</span><span>← Reverse &nbsp; · &nbsp; Forward →</span><span>Torque (nN·m)</span></div>
-<div class="case"><span>+20</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;width:48%"></b></div><span>48.0 ± 0.5</span></div>
-<div class="case"><span>+4</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;width:15.8%"></b></div><span>15.8 ± 0.5</span></div>
-<div class="case"><span>0</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;width:7.9%"></b></div><span>7.9 ± 0.6</span></div>
-<div class="case"><span>-4</span><div class="axis" aria-hidden="true"><b class="pos" style="left:40%;min-width:1px;width:0.34%"></b></div><span>0.34 ± 0.54</span></div>
-<div class="case"><span>-20</span><div class="axis" aria-hidden="true"><b class="neg" style="left:7.4%;width:32.6%"></b></div><span>-32.6 ± 0.6</span></div></div>
-<p class="muted">ΔT = black face temperature minus bare face temperature. Positive torque means the black faces trail. The accommodation coefficients are 1.00 and 0.85, respectively. Uncertainties are sampling standard errors.</p>
-<figcaption>Five simulated cases from table 9. The temperatures are prescribed inputs.</figcaption></figure></div>
-<div class="pair"><div><h3>Under illumination</h3><p>The inferred steady face difference is 7–10 K. For the conditions modelled, it supplies 60–70% of the lamp-on torque. The two contributions are comparable near a 5 K difference.</p></div>
-<div><h3>What remains uncertain?</h3><p>The vane temperatures were not measured directly. External heating and cooling rule out an explanation based solely on accommodation contrast with uniform glass. The measurements cannot yet distinguish transient face heating from a nonuniform glass temperature.</p></div></div></section>
-<section id="boltzmann"><p class="eyetag">04 · Deterministic Boltzmann solution</p>
+<p>The gas in the bulb is so thin that a molecule flies about as far as a vane is wide before it meets another one. Many molecules cross from wall to wall without a collision. What counts is how fast they leave each side of a vane.</p>
+<div class="pair idea"><figure class="card" style="margin:0"><svg viewBox="58 14 404 306" role="img" aria-label="A vane seen from above. The black side is warmer. Molecules leave it faster than they leave the bare side, so the vane is pushed towards the bare side."><rect x="246" y="64" width="14" height="196" fill="#111"/><rect x="260" y="64" width="14" height="196" fill="#3a7cc4"/><path d="M120.0 76.0L231.1 94.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M240.0 96.0L230.4 99.1L231.9 89.9z" fill="#3b7abb"/><path d="M242.0 96.0L74.9 120.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M64.0 122.0L74.1 114.8L75.7 126.1z" fill="#d4572f"/><path d="M400.0 76.0L288.9 94.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M280.0 96.0L288.1 89.9L289.6 99.1z" fill="#3b7abb"/><path d="M278.0 96.0L381.1 111.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M392.0 113.0L380.3 117.0L382.0 105.7z" fill="#d4572f"/><path d="M120.0 142.0L231.1 160.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M240.0 162.0L230.4 165.1L231.9 155.9z" fill="#3b7abb"/><path d="M242.0 162.0L74.9 186.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M64.0 188.0L74.1 180.8L75.7 192.1z" fill="#d4572f"/><path d="M400.0 142.0L288.9 160.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M280.0 162.0L288.1 155.9L289.6 165.1z" fill="#3b7abb"/><path d="M278.0 162.0L381.1 177.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M392.0 179.0L380.3 183.0L382.0 171.7z" fill="#d4572f"/><path d="M120.0 208.0L231.1 226.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M240.0 228.0L230.4 231.1L231.9 221.9z" fill="#3b7abb"/><path d="M242.0 228.0L74.9 252.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M64.0 254.0L74.1 246.8L75.7 258.1z" fill="#d4572f"/><path d="M400.0 208.0L288.9 226.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M280.0 228.0L288.1 221.9L289.6 231.1z" fill="#3b7abb"/><path d="M278.0 228.0L381.1 243.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M392.0 245.0L380.3 249.0L382.0 237.7z" fill="#d4572f"/><text class="b" x="236" y="42" text-anchor="end">Black side, warmer</text><text class="b" x="284" y="42">Bare side, cooler</text><path d="M292.0 298.0L374.0 298.0" stroke="#840028" stroke-width="9" fill="none"/><path d="M398.0 298.0L374.0 310.5L374.0 285.5z" fill="#840028"/><text class="b" x="278" y="304" text-anchor="end" style="fill:#840028">Push of the gas</text></svg><figcaption><b>Face torque.</b> The black side is warmer than the bare one. Molecules leave the warmer side faster and push it harder.</figcaption></figure>
+<figure class="card" style="margin:0"><svg viewBox="58 4 404 316" role="img" aria-label="A vane seen from above. Both sides are equally warm. The black side warms every molecule that lands on it. The bare side reflects one of three molecules without warming it, so the vane is pushed towards the bare side."><rect x="246" y="64" width="14" height="196" fill="#111"/><rect x="260" y="64" width="14" height="196" fill="#3a7cc4"/><path d="M120.0 76.0L231.1 94.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M240.0 96.0L230.4 99.1L231.9 89.9z" fill="#3b7abb"/><path d="M242.0 96.0L90.9 118.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M80.0 120.0L90.0 112.7L91.7 124.0z" fill="#d4572f"/><path d="M400.0 76.0L288.9 94.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M280.0 96.0L288.1 89.9L289.6 99.1z" fill="#3b7abb"/><path d="M278.0 96.0L429.1 118.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M440.0 120.0L428.3 124.0L430.0 112.7z" fill="#d4572f"/><path d="M120.0 142.0L231.1 160.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M240.0 162.0L230.4 165.1L231.9 155.9z" fill="#3b7abb"/><path d="M242.0 162.0L90.9 184.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M80.0 186.0L90.0 178.7L91.7 190.0z" fill="#d4572f"/><path d="M400.0 142.0L288.9 160.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M280.0 162.0L288.1 155.9L289.6 165.1z" fill="#3b7abb"/><path d="M278.0 162.0L391.1 180.5" stroke="#3b7abb" stroke-width="2.4" fill="none"/><path d="M400.0 182.0L390.4 185.2L391.9 175.9z" fill="#3b7abb"/><path d="M120.0 208.0L231.1 226.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M240.0 228.0L230.4 231.1L231.9 221.9z" fill="#3b7abb"/><path d="M242.0 228.0L90.9 250.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M80.0 252.0L90.0 244.7L91.7 256.0z" fill="#d4572f"/><path d="M400.0 208.0L288.9 226.5" stroke="#3b7abb" stroke-width="2.4" opacity=".8" fill="none"/><path d="M280.0 228.0L288.1 221.9L289.6 231.1z" fill="#3b7abb"/><path d="M278.0 228.0L429.1 250.4" stroke="#d4572f" stroke-width="4" fill="none"/><path d="M440.0 252.0L428.3 256.0L430.0 244.7z" fill="#d4572f"/><text class="b" x="236" y="26" text-anchor="end">Black side, porous</text><text class="b" x="284" y="26">Bare side, smooth</text><text class="q" x="260" y="50" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:6px">both equally warm</text><text class="q" x="408" y="180">stays</text><text class="q" x="408" y="197">cold</text><path d="M292.0 298.0L374.0 298.0" stroke="#840028" stroke-width="9" fill="none"/><path d="M398.0 298.0L374.0 310.5L374.0 285.5z" fill="#840028"/><text class="b" x="278" y="304" text-anchor="end" style="fill:#840028">Push of the gas</text></svg><figcaption><b>Accommodation torque.</b> The whole vane is warmer than the glass. The porous black side warms nearly every molecule that lands on it. The smooth bare side reflects some of them unwarmed and is pushed less.</figcaption></figure></div>
+<p class="eq"><span>torque</span> = <span class="f">S<sub>f</sub> (T<sub>black</sub> − T<sub>bare</sub>)</span> + <span class="a">S<sub>α</sub> (T<sub>vane</sub> − T<sub>glass</sub>)</span></p>
+<p>Free-molecular theory gives this law for the whole closed bulb, and the simulations below confirm that the two parts add up. One kelvin between the two sides does as much as about ten kelvin between vane and glass.</p>
+<h3 class="js">Try it: set the temperatures</h3>
+<div class="ex js" id="balance">
+<div class="ctl"><div class="grp" role="group" aria-label="Examples"><span>Examples</span><button type="button" data-d="16" data-o="0" aria-pressed="false">Lamp just switched on</button><button type="button" data-d="7" data-o="48" aria-pressed="true">Steady light</button><button type="button" data-d="-3" data-o="24" aria-pressed="false">Bare side warmer</button></div></div>
+<div class="duo"><div class="wheel" data-rotor="flat"><img src="fig/bulb-flat.webp" width="600" height="600" loading="lazy" alt=""><canvas width="600" height="600" aria-hidden="true"></canvas></div>
+<div><div class="set"><label for="bl-d">Black side minus bare side<output id="bl-do" for="bl-d">+7 K</output></label><input type="range" id="bl-d" min="-12" max="18" step="0.5" value="7"></div>
+<div class="set"><label for="bl-o">Vane minus glass<output id="bl-oo" for="bl-o">+48 K</output></label><input type="range" id="bl-o" min="-30" max="80" step="1" value="48"></div>
+<div class="bars"><span></span><span class="dir"><span>back</span><span>forwards</span></span><span class="hd" style="text-align:right">nN·m</span>
+<span>Face</span><span class="ax"><i id="bl-f"></i></span><output id="bl-fo">21.8</output>
+<span>Accommodation</span><span class="ax a"><i id="bl-a"></i></span><output id="bl-ao">12.7</output>
+<span><strong>Together</strong></span><span class="ax n"><i id="bl-n"></i></span><output id="bl-no"><strong>34.5</strong></output></div>
+<p class="read" id="bl-read" aria-live="polite"></p></div></div>
+<p class="small" style="margin:10px 0 0">Bulb A4 at 0.5 Pa: 3.1 nN·m for each kelvin between the sides, and 0.26 nN·m for each kelvin between vane and glass if the accommodation coefficients of the two sides differ by 0.10. The speed is the one at which the gas drag balances the torque. The drawing shows the direction. Its speed is not to scale.</p>
+</div>
+</section>
+
+<section id="dsmc"><p class="eyetag">03 · Molecular simulation (DSMC)</p>
+<h2>The whole bulb, molecule by molecule</h2>
+<p>Direct simulation Monte Carlo (DSMC) follows up to 54 million simulated nitrogen molecules between the glass, the post and the four vanes of the measured rotor. We prescribe the temperatures of the glass and of both sides of the vanes. The torque comes out of the molecules that hit the vanes.</p>
+<div class="card"><div class="maps">
+<figure><img src="fig/dsmc-speed.webp" width="720" height="720" loading="lazy" alt="Map of the gas speed in the middle plane of the bulb with stream lines: four pairs of whirls between the vanes"><figcaption><b>Gas speed.</b> Four pairs of slow whirls. The fastest gas moves at 0.4 m/s, about a thousandth of the speed of its molecules.<div class="cbar">Gas speed (m/s)<i style="background:linear-gradient(90deg,#440154 0.00% 7.14%,#481c6e 7.14% 14.29%,#453581 14.29% 21.43%,#3d4d8a 21.43% 28.57%,#34618d 28.57% 35.71%,#2b748e 35.71% 42.86%,#24878e 42.86% 50.00%,#1f998a 50.00% 57.14%,#25ac82 57.14% 64.29%,#40bd72 64.29% 71.43%,#67cc5c 71.43% 78.57%,#98d83e 78.57% 85.71%,#cde11d 85.71% 92.86%,#fde725 92.86% 100.00%)"></i><div><span style="left:0.0%">0</span><span style="left:35.7%">0.2</span><span style="left:71.4%">0.4</span></div></div></figcaption></figure>
+<figure><img src="fig/dsmc-temperature-a.webp" width="720" height="720" loading="lazy" alt="Map of the gas temperature with the black sides 10 kelvin warmer: warm gas around the vanes, warmest on the black sides"><figcaption><b>Black side 10 K warmer.</b> 36.6 nN·m forwards.<div class="cbar">Gas temperature (K)<i style="background:linear-gradient(90deg,#0a0722 0.00% 6.25%,#1f0c48 6.25% 12.50%,#390963 12.50% 18.75%,#540f6d 18.75% 25.00%,#6d186e 25.00% 31.25%,#85216b 31.25% 37.50%,#9f2a63 37.50% 43.75%,#b73557 43.75% 50.00%,#cc4248 50.00% 56.25%,#e05536 56.25% 62.50%,#ef6c23 62.50% 68.75%,#f8870e 68.75% 75.00%,#fca309 75.00% 81.25%,#fac228 81.25% 87.50%,#f4e156 87.50% 93.75%,#f5f992 93.75% 100.00%)"></i><div><span style="left:0.0%">296</span><span style="left:50.0%">316</span><span style="left:100.0%">336</span></div></div></figcaption></figure>
+<figure><img src="fig/dsmc-temperature-d.webp" width="720" height="720" loading="lazy" alt="Map of the gas temperature with the bare sides 12 kelvin warmer"><figcaption><b>Bare side 12 K warmer.</b> 18.9 nN·m backwards. Temperature scale as on the left.</figcaption></figure>
+</div>
+<p class="small" style="margin:12px 0 0">Middle plane of the bulb at 0.37 Pa, seen from above. Black: black side at 364 K (left, centre) or 342 K (right). Blue: bare side at 354 K. Glass at 299 K.</p></div>
+<div class="pair"><figure><img src="fig/torque-face-difference.svg" width="480" height="340" loading="lazy" alt="Torque against the temperature difference between the sides. The simulated points lie on a straight line of 2.4 nanonewton metres per kelvin that crosses zero when the bare side is 5 kelvin warmer."><figcaption>Torque on the rotor at 0.37 Pa with the vanes 60 K warmer than the glass. Circles: DSMC. Line: 2.40 nN·m per kelvin plus 12.5 nN·m.</figcaption></figure>
+<figure><img src="fig/push-along-vane.svg" width="480" height="340" loading="lazy" alt="Net push on a vane against the distance from the axis. It grows towards the tip, more strongly for the accommodation part."><figcaption>Where the gas pushes. The push covers the whole vane and grows towards the tip. It is not a force at the edge.</figcaption></figure></div>
+<div class="pair"><ul class="plain">
+<li><strong>The two torques add up,</strong> and each is proportional to its temperature difference.</li>
+<li><strong>They cancel when the bare side is about 4 K warmer</strong> than the black one. It takes 5 K in the plot, where the vanes are 60 K warmer than the glass, and less when they are cooler. Beyond this point the gas drives the rotor backwards.</li>
+<li><strong>The torque is the small difference of two large forces.</strong> The gas presses with 114 µN on each side of a vane. The two forces differ by less than 1&nbsp;%.</li>
+<li><strong>Two independent programs agree.</strong> For the same case dsmcFoam+ gives 48.0 ± 0.5 nN·m and SPARTA 48.02 nN·m.</li>
+</ul><div>
+<h3>How warm are the vanes under the lamp?</h3>
+<p>We have not measured their temperature, but the speed tells something about it. Right after switch-on only the difference between the two sides can push, because the vane as a whole needs seconds to warm up. The first rise of the speed gives 15 to 17 K, which is an upper estimate.</p>
+<p>In steady light the difference is 6 to 8 K, and the face torque supplies 60 to 65&nbsp;% of the total. The two torques would be equal at about 4 K.</p></div></div>
+</section>
+
+<section id="boltzmann"><p class="eyetag">04 · Boltzmann equation</p>
 <h2>Which torque weakens faster as collisions increase?</h2>
-<p>We solve the steady nonlinear hard-sphere Boltzmann equation in a two-dimensional mid-plane section through the four vanes. This simplified monatomic gas lets us isolate the two mechanisms across the transition regime. The three-dimensional nitrogen calculations above address the experimental rotor.</p>
-<div class="pair"><figure class="panel"><h3>Initial loss of torque</h3>
-<p class="note">For small a/λ, the fraction of torque remaining is approximately 1 − c₁ a/λ. Here a is the vane length and λ the mean free path. A larger c₁ means faster loss.</p>
-2D section · face<div class="slope"><i aria-hidden="true" class="" style="width:30.0%"></i><span>0.15</span></div>
-2D section · accommodation<div class="slope"><i aria-hidden="true" class="ac" style="width:86.0%"></i><span>0.43</span></div>
-3D rotor · face<div class="slope"><i aria-hidden="true" class="" style="width:34.8%"></i><span>0.174</span></div>
-3D rotor · accommodation<div class="slope"><i aria-hidden="true" class="ac" style="width:69.2%"></i><span>0.346</span></div>
-<figcaption>The accommodation contribution weakens about three times faster in the section and twice as fast in the 3D calculation. The bare-face accommodation coefficients are 0.90 and 0.85, respectively.</figcaption></figure>
-<div><table><caption>Mid-plane section · torque magnitude |τ|/(pa²), case A</caption><thead><tr><th scope="col">δ</th><th scope="col">Boltzmann</th><th scope="col">2D DSMC</th></tr></thead><tbody>
-<tr><th scope="row">0.1</th><td>0.01954</td><td>0.01928 ± 0.00013</td></tr>
-<tr><th scope="row">0.3</th><td>0.01843</td><td>0.01850 ± 0.00014</td></tr>
-<tr><th scope="row">1</th><td>0.01482</td><td>0.01514 ± 0.00013</td></tr>
-<tr><th scope="row">3</th><td>0.00817</td><td>0.00830 ± 0.00014</td></tr></tbody></table>
-<p class="note">p is gas pressure and a/λ = 1.108δ. Case A uses black, bare and glass temperatures of 364, 354 and 299 K. DSMC uncertainties come from ten sampling blocks.</p>
-<p>Across eight comparisons, including the four shown, the largest difference is 1.6% of the <em>free-molecular torque of case A</em>. The angular momentum balance closes to within 1% through a/λ ≈ 3.3.</p></div></div>
-<h3 style="margin-top:24px">Do the two contributions still add up?</h3>
-<p>Yes. In the section, weighting the face term by the mean accommodation coefficient and adding the accommodation term reproduces the combined torque within 0.3% through a/λ ≈ 3.3. The accommodation torque falls to half its free-molecular value at a/λ ≈ 1.6–1.7. The face torque reaches that point near 3.1.</p></section>
+<p><a href="../theory/methods/rayspec/">RaySpec</a>, our deterministic solver, solves the full Boltzmann equation for hard-sphere molecules in a section through the middle of the four vanes. It has no statistical noise, so we can follow both torques from the collisionless limit to a gas in which a vane is eleven mean free paths wide.</p>
+<div class="pair"><div><figure><img src="fig/torque-collisions.svg" width="480" height="360" loading="lazy" alt="Share of the collisionless torque against vane width over mean free path. The accommodation torque falls to one half at 1.65, both together at 2.55 and the face torque at 3.1. The DSMC points lie on the curves."><figcaption>Lines: Boltzmann equation. Circles: DSMC of the same section, with standard errors.</figcaption></figure>
+<ul class="plain" style="margin-top:16px">
+<li><strong>The accommodation torque suffers first.</strong> In thin gas collisions reduce it about three times as fast as the face torque. It is halved when the vane is 1.6 to 1.7 mean free paths wide, the face torque at 3.1.</li>
+<li><strong>The two still add up,</strong> within 0.3&nbsp;% up to a width of 3.3 mean free paths.</li>
+<li><strong>DSMC confirms it.</strong> All eight comparisons agree within 1.6&nbsp;% of the collisionless torque.</li>
+</ul></div>
+<div class="card" id="section" style="margin:0"><div class="ctl"><div class="grp" role="group" aria-label="Vane width over mean free path"><span>Vane width / mean free path</span><button type="button" data-a="1.1" aria-pressed="false">1.1</button><button type="button" data-a="3.3" aria-pressed="true">3.3</button><button type="button" data-a="11" aria-pressed="false">11</button></div>
+<div class="grp" role="group" aria-label="Quantity"><span>Show</span><button type="button" data-q="temperature" aria-pressed="false">Temperature</button><button type="button" data-q="speed" aria-pressed="true">Speed</button></div></div>
+<div style="max-width:400px;margin:auto"><img id="sc-map" src="fig/section-3.3-speed.webp" width="720" height="720" loading="lazy" style="display:block;width:100%;height:auto" alt="Map of the gas speed in the section at a vane width of 3.3 mean free paths, from the Boltzmann equation">
+<div class="cbar" id="sc-bar" style="max-width:none"><span>Gas speed, argon (m/s)</span><i></i><div></div></div></div>
+<p class="small" id="sc-text" style="margin:10px 0 0">The gas is fastest at the tips. In denser gas it swirls round the axis, against the push on the rotor.</p></div></div>
+<details class="more"><summary>For specialists: the first loss of torque, and a test on a single plate</summary>
+<p>For small values of the vane width a over the mean free path λ, the share of torque that is left is 1 − c a/λ. The table gives c. The BGK collision model overestimates it two- to threefold for the measured rotor, compared with the Boltzmann operator of the same viscosity.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Geometry and method</th><th scope="col">Face</th><th scope="col">Accommodation</th><th scope="col">Ratio</th></tr></thead>
+<tbody><tr><td>Measured rotor, theory, Boltzmann operator</td><td>0.045–0.048</td><td>0.121–0.141</td><td>2.8</td></tr>
+<tr><td>Measured rotor, DSMC at 0.3 Pa</td><td>0.06 ± 0.01</td><td>0.19 ± 0.08</td><td>3.0 ± 1.4</td></tr>
+<tr><td>Measured rotor, theory, BGK model</td><td>0.125–0.130</td><td>0.275–0.290</td><td>2.2</td></tr>
+<tr><td>Middle section, RaySpec</td><td>0.15</td><td>0.43</td><td>2.9</td></tr></tbody></table></div>
+<p class="small">The section has no third direction in which molecules can leave the space between the vanes. Its losses are therefore not those of the real rotor, but the order of the two torques is the same.</p>
+<div class="pair"><div><p><strong>One plate.</strong> Taguchi and Aoki (2012) computed the force on a plate with one hot side in a closed vessel. RaySpec reproduces all digits of their three values. Our first-collision theory predicts something more: in still thinner gas the force should pass its collisionless value and approach it from above.</p><p>RaySpec finds this crossing at a Knudsen number of 47, and the limit is the one of the theory. The excess is only 0.01&nbsp;% of the force. The theory gets its sign right only if the molecules that the walls send back are computed together with the collisions.</p></div>
+<figure><img src="fig/plate-force.svg" width="480" height="340" loading="lazy" alt="Departure of the force on the plate from its collisionless value, times the Knudsen number. It is negative at Knudsen numbers from 5 to 45, zero at 47 and tends to 4.3 thousandths, the value of the first-collision theory."><figcaption>Force minus collisionless force, times the Knudsen number (BGK model).</figcaption></figure></div>
+</details>
+</section>
+
+<section id="reversal"><p class="eyetag">05 · Why it turns back</p>
+<h2>Only one torque has the right direction in all four tests</h2>
+<div class="scroll"><table class="words">
+<thead><tr><th scope="col">Test</th><th scope="col">Observed</th><th scope="col">Face torque</th><th scope="col">Accommodation torque,<br>glass of uniform temperature</th></tr></thead>
+<tbody><tr><td>Lamp on</td><td>forwards<span>630–995 rpm</span></td><td class="ok">✓ forwards</td><td class="ok">✓ forwards</td></tr>
+<tr><td>Lamp off</td><td>backwards<span>for minutes</span></td><td class="ok">✓ backwards<span>black side cools faster</span></td><td class="no">✗ never turns back</td></tr>
+<tr><td>Warm air on the glass</td><td>forwards<span>23–77 rpm</span></td><td class="ok">✓ forwards</td><td class="no">✗ backwards<span>vane colder than the glass</span></td></tr>
+<tr><td>Cool air on the glass</td><td>backwards<span>15–20 rpm</span></td><td class="ok">✓ backwards</td><td class="no">✗ forwards<span>vane warmer than the glass</span></td></tr></tbody></table></div>
+<div class="pair"><div><p>The face torque fits every test. The black side takes up and gives off heat better than the bare one. It cools faster after switch-off, the bare side is then the warmer one, and the push turns round. A difference of 0.1 to 0.35 K is enough for the torque we measured.</p>
+<p>One thing is still missing. A vane alone cools within tens of seconds, but the push backwards lasts for minutes and grows with the time the lamp was on. Something slower must take part. There are two candidates, and our data neither prove nor exclude either of them:</p>
+<ul class="plain"><li><strong>A slow store of heat,</strong> such as the glass bulb or the arms and the glass cup of the rotor, which weigh seven times as much as the vanes.</li>
+<li><strong>Gas in the porous coating.</strong> It could be released while the coating is warm and taken up again as it cools.</li></ul></div>
+<figure><img src="fig/push-after-switch-off.svg" width="480" height="340" loading="lazy" alt="Fitted push of the gas after switch-off in units of the speed that it would sustain. It is backwards from the first seconds, between 8 and 39 rpm, stronger after longer exposure, and fades over about two minutes."><figcaption>Push of the gas on bulb A4 from a joint fit of three runs. It fades with a time constant of about two minutes. The fit does not predict the 60 s run (dashed), which stopped without turning back.</figcaption></figure></div>
+<p class="small">Not measured: the temperature of the vanes, the kind of gas and its pressure. The drag points to about 0.5 Pa in bulb A4.</p>
+</section>
+
+<section id="next-rotor"><p class="eyetag">06 · A stronger rotor · prediction</p>
+<h2>Keep the two sides apart</h2>
+<p>Can a radiometer turn harder under the same lamp? We changed only the vanes and kept the bulb, the tip radius, the height and the gas. A better shape alone does not help. For tall vanes in a gas without collisions, no shape within the square of the four tips gives more torque than flat vanes at the same temperatures, and in a real bulb collisions change this by only 2 to 4&nbsp;%. What does help is a larger temperature difference between the black and the bare sides.</p>
+<ol class="shapes">
+<li><img src="fig/shape-flat.webp" width="480" height="440" loading="lazy" alt="Rotor with four flat vanes, black on one side and blue on the other"><div><h3>Flat vanes <span>· today</span></h3><p>One mica sheet, coated on one side. Heat crosses it easily, and the two sides differ by only a few kelvin.</p></div><svg viewBox="0 0 420 66" role="img" aria-label="Torque of the present rotor, set to 1"><path d="M74 60H409" stroke="#c3cdca"/><path d="M74 60v6" stroke="#9aa7ab"/><path d="M152 60v6" stroke="#9aa7ab"/><path d="M230 60v6" stroke="#9aa7ab"/><path d="M308 60v6" stroke="#9aa7ab"/><path d="M386 60v6" stroke="#9aa7ab"/><path d="M152 2V60" stroke="#59676d" stroke-dasharray="3 3"/><circle cx="152" cy="31" r="7" fill="#1d282b"/><text x="168" y="36">1</text></svg></li>
+<li><img src="fig/shape-folded.webp" width="480" height="440" loading="lazy" alt="Rotor with four zigzag vanes"><div><h3>Folded</h3><p>The ridges give a small push of their own. But the same heat now crosses a coating 1.4 times as large, and the two sides differ less.</p></div><svg viewBox="0 0 420 66" role="img" aria-label="Torque relative to the present rotor: 0.7 with clear mica, range 0.7 to 0.7; 0.8 with an opaque bare side, range 0.8 to 0.8"><path d="M74 60H409" stroke="#c3cdca"/><path d="M74 60v6" stroke="#9aa7ab"/><path d="M152 60v6" stroke="#9aa7ab"/><path d="M230 60v6" stroke="#9aa7ab"/><path d="M308 60v6" stroke="#9aa7ab"/><path d="M386 60v6" stroke="#9aa7ab"/><path d="M152 2V60" stroke="#59676d" stroke-dasharray="3 3"/><text class="q" x="0" y="22">Clear</text><path d="M127.2 17H132.1" stroke="#840028" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="129.4" cy="17" r="6.5" fill="#840028"/><text x="115" y="22" text-anchor="end" style="fill:#840028">0.71</text><text class="q" x="0" y="48">Opaque</text><path d="M132.5 43H138.7" stroke="#49758c" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="135.5" cy="43" r="6.5" fill="#49758c"/><text x="120" y="48" text-anchor="end" style="fill:#49758c">0.79</text></svg></li>
+<li><img src="fig/shape-toothed.webp" width="480" height="440" loading="lazy" alt="Rotor with teeth on the black sides and flat bare sides"><div><h3>Toothed</h3><p>Ridges on the black side only. The loss is about the same.</p></div><svg viewBox="0 0 420 66" role="img" aria-label="Torque relative to the present rotor: 0.8 with clear mica, range 0.8 to 0.8; 0.8 with an opaque bare side, range 0.8 to 0.8"><path d="M74 60H409" stroke="#c3cdca"/><path d="M74 60v6" stroke="#9aa7ab"/><path d="M152 60v6" stroke="#9aa7ab"/><path d="M230 60v6" stroke="#9aa7ab"/><path d="M308 60v6" stroke="#9aa7ab"/><path d="M386 60v6" stroke="#9aa7ab"/><path d="M152 2V60" stroke="#59676d" stroke-dasharray="3 3"/><text class="q" x="0" y="22">Clear</text><path d="M134.8 17H138.3" stroke="#840028" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="136.3" cy="17" r="6.5" fill="#840028"/><text x="123" y="22" text-anchor="end" style="fill:#840028">0.80</text><text class="q" x="0" y="48">Opaque</text><path d="M136.3 43H137.1" stroke="#49758c" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="136.8" cy="43" r="6.5" fill="#49758c"/><text x="124" y="48" text-anchor="end" style="fill:#49758c">0.81</text></svg></li>
+<li><img src="fig/shape-double.webp" width="480" height="440" loading="lazy" alt="Rotor with four vanes, each made of a black and a bare sheet with a gap between them"><div><h3>Two flat sheets</h3><p>A black and a bare sheet, 0.5 mm apart. Heat no longer crosses the vane by conduction. Most of the gain comes from this step.</p></div><svg viewBox="0 0 420 66" role="img" aria-label="Torque relative to the present rotor: 2.7 with clear mica, range 2.1 to 3.5; 1.8 with an opaque bare side, range 1.4 to 2.3"><path d="M74 60H409" stroke="#c3cdca"/><path d="M74 60v6" stroke="#9aa7ab"/><path d="M152 60v6" stroke="#9aa7ab"/><path d="M230 60v6" stroke="#9aa7ab"/><path d="M308 60v6" stroke="#9aa7ab"/><path d="M386 60v6" stroke="#9aa7ab"/><path d="M152 2V60" stroke="#59676d" stroke-dasharray="3 3"/><text class="q" x="0" y="22">Clear</text><path d="M236.9 17H348.6" stroke="#840028" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="283.9" cy="17" r="6.5" fill="#840028"/><text x="362" y="22" style="fill:#840028">2.7</text><text class="q" x="0" y="48">Opaque</text><path d="M186.9 43H256.1" stroke="#49758c" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="215.5" cy="43" r="6.5" fill="#49758c"/><text x="269" y="48" style="fill:#49758c">1.8</text></svg></li>
+<li class="best"><img src="fig/shape-star.webp" width="480" height="440" loading="lazy" alt="Hollow four-pointed star with alternating black and blue sides and a grey cover"><div><h3>Hollow star <span>· proposed</span></h3><p>Eight sheets around an empty space, black and bare in turn. The angle between a black sheet and the next bare one opens from 90 to 133 degrees, so less heat crosses there too.</p></div><svg viewBox="0 0 420 86" role="img" aria-label="Torque relative to the present rotor: 3.2 with clear mica, range 2.5 to 4.1; 2.3 with an opaque bare side, range 1.8 to 2.9"><path d="M74 60H409" stroke="#c3cdca"/><path d="M74 60v6" stroke="#9aa7ab"/><text class="q" x="74" y="82" text-anchor="middle">0</text><path d="M152 60v6" stroke="#9aa7ab"/><text class="q" x="152" y="82" text-anchor="middle">1</text><path d="M230 60v6" stroke="#9aa7ab"/><text class="q" x="230" y="82" text-anchor="middle">2</text><path d="M308 60v6" stroke="#9aa7ab"/><text class="q" x="308" y="82" text-anchor="middle">3</text><path d="M386 60v6" stroke="#9aa7ab"/><text class="q" x="386" y="82" text-anchor="middle">4</text><path d="M152 2V60" stroke="#59676d" stroke-dasharray="3 3"/><text class="q" x="0" y="22">Clear</text><path d="M265.3 17H396.0" stroke="#840028" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="320.6" cy="17" r="6.5" fill="#840028"/><text x="253" y="22" text-anchor="end" style="fill:#840028">3.2</text><text class="q" x="0" y="48">Opaque</text><path d="M214.7 43H301.8" stroke="#49758c" stroke-width="8" stroke-linecap="round" opacity=".28"/><circle cx="250.9" cy="43" r="6.5" fill="#49758c"/><text x="315" y="48" style="fill:#49758c">2.3</text></svg></li>
+</ol>
+<p class="small"><b>Torque under the same lamp, in units of today’s rotor,</b> calculated for 0.5 Pa. Clear: the bare mica lets the light through. Opaque: it does not. Bars: range for the optical properties we do not know. The computer drawings are to scale, with the bare sides in blue to tell them apart.</p>
+<h3>Both rotors under the same lamp</h3>
+<div class="ex" id="compare"><div class="two"><figure><div class="wheel" data-rotor="flat"><img src="fig/bulb-flat.webp" width="600" height="600" loading="lazy" alt="Computer drawing of today’s rotor with four flat vanes in its bulb"><canvas width="600" height="600" aria-hidden="true"></canvas></div><figcaption>Today</figcaption></figure><figure><div class="wheel" data-rotor="star"><img src="fig/bulb-star.webp" width="600" height="600" loading="lazy" alt="Computer drawing of the proposed star-shaped rotor in the same bulb"><canvas width="600" height="600" aria-hidden="true"></canvas></div><figcaption>Proposed, drawn three times as fast</figcaption></figure></div>
+<div class="run js" style="justify-content:center"><button type="button" class="go" id="cp-go">Play</button></div></div>
+<div class="scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Today</th><th scope="col">Proposed,<br>clear mica</th><th scope="col">Proposed,<br>opaque</th></tr></thead>
+<tbody><tr><td>Mica sheets (mm)</td><td>4 of 17 × 17</td><td colspan="2" class="mid">8 of 13.8 × 17</td></tr>
+<tr><td>Radius of tips / inner corners (mm)</td><td>17.85 / –</td><td colspan="2" class="mid">17.85 / 7.1</td></tr>
+<tr><td>Black side minus bare side (K)</td><td>5–9</td><td>25–39</td><td>18–27</td></tr>
+<tr><td>Torque (nN·m)</td><td>30–35</td><td>83–126</td><td>60–90</td></tr>
+<tr><td>Steady speed, relative</td><td>1</td><td>2.4–4.1</td><td>1.8–2.9</td></tr></tbody></table></div>
+<p class="small">Drag: 2&nbsp;% more than today. Moment of inertia of the sheets: twice as large, so the run-up takes longer.</p>
+<h3>The gas around the two rotors</h3>
+<div class="card"><div class="maps four">
+<figure><img src="fig/shape-flat-temperature.webp" width="720" height="720" loading="lazy" alt="Gas temperature around the flat rotor: warm gas on the black sides"><figcaption><b>Flat,</b> temperature<div class="cbar">Gas warmer than the glass by (K)<i style="background:linear-gradient(90deg,#0a0722 0.00% 7.14%,#230c4c 7.14% 14.29%,#420a68 14.29% 21.43%,#5f136e 21.43% 28.57%,#7c1d6d 28.57% 35.71%,#982766 35.71% 42.86%,#b63458 42.86% 50.00%,#cf4446 50.00% 57.14%,#e45a31 57.14% 64.29%,#f3761b 64.29% 71.43%,#fb9606 71.43% 78.57%,#fbb81d 78.57% 85.71%,#f5db4c 85.71% 92.86%,#f5f992 92.86% 100.00%)"></i><div><span style="left:0.0%">0</span><span style="left:23.9%">20</span><span style="left:47.8%">40</span><span style="left:71.7%">60</span><span style="left:95.6%">80</span></div></div></figcaption></figure>
+<figure><img src="fig/shape-star-temperature.webp" width="720" height="720" loading="lazy" alt="Gas temperature around the star: warm gas on the black sides"><figcaption><b>Star,</b> temperature</figcaption></figure>
+<figure><img src="fig/shape-flat-speed.webp" width="720" height="720" loading="lazy" alt="Gas speed and stream lines around the flat rotor: the gas swirls round the axis, fastest at the tips"><figcaption><b>Flat,</b> speed<div class="cbar">Gas speed, argon (m/s)<i style="background:linear-gradient(90deg,#440154 0.00% 9.09%,#482475 9.09% 18.18%,#414487 18.18% 27.27%,#355f8d 27.27% 36.36%,#2a788e 36.36% 45.45%,#21918c 45.45% 54.55%,#22a884 54.55% 63.64%,#44bf70 63.64% 72.73%,#7ad151 72.73% 81.82%,#bddf26 81.82% 90.91%,#fde725 90.91% 100.00%)"></i><div><span style="left:0.0%">0</span><span style="left:18.2%">1</span><span style="left:36.4%">2</span><span style="left:54.7%">3</span><span style="left:72.9%">4</span><span style="left:91.1%">5</span></div></div></figcaption></figure>
+<figure><img src="fig/shape-star-speed.webp" width="720" height="720" loading="lazy" alt="Gas speed and stream lines around the star: a similar swirl, fastest at the tips"><figcaption><b>Star,</b> speed</figcaption></figure>
+</div><p class="small" style="margin:12px 0 0">Boltzmann equation, vane width 3.3 mean free paths. The black sides are at 420 K and the bare sides at 300 K, a larger difference than under a lamp, to make the flow easy to see. The flow is much the same. Under a lamp the star gains because its sides stay further apart in temperature.</p></div>
+<h3>How sure is this?</h3>
+<p>It is a calculation, not a measurement. The largest unknown is whether the bare mica lets the light through. If it does, the factor is 2.5 to 4.1, and if not, 1.8 to 2.9. The sheets must not touch at the corners. Continuous mica there would cost 19 to 57&nbsp;% of the temperature difference, joints of thin plastic film 2 to 8&nbsp;%.</p>
+<p>Vanes with separated sides have been proposed before, for instance in a patent of 1983. New here are the size of the gain in a closed bulb and a shape that keeps the sheets apart without spacers.</p>
+<p>The test is simple: two rotors, one flat and one star-shaped, in equal bulbs under the same lamp. The ratio of their speeds will tell.</p>
+</section>
+
 <section id="manuscript"><p class="eyetag">Manuscript in preparation</p><h2>Competing thermal torques and torque reversal in a closed Crookes radiometer</h2>
-<p class="muted">Preliminary results from the 18 December 2026 draft · Sections 3–11, tables 9–13 and figure 19.</p>
-<p><a href="../publications/#radiometer">Publication record</a> · <a href="../boltzmann/">Deterministic Boltzmann methods</a> · <a href="../thermal-creep/">Thermal creep</a></p></section>
+<p>This page follows the draft of 23 December 2026. The results are not yet peer reviewed and may change. The computations ran on <a href="../support/">Unity, AICR and NAIRR resources</a>.</p>
+<p><a href="../publications/#radiometer">Publication record</a> · <a href="../visualizing-kinetic-theory/light-mill/">Film: what turns the light mill?</a> · <a href="../boltzmann/">Deterministic Boltzmann methods</a> · <a href="../thermal-creep/">Thermal creep</a></p></section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), minus = s => String(s).replace('-', '\u2212');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  /* A turning rotor: 45 pictures, 2 degrees apart. It looks the same again after a quarter turn. Forwards is clockwise seen from above. */
+  const COLS = 9, STEPS = 45, PX = 600, PATCH = {x: 132, y: 162, w: 335, h: 276}, sheets = {};
+  class Rotor {
+    constructor(box) {
+      this.box = box; this.angle = 26; this.ctx = box.querySelector('canvas').getContext('2d'); this.seen = false;
+      new IntersectionObserver(e => { this.seen = e[e.length - 1].isIntersecting; if (this.seen) { this.load(); wake(); } }, {rootMargin: '120px'}).observe(box);
+    }
+    load() {
+      if (this.sheet) return;
+      const n = this.box.dataset.rotor; let s = sheets[n]; if (!s) { s = sheets[n] = new Image(); s.src = 'fig/turn-' + n + '.webp'; }
+      this.sheet = s; s.decode().then(() => { this.ready = true; this.draw(this.angle, this.angle); wake(); }, () => {});
+    }
+    one(angle, alpha) {
+      const k = ((angle % 90) + 90) % 90 / 2, i = Math.floor(k) % STEPS, f = k - Math.floor(k);
+      [[i, alpha], [(i + 1) % STEPS, alpha * f]].forEach(([n, a]) => {
+        if (a < .004) return;
+        this.ctx.globalAlpha = a; this.ctx.drawImage(this.sheet, n % COLS * PATCH.w, Math.floor(n / COLS) * PATCH.h, PATCH.w, PATCH.h, PATCH.x, PATCH.y, PATCH.w, PATCH.h);
+      });
+    }
+    draw(from, to) {                                                        /* fast turning is blurred, as on film */
+      if (!this.ready) return;
+      const m = Math.min(16, Math.max(1, Math.ceil(Math.abs(to - from) / 3)));
+      this.ctx.clearRect(0, 0, PX, PX);
+      for (let j = 0; j < m; j++) this.one(from + (to - from) * (j + 1) / m, 1 / (j + 1));
+    }
+    still() { this.draw(this.angle, this.angle); }
+    turn(degrees) { const a = this.angle; this.angle += degrees; this.draw(a, this.angle); this.angle %= 360; }
+  }
+  const parts = []; let last = 0, running = false;
+  function wake() { if (!running && parts.some(p => p.live())) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+  function tick(now) {
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const live = parts.filter(p => p.live()); live.forEach(p => p.step(dt));
+    if (live.length) requestAnimationFrame(tick); else running = false;
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+
+  /* 0. At the top: forwards with the lamp on, then coasting, then backwards. A sketch, not to scale in time. */
+  (() => {
+    const rotor = new Rotor($('hero').querySelector('.wheel')), text = $('hero-state'), PERIOD = 15; let t = 0, said = '';
+    const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    const speed = s => s < 5.5 ? 150 * ease(s / 1.6) : s < 9 ? 150 * Math.pow(1 - ease((s - 5.5) / 3.5), 1.6) : s < 14 ? -30 * ease((s - 9) / 1.5) : -30 * (1 - ease(s - 14));
+    parts.push({live: () => rotor.seen && !calm.matches, step(dt) {
+      t = (t + dt) % PERIOD; rotor.turn(speed(t) * dt);
+      const w = t < 5.5 ? 'Lamp on' : t < 9.4 ? 'Lamp off: it coasts' : 'Lamp off: it turns back';
+      if (w !== said) { said = w; text.textContent = w; text.classList.toggle('on', t < 5.5); }
+    }});
+  })();
+
+  /* 1. Replay: measured speed of bulb A4 in rpm, one value a second from switch-off, for 30, 60, 119 and 360 s of light */
+  (() => {
+    const speeds = [
+      [634,603,552,513,478,445,414,388,367,347,329,311,294,278,264,250,237,225,214,205,194,180,170,165,158,147,140,132,125,119,112,106,100,95,89.9,84.8,80.2,75.7,71.5,67.5,63.7,60.1,56.6,53.3,50.1,47.2,44.4,41.6,39.1,36.7,34.3,32.1,30.1,28.1,26.3,24.5,22.8,21.2,19.7,18.3,16.9,15.6,14.3,13.1,12,10.9,9.9,9,8.1,7.3,6.5,5.7,4.9,4,3.2,2.5,1.8,1.2,0.7,0.3,0,-0.1,-0.2,-0.3,-0.4,-0.5,-0.6,-0.7,-0.7,-0.8,-0.9,-0.9,-1,-1.1,-1.1,-1.1,-1.2,-1.2,-1.2,-1.2,-1.3,-1.3,-1.3,-1.3,-1.2,-1.2,-1.2,-1.2,-1.2,-1.1,-1.1,-1.1,-1,-1,-1,-0.9,-0.9,-0.9,-0.8,-0.8,-0.7,-0.7,-0.6,-0.5,-0.5,-0.4,-0.4,-0.3,-0.3,-0.2,-0.2,-0.1,-0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [675,637,595,550,514,481,452,424,399,375,354,333,315,299,283,267,253,239,225,212,200,189,179,169,159,150,141,133,125,117,110,103,96.7,90.5,84.7,79.1,73.9,69,64.2,59.6,55.5,51.3,47.5,43.8,40.3,37.1,34,31.1,28.3,25.7,23.2,20.8,18.5,16.3,14.3,12.3,10.4,8.5,6.3,4,2,0.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [724,681,630,587,547,510,476,447,419,394,369,348,328,311,294,278,262,251,235,222,210,197,186,178,168,155,147,139,132,124,117,110,104,97.2,91.2,85.6,80.2,75.1,70.3,65.7,61.4,57.2,53.2,49.4,45.8,42.4,39.2,36.3,33.4,30.5,27.9,25.5,23.2,21,19,17,15.2,13.4,11.8,10.2,8.7,7.4,6,4.7,3.3,2.1,1,0.2,-0.5,-1,-1.5,-1.9,-2.3,-2.6,-3,-3.3,-3.6,-3.9,-4.1,-4.4,-4.6,-4.8,-5,-5.3,-5.4,-5.6,-5.8,-5.9,-6,-6.1,-6.2,-6.3,-6.4,-6.5,-6.5,-6.6,-6.6,-6.7,-6.7,-6.7,-6.7,-6.8,-6.8,-6.8,-6.8,-6.8,-6.8,-6.8,-6.7,-6.7,-6.7,-6.6,-6.6,-6.6,-6.5,-6.5,-6.4,-6.4,-6.4,-6.3,-6.3,-6.2,-6.2,-6.1,-6.1,-6,-6,-5.9,-5.8,-5.8,-5.7,-5.6,-5.6,-5.5,-5.4,-5.3,-5.3,-5.2,-5.1,-5.1,-5,-5,-5,-4.9,-4.9,-4.8,-4.8,-4.5,-4.2,-4,-4],
+      [634,588,541,502,467,435,406,380,357,335,315,297,280,264,249,234,220,207,195,182,173,161,149,140,132,124,117,110,102,96,89.4,83,77.1,71.5,66.2,61.2,56.4,51.9,47.6,43.6,39.8,36.2,32.8,29.5,26.4,23.4,20.7,18,15.5,13.1,11,8.9,6.9,4.8,2.8,1.1,-0.2,-1.3,-2.2,-3.1,-3.9,-4.6,-5.3,-6,-6.6,-7.2,-7.8,-8.3,-8.8,-9.3,-9.7,-10.1,-10.4,-10.8,-11.1,-11.4,-11.6,-11.9,-12.1,-12.3,-12.5,-12.7,-12.8,-13,-13.1,-13.2,-13.3,-13.3,-13.4,-13.4,-13.5,-13.5,-13.5,-13.6,-13.6,-13.6,-13.6,-13.6,-13.5,-13.5,-13.5,-13.5,-13.4,-13.4,-13.3,-13.3,-13.2,-13.2,-13.1,-13.1,-13,-13,-12.9,-12.8,-12.8,-12.7,-12.6,-12.5,-12.4,-12.3,-12.3,-12.2,-12.1,-12,-11.9,-11.8,-11.7,-11.6,-11.5,-11.4,-11.3,-11.2,-11.1,-11,-10.9,-10.8,-10.7,-10.6,-10.5,-10.4,-10.3,-10.1,-10,-9.9,-9.8,-9.7,-9.5,-9.4,-9.3,-9.3,-9.2]
+    ];
+    const box = $('replay'), rotor = new Rotor(box.querySelector('.wheel')), bar = $('rp-time'), go = $('rp-go'), mark = $('rp-mark'), RATE = 5, END = 150;
+    let k = 3, t = 0, play = false;
+    const speed = s => { const v = speeds[k], i = Math.min(END - 1, Math.floor(s)); return v[i] + (v[i + 1] - v[i]) * (s - i); };
+    function show() {
+      const v = speed(t), x = 46 + t * 440 / 150, y = 16 + (60 - Math.min(60, Math.max(-20, v))) * 268 / 80;
+      mark.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 0)'); mark.querySelector('circle').setAttribute('cy', y.toFixed(1));
+      const a = Math.abs(v), n = a >= 100 ? a.toFixed(0) : a.toFixed(1);
+      $('rp-read').innerHTML = (a < .05 ? '<b>0 rpm</b> at rest' : '<b class="' + (v < 0 ? 'back' : '') + '">' + n + ' rpm</b> ' + (v < 0 ? 'backwards' : 'forwards')) + '<br>' + Math.round(t) + ' s after switch-off' + (v > 60 ? ', above the plot' : '');
+      bar.value = t;
+    }
+    function set(on) { play = on; if (!on) rotor.still(); go.textContent = on ? 'Pause' : (t >= END ? 'Again' : 'Play'); if (on) wake(); }
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button[data-k]'); if (!b) return;
+      k = +b.dataset.k; box.querySelectorAll('button[data-k]').forEach(q => q.setAttribute('aria-pressed', String(q === b)));
+      box.querySelectorAll('.c').forEach(c => { const on = +c.dataset.k === k; c.setAttribute('stroke', on ? '#840028' : '#b9c4c7'); c.setAttribute('stroke-width', on ? 3 : 2); if (on) c.parentNode.insertBefore(c, mark); });
+      t = 0; show(); set(true);
+    });
+    go.addEventListener('click', () => { if (!play && t >= END) t = 0; set(!play); });
+    bar.addEventListener('input', () => { const s = +bar.value; set(false); rotor.turn(Math.max(-40, Math.min(40, speed(s) * (s - t) * 6))); rotor.still(); t = s; show(); });
+    parts.push({live: () => play && rotor.seen, step(dt) { const s = Math.min(END, t + dt * RATE), mean = speed((t + s) / 2); rotor.turn(mean * 6 * (s - t)); t = s; show(); if (t >= END) set(false); }});
+    show();
+    if (!calm.matches) { const once = new IntersectionObserver(e => { if (e[e.length - 1].isIntersecting) { once.disconnect(); if (t === 0 && !play) set(true); } }, {threshold: .75}); once.observe(box.querySelector('.duo')); }
+  })();
+
+  /* 2. Torque law of bulb A4 at 0.5 Pa, in nN m; one nN m balances the gas drag at 20.8 rpm */
+  (() => {
+    const FACE = 3.12, ACC = .2646, RPM = 20.76, PIVOT = 5, box = $('balance'), rotor = new Rotor(box.querySelector('.wheel')), d = $('bl-d'), o = $('bl-o');
+    let shown = 0, want = 0;
+    const signed = v => (v > 0 ? '+' : '') + minus(v), number = v => minus((Math.abs(v) < .05 ? 0 : v).toFixed(1));
+    function bar(id, v) { const w = Math.abs(v) / 120 * 100, i = $(id); if (v >= 0) { i.style.left = '33.333%'; i.style.width = Math.min(66.667, w) + '%'; } else { const n = Math.min(33.333, w); i.style.left = (33.333 - n) + '%'; i.style.width = n + '%'; } }
+    function show() {
+      const f = FACE * d.value, a = ACC * o.value, n = f + a, rpm = Math.abs(n) * RPM;
+      $('bl-do').textContent = signed(+d.value) + ' K'; $('bl-oo').textContent = signed(+o.value) + ' K';
+      bar('bl-f', f); bar('bl-a', a); bar('bl-n', n); $('bl-fo').textContent = number(f); $('bl-ao').textContent = number(a); $('bl-no').innerHTML = '<strong>' + number(n) + '</strong>';
+      const rest = rpm < PIVOT;
+      $('bl-read').innerHTML = rest ? '<b>At rest</b><br>The push is weaker than the friction of the pivot.' : '<b class="' + (n < 0 ? 'back' : '') + '">' + (n < 0 ? 'Backwards' : 'Forwards') + '</b> at about ' + (rpm >= 100 ? Math.round(rpm / 10) * 10 : Math.round(rpm)) + ' rpm<br>' + (n < 0 ? 'The bare sides trail.' : 'The black sides trail.');
+      want = rest ? 0 : Math.sign(n) * (30 + 260 * Math.sqrt(Math.min(1, rpm / 1000)));       /* degrees a second in the drawing */
+      box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.d === d.value && b.dataset.o === o.value)));
+      if (calm.matches) shown = 0; else wake();
+    }
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { d.value = b.dataset.d; o.value = b.dataset.o; show(); } });
+    [d, o].forEach(i => i.addEventListener('input', show));
+    parts.push({live: () => rotor.seen && !document.hidden && !calm.matches && (want !== 0 || Math.abs(shown) > .5), step(dt) { shown += (want - shown) * Math.min(1, dt * 2.2); rotor.turn(shown * dt); }});
+    show();
+  })();
+
+  /* 3. Fields of the middle section */
+  (() => {
+    const box = $('section'), bars = {"t": ["linear-gradient(90deg,#0a0722 0.00% 10.00%,#310a5c 10.00% 20.00%,#5c126e 20.00% 30.00%,#85216b 30.00% 40.00%,#b0315b 40.00% 50.00%,#d44842 50.00% 60.00%,#ef6c23 60.00% 70.00%,#fb9906 70.00% 80.00%,#f9cb35 80.00% 90.00%,#f5f992 90.00% 100.00%)", ["0", "12", "24", "36", "48", "60"]], "u": ["linear-gradient(90deg,#440154 0.00% 10.00%,#482878 10.00% 20.00%,#3e4989 20.00% 30.00%,#31688e 30.00% 40.00%,#26828e 40.00% 50.00%,#1f9e89 50.00% 60.00%,#35b779 60.00% 70.00%,#6ece58 70.00% 80.00%,#b5de2b 80.00% 90.00%,#fde725 90.00% 100.00%)", ["0", "0.25", "0.5", "0.75", "1", "1.25"]]}, now = {a: '3.3', q: 'speed'};
+    const text = {temperature: 'Warm gas gathers between the vanes. The more often the molecules collide, the closer it comes to the temperature of the vanes.', speed: 'The gas is fastest at the tips. In denser gas it swirls round the axis, against the push on the rotor.'};
+    function scale() {
+      const s = bars[now.q === 'speed' ? 'u' : 't'], [title, strip, ticks] = $('sc-bar').children;
+      title.textContent = now.q === 'speed' ? 'Gas speed, argon (m/s)' : 'Gas warmer than the glass by (K)'; strip.style.background = s[0];
+      ticks.innerHTML = s[1].map((v, i) => '<span style="left:' + 100 * i / (s[1].length - 1) + '%">' + v + '</span>').join('');
+    }
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const [k, v] = Object.entries(b.dataset)[0]; now[k] = v;
+      box.querySelectorAll('button').forEach(q => { const [i, j] = Object.entries(q.dataset)[0]; q.setAttribute('aria-pressed', String(now[i] === j)); });
+      $('sc-map').src = 'fig/section-' + now.a + '-' + now.q + '.webp';
+      $('sc-map').alt = 'Map of the gas ' + now.q + ' in the section at a vane width of ' + now.a + ' mean free paths, from the Boltzmann equation';
+      $('sc-text').textContent = text[now.q]; scale();
+    });
+    $('sc-text').textContent = text.speed; scale();
+  })();
+
+  /* 4. Today's rotor and the proposed one, drawn at 1 : 3 */
+  (() => {
+    const box = $('compare'), pair = [...box.querySelectorAll('.wheel')].map(w => new Rotor(w)), go = $('cp-go');
+    let on = !calm.matches; const label = () => { go.textContent = on ? 'Pause' : 'Play'; };
+    go.addEventListener('click', () => { on = !on; if (!on) pair.forEach(r => r.still()); label(); wake(); });
+    parts.push({live: () => on && pair.some(r => r.seen), step(dt) { pair[0].turn(45 * dt); pair[1].turn(135 * dt); }});
+    label();
+  })();
+})();
+</script>
 </body></html>
