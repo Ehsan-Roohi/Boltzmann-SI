@@ -61,6 +61,27 @@ a.go{color:var(--wine);font-weight:600}
 .kpi span{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:6px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.kpis{grid-template-columns:1fr}}
 </style>
+<style>
+.study{scroll-margin-top:20px}
+.study>p{max-width:84ch}
+.study figure{max-width:900px;margin:18px 0 22px;padding:clamp(8px,1.5vw,18px)}
+.study figure a{display:block}
+.study figure img{display:block;width:100%;min-width:0;height:auto}
+.study figcaption{max-width:none;padding:12px 4px 0}
+.study figcaption b,.study .note strong{color:var(--wine)}
+.study .scroll{max-width:900px;overflow-x:auto;margin:14px 0 10px}
+.study .scroll:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.study table{width:100%;margin:0;min-width:590px;background:white}
+.study th,.study td{padding:10px 12px;font-variant-numeric:tabular-nums;line-height:1.35;text-align:right;vertical-align:middle}
+.study thead th{font-size:.85rem;font-weight:600;background:#edf2f1;color:var(--ink)}
+.study tbody th{color:var(--wine);background:#fff;font-weight:650}
+.study th:first-child{position:sticky;left:0;text-align:left}
+.study .note{max-width:94ch}
+.study details{max-width:900px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.study summary{color:var(--wine);cursor:pointer;font-weight:600}
+.study details p{margin:8px 0;max-width:83ch}
+@media(max-width:650px){.study th,.study td{padding:8px;font-size:.84rem}.study table{min-width:530px}.study th:first-child{box-shadow:1px 0 var(--line)}}
+</style>
 </head><body>
 <header><a href="../../" aria-label="Boltzmann-SI home"><img src="../../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../../method/">Method overview</a><a href="../../theory/methods/">All solvers and algorithms</a><a href="../../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../../theory/methods/projection/">4 · Conservative projection</a><a href="../../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../../theory/">Theory</a><a href="../../theory/methods/">Methods in theory</a><a href="../../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a><a href="../../molecular-universe/">The Molecular Universe</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../../shocks/">Shocks</a><a href="../../benchmark/shock-tube/">Shock tube</a><a href="../../cavity/">Rarefied cavity</a><a href="../../deep-cavity/">Deep cavity PINNs</a><a href="../../cylinder/">Cylinder</a><a href="../../sphere/">Sphere</a><a href="../../thermal-creep/">Thermal creep</a><a href="../../cold-to-hot/">Cold to hot</a><a href="../../boltzmann/">Deterministic Boltzmann</a><a href="../../moments/">Moment methods</a><a href="../../step/">Backward-facing step</a><a href="../../ramp/">Choked ramp channel</a><a href="../../radiometer/">Crookes radiometer</a></span></span><a href="../../benchmark/" aria-current="page">Benchmark</a><a href="../../boltzmannFoam/">boltzmannFoam</a><a href="../../momentFoam/">momentFoam</a><a href="../../publications/">Publications</a><a href="../../presentations/">Presentations</a><a class="support-link" href="../../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
@@ -73,7 +94,9 @@ a.go{color:var(--wine);font-weight:600}
 <div class="kpi"><b>12 hours</b><span>on 24 GPUs for 22,880 time steps, with about four billion unknowns at each step. Per cell and step our earlier solver needed six times as much computing time.</span></div>
 <div class="kpi"><b>0.03 %</b><span>mean difference in density at t = 1 between this solution and a simpler kinetic model on the same cells. The full equation can now test such models.</span></div>
 <div class="kpi"><b>4.7 %</b><span>mean change of the density on the lower wall, found with the simpler model, when the viscosity grows with temperature as in nitrogen and is not held constant. A constant viscosity also shows <a href="#viscosity">a separation that nitrogen does not have</a> at Re = 50.</span></div>
-</div></section>
+</div>
+<p class="note"><a class="go" href="#moments">How much does the wall density change on a finer grid?</a> See the 95-moment comparison at five times.</p>
+</section>
 
 <section id="flow" aria-labelledby="flow-h"><h2 id="flow-h">The flow</h2>
 <p>A diaphragm separates nitrogen of high density on the left of a closed tube from nitrogen of low density on the right. When it is removed, a shock runs to the right, reaches the end wall at about t = 0.2 and runs back into the boundary layer that has formed behind it. The slow gas in this layer cannot pass through the shock. It separates from the wall, and the shock splits into two legs. This is the λ-shock. The Reynolds number is low, Re = 50, and the flow is laminar.</p>
@@ -104,6 +127,33 @@ a.go{color:var(--wine);font-weight:600}
 <li><strong>Simpler kinetic model</strong>: the same equation with Shakhov’s relaxation in place of the Boltzmann collision operator. On the same cells it differs from the full solution at t = 1 by 0.03 % in density and 0.04 % in temperature on average over the tube.</li>
 <li><strong>Navier–Stokes solutions</strong>: our own solver, a fifth-order shock-capturing finite-volume method on 700 × 350 equal cells, with the Prandtl number and the bulk viscosity of the Boltzmann solution and without slip at the walls. With the viscosity of nitrogen, cells half as large change the density on the lower wall at t = 1 by 0.1 % on average. The bubble that comes with a constant viscosity is there on cells twice as large, too.</li>
 </ul></section>
+
+<section class="study" id="moments" aria-labelledby="moments-title">
+<span class="step-no">Nitrogen · Re = 50</span>
+<h2 id="moments-title">Testing the grid with 95 moments</h2>
+<p>At <i>t</i> = 1, refining the grid changed the wall density by 0.137 % on average. To make the finer calculation practical on two CPU cores, we used Shakhov’s model and added the difference between the Boltzmann and Shakhov collision terms in 95 velocity moments, through order eight.</p>
+<p><strong>On the same 480 × 196 grid</strong>, the 95-moment solution differed from the full collision calculation by 0.042 % in wall density and 0.021 % in density throughout the tube at <i>t</i> = 1. The moment calculation used a time step 1.5 times as long.</p>
+<figure>
+<a href="shock_tube_fast.png" aria-label="Open the full-size shock-tube comparison"><img loading="lazy" decoding="async" width="3623" height="2686" src="shock_tube_fast.png" alt="Density at time 1 with the full operator above and 95 moments below. The two wall-density curves nearly overlap. At all five times the mean change on refining the grid exceeds the same-grid difference between the two calculations."></a>
+<figcaption><b>Two comparisons.</b> Panel a shows the full collision calculation on 480 × 196 cells above the centreline and the 95-moment calculation on 861 × 296 cells below. Panel b compares wall profiles. In panel c, filled markers track grid refinement with 95 moments. Open markers compare collision treatments on the original grid. <a href="shock_tube_fast.png">Full-size figure</a></figcaption>
+</figure>
+<h3 id="moments-grid">From 480 × 196 to 861 × 296 cells with 95 moments</h3>
+<p>The finer run took 6.8 hours on two CPU cores. At <i>t</i> = 1 the peak wall density rose from 112.50 to 112.72 in units of ρ<sub>0</sub>. The triple point rose from 0.1177 to 0.1181 in units of <i>L</i>. The separation and reflected shock stayed at <i>x</i>/<i>L</i> = 0.4885 and 0.6001 to four decimal places.</p>
+<div class="scroll" role="region" aria-labelledby="moments-grid" tabindex="0">
+<table aria-label="Percentage changes between two grids with the 95-moment model">
+<thead><tr><th scope="col">Time</th><th scope="col">Wall ρ<br>mean (%)</th><th scope="col">Wall ρ<br>max (%)</th><th scope="col">Tube ρ<br>(%)</th><th scope="col"><i>T</i><br>(%)</th><th scope="col"><i>u</i><br>(%)</th><th scope="col"><i>v</i><br>(%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.2</th><td>0.145</td><td>0.62</td><td>0.044</td><td>0.099</td><td>0.079</td><td>0.51</td></tr>
+<tr><th scope="row">0.4</th><td>0.109</td><td>0.39</td><td>0.059</td><td>0.075</td><td>0.092</td><td>0.54</td></tr>
+<tr><th scope="row">0.6</th><td>0.142</td><td>0.79</td><td>0.065</td><td>0.058</td><td>0.086</td><td>0.46</td></tr>
+<tr><th scope="row">0.8</th><td>0.180</td><td>0.73</td><td>0.057</td><td>0.052</td><td>0.134</td><td>0.62</td></tr>
+<tr><th scope="row">1.0</th><td>0.137</td><td>0.57</td><td>0.066</td><td>0.052</td><td>0.205</td><td>0.62</td></tr>
+</tbody></table></div>
+<p class="note">Each mean is the weighted mean absolute change divided by the weighted mean magnitude of the comparison field. Wall values cover 0.39 &lt; <i>x</i>/<i>L</i> &lt; 1. The maximum is the largest pointwise relative change there. The other columns cover the tube.</p>
+<h3>What the finer grid leaves open</h3>
+<p>The cells near the shock foot and triple point are <i>L</i>/1400 wide. The first cell next to the wall is also <i>L</i>/1400, which is coarser than the original <i>L</i>/1710. Refining to 960 × 392 cells would halve every cell width and bring the first wall cell to about <i>L</i>/3420. The sensitivity of the separation point to this wall spacing remains unresolved.</p>
+<p class="note"><strong>Limit of the approximation.</strong> In cold gas just ahead of the reflected shock, the moment expansion can fail to converge. The solver limits the correction there and falls back to Shakhov’s model.</p>
+</section>
 
 <section id="data" aria-labelledby="data-h"><h2 id="data-h">Data</h2>
 <p>The <a class="go" href="../#tube">interactive benchmark</a> holds this solution at t = 0.2, 0.4, 0.6, 0.8 and 1.0 on all cells: density, velocity, both temperatures, stress and heat flux. Do not use its values inside the main shock as reference values.</p>
