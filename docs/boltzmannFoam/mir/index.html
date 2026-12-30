@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mir space station | boltzmannFoam · Boltzmann-SI</title>
+<meta name="description" content="Explore five views of Mir, a normalized exterior mesh derived from NASA geometry and the projected area at 19 angles.">
+<meta property="og:title" content="Mir space station · boltzmannFoam">
+<meta property="og:description" content="Explore five views of Mir, a normalized exterior mesh derived from NASA geometry and the projected area at 19 angles.">
+<meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/mir/mir.webp">
+<meta property="og:image:alt" content="Oblique view of Mir with blue solar arrays, teal modules and gold collars.">
+<link rel="stylesheet" href="../iss/stations.css">
+<script defer src="../iss/views.js"></script>
+</head>
+<body>
+<header><nav aria-label="Site navigation">
+<a href="../../"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#0d2f4b"/><path d="M3 21Q11 22 16 15T32 9M5 26Q13 27 19 20T34 15" fill="none" stroke="#54ded0" stroke-width="2.6"/><circle cx="24.6" cy="24.7" r="3" fill="#ffc362"/></svg>Boltzmann-SI</a>
+<a href="../#station">← boltzmannFoam</a>
+<a class="other" href="../iss/">Mach 25 station ↗</a>
+</nav></header>
+<main>
+<div class="intro"><div><p class="kicker">boltzmannFoam · Geometry study</p><h1>Mir space station</h1></div>
+<p class="about"><strong>NASA-derived geometry.</strong> Explore the solar arrays, surface triangles and projected area of Mir. These measurements describe the geometry. Flow validation is pending.</p></div>
+<figure class="viewer" aria-label="Five views of the station">
+<div class="tabs" role="group" aria-label="Select a view">
+<a href="mir.webp" data-key="mir" data-title="Mir in an oblique view" data-caption="The long solar arrays and shorter wings surround the central modules. Blue cells and metallic bands are illustrative surface markings." data-alt="Oblique view of Mir with blue solar arrays, teal modules and gold collars." aria-current="true"><span>01</span><img src="mir-sm.webp" width="58" height="33" alt="">Geometry</a>
+<a href="aft.webp" data-key="aft" data-title="The opposite side" data-caption="A second viewing angle separates the closely spaced wings from the central docking assembly." data-alt="Mir seen from the opposite side, showing the pairing of the panels around the central modules."><span>02</span><img src="aft-sm.webp" width="58" height="33" alt="">Reverse</a>
+<a href="mesh.webp" data-key="mesh" data-title="Exterior surface mesh" data-caption="The downloadable surface contains 6,392 triangles in 52 closed shells. This view shows the edges remaining after merging the overlapping solids." data-alt="Cyan triangulated mesh of the solar arrays and cylindrical modules."><span>03</span><img src="mesh-sm.webp" width="58" height="33" alt="">Mesh</a>
+<a href="area.webp" data-key="area" data-title="Relative area of each triangle" data-caption="Each face area is divided by the square of the full Y span, L. A logarithmic scale reveals the small triangles near the junctions." data-alt="Mir shaded by normalized face area. Broad panel faces are orange and small faces are blue." data-unit="Triangle area / L²" data-ticks="≤10⁻⁷|10⁻⁶|10⁻⁵|10⁻⁴|10⁻³|10⁻²|≥10⁻¹"><span>04</span><img src="area-sm.webp" width="58" height="33" alt="">Face area</a>
+<a href="span.webp" data-key="span" data-title="Position along the Y axis" data-caption="The midpoint of the Y extent is zero. Blue and red locate opposite ends of the station, with the origin in green." data-alt="The longitudinal coordinate of Mir increases from blue at the left end to red at the right." data-unit="Position · Y / L" data-ticks="−0.5|−0.3|−0.1|0.1|0.3|0.5"><span>05</span><img src="span-sm.webp" width="58" height="33" alt="">Position</a>
+</div>
+<a class="art" id="full" href="mir.webp" aria-label="Open the full-resolution image">
+<img id="pic" width="2160" height="1220" src="mir.webp" srcset="mir-sm.webp 980w, mir.webp 2160w" sizes="(max-width: 979px) 92vw, 916px" alt="Oblique view of Mir with blue solar arrays, teal modules and gold collars." fetchpriority="high">
+<span class="expand"><span>Full image</span> ↗</span></a>
+<figcaption aria-live="polite" aria-atomic="true"><div><strong id="viewtitle">Mir in an oblique view</strong><span id="viewdesc">The long solar arrays and shorter wings surround the central modules. Blue cells and metallic bands are illustrative surface markings.</span></div>
+<div class="legend" id="legend" hidden><b id="unit"></b><div></div><p id="ticks"></p></div></figcaption>
+</figure>
+<div class="actions"><span>Normalized surface · Full Y span L = 1</span><a href="mir-geometry.pdf">Four-view figure ↓ PDF</a><a href="mir-surface.stl" download>Display mesh ↓ STL</a></div>
+<dl class="metrics">
+<div><dt>Source components</dt><dd>93</dd></div>
+<div><dt>Closed shells</dt><dd>52</dd></div>
+<div><dt>Exterior triangles</dt><dd>6,392</dd></div>
+<div><dt>Viewing angles</dt><dd>19</dd></div>
+</dl>
+<section class="geometry" aria-labelledby="proj">
+<div><span class="num">Projected area</span><h2 id="proj">How much of Mir faces the flow?</h2>
+<p>Turn the viewing direction from +X towards +Z. As the large panels turn edge-on, the silhouette shrinks. Within the 19 sampled directions, the projected area ranges from <strong>0.1204 L² at 90°</strong> to <strong>0.1896 L² at 160°</strong>.</p>
+<p>The calculation counts each covered pixel once, even when several parts overlap. At 2,048 pixels per L the source and merged surfaces gave identical areas at all 19 angles. Increasing the resolution to 4,096 pixels per L changed the area by at most 0.192% relative to the finer result.</p>
+<p>This test measures the resolution of the projected area only. An aerodynamic drag coefficient requires a flow solution.</p>
+<p><a href="projected-area.csv" download>Projection data and source check ↓ CSV</a></p></div>
+<figure><a href="projection.svg"><img src="projection.svg" width="700" height="460" loading="lazy" alt="Projected area divided by L squared at 19 viewing angles. The minimum is 0.1204 at 90 degrees."></a><figcaption>Orthographic projection. Each point shows one direction at 4,096 pixels per L. The straight lines connect neighbouring samples.</figcaption></figure>
+</section>
+<section aria-labelledby="source">
+<span class="num">Model provenance</span><h2 id="source">From the NASA model to a surface mesh</h2>
+<div class="notes">
+<div><h3>Scale and topology</h3><p>The source is the <a href="https://science.nasa.gov/3d-resources/mir/">Mir model from NASA Science</a>. We retained its component positions, centred the bounding box and set its full Y extent to L = 1. Coordinates in the STL are dimensionless. The model represents a single assembly configuration.</p>
+<p>Two of the 5,836 source triangles had zero area. After removing them, we aligned the face normals and merged intersecting solids. The 52 shells have no open edges, but a tetrahedral mesher detected intersecting faces at some joints. Use the STL for visualization and projected-area measurements. A flow mesh needs separate repairs and checks.</p></div>
+<div><h3>Relation to the Gallis case</h3><p><a href="https://www.sandia.gov/labnews/2014/08/08/14-08-08/">Gallis and Plimpton used SPARTA</a> to simulate a point in Mir’s deorbit. Our comparison with the 2014 RGD29 presentation suggests a different panel layout. The original SPARTA surface and matched flight conditions are unavailable here.</p>
+<p>This geometry study makes no claim about agreement with DSMC. A comparison requires a common configuration, orientation, atmosphere and gas–surface interaction model.</p></div>
+</div></section>
+<section aria-labelledby="axes"><span class="num">Orientation</span><h2 id="axes">Two orthogonal views</h2>
+<div class="notes"><figure class="ortho"><a href="front.webp"><img src="front.webp" width="1440" height="1000" alt="Mir viewed from positive X. The faces of the long paired panels are visible in projection." loading="lazy"></a><figcaption>0° · Seen from +X. A/L² = 0.1825.</figcaption></figure>
+<figure class="ortho"><a href="plan.webp"><img src="plan.webp" width="1440" height="1000" alt="Mir viewed from positive Z with its large solar panels nearly edge-on." loading="lazy"></a><figcaption>90° · Seen from +Z. A/L² = 0.1204.</figcaption></figure></div></section>
+</main>
+<footer><a href="../#station">← All boltzmannFoam cases</a><a href="../iss/">Explore Mach 25 station →</a></footer>
+</body>
+</html>

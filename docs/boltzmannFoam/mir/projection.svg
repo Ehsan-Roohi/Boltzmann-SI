@@ -1,0 +1,46 @@
+<svg viewBox="0 0 700 460" width="700" height="460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Mir · normalized projected area</title><desc id="d">The projected area reaches 0.1204 at 90 degrees. The largest sampled value is 0.1896 at 160 degrees.</desc>
+<defs>
+<linearGradient id="line" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ef611d"/><stop offset=".28" stop-color="#f5ab17"/><stop offset=".6" stop-color="#079e83"/><stop offset="1" stop-color="#0752af"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70ddd1" stop-opacity=".38"/><stop offset="1" stop-color="#e4f4fc" stop-opacity=".37"/></linearGradient>
+</defs>
+<path fill="#fff" d="M0 0h700v460H0z"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#14354d" font-size="21">
+<text x="93" y="45" font-size="23" font-weight="600">Projected area, A/L²</text>
+<path d="M94 355h549" stroke="#d4e3ed" stroke-width="1.4"/><text x="79" y="362" text-anchor="end">0.10</text>
+<path d="M94 300.4h549" stroke="#d4e3ed" stroke-width="1.4"/><text x="79" y="307.4" text-anchor="end">0.12</text>
+<path d="M94 245.8h549" stroke="#d4e3ed" stroke-width="1.4"/><text x="79" y="252.8" text-anchor="end">0.14</text>
+<path d="M94 191.2h549" stroke="#d4e3ed" stroke-width="1.4"/><text x="79" y="198.2" text-anchor="end">0.16</text>
+<path d="M94 136.6h549" stroke="#d4e3ed" stroke-width="1.4"/><text x="79" y="143.6" text-anchor="end">0.18</text>
+<path d="M94 82h549" stroke="#d4e3ed" stroke-width="1.4"/><text x="79" y="89" text-anchor="end">0.20</text>
+<text x="94" y="390" text-anchor="middle">0°</text>
+<text x="185.5" y="390" text-anchor="middle">30°</text>
+<text x="277" y="390" text-anchor="middle">60°</text>
+<text x="368.5" y="390" text-anchor="middle">90°</text>
+<text x="460" y="390" text-anchor="middle">120°</text>
+<text x="551.5" y="390" text-anchor="middle">150°</text>
+<text x="643" y="390" text-anchor="middle">180°</text>
+<path d="M94 82V355H643" stroke="#698393" stroke-width="1.8" fill="none"/>
+<path d="M94,129.87L124.5,117.07L155,111.52L185.5,119.60L216,136.78L246.5,162.48L277,198.44L307.5,241.65L338,282.50L368.5,299.24L399,282.42L429.5,240.97L460,197.98L490.5,161.94L521,136.23L551.5,118.64L582,110.36L612.5,115.61L643,129.86V355H94Z" fill="url(#shade)"/>
+<path d="M94,129.87L124.5,117.07L155,111.52L185.5,119.60L216,136.78L246.5,162.48L277,198.44L307.5,241.65L338,282.50L368.5,299.24L399,282.42L429.5,240.97L460,197.98L490.5,161.94L521,136.23L551.5,118.64L582,110.36L612.5,115.61L643,129.86" stroke="url(#line)" fill="none" stroke-linejoin="round" stroke-width="5.5"/>
+<circle cx="94" cy="129.87" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>0° · 0.182465</title></circle>
+<circle cx="124.5" cy="117.07" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>10° · 0.187153</title></circle>
+<circle cx="155" cy="111.52" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>20° · 0.189187</title></circle>
+<circle cx="185.5" cy="119.60" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>30° · 0.186228</title></circle>
+<circle cx="216" cy="136.78" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>40° · 0.179932</title></circle>
+<circle cx="246.5" cy="162.48" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>50° · 0.170520</title></circle>
+<circle cx="277" cy="198.44" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>60° · 0.157349</title></circle>
+<circle cx="307.5" cy="241.65" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>70° · 0.141520</title></circle>
+<circle cx="338" cy="282.50" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>80° · 0.126557</title></circle>
+<circle cx="368.5" cy="299.24" r="8" stroke="white" stroke-width="2" fill="#0752af"><title>90° · 0.120426</title></circle>
+<circle cx="399" cy="282.42" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>100° · 0.126587</title></circle>
+<circle cx="429.5" cy="240.97" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>110° · 0.141771</title></circle>
+<circle cx="460" cy="197.98" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>120° · 0.157516</title></circle>
+<circle cx="490.5" cy="161.94" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>130° · 0.170717</title></circle>
+<circle cx="521" cy="136.23" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>140° · 0.180137</title></circle>
+<circle cx="551.5" cy="118.64" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>150° · 0.186580</title></circle>
+<circle cx="582" cy="110.36" r="8" stroke="white" stroke-width="2" fill="#d54c12"><title>160° · 0.189613</title></circle>
+<circle cx="612.5" cy="115.61" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>170° · 0.187689</title></circle>
+<circle cx="643" cy="129.86" r="5.5" stroke="white" stroke-width="2" fill="#183c56"><title>180° · 0.182467</title></circle>
+<g font-weight="700" text-anchor="middle"><text x="368.5" y="336" fill="#0752af">0.1204</text><text x="581" y="65" fill="#a23f0a">0.1896</text></g>
+<text x="368" y="435" text-anchor="middle">Viewing angle from +X towards +Z</text></g></svg>
