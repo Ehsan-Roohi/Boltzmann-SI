@@ -50,8 +50,12 @@ export class FollowChapter extends Chapter {
         },
         {
           title: 'Straight on, until it hits another one',
-          say: 'The view now stays fixed during each encounter. Follow [[#ffcf60|A, the gold molecule]], and [[#53e5ed|B, its collision partner]]. Both move in straight lines until they touch.\n\nThe arrows show velocity. Dashed lines trace the approach and solid lines show the outgoing paths. At contact, the white dot marks where the surfaces meet.\n\nSelect **Before**, **At contact** or **After** to examine each stage. **Replay** repeats this collision. **Next collision** follows A to its next encounter.',
-          more: 'The time of contact is the first approaching solution of a quadratic equation for the separation of the two centres. Until another collision intervenes, the velocities are constant. The impulse acts along the line joining the centres. Total momentum and kinetic energy of the pair are conserved.',
+          say: 'The camera stays still so you can see both molecules before and after the collision. Follow [[#ffcf60|A, the gold molecule]], and [[#53e5ed|B, its collision partner]]. Between collisions there is no force. Both molecules therefore move in straight lines at constant velocity until they touch.\n\nThe arrows show velocity. Dashed lines trace the approach and solid lines show the outgoing paths. At contact, the white dot marks where the surfaces meet.\n\nSelect **Before**, **At contact** or **After** to examine each stage. **Replay** repeats this collision. **Next collision** follows A to its next encounter.',
+          more: 'In event-driven molecular dynamics (EDMD), the computer predicts when the two surfaces will touch. At contact, the impulse acts along the line joining the centres. The pair’s total momentum and kinetic energy are conserved.',
+          advancedNote: {
+            title: 'Collision Time Prediction in EDMD',
+            text: 'Let $i$ and $j$ be the two molecules. Their relative position and velocity are$$\\mathbf r_{ij}=\\mathbf r_i-\\mathbf r_j$$$$\\mathbf v_{ij}=\\mathbf v_i-\\mathbf v_j$$For diameters $d_i$ and $d_j$, the centres are $d_{ij}=(d_i+d_j)/2$ apart at contact. The time remaining until contact, $t_c$, satisfies$$|\\mathbf r_{ij}+\\mathbf v_{ij}t_c|=d_{ij}$$Squaring both sides gives$$at_c^2+2bt_c+c=0$$where$$a=\\mathbf v_{ij}\\cdot\\mathbf v_{ij}$$$$b=\\mathbf r_{ij}\\cdot\\mathbf v_{ij}$$$$c=\\mathbf r_{ij}\\cdot\\mathbf r_{ij}-d_{ij}^2$$For initially separated spheres, $b<0$ means they are approaching. If $b^2-ac>0$, the smaller root gives the time to impact:$$\\boxed{t_c=\\frac{-b-\\sqrt{b^2-ac}}{a}}$$If either molecule collides with another one first, the computer recalculates the prediction.',
+          },
           do: () => {
             this.ask('orbit', 25);
             this.next();
