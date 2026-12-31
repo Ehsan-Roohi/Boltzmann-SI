@@ -426,7 +426,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <tr><th scope="row">R26</th><td>Moment equations, no particles</td><td data-label="Cylinder, Mach 2: drag, heat">+0.1, +3.5%</td><td data-label="Cylinder, Mach 5: drag, heat">no solution</td><td data-label="Heated cavity: heat">+3.7%</td><td data-label="Duct: mass flow">−1.1%</td><td data-label="Shock, Mach 8: thickness">no solution</td></tr>
 </tbody></table>
 <p class="fine note">Both cylinders are at Kn&nbsp;=&nbsp;0.25, the heated cavity and the duct at 0.1. A dash marks flows that were not computed. The Prandtl number is 2/3, but BGK has 1 and linear FP 3/2. They miss the heat by up to 15 and 30% here. For one particle a Fokker–Planck step takes 1.6 to 2.6 times as long as a step of DSMC. The gain lies in the larger cells and time steps of <code>order 2</code>.</p>
-<div class="two pair" id="fp-run"><div><h3>Run it</h3><p>Get the branch, build it with the packages named <a href="#install">below</a>, and give any case the name of a model.</p>
+<div class="two pair" id="fp-run"><div><h3>Run it</h3><p>Get the branch, build it with the packages named <a href="#install">below</a>, and give any case the name of a model. It was built and tested with OpenFOAM v2412 and v2512.</p>
 <pre tabindex="0"><code>git clone https://github.com/Ehsan-Roohi/momentFoam.git
 cd momentFoam
 git checkout kinetic-models
@@ -435,7 +435,7 @@ applications/Allwmake
 cd tutorials/cylinderMach2
 blockMesh
 momentFoamKinetic -model ESFP</code></pre>
-<p>This cylinder at Mach&nbsp;2 takes two minutes on two cores. Its drag comes out 0.5% and its heat 2.0% below DSMC.</p></div>
+<p>This cylinder at Mach&nbsp;2 takes two minutes on two cores. Its drag comes out about 0.6% and its heat 2% below DSMC.</p></div>
 <div><h3>Set the model in the case</h3><p>The model can stand in <code>constant/momentProperties</code> as well, with the number of particles and time steps.</p>
 <pre tabindex="0"><code>kinetic
 {
