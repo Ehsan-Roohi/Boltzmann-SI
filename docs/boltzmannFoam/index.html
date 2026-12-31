@@ -395,14 +395,14 @@ main section[id]{scroll-margin-top:16px}
 
 <section id="new-015" aria-labelledby="new-015-title">
 <p class="eyebrow">Version 0.15 · December 2026</p>
-<div class="sectionhead"><h2 id="new-015-title">What is new in version 0.15</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/CHANGES.md">All changes ↗</a></div>
+<div class="sectionhead"><h2 id="new-015-title">What is new in version 0.15</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/main/CHANGES.md">All changes ↗</a></div>
 <div class="dual"><div><h3>Planes of symmetry</h3><p>The mirror image of the gas now lies behind each plane of symmetry. On the Mach 10 cylinder at Kn&nbsp;=&nbsp;0.01, the heat flux next to that plane used to be 4% too low. Half of the flow now matches the whole cylinder within 0.05%.</p></div>
 <div><h3>Corners of the wall</h3><p>Thin cells along a wall bend at its corners, and the solver mistook the bend for a change in the gas. On the tutorial mesh of the <a href="../ramp/">Mach 3.2 ramp</a>, the largest error at the corner falls from 11 to 7% for heat flux and from 11 to 6% for shear stress.</p></div>
 <div><h3>Start and steady state</h3><p>A gas at rest that is read from a file now starts at its own temperature. One test case used to begin at 378&nbsp;K instead of 273&nbsp;K. Flows that choke now converge with the default settings. With version 0.14 the ramp never settled. It now takes 235 steps with the Shakhov model.</p></div>
 <div><h3>Three more collision models</h3><p>Version 0.15.1 adds variable soft spheres (VSS), generalized soft spheres (GSS) and the Lennard–Jones potential. In a uniform gas, stress and heat flux relax at the theoretical rate within 0.03%. No full flow has been compared with DSMC for these three models yet.</p><div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/docs/collision-models.md">Collision model guide ↗</a></div></div></div>
 <p class="finding"><b>Still open: the wall cells that the launcher makes.</b> The meshes of <code>boltzmannRun</code> and <code>boltzmannStudio</code> start with a cell that is too thick for a cold wall below Kn&nbsp;=&nbsp;0.05. At quality <code>normal</code>, version 0.15.1 gives a stagnation heat flux on the Mach 10 cylinder that is 2% too high at Kn&nbsp;=&nbsp;0.05, 11% at Kn&nbsp;=&nbsp;0.01 and 49% at Kn&nbsp;=&nbsp;0.002. Drag stays within 2%. This check compares the Shakhov model on the launcher’s mesh and on a <a href="fields-fitted/loads.csv" download>mesh fitted to the wall</a>. For heat flux at small Kn, use a mesh that starts with one mean free path of the gas at the wall, as in the <a href="#cylinder-table">cylinder table</a>. The summary of a run names the thickness of its first cell.</p>
 <p class="deck">The hard-sphere wedge, X-38, Orion and the grid study on this page were computed with version 0.14 and have not been repeated. Total loads hardly depend on the new treatment of symmetry planes. The heat flux in the two cells next to such a plane does.</p>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/docs/release-015.md">Checks of version 0.15 ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/docs/release-0151.md">Checks of version 0.15.1 ↗</a></div>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/main/docs/release-015.md">Checks of version 0.15 ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/docs/release-0151.md">Checks of version 0.15.1 ↗</a></div>
 </section>
 
 <section id="source-015" aria-labelledby="source-015-title"><span id="source-014"></span>
@@ -426,7 +426,7 @@ cd boltzmannFoam
 </section>
 <section class="legacy" aria-label="Earlier studies"><h3>Earlier studies</h3>
 <p id="results-0.12.1">Past runs retain their original version, model and stopping criteria. <a href="results-0.12.1/">0.12.1 comparisons</a> · <a href="archive.html#cost">Earlier CPU timings</a> · <a id="cases" href="archive.html#cases">Cases A–F</a> · <a id="loads" href="archive.html#loads">Archived surface loads</a></p>
-<p><a id="case-a" href="archive.html#case-a">Case A</a> · <a id="case-b" href="archive.html#case-b">Case B</a> · <a id="case-c" href="archive.html#case-c">Case C</a> · <a id="case-d" href="archive.html#case-d">Case D</a> · <a id="case-e" href="archive.html#case-e">Case E</a> · <a id="case-f" href="archive.html#case-f">Case F</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/CHANGES.md">Version history ↗</a></p>
+<p><a id="case-a" href="archive.html#case-a">Case A</a> · <a id="case-b" href="archive.html#case-b">Case B</a> · <a id="case-c" href="archive.html#case-c">Case C</a> · <a id="case-d" href="archive.html#case-d">Case D</a> · <a id="case-e" href="archive.html#case-e">Case E</a> · <a id="case-f" href="archive.html#case-f">Case F</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/main/CHANGES.md">Version history ↗</a></p>
 <p>Developed by <a href="../">Ehsan Roohi</a>, University of Massachusetts Amherst, with assistance from Claude and Codex. Licensed under GPL-3.0-or-later.</p>
 </section>
 </main>
