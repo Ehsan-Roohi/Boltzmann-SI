@@ -43,7 +43,7 @@ export class FollowChapter extends Chapter {
       steps: [
         {
           title: 'Follow a single molecule',
-          say: 'The ring marks the molecule we are following. We start with a nitrogen molecule in air.\n\nThe camera moves with the selected molecule. That is why it stays in the centre of the picture while the other molecules move relative to it.\n\nThe arrow shows its instantaneous velocity. The line behind it traces the path it has travelled. Colours indicate speed: [[#45bfe6|slow]], [[#f4f1e8|average]] and [[#ffb23e|fast]].\n\nSelect another molecule to follow it.',
+          say: 'The ring marks the molecule we are following. We start with a nitrogen molecule in air.\n\nThe camera moves with the selected molecule. That is why it stays in the centre of the picture while the other molecules move relative to it.\n\nThe arrow shows its instantaneous velocity. The line behind it traces the path it has travelled. Colours indicate speed: [[#45bfe6|slow]], [[#f4f1e8|average]] and [[#ffb23e|fast]].\n\nChoose nitrogen, oxygen or argon in the panel, or select a molecule in the scene. The air mixture stays the same.',
           more: 'This simulation uses **event-driven molecular dynamics (EDMD)** to track a mixture of hard spheres.\n\nBetween collisions, each molecule moves in a straight line at constant velocity. The computer predicts the time of the next collision and updates the velocities of both molecules using conservation of momentum and kinetic energy.\n\nOnce the initial positions and velocities are set, the motion is **deterministic**. Classical mechanics determines the paths, which molecules collide and when. No random choices are made in those steps.',
           do: () => this.ask('orbit', 25),
           pose: { yaw: 0.7, pitch: 0.32, dist: 13 },
@@ -89,7 +89,7 @@ export class FollowChapter extends Chapter {
       steps: [
         {
           title: 'How far, how often?',
-          say: 'The instruments add up what your molecule has done so far: how long its flights were and how often it collided. After ten collisions the averages still jump about. After a few hundred they settle near **66 nanometres** and **seven collisions per nanosecond**. Theory gives the same numbers.',
+          say: 'The instruments add up what your molecule has done so far: how long its flights were and how often it collided. After ten collisions the averages still jump about. After a few hundred collisions, the averages tend towards the predictions for the selected species. For nitrogen in air at 20 °C and 1 atm, these are about **66 nanometres** and **seven collisions per nanosecond**.',
           more: '$$\\lambda=\\frac{1}{\\sqrt2\\,\\pi d^2 n},\\qquad \\nu=\\frac{\\bar c}{\\lambda}$$ $\\lambda$ is the mean free path, $\\nu$ the collision frequency. The formula holds for one gas of hard spheres.',
           deep: 'For species $p$ of a mixture, $\\nu_p=\\sum_q n_q\\,\\pi d_{pq}^2\\sqrt{8kT/\\pi m_{pq}}$ and $\\lambda_p=\\bar c_p/\\nu_p$.',
           advancedNote: {
@@ -101,10 +101,20 @@ export class FollowChapter extends Chapter {
           pose: { yaw: 0.7, pitch: 0.35, dist: 120 },
         },
         {
-          title: 'Most flights are short',
-          say: 'The plot counts the flights of all molecules in the box by their length. Short ones are the most common. Only one in twenty is longer than three times the average. A molecule has no memory: however far it has already flown, its chance of a collision in the next nanometre is the same.',
-          more: 'This leads to the exponential law, $p(l)=e^{-l/\\lambda}/\\lambda$.',
-          deep: 'For hard spheres the law is close to exponential, not exactly so. The collision rate grows with speed, so a fast molecule has a longer mean path than a slow one.',
+          title: 'Distribution of Free Path Lengths',
+          say: 'A free path is the distance a molecule travels between two successive collisions. The bars show free paths for **all molecules** in the box. Short flights are the most common. The exponential model predicts that about **one flight in twenty** lasts more than three times the mean distance.',
+          more: 'The curve uses the mean free path $\\lambda$ of the whole sample. For a flight of length $\\ell$, the exponential probability density is$$p(\\ell)=\\frac{1}{\\lambda}e^{-\\ell/\\lambda}$$',
+          deep: 'For hard spheres, the collision rate depends on molecular speed. Combining flights at different speeds and across species gives a distribution that is only approximately exponential.',
+          advancedNote: [
+            {
+              title: 'Memoryless Property',
+              text: 'In the exponential model, a molecule that has already flown $x$ without a collision has the same chance of flying another $y$ as one just starting out. For a random free path $L$,$$P(L>x+y\\mid L>x)=P(L>y)$$This follows from the probability of travelling farther than $\\ell$ without a collision,$$P(L>\\ell)=e^{-\\ell/\\lambda}$$The memoryless property holds exactly for the model and only approximately for the simulated gas.',
+            },
+            {
+              title: 'Why one in twenty?',
+              text: 'Set the distance to three mean free paths, $\\ell=3\\lambda$. The exponential model gives$$P(L>3\\lambda)=e^{-3}\\approx0.0498$$So about 5% of flights exceed this distance. The measured fraction can vary from sample to sample.',
+            },
+          ],
           do: () => this.ask('orbit', 700, 80),
           pose: { yaw: 0.9, pitch: 0.35, dist: 120 },
         },
@@ -163,6 +173,7 @@ export class FollowChapter extends Chapter {
   private nHits = 0;
   private sumPath = 0;
   private startT = 0;
+  private gasCtl?: ReturnType<typeof choice<string>>;
   private viewCtl!: ReturnType<typeof choice<View>>;
   private o = [0, 0, 0];
   private show = { trail: true, vector: true, others: true };
@@ -255,7 +266,9 @@ export class FollowChapter extends Chapter {
       n: readout('Collisions so far'),
       lam: readout('Mean free path, so far', 'nm', { sym: '\\lambda' }),
       nu: readout('Collisions per nanosecond, so far', '', { sym: '\\nu' }),
-      th: readout('Theory for this species'),
+      meanSpeed: readout('Mean speed', 'm/s'),
+      meanPath: readout('Mean free path', 'nm'),
+      frequency: readout('Collision frequency', 'ns⁻¹'),
     });
     this.plot = new Plot({
       title: 'Free paths of all molecules in the box',
@@ -267,9 +280,19 @@ export class FollowChapter extends Chapter {
     this.listEl = h('div');
     const layer = (label: string, value: boolean, on: (v: boolean) => void) => toggle({ label, value, on }).el;
     this.pair = new CollisionView(this.app, () => this.next());
+    this.gasCtl = choice<string>({
+      label: 'Select molecule species',
+      value: '0',
+      wrap: true,
+      options: ['Nitrogen (N₂)', 'Oxygen (O₂)', 'Argon (Ar)'].map((label, i) => ({ label, id: String(i) })),
+      on: (id) => this.follow(this.pickSpecies(Number(id))),
+    });
+    this.syncSpecies();
     panel.append(
+      group(null, this.gasCtl.el),
       this.pair.info,
-      only('averages', group('Its averages', R.n.el, R.lam.el, R.nu.el, R.th.el)),
+      group('Theory in air · 20 °C, 1 atm', R.meanSpeed.el, R.meanPath.el, R.frequency.el),
+      only('averages', group('Its averages', R.n.el, R.lam.el, R.nu.el)),
       only('averages', group(null, this.plot.el)),
       only('averages', group('Its last collisions', this.listEl)),
       group('Your molecule', R.sp.el, R.v.el, R.e.el, R.s.el, R.nx.el),
@@ -278,10 +301,7 @@ export class FollowChapter extends Chapter {
         buttons(
           button('Next collision', () => this.next(), 'main'),
           button('Another molecule', () => {
-            const a = this.k;
-            do this.k = Math.floor(Math.random() * this.gas.N);
-            while (this.k === a);
-            this.begin();
+            this.follow(this.pickSpecies(this.gas.md.sp[this.k], this.k));
           }),
         ),
         this.viewCtl.el,
@@ -345,12 +365,27 @@ export class FollowChapter extends Chapter {
     if (this.app.topicId === 'flight' && (this.app.step <= 1 || this.app.step === 3)) this.badge.text = '';
     this.app.setBadge(this.badge);
   }
-  private pickSpecies(s: number): number {
+  private pickSpecies(s: number, except = -1): number {
     const md = this.gas.md;
-    let i = 0;
-    do i = Math.floor(Math.random() * md.n);
-    while (md.sp[i] !== s);
-    return i;
+    const candidates: number[] = [];
+    for (let i = 0; i < md.n; i++) if (md.sp[i] === s && i !== except) candidates.push(i);
+    return candidates[Math.floor(Math.random() * candidates.length)] ?? this.k;
+  }
+  private syncSpecies() {
+    const g = this.gas,
+      s = g.md.sp[this.k];
+    this.gasCtl?.set(String(s), true);
+    this.R.meanSpeed.set(int(g.cbar[s] * 1000));
+    this.R.meanPath.set(fmt(g.mfp(s)));
+    this.R.frequency.set(fmt(g.rate(s) * 1000));
+  }
+  private follow(k: number) {
+    if (this.replay) this.endReplay();
+    this.k = k;
+    this.begin();
+    this.syncSpecies();
+    this.ui();
+    if (this.examining) this.next();
   }
   private begin(): void {
     this.board.clear();
@@ -433,9 +468,11 @@ export class FollowChapter extends Chapter {
     this.startT = 0;
   }
   reset(): void {
+    const species = this.gas.md.sp[this.k];
     this.gas = GasBox.air(293.15, ATM, this.app.stage.quality.molecules, 1 + Math.floor(Math.random() * 1e6));
-    this.k = this.pickSpecies(0);
+    this.k = this.pickSpecies(species);
     this.warm();
+    this.syncSpecies();
     if (this.examining) this.next();
     this.setBadge();
   }
@@ -501,8 +538,7 @@ export class FollowChapter extends Chapter {
       }
     }
     if (b >= 0 && b !== this.k) {
-      this.k = b;
-      this.begin();
+      this.follow(b);
     }
   }
   /** Go back to just before a recorded collision and play it slowly. The run is deterministic, so it repeats exactly. */
@@ -885,7 +921,6 @@ export class FollowChapter extends Chapter {
     R.lam.set(this.nPath ? fmt(this.sumPath / this.nPath) : '–');
     const el = md.time - this.startT;
     R.nu.set(el > 1 && this.hist.length ? fmt((this.nHits / el) * 1000, 2) : '–');
-    R.th.set(`${fmt(g.mfp(s))} nm, ${fmt(g.rate(s) * 1000)} per ns`);
     if (this.allN > 40) {
       const x = Float64Array.from({ length: 40 }, (_, i) => (i + 0.5) * 7.5),
         y = this.allBins.map((b) => b / this.allN / 7.5),

@@ -25,17 +25,19 @@ export interface Step {
   more?: string;
   /** added for graduates: assumptions, limits, details */
   deep?: string;
-  advancedNote?: {
-    title: string;
-    text: string;
-    illustration?: () => HTMLElement;
-    relatedNote?: { id: string; topic: string; step: number; label: string };
-  };
+  advancedNote?: AdvancedNote | AdvancedNote[];
   do?: () => void;
   pose?: Pose;
   time?: number;
 }
 /** One subject of a chapter, explained in a few steps beside the scene. */
+export interface AdvancedNote {
+  title: string;
+  text: string;
+  illustration?: () => HTMLElement;
+  relatedNote?: { id: string; topic: string; step: number; label: string };
+}
+
 export interface Topic {
   id: string;
   /** heading of the explanation */

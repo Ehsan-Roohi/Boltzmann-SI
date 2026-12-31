@@ -717,21 +717,22 @@ export class App {
               ? h('div', { class: `eq ${cls}`, html: rich(p) })
               : h('p', { class: cls, html: rich(p.trim().replace(/\n/g, ' ')) }),
           );
-    const related = S.advancedNote?.relatedNote;
+    const notes = S.advancedNote ? [S.advancedNote].flat() : [];
     this.story.className = 'story lesson';
     clear(this.storyEl).append(
       h('h2', { html: rich(S.title) }),
       ...box(S.say),
       ...(lv > 1 && S.more ? box(S.more, 'more') : []),
       ...(lv > 2 && S.deep ? box(S.deep, 'more') : []),
-      ...(lv > 1 && S.advancedNote
-        ? [
-            h(
+      ...(lv > 1
+        ? notes.map((note) => {
+            const related = note.relatedNote;
+            return h(
               'details',
               { class: 'method-note' },
-              h('summary', null, S.advancedNote.title),
-              S.advancedNote.illustration?.(),
-              ...box(S.advancedNote.text),
+              h('summary', null, note.title),
+              note.illustration?.(),
+              ...box(note.text),
               related
                 ? h(
                     'button',
@@ -755,8 +756,8 @@ export class App {
                     related.label,
                   )
                 : null,
-            ),
-          ]
+            );
+          })
         : []),
       ...HISTORY.filter(
         (e) => e.lesson === c.id + '/' + T.id && (e.slide === undefined || e.slide === this.step + 1),
