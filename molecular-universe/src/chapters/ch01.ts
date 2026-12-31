@@ -139,7 +139,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
       },
       {
         title: 'Three lengths',
-        say: 'At 20 °C and 1 atm, the effective collision diameter of nitrogen is about 0.37 nm. The characteristic intermolecular spacing is 3.42 nm, about nine times that diameter. Between collisions a molecule travels about 66 nm on average. This average distance is called the **mean free path**. Much of what follows depends on it.',
+        say: 'At 20 °C and 1 atm, the effective collision diameter of nitrogen is about 0.37 nm. The characteristic intermolecular spacing is 3.42 nm, about nine times that diameter. Between collisions a molecule travels about 66 nm on average. This average distance is called the **mean free path**. Follow the gold molecule. It moves freely along each straight segment. At each turn, a white ring marks the pair in contact.',
         more: 'Because the three are so different, two molecules meet now and then, and three hardly ever. This is what makes a gas a gas.',
         deep: 'For hard spheres $\\lambda=1/(\\sqrt2\\,\\pi d^2n)$. The mean free path is inversely proportional to the density. At constant density it does not depend on temperature.',
         do: () => {
@@ -287,7 +287,7 @@ export class AirChapter extends Chapter {
       do: () => this.app.openTopic('zoom', 2),
     },
     {
-      say: 'Every sphere is now one molecule, at the true density of air. There are more than six thousand in a cube 64 nanometres wide.',
+      say: 'Each sphere represents one molecule. The box is sized to match the number density of air.',
       do: () => this.app.openTopic('zoom', 3),
     },
     {
@@ -1062,7 +1062,7 @@ export class AirChapter extends Chapter {
       w.lines.box(a, a, a, b, b, b, [1, 0.78, 0.4], e, 1.8);
       this.lab(
         'pk',
-        `${int(N)} molecules, packed: ${fmt(this.packInfo.side)} nm wide`,
+        `Packed sample: ${fmt(this.packInfo.side)} nm wide`,
         (a + b) / 2,
         b + 0.35,
         b,
@@ -1268,8 +1268,8 @@ export class AirChapter extends Chapter {
         this.apart > 0.3
           ? `**Each sphere is one molecule.** The three gases of the air at the same instant, each drawn in a box of its own, 3.5 times its true size.`
           : this.pack > 0.3
-            ? `**The same ${int(this.gas.N)} molecules, gathered by hand.** This move is an illustration, not a simulation.`
-            : `**Each ${this.z < -7.2 ? 'pair of atoms' : 'sphere'} is one molecule** of ${int(this.gas.N)} computed one by one, at the true density${this.z > -7.9 ? '; drawn a little larger than life' : ''}.`;
+            ? `**The same molecules, packed together.** This arrangement illustrates how little space the molecules occupy.`
+            : `**Each ${this.z < -7.2 ? 'pair of atoms' : 'sphere'} represents one molecule.** The simulation tracks each molecule individually at the number density of air.${this.z > -7.9 ? ' Molecules are enlarged for visibility.' : ''}`;
     }
     if (t !== this.lastBadge) {
       this.lastBadge = t;

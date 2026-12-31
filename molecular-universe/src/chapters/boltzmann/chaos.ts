@@ -194,7 +194,7 @@ export class ChaosScene extends Scene {
   badge(): Badge {
     return {
       kind: 'molecule',
-      text: `**Above, each sphere is one molecule**, drawn three times too large: ${int(this.g.N)} argon atoms at atmospheric pressure. Below, each point is one collision.`,
+      text: `**Above, each sphere represents one argon atom**, drawn at three times its true size. The gas is at atmospheric pressure. Below, each point is one collision.`,
     };
   }
   clock(): string {

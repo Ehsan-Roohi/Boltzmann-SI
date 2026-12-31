@@ -492,7 +492,7 @@ export class MaxwellChapter extends Chapter {
     } else this.iso = null;
     this.badge = {
       kind: 'molecule',
-      text: `**Each sphere is one molecule.** ${int(N)} molecules of ${g.name.toLowerCase()} in ${fmt(this.gas.L[0], 3)} nm; drawn ${this.mag} times their true size.`,
+      text: `**Each sphere is one molecule.** The ${g.name.toLowerCase()} molecules in this ${fmt(this.gas.L[0], 3)} nm box are drawn at ${this.mag} times their true size.`,
     };
     this.app.setBadge(this.badge);
   }

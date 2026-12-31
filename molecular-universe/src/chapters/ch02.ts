@@ -303,7 +303,7 @@ export class FollowChapter extends Chapter {
     const L = this.gas.L[0];
     this.badge = {
       kind: 'molecule',
-      text: `**Each sphere is one molecule.** ${int(this.gas.N)} molecules of air at 20 °C and 1 atm, in a periodic box ${fmt(L, 3)} nm wide${this.mag > 1 ? `; spheres drawn ${this.mag} times their true size` : ''}.`,
+      text: `**Each sphere is one molecule.** Air at 20 °C and 1 atm in a periodic box ${fmt(L, 3)} nm wide${this.mag > 1 ? `; spheres drawn ${this.mag} times their true size` : ''}.`,
     };
     this.app.setBadge(this.badge);
   }

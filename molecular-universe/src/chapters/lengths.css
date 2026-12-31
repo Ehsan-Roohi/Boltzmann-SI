@@ -89,11 +89,39 @@
   }
 }
 @container (width < 235px) {
-  .length-row > div:first-child { width: 30%; }
-  .length-row b { font-size: 10px; }
-  .length-row strong { font-size: 12px; }
+  .length-row > div:first-child {
+    width: 30%;
+  }
+  .length-row b {
+    font-size: 10px;
+  }
+  .length-row strong {
+    font-size: 12px;
+  }
 }
 @container (height < 195px) {
-  .length-row b { font-size: 11px; }
-  .length-row strong { font-size: 13px; margin:0; }
+  .length-row b {
+    font-size: 11px;
+  }
+  .length-row strong {
+    font-size: 13px;
+    margin: 0;
+  }
+}
+.flight-state {
+  display: block;
+  color: #ffdc8d;
+  font-size: clamp(11px, min(3.55cqw, 3.8cqh), 17px);
+  font-weight: 600;
+}
+.length-row:last-child small {
+  display: none;
+}
+@container (height < 220px) {
+  .length-row:last-child strong {
+    margin: 0;
+  }
+  .flight-state {
+    font-size: 10px;
+  }
 }

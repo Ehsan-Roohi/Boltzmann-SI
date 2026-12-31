@@ -45,7 +45,7 @@ export class EntropyChapter extends Chapter {
         {
           title: 'All on the left',
           say: 'A box with a partition in the middle. On the left there is gas, on the right there is nothing. The molecules fly about, hit each other and bounce off the partition. The scale below the box shows where the gas is. At the moment its pointer is at the far left.',
-          more: 'More than a thousand molecules of nitrogen at room temperature, computed one by one. Every collision is calculated exactly.',
+          more: 'The simulation tracks individual nitrogen molecules at room temperature. Every collision is calculated exactly.',
           do: () => this.ask({}),
         },
         {
@@ -533,7 +533,7 @@ export class EntropyChapter extends Chapter {
           ? '**Each small box is one arrangement of four molecules.** Every colour is one molecule.'
           : this.few
             ? `**Each sphere is one molecule.** Only ${this.few} in the whole box, drawn nine times true size.`
-            : `**Each sphere is one molecule**, ${int(this.N)} in all, at three atmospheres when spread out; drawn four times true size.`,
+            : `**Each sphere represents one molecule**, drawn at four times its true size. The gas pressure is three atmospheres when spread out.`,
     };
     this.app.setBadge(this.badge);
     this.R.e.set('–', '');

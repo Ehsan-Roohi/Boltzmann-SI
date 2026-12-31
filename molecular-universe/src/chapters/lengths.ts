@@ -21,14 +21,28 @@ const cube = `<g stroke="#75deff" stroke-width="1.3" stroke-linejoin="round" fil
 <circle cx="91" cy="48.5" r="11" fill="url(#len-blue)"/>
 <g transform="translate(46 95) rotate(8.67)" stroke="white" fill="white">
 <path d="M0 -9V5M60 -9V5M0 0H60"/><path d="M0 0l6 -3v6zM60 0l-6 -3v6z"/></g>`;
-const flight = `<g fill="url(#len-blue)">
-<circle cx="10" cy="86" r="7"/><circle cx="50" cy="16" r="7"/><circle cx="108" cy="98" r="7"/><circle cx="167" cy="33" r="7"/>
-<circle cx="12" cy="35" r="5"/><circle cx="69" cy="89" r="5"/><circle cx="100" cy="28" r="6"/><circle cx="158" cy="86" r="5"/></g>
-<path d="M20 76L50 30L108 84L157 43" fill="none" stroke="#ffd378" stroke-width="1.5" stroke-dasharray="3 4" opacity=".58"/>
-<path class="flight-line" d="M20 76L50 30L108 84L157 43" fill="none" stroke="#ffce59" stroke-width="2" pathLength="1" stroke-dasharray="1"/>
-<g fill="#fff1ba"><circle cx="20" cy="76" r="2.6"/><circle cx="50" cy="30" r="2.6"/><circle cx="108" cy="84" r="2.6"/><circle cx="157" cy="43" r="2.6"/></g>
-<circle class="flight-flash" r="10" fill="none" stroke="#ffe592" stroke-width="2"/>
-<circle class="flight-dot" r="7" fill="url(#len-gold)"/>`;
+// Equal masses exchange normal velocities at contact. The tracked molecule
+// keeps its horizontal speed. Each blue partner enters and leaves vertically.
+const stops = [
+  [24, 76],
+  [58, 40],
+  [113, 76],
+  [155, 40],
+];
+const hold = 0.88,
+  speed = 30;
+const arrivals = stops.map(([x], i) => (x - stops[0][0]) / speed + i * hold);
+const cycle = arrivals[3] + hold;
+const flight = `<g fill="url(#len-blue)" opacity=".34">
+<circle cx="18" cy="24" r="7"/><circle cx="67" cy="93" r="7"/><circle cx="109" cy="22" r="7"/><circle cx="159" cy="93" r="7"/></g>
+<polyline points="${stops.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#ffd378" stroke-width="1.5" stroke-dasharray="3 4" opacity=".58"/>
+<polyline class="flight-line" fill="none" stroke="#ffce59" stroke-width="2.4"/>
+${stops.map(() => '<circle class="flight-partner" r="10" fill="url(#len-blue)" stroke="#97eaff" stroke-width="1.5"/>').join('')}
+<circle class="flight-dot" r="10" fill="url(#len-gold)"/>
+<g class="flight-flash">
+<ellipse rx="17" ry="25" fill="none" stroke="white" stroke-width="2"/>
+<path d="M-8 0L-2 -2L0 -6L2 -2L8 0L2 2L0 6L-2 2Z" fill="white"/>
+</g>`;
 
 export class Lengths {
   private values = ['d', 'δ', 'λ'].map(() => h('strong'));
@@ -63,10 +77,13 @@ export class Lengths {
   private dot = this.el.querySelector<SVGElement>('.flight-dot')!;
   private line = this.el.querySelector<SVGElement>('.flight-line')!;
   private flash = this.el.querySelector<SVGElement>('.flight-flash')!;
-  private time = 3.6;
+  private partners = this.el.querySelectorAll<SVGElement>('.flight-partner');
+  private state = h('span', { class: 'flight-state' });
+  private time = arrivals[1];
   private layoutKey = '';
   constructor(private app: App) {
     this.el.hidden = true;
+    this.values[2].after(this.state);
     app.addExtra(this.el);
   }
   valuesAt(d: number, spacing: number, path: number) {
@@ -97,24 +114,31 @@ export class Lengths {
       });
       this.layoutKey = key;
     }
-    if (!REDUCED) this.time = (this.time + dt) % 4.65;
-    const t = Math.min(3.6, this.time);
-    const k = Math.min(2, Math.floor(t / 1.2)),
-      u = t / 1.2 - k;
-    const points = [
-      [20, 76],
-      [50, 30],
-      [108, 84],
-      [157, 43],
-    ];
-    const [x, y] = points[k],
-      [X, Y] = points[k + 1];
-    this.dot.setAttribute('transform', `translate(${x + (X - x) * u} ${y + (Y - y) * u})`);
-    const steps = [0, 0.277, 0.677, 1];
-    this.line.style.strokeDashoffset = String(1 - steps[k] - (steps[k + 1] - steps[k]) * u);
-    const hit = Math.min(3, Math.floor(this.time / 1.2)),
-      age = this.time - 1.2 * hit;
-    this.flash.setAttribute('transform', `translate(${points[hit].join(' ')}) scale(${0.65 + age * 2})`);
-    this.flash.style.opacity = String(REDUCED ? 0 : Math.max(0, 1 - age * 3.5));
+    if (!REDUCED) this.time = (this.time + dt) % cycle;
+    const t = this.time;
+    const k = t >= arrivals[3] ? 3 : t >= arrivals[2] ? 2 : t >= arrivals[1] ? 1 : 0;
+    const [x, y] = stops[k];
+    const elapsed = t - arrivals[k];
+    const contact = elapsed < hold;
+    const dx = Math.max(0, elapsed - hold) * speed;
+    const dy = contact ? 0 : (dx * (stops[k + 1][1] - y)) / (stops[k + 1][0] - x);
+    const point = [x + dx, y + dy];
+    this.dot.setAttribute('transform', `translate(${point.join(' ')})`);
+    this.line.setAttribute('points', [...stops.slice(0, k + 1), point].map((p) => p.join(',')).join(' '));
+    this.partners.forEach((partner, j) => {
+      const [px, py] = stops[j],
+        sign = j % 2 === 0 ? 1 : -1;
+      const before = t < arrivals[j];
+      const other = before ? stops[j + 1] : stops[j - 1];
+      const normalSpeed = other ? speed * Math.abs((other[1] - py) / (other[0] - px)) : speed;
+      const gap = Math.max(0, arrivals[j] - t, t - arrivals[j] - hold) * normalSpeed;
+      partner.setAttribute('cy', String(py + sign * (20 + gap)));
+      partner.setAttribute('cx', String(px));
+      partner.style.opacity = String(Math.max(0, 1 - gap / 28));
+    });
+    this.flash.setAttribute('transform', `translate(${x} ${y + (k % 2 === 0 ? 10 : -10)})`);
+    this.flash.style.opacity = contact ? '1' : '0';
+    const label = contact ? 'Collision' : 'Free flight';
+    if (this.state.textContent !== label) this.state.textContent = label;
   }
 }
