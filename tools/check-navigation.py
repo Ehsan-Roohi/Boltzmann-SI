@@ -38,7 +38,15 @@ with sync_playwright() as pw:
                 text=page.locator('#tx-status').inner_text()
                 assert 'undefined' not in text and ' ms.' in text
                 ext=picker.locator('option:checked').get_attribute('data-cells')
-                assert bool(ext)==('feature/' in page.locator('#tx-package').get_attribute('href'))
+                archive=page.locator('#tx-package').get_attribute('href')
+                if ext:
+                    assert archive.endswith('/58fcbedb5655b5095a21b6e615f54c6e5998a45d.zip')
+                    assert '--compile' in text
+                else:
+                    assert archive.endswith('/refs/heads/main.zip')
+            page.goto(root+path+'#all-costs',wait_until='domcontentloaded')
+            page.wait_for_selector('#all-costs[open]')
+            assert page.locator('#all-costs tbody tr').count()==21
         for width in (1280,851,768,390,320):
             page.set_viewport_size(dict(width=width,height=850))
             page.wait_for_timeout(85)

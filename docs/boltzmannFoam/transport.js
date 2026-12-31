@@ -9,17 +9,18 @@
   for (const row of document.querySelectorAll('#all-costs tbody tr')) {
     times.set(row.dataset.scheme,row.cells[3].textContent.trim());
   }
-  const base = 'https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/heads/';
+  const base = 'https://github.com/Ehsan-Roohi/boltzmannFoam/archive/';
+  const tested = '58fcbedb5655b5095a21b6e615f54c6e5998a45d';
   function show() {
     const option = pick.selectedOptions[0];
     const key = option.value;
     const cells = option.dataset.cells;
     code.textContent = 'boltzmannRun cylinder --scheme ' + key +
       ' --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-' + key;
-    link.href = base + (cells ? 'feature/kinetic-face-reconstruction' : 'main') + '.zip';
-    link.textContent = cells ? 'Experimental source (ZIP) ↓' : 'Download main (ZIP) ↓';
+    link.href = base + (cells ? tested : 'refs/heads/main') + '.zip';
+    link.textContent = cells ? 'Tested source (ZIP) ↓' : 'Download main (ZIP) ↓';
     const label = cells
-      ? "Experimental source build. Both directions require "+cells+" aligned cells. Other faces use van Albada."
+      ? "Experimental. Build with --compile for steady flows. Both directions require "+cells+" aligned cells. Other faces use van Albada."
       : "Standard option on main. The v0.15.1 tag predates the selector.";
     status.textContent = label+" Median for this cylinder on the Ubuntu runner was "+times.get(key)+" ms.";
     copy.textContent = 'Copy command';
@@ -39,5 +40,10 @@
   }
   const request = new URLSearchParams(location.search).get("scheme");
   if (times.has(request)) pick.value = request;
+  function openTable() {
+    if (location.hash === '#all-costs') document.getElementById('all-costs').open = true;
+  }
+  window.addEventListener('hashchange', openTable);
+  openTable();
   show();
 })();
