@@ -540,7 +540,10 @@ export class App {
       chapter: this.current,
       topic: this.topicId,
       step: this.step,
-      notes: Array.from(this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note'), (note) => note.open),
+      notes: Array.from(
+        this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note, .method-note'),
+        (note) => note.open,
+      ),
       bodyScroll: this.storyEl.scrollTop,
       panelScroll: this.panelScroll.scrollTop,
     });
@@ -554,7 +557,7 @@ export class App {
     await this.goto(saved.chapter.id, true);
     if (this.current !== saved.chapter) return;
     if (saved.topic !== this.topicId || saved.step !== this.step) this.openTopic(saved.topic, saved.step);
-    this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note').forEach((note, i) => {
+    this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note, .method-note').forEach((note, i) => {
       note.open = !!saved.notes[i];
     });
     this.layout();
@@ -714,6 +717,7 @@ export class App {
               ? h('div', { class: `eq ${cls}`, html: rich(p) })
               : h('p', { class: cls, html: rich(p.trim().replace(/\n/g, ' ')) }),
           );
+    const related = S.advancedNote?.relatedNote;
     this.story.className = 'story lesson';
     clear(this.storyEl).append(
       h('h2', { html: rich(S.title) }),
@@ -728,6 +732,29 @@ export class App {
               h('summary', null, S.advancedNote.title),
               S.advancedNote.illustration?.(),
               ...box(S.advancedNote.text),
+              related
+                ? h(
+                    'button',
+                    {
+                      type: 'button',
+                      class: 'btn related-note',
+                      onclick: async () => {
+                        if (this.busy) return;
+                        await this.goto(related.id);
+                        if (this.current?.id !== related.id) return;
+                        this.openTopic(related.topic, related.step);
+                        const note = this.storyEl.querySelector<HTMLDetailsElement>('.method-note');
+                        if (note) {
+                          note.open = true;
+                          this.layout();
+                          note.querySelector('summary')?.focus({ preventScroll: true });
+                          note.scrollIntoView({ block: 'start' });
+                        }
+                      },
+                    },
+                    related.label,
+                  )
+                : null,
             ),
           ]
         : []),

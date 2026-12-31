@@ -91,7 +91,12 @@ export class FollowChapter extends Chapter {
           title: 'How far, how often?',
           say: 'The instruments add up what your molecule has done so far: how long its flights were and how often it collided. After ten collisions the averages still jump about. After a few hundred they settle near **66 nanometres** and **seven collisions per nanosecond**. Theory gives the same numbers.',
           more: '$$\\lambda=\\frac{1}{\\sqrt2\\,\\pi d^2 n},\\qquad \\nu=\\frac{\\bar c}{\\lambda}$$ $\\lambda$ is the mean free path, $\\nu$ the collision frequency. The formula holds for one gas of hard spheres.',
-          deep: 'For species $p$ of a mixture, $\\nu_p=\\sum_q n_q\\,\\pi d_{pq}^2\\sqrt{8kT/\\pi m_{pq}}$ and $\\lambda_p=\\bar c_p/\\nu_p$. At this density the Enskog correction to the rate is below 0.2 %.',
+          deep: 'For species $p$ of a mixture, $\\nu_p=\\sum_q n_q\\,\\pi d_{pq}^2\\sqrt{8kT/\\pi m_{pq}}$ and $\\lambda_p=\\bar c_p/\\nu_p$.',
+          advancedNote: {
+            title: 'What is the Enskog correction?',
+            text: 'Hard spheres cannot overlap. This excluded volume makes it more likely to find another molecule just at contact than the dilute-gas formula assumes. The **Enskog correction** accounts for the resulting increase in collision frequency.\n\nFor identical hard spheres, the contact factor $\\chi$ multiplies the dilute-gas rate:$$\\nu_E=\\chi\\nu_B$$The Carnahan–Starling approximation uses the fraction $\\phi$ of space occupied by the spheres:$$\\chi=\\frac{1-\\phi/2}{(1-\\phi)^3}$$At 20 °C and 1 atm, $\\phi\\approx0.00066$. Treating the air molecules as equal spheres gives$$(\\chi-1)\\times100\\%\\approx0.165\\%$$That is **less than 0.2%**. A mixture calculation uses a separate contact factor for each species pair. The simulation already tracks contact between finite spheres, so no extra multiplier is applied to the recorded collisions.',
+            relatedNote: { id: 'air', topic: 'empty', step: 1, label: 'Chapter 1 · Excluded volume' },
+          },
           do: () => this.ask('orbit', 700, 80),
           pose: { yaw: 0.7, pitch: 0.35, dist: 120 },
         },
