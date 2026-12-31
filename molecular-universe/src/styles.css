@@ -1329,18 +1329,74 @@ table.tab {
   border: 3px solid var(--navy);
   box-shadow: 0 0 0 1px var(--ink);
 }
-.ruler .now {
+.air-height {
   position: absolute;
-  right: 28px;
-  transform: translateY(-50%);
-  font-weight: 600;
-  font-size: 15px;
-  background: rgba(8, 19, 40, 0.85);
-  padding: 2px 8px;
-  border-radius: 3px;
-  white-space: nowrap;
+  right: calc(var(--panel) + 10px);
+  top: 5px;
+  bottom: 5px;
+  z-index: 5;
+  width: 1px;
+  background: #91e8d8a6;
+  color: #a0f4e3;
+  pointer-events: none;
 }
-
+.air-height::before,
+.air-height::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: -3px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(-45deg);
+}
+.air-height::after {
+  bottom: 0;
+  transform: rotate(135deg);
+}
+.air-height span {
+  position: absolute;
+  top: 34%;
+  right: 0;
+  transform: translate(50%, -50%) rotate(-90deg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #081326;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.air-height strong {
+  font-size: 14px;
+}
+.shut .air-height,
+.touring .air-height {
+  right: 11px;
+}
+.opening .air-height,
+.bare .air-height,
+.apart .air-height {
+  display: none;
+}
+#app .ruler {
+  margin-right: 15px;
+}
+@media (max-width: 820px) and (min-height: 501px) {
+  .air-height,
+  .shut .air-height,
+  .touring .air-height {
+    right: 6px;
+  }
+  .air-height span {
+    top: 25%;
+    right: 6px;
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}
 @media (max-width: 1080px) {
   .levels label {
     padding: 7px 7px;
@@ -2552,4 +2608,40 @@ strong.loss {
 }
 .angle-counts b {
   color: #84d7ff;
+}
+
+.label.air-sample {
+  width: 23px;
+  height: 23px;
+  border: 2px solid #ffcf65;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #07132699;
+}
+.air-sample::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  bottom: 100%;
+  left: 50%;
+  border-left: 1px solid #ffcf65;
+}
+.air-sample::after {
+  content: attr(data-caption);
+  position: absolute;
+  bottom: calc(100% + 17px);
+  left: -40px;
+  color: #ffda84;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #071326ed;
+}
+.label.air-scale {
+  border: solid #76efbf;
+  border-width: 0 2px 2px;
+  text-align: center;
+  font-weight: 600;
+  color: #76efbf;
+  height: 11px;
+  line-height: 0;
+  background: #07132680;
 }

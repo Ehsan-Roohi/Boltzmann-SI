@@ -54,12 +54,13 @@ const TOPICS = (c: AirChapter): Topic[] => [
       {
         title: 'A grain of pollen',
         say: 'As you zoom into the sunbeam, the dust you see is illustrative. The specks are much larger than individual air molecules.\n\nThe picture is now a tenth of a millimetre high. The round grain is pollen, 30 micrometres across, less than half as wide as a hair. It looks like nothing, and yet the air that would fit into its place contains 350 billion molecules.',
-        do: () => c.go(-3.95, 4),
+        do: () => c.go(-4, 4),
       },
       {
-        title: 'Where light ends',
-        say: 'This picture is as high as one wave of green light is long, half a thousandth of a millimetre. No microscope can show anything smaller with light. From here on you see a **calculation**. Each pale dot stands for many molecules and is placed at random.',
-        do: () => c.go(-6.25, 4),
+        title: 'Air at the nanoscale',
+        say: 'The **vertical arrow** measures the full view from top to bottom. At this zoom, that distance is **500 nm**, about one wavelength of green light. The green bar spans 100 nm.\n\nThe large grey spheres are soot particles, about 30 nm across, formed when fuel burns incompletely.\n\nAn ordinary light microscope cannot resolve individual air molecules. From here on, the picture comes from a **computer calculation**. Each tiny blue dot represents many molecules. The yellow ring marks one example. The dots are placed at random to show how air fills the space.',
+        more: 'Divide the number of air molecules in the model volume by the number of dots to get the count per dot. At 20 °C and 1 atm, about 27 million molecules are represented by 4,200 dots. The molecules do not gather into clumps at the dots.',
+        do: () => c.go(Math.log10(500e-9), 4),
       },
       {
         title: 'Every sphere is a molecule',
@@ -197,6 +198,8 @@ export class AirChapter extends Chapter {
   private factor = 1;
   private playing = true;
   private dots!: Cloud;
+  private sample!: LabelHandle;
+  private scaleBar!: LabelHandle;
   private dotSeed!: Float32Array;
   private micro = new THREE.Group();
   private objs: {
@@ -266,7 +269,7 @@ export class AirChapter extends Chapter {
       do: () => this.app.openTopic('zoom', 1),
     },
     {
-      say: 'Particles smaller than the wavelength of light cannot be seen with light. From here on the picture is calculated.',
+      say: 'The large grey spheres are soot. The small blue dots represent the surrounding air. The ring marks one example.',
       do: () => this.app.openTopic('zoom', 2),
     },
     {
@@ -302,6 +305,9 @@ export class AirChapter extends Chapter {
     };
     st.onRender = (g) => this.draw(g);
     this.pen = new Pen(this.app);
+    this.sample = st.label('', new THREE.Vector3(), 'air-sample');
+    this.scaleBar = st.label('100 nm', new THREE.Vector3(), 'air-scale');
+    this.sample.show = this.scaleBar.show = false;
     this.dots = new Cloud(NDOT * 3, { minPx: 1.15, flat: 1 });
     root.add(this.dots.mesh, this.micro);
     this.dotSeed = new Float32Array(NDOT * 3);
@@ -477,8 +483,10 @@ export class AirChapter extends Chapter {
         ),
       );
     this.knob = h('i', { class: 'knob' });
-    this.now = h('span', { class: 'now' });
-    el.append(this.now);
+    this.now = h('strong', null);
+    this.app.addExtra(
+      h('div', { class: 'air-height', 'aria-hidden': 'true' }, h('span', null, 'Full height', this.now)),
+    );
     bar.append(this.knob);
     const at = (e: PointerEvent) => {
       const b = bar.getBoundingClientRect();
@@ -1080,7 +1088,12 @@ export class AirChapter extends Chapter {
     if (l.el.textContent !== s) l.el.textContent = s;
   }
   /** Dots placed at random with a fixed number per octave of scale. Each stands for n V / N molecules. */
+  private get guiding(): boolean {
+    return this.app.topicId === 'zoom' && this.app.step === 2 && Math.abs(this.z - Math.log10(500e-9)) < 0.015;
+  }
   private dotsLayer(S: number, W: number): void {
+    this.sample.show = this.scaleBar.show = false;
+    const guide = this.guiding;
     const D = this.dots,
       n = this.gas.n * 1e-27,
       f = Math.log2((W * 1e9) / 64) + 1.15;
@@ -1098,7 +1111,7 @@ export class AirChapter extends Chapter {
     let best = 0;
     for (let q = Math.floor(f) - 1; q <= Math.floor(f) + 1; q++) {
       if (q < 0) continue;
-      const w = Math.max(0, 1 - Math.abs(q - f) / 1.5) * on;
+      const w = guide ? Number(q === Math.round(f)) : Math.max(0, 1 - Math.abs(q - f) / 1.5) * on;
       if (w <= 0.01) continue;
       const L = 64 * Math.pow(2, q),
         ro = (q % 3) * NDOT * 0,
@@ -1113,11 +1126,52 @@ export class AirChapter extends Chapter {
         const a = this.dotSeed[3 * i + ro],
           y = this.dotSeed[3 * i + 1],
           b = this.dotSeed[3 * i + 2];
-        D.put(c, (a * cs - b * sn) * L * S, y * L * S, (a * sn + b * cs) * L * S, 0.004);
-        D.setColor(c++, [0.72, 0.83, 0.96], w);
+        D.put(c, (a * cs - b * sn) * L * S, y * L * S, (a * sn + b * cs) * L * S, guide ? 0.014 : 0.004);
+        D.setColor(c++, guide ? [0.2, 0.69, 1] : [0.72, 0.83, 0.96], w);
       }
     }
+    if (guide && c) this.markSample(S);
     D.commit(c);
+  }
+  private markSample(S: number): void {
+    const st = this.app.stage,
+      cam = st.camera,
+      f = this.free();
+    const top = st.inset.top,
+      available = st.height - top - st.inset.bottom;
+    const x = f.left + f.width * 0.23,
+      y = top + available * 0.39;
+    const v = new THREE.Vector3(),
+      D = this.dots;
+    let best = Infinity,
+      at = -1;
+    // Pick a real, foreground sample near the clear area beside the soot.
+    for (let i = 0; i < NDOT; i++) {
+      v.fromArray(D.pos, 4 * i);
+      if (v.distanceToSquared(cam.position) > cam.position.lengthSq()) continue;
+      const p = st.projectPoint(v);
+      if (p.z < -1 || p.z > 1) continue;
+      const d = (p.x - x) ** 2 + (p.y - y) ** 2;
+      if (d < best) {
+        best = d;
+        at = i;
+      }
+      if (d < 36) break;
+    }
+    if (at >= 0) {
+      this.sample.at.fromArray(D.pos, 4 * at);
+      this.sample.show = true;
+      D.pos[at * 4 + 3] = 0.032;
+      const caption = '1 dot ≈ ' + int(+this.stood.toPrecision(2)) + ' molecules';
+      if (this.sample.el.dataset.caption !== caption) this.sample.el.dataset.caption = caption;
+    }
+    // Project 100 nm at the depth of the centre of the scene.
+    const px = (st.height * cam.projectionMatrix.elements[5]) / (2 * cam.position.length());
+    const width = 100 * S * px;
+    this.scaleBar.show = true;
+    this.scaleBar.el.style.width = width + 'px';
+    this.scaleBar.dx = f.left + Math.max(width / 2 + 8, f.width * 0.28) - f.axis;
+    this.scaleBar.dy = available * 0.23;
   }
   private objects(U: number, W: number): void {
     const night = smooth(-5.6, -6.6, this.z);
@@ -1145,12 +1199,11 @@ export class AirChapter extends Chapter {
   private hud(W: number): void {
     const p = ((TOP - this.z) / (TOP - BOTTOM)) * 100;
     this.knob.style.top = `${p}%`;
-    this.now.style.top = `${p}%`;
-    const s = `${eng(W, 'm', 2)} high`;
+    const s = eng(W, 'm', 3);
     if (this.now.textContent !== s) {
       this.now.textContent = s;
       this.ruler.setAttribute('aria-valuenow', this.z.toFixed(2));
-      this.ruler.setAttribute('aria-valuetext', s);
+      this.ruler.setAttribute('aria-valuetext', 'Full field height: ' + s);
     }
     for (const m of this.ruler.querySelectorAll<HTMLElement>('.mk')) {
       const d = Math.abs(parseFloat(m.style.top) - p);
@@ -1159,7 +1212,7 @@ export class AirChapter extends Chapter {
     if (this.frameN % 8 !== 0) return;
     let k: typeof this.badge.kind = 'room',
       t: string;
-    if (this.z > -2.2) t = '';
+    if (this.z > -2.2 || (this.app.topicId === 'zoom' && this.app.step === 2)) t = '';
     else if (this.z > -5.75) {
       k = 'illustration';
       t = '**Shapes are illustrative, sizes are real.** Molecules are far too small and too many to show yet.';
