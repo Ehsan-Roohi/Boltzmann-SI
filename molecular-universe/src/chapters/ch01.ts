@@ -68,10 +68,6 @@ const TOPICS = (c: AirChapter): Topic[] => [
         title: 'Every sphere is a molecule',
         say: 'In the previous view, each blue dot represented about 6,400 air molecules at 20 °C and 1 atm. Now we have zoomed in far enough for each sphere to represent just **one molecule**.\n\nBlue spheres represent [[#9db8f2|nitrogen]] molecules (N₂), pink spheres represent [[#f2868b|oxygen]] molecules (O₂), and green spheres represent [[#8fe0b0|argon]] atoms (Ar).\n\nThe computer tracks each molecule individually, using distances and speeds consistent with real air under these conditions. The molecules are drawn slightly larger than their actual size to make them easier to see.',
         more: 'This simulation uses the **hard-sphere model**. Real molecules have no sharply defined boundary, so the effective collision diameter is chosen to reproduce the measured viscosity of the gas.\n\nFor hard spheres, the effective collision diameter is given by$$d^2=\\frac{5}{16\\mu}\\sqrt{\\frac{m k_B T}{\\pi}}$$Here $d$ is the effective collision diameter, $m$ the mass of one molecule, $k_B$ the Boltzmann constant, $T$ the absolute temperature and $\\mu$ the dynamic viscosity of the gas.\n\nThe effective collision diameter depends on the collision model. Different models may require different diameters to reproduce the same viscosity.',
-        advancedNote: {
-          title: 'Event-driven molecular dynamics (EDMD)',
-          text: 'The computer uses event-driven molecular dynamics to track the molecules. Between collisions, each molecule travels in a straight line at constant velocity. The computer calculates when the next collision will occur, then updates the velocities of the colliding molecules using conservation of momentum and energy.',
-        },
         do: () => c.go(-7.12, 4),
       },
       {

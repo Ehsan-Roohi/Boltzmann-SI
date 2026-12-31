@@ -1,3 +1,4 @@
+import { CollisionView } from './collisionView';
 import * as THREE from 'three';
 import { Chapter, type Region, type Topic, type TourStep } from '../app/chapter';
 import { GasBox } from '../app/gasbox';
@@ -40,16 +41,16 @@ export class FollowChapter extends Chapter {
       title: 'Follow a single molecule',
       steps: [
         {
-          title: 'This is your molecule',
-          say: 'The sphere with the ring is one nitrogen molecule of ordinary air. It stays in the middle of the picture and everything else moves past it. The arrow is its velocity, the line behind it is the way it has come. Colours show the speed: [[#45bfe6|slow]], [[#f4f1e8|average]], [[#ffb23e|fast]]. Tap another molecule to follow that one.',
-          deep: 'This is event-driven molecular dynamics of a mixture of hard spheres. Every sphere is one molecule, and nothing is drawn at random after the start. Spheres are drawn at twice their true size.',
+          title: 'Follow a single molecule',
+          say: 'The ring marks the molecule we are following. We start with a nitrogen molecule in air.\n\nThe camera moves with the selected molecule. That is why it stays in the centre of the picture while the other molecules move relative to it.\n\nThe arrow shows its instantaneous velocity. The line behind it traces the path it has travelled. Colours indicate speed: [[#45bfe6|slow]], [[#f4f1e8|average]] and [[#ffb23e|fast]].\n\nSelect another molecule to follow it.',
+          more: 'This simulation uses **event-driven molecular dynamics (EDMD)** to track a mixture of hard spheres.\n\nBetween collisions, each molecule moves in a straight line at constant velocity. The computer predicts the time of the next collision and updates the velocities of both molecules using conservation of momentum and kinetic energy.\n\nOnce the initial positions and velocities are set, the motion is **deterministic**. Classical mechanics determines the paths, which molecules collide and when. No random choices are made in those steps.',
           do: () => this.ask('orbit', 25),
           pose: { yaw: 0.7, pitch: 0.32, dist: 13 },
         },
         {
           title: 'Straight on, until it hits another one',
-          say: 'Nothing pushes a molecule while it flies, so its path is a straight line. Then it touches the partner with the bright rim. The label counts down the time to the contact. In the collision both change direction and speed. Press **Next collision** for the next one.',
-          more: 'Between collisions there is no force. The moment of contact is the root of a quadratic equation, so the computer knows the next partner before it arrives. Momentum and energy of the pair stay the same.',
+          say: 'The view now stays fixed during each encounter. Follow [[#ffcf60|A, the gold molecule]], and [[#53e5ed|B, its collision partner]]. Both move in straight lines until they touch.\n\nThe arrows show velocity. Dashed lines trace the approach and solid lines show the outgoing paths. At contact, the white dot marks where the surfaces meet.\n\nSelect **Before**, **At contact** or **After** to examine each stage. **Replay** repeats this collision. **Next collision** follows A to its next encounter.',
+          more: 'The time of contact is the first approaching solution of a quadratic equation for the separation of the two centres. Until another collision intervenes, the velocities are constant. The impulse acts along the line joining the centres. Total momentum and kinetic energy of the pair are conserved.',
           do: () => {
             this.ask('orbit', 25);
             this.next();
@@ -106,6 +107,10 @@ export class FollowChapter extends Chapter {
   private gas!: GasBox;
   private k = 0;
   private view: View = 'orbit';
+  private pair!: CollisionView;
+  private get examining() {
+    return !!this.pair && !this.pair.el.hidden;
+  }
   private playing = true;
   private rate = 25;
   private slowNear = true;
@@ -146,14 +151,15 @@ export class FollowChapter extends Chapter {
   private show = { trail: true, vector: true, others: true };
 
   transport = {
-    playing: () => this.playing,
+    playing: () => (this.examining ? this.pair.running : this.playing),
     toggle: () => {
+      if (this.examining) return this.pair.toggle();
       this.playing = !this.playing;
       this.hold = 0;
     },
     step: () => this.next(),
     stepTitle: 'Go to the next collision',
-    back: () => this.replayIndex(this.hist.length - 1),
+    back: () => (this.examining ? this.pair.replay() : this.replayIndex(this.hist.length - 1)),
     backTitle: 'Replay the last collision',
     rate: {
       min: 0.2,
@@ -242,7 +248,9 @@ export class FollowChapter extends Chapter {
     this.plots.push(this.plot);
     this.listEl = h('div');
     const layer = (label: string, value: boolean, on: (v: boolean) => void) => toggle({ label, value, on }).el;
+    this.pair = new CollisionView(this.app, () => this.next());
     panel.append(
+      this.pair.info,
       only('averages', group('Its averages', R.n.el, R.lam.el, R.nu.el, R.th.el)),
       only('averages', group(null, this.plot.el)),
       only('averages', group('Its last collisions', this.listEl)),
@@ -290,10 +298,20 @@ export class FollowChapter extends Chapter {
         ),
       ),
     );
+    for (const child of [R.sp.el.parentElement!, this.viewCtl.el.closest('.grp')!, panel.lastElementChild!])
+      child.classList.add('pair-normal');
     this.setBadge();
     this.list();
   }
+  onTopic(id: string, step: number) {
+    this.pair.open(id === 'flight' && step === 1);
+    this.app.root.classList.toggle('follow-intro', id === 'flight' && step === 0);
+    this.setBadge();
+  }
   exit(): void {
+    this.pair.open(false);
+    this.pair.el.remove();
+    this.app.root.classList.remove('follow-intro');
     this.gas.md.onWatch = null;
     this.gas.md.onCollision = null;
     this.snaps = [];
@@ -305,6 +323,7 @@ export class FollowChapter extends Chapter {
       kind: 'molecule',
       text: `**Each sphere is one molecule.** Air at 20 °C and 1 atm in a periodic box ${fmt(L, 3)} nm wide${this.mag > 1 ? `; spheres drawn ${this.mag} times their true size` : ''}.`,
     };
+    if (this.app.topicId === 'flight' && this.app.step <= 1) this.badge.text = '';
     this.app.setBadge(this.badge);
   }
   private pickSpecies(s: number): number {
@@ -393,9 +412,14 @@ export class FollowChapter extends Chapter {
     this.gas = GasBox.air(293.15, ATM, this.app.stage.quality.molecules, 1 + Math.floor(Math.random() * 1e6));
     this.k = this.pickSpecies(0);
     this.warm();
+    if (this.examining) this.next();
     this.setBadge();
   }
   private next(): void {
+    if (this.examining) {
+      this.pair.request();
+      return;
+    }
     this.replay = null;
     this.ff = true;
     this.playing = true;
@@ -437,6 +461,7 @@ export class FollowChapter extends Chapter {
     cam.up.set(0, 1, 0);
   }
   private tap(cx: number, cy: number): void {
+    if (this.examining) return;
     const ray = this.app.stage.ray(cx, cy),
       P = this.app.world.cloud.pos;
     let b = -1,
@@ -565,6 +590,24 @@ export class FollowChapter extends Chapter {
   frame(dt: number): void {
     const g = this.gas,
       md = g.md;
+    if (this.examining) {
+      if (this.pair.pending) {
+        const start = performance.now(),
+          hits = this.nHits;
+        // Bound each frame while waiting for an actual watched collision.
+        do {
+          const nc = md.nextCollision(this.k);
+          md.advance(Math.min(md.time + 1, nc && nc.t > md.time ? nc.t : Infinity), 1500);
+        } while (this.nHits === hits && performance.now() - start < 9);
+        if (this.nHits !== hits) {
+          const c = this.hist[this.hist.length - 1];
+          this.pair.set(c, [md.r[c.i], md.r[c.j]], [this.name(c.i), this.name(c.j)]);
+          this.draw();
+        }
+      }
+      this.pair.frame(dt);
+      return;
+    }
     if (this.playing) {
       let r = this.rate;
       const nc = md.nextCollision(this.k),
