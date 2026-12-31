@@ -1,7 +1,8 @@
 /** Chapter 1. The air around you: a continuous zoom from a room to single molecules. */
 import * as THREE from 'three';
 import { Chapter, type Region, type Topic, type TourStep } from '../app/chapter';
-import { Pen, INK } from '../app/pen';
+import { Lengths } from './lengths';
+import { Pen } from '../app/pen';
 import { GasBox } from '../app/gasbox';
 import { Cloud, SHARED } from '../engine/cloud';
 import { Room, ROOM } from '../engine/room';
@@ -229,7 +230,7 @@ export class AirChapter extends Chapter {
   private show = { N2: true, O2: true, Ar: true, v: false, dist: false, hit: true };
   private layers: Partial<Record<string, { set: (v: boolean, silent?: boolean) => void }>> = {};
   /** the three lengths of the gas drawn to scale */
-  private rule = false;
+  private lengths!: Lengths;
   private pen!: Pen;
   private pack = 0;
   private packing = false;
@@ -447,6 +448,7 @@ export class AirChapter extends Chapter {
         layer('Flash at every collision', 'hit'),
       ),
     );
+    this.lengths = new Lengths(this.app);
     this.buildRuler();
     this.facts();
     this.lastBadge = '';
@@ -459,7 +461,8 @@ export class AirChapter extends Chapter {
     this.show.dist = !!v.dist;
     this.layers.v?.set(!!v.v, true);
     this.layers.dist?.set(!!v.dist, true);
-    this.rule = !!v.rule;
+    this.lengths.el.hidden = !v.rule;
+    if (!v.rule) this.app.root.classList.remove('lengths-compact');
     this.show.hit = !v.calm;
     this.layers.hit?.set(!v.calm, true);
     if (v.apart) this.app.tool.pullTo(1);
@@ -473,7 +476,8 @@ export class AirChapter extends Chapter {
   }
   exit(): void {
     this.pen.clear();
-    this.rule = false;
+    this.lengths.el.remove();
+    this.app.root.classList.remove('lengths-compact');
     this.apart = this.apartS = 0;
     this.lead = 150;
     this.app.root.classList.remove('apart');
@@ -792,6 +796,7 @@ export class AirChapter extends Chapter {
       g = this.gas,
       R = this.R,
       side = Math.cbrt(this.packInfo.frac * ROOM.volume);
+    this.lengths.valuesAt(g.d[0],meanSpacing(n)*1e9,g.mfp(0));
     R.n.set(`${fmt(n)} m⁻³`);
     R.sp.set(eng(meanSpacing(n), 'm'));
     R.d.set(fmt(g.d[0]), 'the hard-sphere size that reproduces its viscosity');
@@ -898,7 +903,7 @@ export class AirChapter extends Chapter {
       AP = this.apartS,
       vis = AP > 0.01 || this.pack > 0.01 ? 1 : 1 - smooth(-6.95, -6.55, this.z);
     this.pen.begin();
-    if (this.rule && this.pack < 0.02 && AP < 0.01) this.lengths(S);
+    if (!this.lengths.el.hidden) this.lengths.draw(this.playing ? dt : 0);
     for (const k in this.labels) this.labels[k].show = false;
     if (vis <= 0.001) {
       w.commit(dt, 0);
@@ -1113,35 +1118,6 @@ export class AirChapter extends Chapter {
   across(length: number): number {
     const f = this.free();
     return Math.log10((length * 10 * f.unit) / f.width);
-  }
-  /** Diameter, distance to the neighbour and mean free path as bars of true length, parallel to the screen. */
-  private lengths(S: number): void {
-    const q = this.app.stage.camera.quaternion,
-      a = new THREE.Vector3(1, 0, 0).applyQuaternion(q),
-      b = new THREE.Vector3(0, 1, 0).applyQuaternion(q),
-      g = this.gas,
-      l = g.mfp(0) * S,
-      f = this.free(),
-      x0 = (f.left - f.axis) / f.unit,
-      gap = this.app.narrow ? 0.85 : 1.2,
-      at = (x: number, y: number): [number, number, number] => [
-        a.x * x + b.x * y,
-        a.y * x + b.y * y,
-        a.z * x + b.z * y,
-      ],
-      bar = (k: string, len: number, y: number, name: string) => {
-        this.pen.line(at(x0, y), at(x0 + Math.max(len, 0.03), y), INK, 1, 3.4);
-        for (const x of [x0, x0 + Math.max(len, 0.03)]) this.pen.line(at(x, y - 0.09), at(x, y + 0.09), INK, 1, 2);
-        this.pen.text(k, name, at(x0, y), 'pill', { align: 'l', dy: -18 });
-      };
-    bar('l3', l, -gap - 0.1, `${fmt(g.mfp(0), 2)} nm: flight between two collisions`);
-    bar(
-      'l2',
-      Math.cbrt(1 / (g.n * 1e-27)) * S,
-      -0.1,
-      `${fmt(Math.cbrt(1 / (g.n * 1e-27)), 2)} nm: characteristic spacing`,
-    );
-    bar('l1', g.d[0] * S, gap - 0.1, `${fmt(g.d[0], 2)} nm: collision diameter`);
   }
   private lab(k: string, s: string, x: number, y: number, z: number, on: boolean, cls = ''): void {
     let l = this.labels[k];
