@@ -70,9 +70,9 @@ export class FollowChapter extends Chapter {
         },
         {
           title: 'On board',
-          say: 'Ride with the selected molecule. Most molecules pass you by. Press **Next collision** to skip the wait.\n\nAs the **turquoise molecule** approaches, the camera pulls back to show your **gold molecule** too. The countdown shows the time to contact. A white flash marks the contact point during a one-second pause. Watch the molecules separate before you ride along in the new direction.',
+          say: 'Ride with the selected molecule. Most molecules pass you by. Only a sample of the surrounding molecules is shown. Press **Next collision** to skip the wait.\n\nAs the **turquoise molecule** approaches, the camera pulls back to show your **gold molecule** too. The countdown shows the time to contact. A white flash marks the contact point during a one-second pause. Watch the molecules separate before you ride along in the new direction.',
           do: () => {
-            this.ask('first', 14);
+            this.ask('first', 100);
             this.next();
           },
         },
@@ -381,7 +381,7 @@ export class FollowChapter extends Chapter {
       this.nHits++;
       this.hist.push(c);
       if (this.hist.length > 200) this.hist.shift();
-      this.hold = 0.5;
+      this.hold = this.board.watching ? 0 : 0.5;
       this.list();
     };
     md.onCollision = (i, j, t) => {
@@ -481,6 +481,7 @@ export class FollowChapter extends Chapter {
     let b = -1,
       best = 1e9;
     for (let i = 0; i < this.gas.N; i++) {
+      if (P[4 * i + 3] <= 0) continue;
       const v = new THREE.Vector3(P[4 * i], P[4 * i + 1], P[4 * i + 2]),
         d = ray.distanceToPoint(v),
         z = v.distanceTo(ray.origin),
@@ -705,6 +706,8 @@ export class FollowChapter extends Chapter {
     SHARED.uFog0.value = far < 30 ? 9 : 9 + (far - 30) * 2.4;
     w.lines.clear();
     w.over.clear();
+    // Stable display sample only. The solver still evolves every molecule.
+    const sparse = this.app.topicId === 'flight' && this.app.step === 3;
     for (let i = 0; i < g.N; i++) {
       const e = t - md.tl[i];
       let x = md.x[i] + md.vx[i] * e - o[0],
@@ -715,7 +718,8 @@ export class FollowChapter extends Chapter {
       z -= L[2] * Math.round(z / L[2]);
       const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) / H,
         f = m > 0.9 ? (1 - m) / 0.1 : 1; // fade in and out at the periodic boundary
-      w.put(i, x * S, y * S, z * S, i !== k && !this.show.others ? 0 : md.r[i] * S * this.mag * f);
+      const hidden = i !== k && (!this.show.others || (sparse && i % 3 !== 0 && i !== nc?.partner));
+      w.put(i, x * S, y * S, z * S, hidden ? 0 : md.r[i] * S * this.mag * f);
       if (this.species) w.color(i, speciesRGB(g.comps[md.sp[i]].gas.id));
       else {
         SPEED.put(g.speed(i) / g.cbar[md.sp[i]], w.tc, 4 * i);
