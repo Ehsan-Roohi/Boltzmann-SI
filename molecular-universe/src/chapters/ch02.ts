@@ -707,7 +707,11 @@ export class FollowChapter extends Chapter {
     w.lines.clear();
     w.over.clear();
     // Stable display sample only. The solver still evolves every molecule.
-    const sparse = this.app.topicId === 'flight' && this.app.step === 3;
+    const chase = this.view === 'chase';
+    const sparse = chase || (this.app.topicId === 'flight' && this.app.step === 3);
+    // Keep the last partner visible as the two molecules separate.
+    const lastHit = chase ? this.hist[this.hist.length - 1] : undefined;
+    const departing = lastHit && t >= lastHit.t && t - lastHit.t < 6 ? lastHit.j : -1;
     for (let i = 0; i < g.N; i++) {
       const e = t - md.tl[i];
       let x = md.x[i] + md.vx[i] * e - o[0],
@@ -718,7 +722,8 @@ export class FollowChapter extends Chapter {
       z -= L[2] * Math.round(z / L[2]);
       const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) / H,
         f = m > 0.9 ? (1 - m) / 0.1 : 1; // fade in and out at the periodic boundary
-      const hidden = i !== k && (!this.show.others || (sparse && i % 3 !== 0 && i !== nc?.partner));
+      const hidden =
+        i !== k && (!this.show.others || (sparse && i % 3 !== 0 && i !== nc?.partner && i !== departing));
       w.put(i, x * S, y * S, z * S, hidden ? 0 : md.r[i] * S * this.mag * f);
       if (this.species) w.color(i, speciesRGB(g.comps[md.sp[i]].gas.id));
       else {
