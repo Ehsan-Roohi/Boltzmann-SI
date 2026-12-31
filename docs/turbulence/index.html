@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Taylor–Green vortex at Reynolds numbers 100 and 500 from the full Boltzmann equation for hard spheres, in three dimensions of space and three of velocity and without statistical noise, compared with the Navier–Stokes equations.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/turbulence/">
+<title>Turbulence from the Boltzmann equation | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(d){var b=d.querySelector('button');if(b.contains(e.target)){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});});</script>
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../assets/support-nav.css">
+<script defer src="../assets/search.js"></script>
+<style>
+main figure{max-width:1068px;margin:20px 0 14px;border:1px solid var(--line);background:#fff;padding:clamp(8px,1.4vw,18px);border-radius:3px}
+main figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:10px;max-width:100ch}figcaption b{color:var(--wine)}
+.scroll{overflow-x:auto;max-width:1068px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:640px;margin:14px 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;line-height:1.4}th{color:var(--muted);font-weight:600;vertical-align:bottom}
+td{white-space:nowrap}td:first-child,th:first-child{text-align:left}th.g,td[colspan]{text-align:center}th.g{border-bottom-color:transparent}th.l,td.l{border-left:1px solid var(--line)}
+ul.plain{line-height:1.6;max-width:76ch;padding-left:1.2em;margin:0 0 12px}ul.plain li{margin-bottom:6px}
+.small{color:var(--muted);font-size:.9rem;line-height:1.5}
+a.go{color:var(--wine);font-weight:600}h3{font-size:1.05rem;line-height:1.3;margin:22px 0 6px}
+.formula{font:400 1.12rem/1.7 Georgia,"Times New Roman",serif;max-width:none;margin:2px 0 14px;padding-left:1.2em}.formula span{display:inline-block;margin-right:1.1em}
+.scale{display:flex;justify-content:center;align-items:flex-start;gap:8px 18px;flex-wrap:wrap;margin-top:10px;font-size:.88rem;color:var(--ink)}
+.bar{flex:0 1 420px;min-width:230px}.bar i{display:block;height:13px;border-radius:2px;background:linear-gradient(90deg,#0a1fd6 0%,#0070ff 12.5%,#00d2ff 27%,#00e6a0 40%,#27dc2f 50%,#b4ef00 62%,#ffee00 72%,#ff8a00 84%,#f51400 95%,#d00000 100%)}.bar div{position:relative;height:1.5em;margin-top:3px;color:var(--muted)}.bar div span{position:absolute;transform:translateX(-50%);white-space:nowrap}.bar div span:first-child{transform:none}.bar div span:last-child{transform:translateX(-100%)}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}.six>div{position:relative}.six span{position:absolute;left:2px;top:0;font-size:.95rem;font-weight:600}
+@media(max-width:700px){.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}.six span{top:-8px;font-size:.84rem}}
+@media(max-width:560px){th,td{padding:6px 9px;font-size:.84rem}td:first-child{white-space:normal;min-width:10em}}
+</style>
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main"><a href="../">Home</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Method</button><span class="dd-menu"><a href="../method/">Method overview</a><a href="../theory/methods/">All solvers and algorithms</a><a href="../theory/methods/dvm/">1 · Discrete velocity (DVM)</a><a href="../theory/methods/fast-spectral/">2 · Fast spectral</a><a href="../theory/methods/dg/">3 · Discontinuous Galerkin</a><a href="../theory/methods/projection/">4 · Conservative projection</a><a href="../theory/methods/rayspec/">5 · RaySpec (ours)</a><a href="../theory/methods/pinn/">Ray-PINN (ours)</a><a href="../theory/methods/dsmc/">DSMC</a></span></span><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Theory</button><span class="dd-menu"><a href="../theory/">Theory</a><a href="../theory/methods/">Methods in theory</a><a href="../visualizing-kinetic-theory/">Visualizing Kinetic Theory</a><a href="../molecular-universe/">The Molecular Universe</a></span></span><span class="dd cur"><button type="button" aria-haspopup="true" aria-expanded="false">Discoveries</button><span class="dd-menu"><a href="../shocks/">Shocks</a><a href="../benchmark/shock-tube/">Shock tube</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/">Deep cavity PINNs</a><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../step/">Backward-facing step</a><a href="../ramp/">Choked ramp channel</a><a href="../turbulence/" aria-current="page">Turbulence</a><a href="../radiometer/">Crookes radiometer</a></span></span><a href="../benchmark/">Benchmark</a><a href="../boltzmannFoam/">boltzmannFoam</a><a href="../momentFoam/">momentFoam</a><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a class="support-link" href="../support/">Support</a><span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu dd-r"><a href="../collaboration/">Research Collaboration Opportunities</a></span></span><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<h1>Turbulence from the Boltzmann equation</h1>
+<p class="lede">The Taylor–Green vortex is the standard test of how large eddies break up into small ones and lose their energy. Here it is computed with the full Boltzmann equation for hard-sphere molecules, in three dimensions of space and three of velocity, without statistical noise. At Reynolds numbers 100 and 500 the loss of energy agrees with the Navier–Stokes equations within 0.1&nbsp;% of its largest value.</p>
+<div class="toc"><a href="#vortices">The vortices</a><a href="#breakup">How they break up</a><a href="#navier-stokes">Against Navier–Stokes</a><a href="#method">How it is solved</a><a href="#limits">What is missing</a><a href="#data">Data</a></div>
+
+<section id="vortices" aria-labelledby="vortices-h"><h2 id="vortices-h">The vortices</h2>
+<figure><img src="fig/vortices.webp" width="1800" height="1426" alt="Three-dimensional picture of the periodic box at Reynolds number 500: thin, curved vortex tubes in two layers, blue and green along most of their length and red where they bend and meet">
+<div class="scale"><span>Viscous stress / pressure</span><div class="bar"><i></i><div><span style="left:0">0</span><span style="left:33.33%">0.1&nbsp;%</span><span style="left:66.67%">0.2&nbsp;%</span><span style="left:100%">0.3&nbsp;%</span></div></div></div>
+<figcaption><b>Re&nbsp;=&nbsp;500 at <i>t</i>&nbsp;=&nbsp;9&nbsp;<i>L</i>/<i>U</i>, just after the largest loss of energy.</b> Surfaces around the cores of the vortices (<i>Q</i>&nbsp;=&nbsp;6&nbsp;<i>U</i>²/<i>L</i>²). The colours show the viscous stress divided by the pressure, which tells how far the gas is from equilibrium. Its largest value in the box is 0.54&nbsp;%.</figcaption></figure>
+<p>The gas fills a periodic box of side 2π<i>L</i> and has the same temperature everywhere at the start. The Mach number is 0.3. The flow begins with</p>
+<p class="formula"><span><i>u</i> = <i>U</i> sin(<i>x</i>/<i>L</i>) cos(<i>y</i>/<i>L</i>) cos(<i>z</i>/<i>L</i>),</span> <span><i>v</i> = −<i>U</i> cos(<i>x</i>/<i>L</i>) sin(<i>y</i>/<i>L</i>) cos(<i>z</i>/<i>L</i>),</span> <span><i>w</i>&nbsp;=&nbsp;0.</span></p>
+<p>The Reynolds number is Re = ρ<i>UL</i>/μ. It also sets the mean free path, which is 0.0049&nbsp;<i>L</i> at Re&nbsp;=&nbsp;100 and 0.00097&nbsp;<i>L</i> at Re&nbsp;=&nbsp;500.</p></section>
+
+<section id="breakup" aria-labelledby="breakup-h"><h2 id="breakup-h">How they break up</h2>
+<figure><div class="six">
+<div><img src="fig/vortices-t00.webp" width="800" height="633" alt="t = 0: large, round vortices" loading="lazy"><span><i>t</i>&nbsp;=&nbsp;0</span></div>
+<div><img src="fig/vortices-t03.webp" width="800" height="633" alt="t = 3: the vortices are stretched into long, curved bars" loading="lazy"><span><i>t</i>&nbsp;=&nbsp;3&nbsp;<i>L</i>/<i>U</i></span></div>
+<div><img src="fig/vortices-t05.webp" width="800" height="633" alt="t = 5: the strongest vortices are short, thin tubes" loading="lazy"><span><i>t</i>&nbsp;=&nbsp;5&nbsp;<i>L</i>/<i>U</i></span></div>
+<div><img src="fig/vortices-t07.webp" width="800" height="633" alt="t = 7: the tubes are bent and connected" loading="lazy"><span><i>t</i>&nbsp;=&nbsp;7&nbsp;<i>L</i>/<i>U</i></span></div>
+<div><img src="fig/vortices-t09.webp" width="800" height="633" alt="t = 9: a network of thin tubes in two layers" loading="lazy"><span><i>t</i>&nbsp;=&nbsp;9&nbsp;<i>L</i>/<i>U</i></span></div>
+<div><img src="fig/vortices-t12.webp" width="800" height="633" alt="t = 12: many small pieces" loading="lazy"><span><i>t</i>&nbsp;=&nbsp;12&nbsp;<i>L</i>/<i>U</i></span></div>
+</div>
+<div class="scale"><span>Viscous stress / pressure</span><div class="bar"><i></i><div><span style="left:0">0</span><span style="left:33.33%">0.1&nbsp;%</span><span style="left:66.67%">0.2&nbsp;%</span><span style="left:100%">0.3&nbsp;%</span></div></div></div>
+<figcaption><b>Re&nbsp;=&nbsp;500 from the start to <i>t</i>&nbsp;=&nbsp;12&nbsp;<i>L</i>/<i>U</i>.</b> The first vortices are weak. Their surfaces are drawn at <i>Q</i>&nbsp;=&nbsp;0.5 (<i>t</i>&nbsp;=&nbsp;0) and 0.8 (<i>t</i>&nbsp;=&nbsp;3), and at <i>Q</i>&nbsp;=&nbsp;6&nbsp;<i>U</i>²/<i>L</i>² from <i>t</i>&nbsp;=&nbsp;5 on.</figcaption></figure>
+<p>The flow starts with large, smooth vortices. They stretch each other, and by <i>t</i>&nbsp;=&nbsp;5 the strongest ones are thin tubes. From then until <i>t</i> = 9 the largest vorticity is six to nine times that of the start. The gas loses energy fastest at <i>t</i>&nbsp;=&nbsp;8.7. After that the tubes break into smaller pieces and fade.</p></section>
+
+<section id="navier-stokes" aria-labelledby="ns-h"><h2 id="ns-h">Against Navier–Stokes</h2>
+<p>The Navier–Stokes equations follow from the Boltzmann equation when the mean free path is short. The two must therefore agree here, while the vortices stretch, while the energy moves to small scales and while the flow decays. The Navier–Stokes solution is compressible and uses the same gas, with the same viscosity and heat conduction, on the same points.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th class="g l" colspan="2">Re&nbsp;=&nbsp;100</th><th class="g l" colspan="2">Re&nbsp;=&nbsp;500</th></tr>
+<tr><th></th><th class="l">Boltzmann</th><th>Navier–Stokes</th><th class="l">Boltzmann</th><th>Navier–Stokes</th></tr></thead>
+<tbody>
+<tr><td>Largest loss of energy per unit time (<i>U</i>³/<i>L</i>)</td><td class="l">0.01306</td><td>0.01305</td><td class="l">0.01148</td><td>0.01147</td></tr>
+<tr><td>at time (<i>L</i>/<i>U</i>)</td><td class="l">4.79</td><td>4.79</td><td class="l">8.66</td><td>8.67</td></tr>
+<tr><td>Kinetic energy at <i>t</i>&nbsp;=&nbsp;10 (<i>U</i>²)</td><td class="l">0.02650</td><td>0.02650</td><td class="l">0.05709</td><td>0.05709</td></tr>
+<tr><td>Largest difference in energy</td><td class="l" colspan="2">0.024&nbsp;%</td><td class="l" colspan="2">0.007&nbsp;%</td></tr>
+<tr><td>Largest difference in the loss of energy, relative to its maximum</td><td class="l" colspan="2">0.09&nbsp;%</td><td class="l" colspan="2">0.08&nbsp;%</td></tr>
+</tbody></table></div>
+<p class="small">Kinetic energy: mean of ρ(<i>u</i>² + <i>v</i>² + <i>w</i>²)/2 over the box, divided by the mean density. Differences from <i>t</i>&nbsp;=&nbsp;0.1&nbsp;<i>L</i>/<i>U</i> on, when the viscous stress has built up.</p>
+<figure><picture><source media="(max-width:600px)" srcset="fig/lines-phone.svg"><img src="fig/lines.svg" width="1068" height="447" alt="Left: loss of energy against time at Reynolds numbers 100 and 500. Right: energy spectrum at Reynolds number 500 and t = 9. In both the dashed Navier–Stokes lines lie on the Boltzmann lines" loading="lazy"></picture>
+<figcaption><b>Loss of energy and spectrum.</b> At <i>t</i>&nbsp;=&nbsp;9 the two spectra agree within 0.2&nbsp;% at every wave number from 2 to 42.</figcaption></figure>
+<figure><a href="fig/planes.webp"><picture><source media="(max-width:600px)" srcset="fig/planes-phone.webp" width="847" height="1912"><img src="fig/planes.webp" width="1696" height="1004" alt="Size of the vorticity in the planes x = 0.16 pi L and z = 0.45 pi L at Reynolds number 500 and t = 9. The left half of each picture is the Boltzmann solution, the right half the Navier–Stokes solution, and the structures continue across the middle as mirror images" loading="lazy"></picture></a>
+<figcaption><b>Vorticity in two planes, Re&nbsp;=&nbsp;500, <i>t</i>&nbsp;=&nbsp;9&nbsp;<i>L</i>/<i>U</i>.</b> The flow is symmetric about <i>y</i> = π<i>L</i>, so the Navier–Stokes half should be the mirror image of the Boltzmann half. Anywhere in the box the two differ by at most 0.10&nbsp;<i>U</i>/<i>L</i>, where the largest vorticity is 14.4&nbsp;<i>U</i>/<i>L</i>.</figcaption></figure>
+<p>Between the wave numbers 4 and 12 the spectrum falls with a slope of −1.84. Kolmogorov’s −5/3 law needs a wider gap between the large and the small eddies, and so a higher Reynolds number.</p></section>
+
+<section id="method" aria-labelledby="method-h"><h2 id="method-h">How it is solved</h2>
+<ul class="plain">
+<li><strong>Molecular velocity.</strong> At every point the distribution function is the local Maxwellian times a polynomial in the velocity of the molecules. Degree 6 takes 84 numbers per point (Re&nbsp;=&nbsp;500), degree 4 takes 35 (Re&nbsp;=&nbsp;100). The hard-sphere collision integral on these polynomials, its linear and its quadratic part, is computed exactly beforehand. No relaxation model takes its place.</li>
+<li><strong>Collisions.</strong> They are implicit, so the calculation need not follow each collision. At Re&nbsp;=&nbsp;500 a step covers about six mean collision times, and neighbouring points are 50 mean free paths apart. The viscosity still comes from the collision integral: with degree 6 it is 1.0159 times the first approximation, where 1.0160 is exact for hard spheres.</li>
+<li><strong>Space and time.</strong> Fourier series with 128 points per period at Re&nbsp;=&nbsp;500 and 64 at Re&nbsp;=&nbsp;100, and steps of third order in time. The symmetries of this vortex leave 1/32 of the box to compute.</li>
+<li><strong>Cost.</strong> Re&nbsp;=&nbsp;500 up to <i>t</i>&nbsp;=&nbsp;14&nbsp;<i>L</i>/<i>U</i> took 27 minutes on one processor core.</li>
+</ul>
+<h3>Checks</h3>
+<ul class="plain">
+<li>At Re&nbsp;=&nbsp;500, degree 4 in place of 6 changes the energy by at most 0.0035&nbsp;% and the loss of energy by 0.006&nbsp;% of its largest value.</li>
+<li>At Re&nbsp;=&nbsp;100, the entropy that the collisions produce equals the part from viscous stress plus the part from heat conduction, within 0.11&nbsp;%.</li>
+<li>The relative entropy measures how far the distribution function is from equilibrium. At Re&nbsp;=&nbsp;100 its ratio to the viscous dissipation stays the same within about 1&nbsp;% from <i>t</i>&nbsp;=&nbsp;1 to 9. <a href="https://arxiv.org/abs/2507.07213" target="_blank" rel="noopener">Dzanic, Trojak and Martinelli (2025)</a> found this link between the two with a relaxation model for the collisions.</li>
+</ul></section>
+
+<section id="limits" aria-labelledby="limits-h"><h2 id="limits-h">What is missing</h2>
+<ul class="plain">
+<li><strong>Thermal fluctuations.</strong> The Boltzmann equation gives the mean distribution of the molecules. In a gas, and in DSMC, the random motion of single molecules adds fluctuations, and these fill the smallest scales of turbulence (<a href="https://doi.org/10.1103/PhysRevLett.128.114501" target="_blank" rel="noopener">McMullen et al., 2022</a>).</li>
+<li><strong>Flow far from equilibrium.</strong> Polynomials around the local Maxwellian work while the mean free path is well below the size of the smallest eddies. For more rarefied flow see the <a href="../theory/methods/">other solvers</a>.</li>
+<li><strong>Walls and high Reynolds numbers.</strong> The box is periodic and the symmetries of the vortex are built in. Re&nbsp;=&nbsp;500 is still low for turbulence.</li>
+</ul>
+<h3>Earlier kinetic solutions of this vortex</h3>
+<p>Gallis and co-workers computed it with DSMC, first at <a href="https://doi.org/10.1103/PhysRevLett.118.064501" target="_blank" rel="noopener">Re&nbsp;=&nbsp;450 (2017)</a> and then at <a href="https://doi.org/10.1103/PhysRevFluids.6.013401" target="_blank" rel="noopener">Re&nbsp;=&nbsp;500 to 2000 (2021)</a>. <a href="https://arxiv.org/abs/2507.07213" target="_blank" rel="noopener">Dzanic, Trojak and Martinelli (2025)</a> solved it without noise at Re&nbsp;=&nbsp;400 and 1600 and Mach 0.5 to 1.25, with the ES-BGK model for the collisions. Here the collision integral of hard spheres is used instead of a model.</p></section>
+
+<section id="data" aria-labelledby="data-h"><h2 id="data-h">Data</h2>
+<p><a class="go" href="data/taylor_green_energy.csv">Energy and its loss against time (CSV)</a> at both Reynolds numbers and the <a class="go" href="data/taylor_green_spectrum.csv">spectrum at t = 9 (CSV)</a>, Boltzmann beside Navier–Stokes. See also the <a class="go" href="../benchmark/shock-tube/">viscous shock tube</a> and <a class="go" href="../boltzmann/">Deterministic Boltzmann</a>.</p>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
