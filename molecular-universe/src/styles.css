@@ -922,6 +922,7 @@ table.tab {
 .back-menu {
   margin-bottom: 20px;
 }
+.method-note,
 .history-note {
   border-top: 1px solid var(--line2);
   padding: 8px 0;
@@ -929,10 +930,12 @@ table.tab {
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+.method-note summary,
 .history-note summary {
   cursor: pointer;
   color: #a6daff;
 }
+.method-note[open] summary,
 .history-note[open] summary {
   margin-bottom: 8px;
 }
@@ -2644,4 +2647,68 @@ strong.loss {
   height: 11px;
   line-height: 0;
   background: #07132680;
+}
+
+.gas-formulas {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gas-formulas summary {
+  color: #a6daff;
+  cursor: pointer;
+}
+.gas-formulas p {
+  margin: 7px 0;
+}
+.gas-formulas .katex {
+  font-size: 1.04em;
+}
+.rate-title {
+  display: none;
+}
+.trans .air-rate {
+  display: grid;
+  grid-template-columns: auto minmax(78px, 1fr);
+  column-gap: 12px;
+  row-gap: 1px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #071226e6;
+}
+.air-rate .rate-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e3efff;
+}
+.trans .air-rate input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+.trans .air-rate .rl {
+  display: block;
+  grid-column: 1/-1;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #c4def5;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1080px), (max-height: 500px) {
+  .trans .air-rate {
+    width: min(270px, calc(100vw - 130px));
+    column-gap: 7px;
+    grid-template-columns: auto minmax(52px, 1fr);
+    padding: 3px 6px;
+  }
+  .air-rate .rate-title {
+    font-size: 12px;
+  }
+  .trans .air-rate .rl {
+    font-size: 11.5px;
+  }
+  .trans:has(.air-rate) {
+    height: auto;
+    min-height: 40px;
+  }
 }

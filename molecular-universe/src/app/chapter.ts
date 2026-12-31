@@ -25,6 +25,7 @@ export interface Step {
   more?: string;
   /** added for graduates: assumptions, limits, details */
   deep?: string;
+  advancedNote?: { title: string; text: string };
   do?: () => void;
   pose?: Pose;
   time?: number;

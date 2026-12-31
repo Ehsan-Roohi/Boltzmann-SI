@@ -197,6 +197,7 @@ export class CollisionChapter extends Chapter {
         },
         {
           title: 'Gentler turns',
+          deep: 'For nitrogen at 273 K, the hard-sphere diameter fitted to viscosity is about 3.75 Å. The reference diameters are 4.17 Å for VHS and 4.11 Å for VSS. Both models let the collision diameter vary with relative speed. VSS also changes the angular distribution of scattering. These diameters are model parameters for the same gas.',
           say: 'Real atoms are turned by small angles more often than billiard balls. The variable soft sphere, **VSS**, corrects this with one more number. Then the model also mixes gases at the right rate. It only knows the result of the collision, not the path. That is why the spheres may overlap in the picture.',
           more: '$b=d\\cos^{\\alpha}(\\chi/2)$ with $\\alpha$ between 1 and 2. For argon $\\alpha=1.4$, and $\\alpha=1$ is the hard sphere again.',
           do: () =>

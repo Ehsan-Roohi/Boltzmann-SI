@@ -209,7 +209,13 @@ export class App {
     });
     this.rateL = h('span', { class: 'rl' });
     this.clock = h('span', { class: 'clock' });
-    this.rateBox = h('span', { class: 'rate' }, this.rate, this.rateL);
+    this.rateBox = h(
+      'span',
+      { class: 'rate' },
+      h('span', { class: 'rate-title' }, 'Simulation Speed'),
+      this.rate,
+      this.rateL,
+    );
     this.transEl.append(this.clock, this.rateBox, this.bBack, this.bPlay, this.bStep, rs);
     const dock = h('footer', { class: 'dock' }, this.pathEl);
     this.root.append(
@@ -711,6 +717,16 @@ export class App {
       ...box(S.say),
       ...(lv > 1 && S.more ? box(S.more, 'more') : []),
       ...(lv > 2 && S.deep ? box(S.deep, 'more') : []),
+      ...(lv > 1 && S.advancedNote
+        ? [
+            h(
+              'details',
+              { class: 'method-note' },
+              h('summary', null, S.advancedNote.title),
+              ...box(S.advancedNote.text),
+            ),
+          ]
+        : []),
       ...HISTORY.filter(
         (e) => e.lesson === c.id + '/' + T.id && (e.slide === undefined || e.slide === this.step + 1),
       ).map((e) => {
@@ -738,6 +754,12 @@ export class App {
         );
       }),
     );
+    if (c.id === 'air') {
+      for (const key of this.storyEl.querySelectorAll<HTMLElement>('.key')) {
+        const color = key.querySelector('i')?.style.backgroundColor;
+        if (color) key.style.color = color;
+      }
+    }
     const last = this.step === n - 1,
       nt = c.topics[this.topic + 1],
       nc = this.chapters[this.chapters.indexOf(c) + 1],
@@ -878,6 +900,9 @@ export class App {
       this.bBack.title = t.backTitle;
       this.bBack.setAttribute('aria-label', t.backTitle);
     }
+    const air = this.current?.id === 'air';
+    this.rateBox.classList.toggle('air-rate', air);
+    this.rate.setAttribute('aria-label', air ? 'Simulation Speed' : 'Speed of time');
     this.rateBox.style.display = t.rate && (t.showRate?.() ?? true) ? '' : 'none';
     this.clock.style.display = t.clock ? '' : 'none';
     this.lastPlay = !t.playing();
@@ -890,7 +915,11 @@ export class App {
     const p = Math.log(r.get() / r.min) / Math.log(r.max / r.min);
     this.rate.value = String(Math.round(p * 1000));
     this.rate.style.setProperty('--p', `${p * 100}%`);
-    this.rateL.textContent = r.label(r.get());
+    const label = r.label(r.get());
+    if (label !== this.rateL.textContent) {
+      this.rateL.textContent = label;
+      this.rate.setAttribute('aria-valuetext', label);
+    }
   }
   private frame(dt: number, t: number): void {
     const c = this.current;

@@ -9,6 +9,7 @@ import { REDUCED } from '../engine/rig';
 import { C, SPEED, speciesRGB } from '../engine/colors';
 import { button, buttons, group, only, readout, slider, toggle, type Control, type Readout } from '../ui/controls';
 import { eng, fmt, h, int, sup } from '../ui/dom';
+import { rich } from '../ui/tex';
 import { ATM, KB, meanSpacing } from '../physics/constants';
 import { cMean } from '../physics/gases';
 import type { LabelHandle } from '../engine/stage';
@@ -58,21 +59,23 @@ const TOPICS = (c: AirChapter): Topic[] => [
       },
       {
         title: 'Air at the nanoscale',
-        say: 'The **vertical arrow** measures the full view from top to bottom. At this zoom, that distance is **500 nm**, about one wavelength of green light. The green bar spans 100 nm.\n\nThe large grey spheres are soot particles, about 30 nm across, formed when fuel burns incompletely.\n\nAn ordinary light microscope cannot resolve individual air molecules. From here on, the picture comes from a **computer calculation**. Each tiny blue dot represents many molecules. The yellow ring marks one example. The dots are placed at random to show how air fills the space.',
-        more: 'Divide the number of air molecules in the model volume by the number of dots to get the count per dot. At 20 °C and 1 atm, about 27 million molecules are represented by 4,200 dots. The molecules do not gather into clumps at the dots.',
+        say: 'At this magnification, the full height of the field of view is **500 nm**, about one wavelength of green light. The green bar is 100 nm long. The large grey spheres are soot particles, about 30 nm in diameter, formed when fuel burns incompletely.\n\nAn ordinary light microscope cannot resolve individual air molecules. From here on, what you see is the result of **computer calculations**. Each tiny blue dot represents many air molecules. The dots are placed at random to show how the molecules are distributed in space. At this scale, each dot represents about 6,400 air molecules at 20 °C and 1 atm.',
         do: () => c.go(Math.log10(500e-9), 4),
       },
       {
         title: 'Every sphere is a molecule',
-        say: 'Now each sphere is one molecule: [[#9db8f2|nitrogen]], [[#f2868b|oxygen]] or [[#8fe0b0|argon]]. The computer follows every one of them, at the true distances and speeds of air. Only their size is exaggerated a little, or you would hardly see them.',
-        more: 'In this view the molecules are hard spheres. A real molecule has no edge. The diameter is the one that gives the measured viscosity of the gas.',
-        deep: 'Event-driven molecular dynamics: the program computes the moment of the next collision exactly and goes from collision to collision. The hard-sphere diameter follows from the viscosity, $d^2=\\tfrac5{16}\\sqrt{mkT/\\pi}/\\mu$. Collision models with other angle laws give 4.1 Å for the same nitrogen.',
+        say: 'In the previous view, each blue dot represented about 6,400 air molecules at 20 °C and 1 atm. Now we have zoomed in far enough for each sphere to represent just **one molecule**.\n\nBlue spheres represent [[#9db8f2|nitrogen]] molecules (N₂), pink spheres represent [[#f2868b|oxygen]] molecules (O₂), and green spheres represent [[#8fe0b0|argon]] atoms (Ar).\n\nThe computer tracks each molecule individually, using distances and speeds consistent with real air under these conditions. The molecules are drawn slightly larger than their actual size to make them easier to see.',
+        more: 'This simulation uses the **hard-sphere model**. Real molecules have no sharply defined boundary, so the effective collision diameter is chosen to reproduce the measured viscosity of the gas.\n\nFor hard spheres, the effective collision diameter is given by$$d^2=\\frac{5}{16\\mu}\\sqrt{\\frac{m k_B T}{\\pi}}$$Here $d$ is the effective collision diameter, $m$ the mass of one molecule, $k_B$ the Boltzmann constant, $T$ the absolute temperature and $\\mu$ the dynamic viscosity of the gas.\n\nThe effective collision diameter depends on the collision model. Different models may require different diameters to reproduce the same viscosity.',
+        advancedNote: {
+          title: 'Event-driven molecular dynamics (EDMD)',
+          text: 'The computer uses event-driven molecular dynamics to track the molecules. Between collisions, each molecule travels in a straight line at constant velocity. The computer calculates when the next collision will occur, then updates the velocities of the colliding molecules using conservation of momentum and energy.',
+        },
         do: () => c.go(-7.12, 4),
       },
       {
         title: 'One molecule',
-        say: 'A nitrogen molecule is a pair of atoms, a tenth of a billionth of a metre apart. While it flies it turns about a thousand billion times per second. From the room to here you have come down ten powers of ten. An orange enlarged as much as this molecule would be as big as the Earth.',
-        deep: 'The dumb-bells use van der Waals radii and are only for the eye. Their turning is drawn at thermal speed and has no effect on the collisions computed here.',
+        say: 'A nitrogen molecule consists of two atoms about one tenth of a nanometre ($10^{-10}$ m) apart. As the molecule travels, it spins about a trillion times per second.\n\nFrom the room to this view, we have zoomed in by a factor of more than a billion. An orange magnified as much as this molecule would be about the size of the Earth.',
+        more: 'We use van der Waals radii to draw the two atoms in a dumbbell shape. This shape is for display only. The gas temperature determines the characteristic rate of rotation.\n\nFor collision calculations, each molecule is treated as a single hard sphere. The model ignores rotation during collisions and does not exchange energy between translational and rotational motion.',
         do: () => {
           c.view({ calm: true });
           c.go(-8.92, 4);
@@ -86,9 +89,9 @@ const TOPICS = (c: AirChapter): Topic[] => [
     title: 'How empty is a gas?',
     steps: [
       {
-        title: 'The nearest neighbours',
-        say: 'The lines lead from one molecule to its nearest neighbours, with the distances. On average every molecule has a cube of 3.4 nanometres to itself, nine times its own diameter. Between the molecules there is nothing at all.',
-        more: 'The mean distance is $n^{-1/3}=3.4$ nm, the diameter 0.37 nm.',
+        title: 'How far apart are molecules?',
+        say: 'The white lines show the distances from the centre of one molecule to the centres of up to five nearby molecules. These distances differ because the molecules are scattered irregularly through space.\n\nImagine dividing the gas volume into as many equal cubes as there are molecules. At 20 °C and 1 atm, each cube would have sides about **3.42 nm** long. We call this length the **characteristic intermolecular spacing**.\n\nThis is about nine times the effective collision diameter of a nitrogen molecule. Most of the gas volume is empty space.',
+        more: 'The characteristic intermolecular spacing is$$\\delta=\\left(\\frac{V}{N}\\right)^{1/3}=n^{-1/3}$$Here $V$ is the volume, $N$ the number of molecules and $n$ the number density. The ideal gas law gives$$\\delta=\\left(\\frac{k_B T}{p}\\right)^{1/3}$$Increasing pressure at constant temperature reduces this spacing. Raising the temperature at constant pressure increases it.\n\n**Note:** This characteristic length need not equal the actual distance to the nearest neighbour.',
         do: () => {
           c.view({ dist: true, calm: true });
           c.go(c.close, 3);
@@ -103,7 +106,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
       },
       {
         title: 'Squeeze it, heat it',
-        say: 'Change pressure and temperature. Twice the pressure puts twice as many molecules into the same space. Heating at the same pressure drives them apart. Watch the number per volume and the space between neighbours.',
+        say: 'Change pressure and temperature. Twice the pressure puts twice as many molecules into the same space. Heating at the same pressure drives them apart. Watch the number per volume and the characteristic intermolecular spacing.',
         more: 'This is the ideal gas law, $n=p/kT$. It does not ask what the molecules are made of. At equal pressure and temperature every gas has the same number of molecules per volume.',
         do: () => c.go(-7.4, 2.5),
       },
@@ -130,7 +133,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
       },
       {
         title: 'Three lengths',
-        say: 'Three lengths describe the gas. The molecule: 0.37 nm. The way to its neighbour: 3.4 nm, nine times as long. The flight from one collision to the next: 66 nm, again twenty times as long. The last one is called the **mean free path**. Much of what follows depends on it.',
+        say: 'At 20 °C and 1 atm, the effective collision diameter of nitrogen is about 0.37 nm. The characteristic intermolecular spacing is 3.42 nm, about nine times that diameter. Between collisions a molecule travels about 66 nm on average. This average distance is called the **mean free path**. Much of what follows depends on it.',
         more: 'Because the three are so different, two molecules meet now and then, and three hardly ever. This is what makes a gas a gas.',
         deep: 'For hard spheres $\\lambda=1/(\\sqrt2\\,\\pi d^2n)$. The mean free path is inversely proportional to the density. At constant density it does not depend on temperature.',
         do: () => {
@@ -239,11 +242,11 @@ export class AirChapter extends Chapter {
   private packBtn!: HTMLButtonElement;
   private drag = false;
 
-  private get movingGas(): boolean {
-    return this.z < -5.6 && this.pack === 0;
+  private get showSpeed(): boolean {
+    return this.z < -6.55 && this.pack === 0;
   }
   transport = {
-    showRate: () => this.movingGas,
+    showRate: () => this.showSpeed,
     playing: () => this.playing,
     toggle: () => {
       this.playing = !this.playing;
@@ -255,7 +258,10 @@ export class AirChapter extends Chapter {
       set: (v: number) => {
         this.factor = v;
       },
-      label: () => (this.z > -5.6 ? 'real time' : `1 s shows ${eng(this.ps() * 1e-12, 's', 2)}`),
+      label: () => {
+        const amount = String(Number(this.ps().toPrecision(3)));
+        return `1 second on screen = ${amount} ${Number(amount) === 1 ? 'picosecond' : 'picoseconds'} of molecular motion`;
+      },
     },
   };
   tour: TourStep[] = [
@@ -277,7 +283,7 @@ export class AirChapter extends Chapter {
       do: () => this.app.openTopic('zoom', 3),
     },
     {
-      say: 'The next neighbour is about nine diameters away. In between there is nothing at all.',
+      say: 'The characteristic spacing is about nine molecular diameters. In between there is nothing at all.',
       do: () => this.app.openTopic('empty', 0),
     },
     {
@@ -317,8 +323,8 @@ export class AirChapter extends Chapter {
     this.buildImages(root);
     const R = (this.R = {
       n: readout('Number density', '', { sym: 'n' }),
-      sp: readout('Space between neighbours', '', { sym: 'n^{-1/3}' }),
-      d: readout('Diameter of a nitrogen molecule', 'nm', { sym: 'd' }),
+      sp: readout('Characteristic intermolecular spacing', '', { sym: '\\delta' }),
+      d: readout('Effective collision diameter of nitrogen', 'nm', { sym: 'd' }),
       l: readout('Mean free path', '', { sym: '\\lambda' }),
       nu: readout('Collisions of one molecule', 'per second'),
       v: readout('Mean speed of nitrogen', 'm/s', { sym: '\\bar c' }),
@@ -371,10 +377,28 @@ export class AirChapter extends Chapter {
       this.layers[k] = t;
       return t.el;
     };
+    const formulas = h(
+      'details',
+      { class: 'gas-formulas', 'data-min': '3' },
+      h('summary', null, 'How are these values calculated?'),
+      h('p', { html: rich('Number density: $n=p/(k_BT)$, with pressure in pascals and temperature in kelvin.') }),
+      h('p', { html: rich('Characteristic spacing: $\\delta=n^{-1/3}$.') }),
+      h('p', {
+        html: rich(
+          'Hard-sphere diameter: $d^2=\\frac{5}{16\\mu}\\sqrt{mk_BT/\\pi}$, using the molecular mass and viscosity of nitrogen.',
+        ),
+      }),
+      h('p', {
+        html: rich(
+          'Mean free path: $\\lambda=\\bar c/\\nu$, the mean speed of nitrogen divided by its collision rate in air.',
+        ),
+      }),
+      h('p', { html: rich('Particles in the room: $N=nV$, with $V=90\\,\\mathrm{m}^3$.') }),
+    );
     panel.append(
       only('empty', group('How empty?', R.phi.el, R.pk.el, R.ex.el, buttons(this.packBtn))),
-      only('motion', group('Motion', R.v.el, R.nu.el, R.l.el)),
-      only('zoom empty motion', group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el)),
+      only('motion', group('Motion', R.v.el, R.nu.el)),
+      only('zoom empty motion', group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el, R.l.el, formulas)),
       only('zoom', group(null, R.room.el)),
       group(
         'Show',
@@ -734,7 +758,7 @@ export class AirChapter extends Chapter {
     R.l.set(eng(g.mfp(0) * 1e-9, 'm'), `${int(g.mfp(0) / g.d[0])} diameters`);
     R.nu.set(fmt(g.rate(0) * 1e12, 2));
     R.v.set(int(cMean(g.comps[0].gas.m, this.T)));
-    R.room.set(fmt(n * ROOM.volume, 2));
+    R.room.set(fmt(n * ROOM.volume, 3));
     R.phi.set(
       this.packInfo.solid < 0.01
         ? `${fmt(this.packInfo.solid * 100, 2)} %`
@@ -791,7 +815,8 @@ export class AirChapter extends Chapter {
     this.apartS += (this.apart - this.apartS) * (1 - Math.exp(-dt / 0.35));
     if (Math.abs(this.apart - this.apartS) < 0.002) this.apartS = this.apart;
     const st = this.app.stage;
-    const wasMoving = this.movingGas;
+    const speedWasVisible = this.showSpeed,
+      previousZoom = this.z;
     this.frameN++;
     if (this.intro) {
       const q = this.intro;
@@ -807,8 +832,9 @@ export class AirChapter extends Chapter {
     if (AirChapter.room?.ready) AirChapter.room.update(dt);
     this.pack += ((this.packing ? 1 : 0) - this.pack) * (1 - Math.exp(-dt / 0.55));
     if (!this.packing && this.pack < 0.002) this.pack = 0;
-    if (wasMoving !== this.movingGas) this.app.syncTransport();
-    if (this.playing && this.movingGas) this.gas.advance(this.ps() * dt, 8);
+    if (speedWasVisible !== this.showSpeed) this.app.syncTransport();
+    else if (this.showSpeed && previousZoom !== this.z) this.app.syncRate();
+    if (this.playing && this.pack === 0 && this.z < -5.6) this.gas.advance(this.ps() * dt, 8);
     if (st.rig.mode === 'fly' && this.z < -6.55 && this.pack === 0 && this.apartS === 0) {
       const q = (this.gas.L[0] * 1e-8) / Math.pow(10, this.z),
         p = st.rig.flyPos;
@@ -1076,9 +1102,9 @@ export class AirChapter extends Chapter {
       'l2',
       Math.cbrt(1 / (g.n * 1e-27)) * S,
       -0.1,
-      `${fmt(Math.cbrt(1 / (g.n * 1e-27)), 2)} nm: way to the neighbour`,
+      `${fmt(Math.cbrt(1 / (g.n * 1e-27)), 2)} nm: characteristic spacing`,
     );
-    bar('l1', g.d[0] * S, gap - 0.1, `${fmt(g.d[0], 2)} nm: size of a molecule`);
+    bar('l1', g.d[0] * S, gap - 0.1, `${fmt(g.d[0], 2)} nm: collision diameter`);
   }
   private lab(k: string, s: string, x: number, y: number, z: number, on: boolean, cls = ''): void {
     let l = this.labels[k];
@@ -1209,10 +1235,10 @@ export class AirChapter extends Chapter {
       const d = Math.abs(parseFloat(m.style.top) - p);
       m.style.opacity = d < 4.5 ? '0' : '1';
     }
-    if (this.frameN % 8 !== 0) return;
+    if (this.frameN % 8 !== 0 && this.app.topicId !== 'zoom') return;
     let k: typeof this.badge.kind = 'room',
       t: string;
-    if (this.z > -2.2 || (this.app.topicId === 'zoom' && this.app.step === 2)) t = '';
+    if (this.z > -2.2 || (this.app.topicId === 'zoom' && (this.app.step === 2 || this.app.step === 3))) t = '';
     else if (this.z > -5.75) {
       k = 'illustration';
       t = '**Shapes are illustrative, sizes are real.** Molecules are far too small and too many to show yet.';
