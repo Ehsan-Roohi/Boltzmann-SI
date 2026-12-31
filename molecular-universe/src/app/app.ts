@@ -766,7 +766,7 @@ export class App {
       first = !this.topic && !this.step,
       origin = this.returns[this.returns.length - 1],
       backLabel = origin ? 'Back to Chapter ' + (this.chapters.indexOf(origin.chapter) + 1) : '',
-      then = !last ? T.steps[this.step + 1].title : nt ? nt.title : nc ? nc.title : '';
+      hasNext = !last || !!nt || !!nc;
     append(clear(this.story), [
       this.chapterHeading(c, T.title),
       this.storyEl,
@@ -801,7 +801,7 @@ export class App {
               ),
             )
           : null,
-        then
+        hasNext
           ? h(
               'button',
               { class: 'btn main', type: 'button', onclick: () => this.moveStep(1) },
@@ -816,7 +816,6 @@ export class App {
             '← ' + backLabel,
           )
         : null,
-      then && !(c.id === 'air' && first) ? h('p', { class: 'then', html: rich(then) }) : null,
     ]);
     this.storyEl.scrollTop = 0;
     if (this.inline) this.panelScroll.scrollTop = 0;

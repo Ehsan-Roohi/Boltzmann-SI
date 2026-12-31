@@ -398,8 +398,10 @@ export class AirChapter extends Chapter {
     panel.append(
       only('empty', group('How empty?', R.phi.el, R.pk.el, R.ex.el, buttons(this.packBtn))),
       only('motion', group('Motion', R.v.el, R.nu.el)),
-      only('zoom empty motion', group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el, R.l.el, formulas)),
-      only('zoom', group(null, R.room.el)),
+      only(
+        'zoom empty motion',
+        group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el, R.l.el, only('zoom', R.room.el), formulas),
+      ),
       group(
         'Show',
         layer('Nitrogen', 'N2', C.N2),
@@ -1238,7 +1240,7 @@ export class AirChapter extends Chapter {
     if (this.frameN % 8 !== 0 && this.app.topicId !== 'zoom') return;
     let k: typeof this.badge.kind = 'room',
       t: string;
-    if (this.z > -2.2 || (this.app.topicId === 'zoom' && (this.app.step === 2 || this.app.step === 3))) t = '';
+    if (this.z > -2.2 || (this.app.topicId === 'zoom' && this.app.step >= 2)) t = '';
     else if (this.z > -5.75) {
       k = 'illustration';
       t = '**Shapes are illustrative, sizes are real.** Molecules are far too small and too many to show yet.';
