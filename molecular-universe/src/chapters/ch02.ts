@@ -1,4 +1,5 @@
 import { CollisionView } from './collisionView';
+import { BoardCamera } from './boardCamera';
 import * as THREE from 'three';
 import { Chapter, type Region, type Topic, type TourStep } from '../app/chapter';
 import { GasBox } from '../app/gasbox';
@@ -66,8 +67,11 @@ export class FollowChapter extends Chapter {
         },
         {
           title: 'On board',
-          say: 'Now you sit on the molecule and look ahead. Others come towards you, and almost all of them pass by. What looked crowded from outside is mostly empty. The marked one will hit you: then the direction of the ride changes at a stroke.',
-          do: () => this.ask('first', 14),
+          say: 'Ride with the selected molecule. Most molecules pass you by. Press **Next collision** to skip the wait.\n\nFor each collision, the camera turns towards the **turquoise molecule** and replays its final approach in slow motion. The countdown shows the time to contact. After a one-second pause, the camera turns to follow your new direction.',
+          do: () => {
+            this.ask('first', 14);
+            this.next();
+          },
         },
       ],
     },
@@ -106,6 +110,7 @@ export class FollowChapter extends Chapter {
   ];
   private gas!: GasBox;
   private k = 0;
+  private board!: BoardCamera;
   private view: View = 'orbit';
   private pair!: CollisionView;
   private get examining() {
@@ -206,6 +211,7 @@ export class FollowChapter extends Chapter {
   }
 
   enter(root: THREE.Group, panel: HTMLElement): void {
+    this.board = new BoardCamera(this.app);
     const N = this.app.stage.quality.molecules;
     this.gas = GasBox.air(293.15, ATM, N, 11);
     this.k = this.pickSpecies(0);
@@ -309,6 +315,7 @@ export class FollowChapter extends Chapter {
     this.setBadge();
   }
   exit(): void {
+    this.board.dispose();
     this.pair.open(false);
     this.pair.el.remove();
     this.app.root.classList.remove('follow-intro');
@@ -323,7 +330,7 @@ export class FollowChapter extends Chapter {
       kind: 'molecule',
       text: `**Each sphere is one molecule.** Air at 20 °C and 1 atm in a periodic box ${fmt(L, 3)} nm wide${this.mag > 1 ? `; spheres drawn ${this.mag} times their true size` : ''}.`,
     };
-    if (this.app.topicId === 'flight' && this.app.step <= 1) this.badge.text = '';
+    if (this.app.topicId === 'flight' && (this.app.step <= 1 || this.app.step === 3)) this.badge.text = '';
     this.app.setBadge(this.badge);
   }
   private pickSpecies(s: number): number {
@@ -334,6 +341,7 @@ export class FollowChapter extends Chapter {
     return i;
   }
   private begin(): void {
+    this.board.clear();
     const md = this.gas.md;
     md.watch = this.k;
     this.hist = [];
@@ -363,6 +371,10 @@ export class FollowChapter extends Chapter {
       }
       this.trail.push({ x: c.x, y: c.y, z: c.z, t: c.t, v: Math.hypot(...c.a) });
       if (this.trail.length > 90) this.trail.shift();
+      if (this.board.watching && c.k && c.jb) {
+        this.board.capture(c, this.gas, Math.max(this.last[c.i], this.last[c.j], this.startT), this.name(c.j));
+        this.ff = false;
+      }
       this.nHits++;
       this.hist.push(c);
       if (this.hist.length > 200) this.hist.shift();
@@ -420,11 +432,14 @@ export class FollowChapter extends Chapter {
       this.pair.request();
       return;
     }
-    this.replay = null;
+    if (this.replay) this.endReplay();
+    this.board.clear();
     this.ff = true;
     this.playing = true;
   }
   private setView(v: View): void {
+    this.board.clear();
+    this.app.stage.camera.near = v === 'first' ? 0.002 : 0.02;
     this.view = v;
     this.viewCtl?.set(v, true);
     const r = this.app.stage.rig;
@@ -442,22 +457,18 @@ export class FollowChapter extends Chapter {
   private ride(cam: THREE.PerspectiveCamera, dt: number): void {
     const md = this.gas.md,
       d = new THREE.Vector3(md.vx[this.k], md.vy[this.k], md.vz[this.k]).normalize();
+    if (this.view === 'first') {
+      this.board.orient(cam, this.dirS, d, dt);
+      return;
+    }
     this.dirS.lerp(d, 1 - Math.exp(-dt / 0.28)).normalize();
-    const f = this.view === 'first';
+
     const up = Math.abs(this.dirS.y) > 0.96 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
     const side = new THREE.Vector3().crossVectors(this.dirS, up).normalize(),
       u2 = new THREE.Vector3().crossVectors(side, this.dirS);
-    cam.position
-      .copy(this.dirS)
-      .multiplyScalar(f ? 0.02 : -2.6)
-      .addScaledVector(u2, f ? 0 : 0.75);
+    cam.position.copy(this.dirS).multiplyScalar(-2.6).addScaledVector(u2, 0.75);
     cam.up.copy(up);
-    cam.lookAt(
-      cam.position
-        .clone()
-        .add(this.dirS)
-        .addScaledVector(u2, f ? 0 : -0.12),
-    );
+    cam.lookAt(cam.position.clone().add(this.dirS).addScaledVector(u2, -0.12));
     cam.up.set(0, 1, 0);
   }
   private tap(cx: number, cy: number): void {
@@ -489,6 +500,7 @@ export class FollowChapter extends Chapter {
     let s = this.snaps[0];
     for (const q of this.snaps) if (q.time < c.t - 3) s = q;
     if (s.time > c.t) return;
+    this.board.clear();
     this.replay = { stop: c.t + 6, back: md.snapshot(), hist: this.hist.slice(), trail: this.trail.slice() };
     md.onWatch = null;
     md.onCollision = null;
@@ -608,6 +620,12 @@ export class FollowChapter extends Chapter {
       this.pair.frame(dt);
       return;
     }
+    if (this.board.active) {
+      if (this.playing) this.board.step(dt);
+      this.ui();
+      this.draw();
+      return;
+    }
     if (this.playing) {
       let r = this.rate;
       const nc = md.nextCollision(this.k),
@@ -620,7 +638,7 @@ export class FollowChapter extends Chapter {
         }
       } else if (this.nPath < this.rush) r = 9000;
       else if (this.ff) {
-        if (ev < 3.5) {
+        if (ev < 3.5 && this.view !== 'first') {
           this.ff = false;
           this.hold = 9;
         } else r = 6000;
@@ -642,7 +660,11 @@ export class FollowChapter extends Chapter {
           this.hold = 0;
       }
       const want = this.ff ? Math.min(40, Math.max(0.5, ev < 1e8 ? ev - 3 : 6)) : r * dt;
-      g.advance(want, this.ff || this.nPath < this.rush ? 14 : 9);
+      if (this.view === 'first' && !this.replay) {
+        this.board.watching = true;
+        md.advance(md.time + want, 1500, true);
+        this.board.watching = false;
+      } else g.advance(want, this.ff || this.nPath < this.rush ? 14 : 9);
       if (!this.replay && md.time - this.lastSnap > 30) {
         this.snaps.push(md.snapshot());
         this.lastSnap = md.time;
@@ -691,7 +713,10 @@ export class FollowChapter extends Chapter {
       }
     }
     const inside = this.view === 'first';
-    if (inside) w.tp[4 * k + 3] = 0;
+    if (inside) {
+      w.tp[4 * k + 3] = 0;
+      this.board.highlight(w, g);
+    }
     w.commit(1 / 60, g.N);
     if (this.examining) {
       w.ghost.commit(0);
@@ -699,7 +724,7 @@ export class FollowChapter extends Chapter {
       w.over.commit();
       return;
     }
-    if (this.show.trail) {
+    if (!inside && this.show.trail) {
       const T = this.trail,
         n = T.length;
       for (let i = 0; i < n; i++) {
@@ -785,7 +810,7 @@ export class FollowChapter extends Chapter {
     this.labV!.show = this.show.vector && !inside;
     this.labV!.at.set(v[0] * A, v[1] * A, v[2] * A);
     this.labV!.el.textContent = `${int(sp * 1000)} m/s`;
-    if (nc && nc.t - t < 60) {
+    if (!inside && nc && nc.t - t < 60) {
       const p = w.cloud.pos,
         j = 4 * nc.partner;
       this.labN!.show = true;
@@ -807,7 +832,7 @@ export class FollowChapter extends Chapter {
       md = g.md,
       k = this.k,
       s = md.sp[k],
-      v = g.speed(k),
+      v = this.board.approaching ? Math.hypot(...this.hist[this.hist.length - 1].b) : g.speed(k),
       R = this.R,
       E = 0.5 * md.m[k] * v * v,
       kT = KB * g.T * 1e21,
@@ -817,11 +842,16 @@ export class FollowChapter extends Chapter {
     R.sp.set(`${g.comps[s].gas.name}, no. ${int(k + 1)}`);
     R.v.set(int(v * 1000));
     R.e.set(`${fmt(E)} × 10⁻²¹ J`, `${fmt(E / (1.5 * kT), 2)} times the thermal average`);
-    R.s.set(fmt(Math.hypot(u[0] - last.x, u[1] - last.y, u[2] - last.z)));
+    const origin = this.board.approaching ? (this.trail[this.trail.length - 2] ?? last) : last;
+    R.s.set(
+      fmt(Math.max(0, Math.hypot(u[0] - origin.x, u[1] - origin.y, u[2] - origin.z) - v * this.board.remaining)),
+    );
     R.nx.set(
-      nc && nc.t - md.time < 500
-        ? `${this.name(nc.partner)} in ${fmt(Math.max(0, nc.t - md.time), 2)} ps`
-        : 'not in reach yet',
+      this.board.active
+        ? this.board.message
+        : nc && nc.t - md.time < 500
+          ? `${this.name(nc.partner)} in ${fmt(Math.max(0, nc.t - md.time), 2)} ps`
+          : 'not in reach yet',
     );
     R.n.set(int(this.nHits));
     R.lam.set(this.nPath ? fmt(this.sumPath / this.nPath) : '–');

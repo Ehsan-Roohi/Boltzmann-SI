@@ -618,7 +618,7 @@ export class Edmd {
   }
 
   /** Process all events up to time t. Returns the number of molecular collisions performed. */
-  advance(t: number, maxEvents = Infinity): number {
+  advance(t: number, maxEvents = Infinity, stopAtWatch = false): number {
     let done = 0,
       events = 0;
     const T = this.evT,
@@ -643,6 +643,12 @@ export class Edmd {
         this.up(this.pos[p]);
         this.predict(i);
         this.predict(p);
+        // Stop only after both particles have their next events scheduled.
+        if (stopAtWatch && (i === this.watch || p === this.watch)) {
+          this.time = te;
+          this.collisions += done;
+          return done;
+        }
       } else if (p > -10) {
         this.drift(i, te);
         this.cross(i, -p - 1);
