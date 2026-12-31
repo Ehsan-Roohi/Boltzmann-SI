@@ -172,7 +172,7 @@ main section[id]{scroll-margin-top:16px}
 .loft-pair .kn-options span{color:var(--ink)}
 @media(min-width:811px) and (max-width:940px){#lofthouse .loft-pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:810px){.validation-grid{grid-template-columns:1fr}.validation-grid>.plate{align-self:center}.headcheck div{padding:10px 12px}.headcheck b{font-size:1.23rem}.headcheck span{font-size:.78rem}}
-</style><link rel="stylesheet" href="fields-0.14/comparisons/compare.css"><script defer src="fields-0.14/comparisons/compare.js"></script><link rel="stylesheet" href="transport.css"></head>
+</style><link rel="stylesheet" href="fields-0.14/comparisons/compare.css"><script defer src="fields-0.14/comparisons/compare.js"></script><link rel="stylesheet" href="transport.css?v=0160b"></head>
 <body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
 <a href="../">Home</a>
@@ -254,7 +254,14 @@ main section[id]{scroll-margin-top:16px}
 <option value="TENO6" data-cells="6">TENO6</option>
 <option value="TENO7" data-cells="8">TENO7</option>
 </optgroup></select>
+<label for="tx-cpu" style="margin-top:12px">Timing reference · Ubuntu 24.04</label>
+<select id="tx-cpu" aria-describedby="tx-status">
+<option value="avx2">x86-64 · AVX2/FMA</option>
+<option value="generic">x86-64 · generic</option>
+<option value="arm64">ARM64</option>
+</select>
 <p id="tx-status" aria-live="polite">All 21 choices are included in the Ubuntu 24.04 packages.</p>
+<a href="#package-costs">Compare all 21 timings and face coverage ↓</a>
 <pre><code id="tx-command">boltzmannRun cylinder --scheme vanAlbada --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-vanAlbada</code></pre>
 <div class="tx-actions"><button type="button" id="tx-copy" hidden>Copy command</button>
 <a class="tx-download" id="tx-package" href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.0.zip">Download v0.16.0 (ZIP) ↓</a></div>
@@ -269,7 +276,36 @@ boltzmannStudio</code></pre>
 <p>TENO7 uses seven cell averages per upwind direction. Both directions together need eight aligned cells. On the snapped mesh we allow relative geometric deviations of up to 0.5%. Use <code>lineTolerance 1e-6;</code> in <code>solution</code> for a stricter check. Other faces follow the van Albada path. Check <code>Extended transport</code> in <code>log.boltzmannFoam</code> for coverage. The solver stops if no face qualifies. A formal order on smooth data does not imply that order for the entire mesh or at a shock.</p>
 <p><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.0.zip">Download v0.16.0 (ZIP)</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/workflows/ubuntu.yml">Check package tests</a></p>
 </details>
-<details class="tx-method" id="all-costs"><summary>Compare all 21 options on one Ubuntu runner</summary>
+<details class="tx-method" id="package-costs"><summary>Compare v0.16.0 packages across all 21 methods</summary>
+<p>Each column reports the median solver time in milliseconds after one warm-up and five measured solves per method. We rotated and reversed the order on one logical CPU for each Ubuntu 24.04 runner. Each package used its own host. Compare methods <b>within a column</b>. Differences between columns include hardware and runner load.</p>
+<div class="tx-scroll" role="region" tabindex="0" aria-label="Package times for all 21 methods">
+<table><caption>Argon cylinder · Mach 1.5 · Kn = 1 · Shakhov · 403 cells · OpenFOAM v1912 · double precision</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Steps</th><th scope="col">Eligible faces</th><th scope="col">AVX2/FMA (ms)</th><th scope="col">Generic x86-64 (ms)</th><th scope="col">ARM64 (ms)</th></tr></thead><tbody>
+<tr data-scheme="upwind"><th scope="row"><a href="?scheme=upwind#scheme-picker">upwind</a></th><td>13</td><td>—</td><td>147.65</td><td>143.02</td><td>240.07</td></tr>
+<tr data-scheme="vanAlbada" class="tx-default"><th scope="row"><a href="?scheme=vanAlbada#scheme-picker">vanAlbada</a></th><td>14</td><td>—</td><td>175.59</td><td>171.28</td><td>307.37</td></tr>
+<tr data-scheme="minmod"><th scope="row"><a href="?scheme=minmod#scheme-picker">minmod</a></th><td>14</td><td>352 / 777</td><td>187.96</td><td>183.57</td><td>326.25</td></tr>
+<tr data-scheme="eno2"><th scope="row"><a href="?scheme=eno2#scheme-picker">eno2</a></th><td>14</td><td>352 / 777</td><td>188.64</td><td>182.71</td><td>325.11</td></tr>
+<tr data-scheme="MC"><th scope="row"><a href="?scheme=MC#scheme-picker">MC</a></th><td>14</td><td>352 / 777</td><td>188.89</td><td>183.82</td><td>326.79</td></tr>
+<tr data-scheme="linearUpwind"><th scope="row"><a href="?scheme=linearUpwind#scheme-picker">linearUpwind</a></th><td>18</td><td>—</td><td>209.81</td><td>201.76</td><td>343.14</td></tr>
+<tr data-scheme="limitedLinear"><th scope="row"><a href="?scheme=limitedLinear#scheme-picker">limitedLinear</a></th><td>18</td><td>—</td><td>232.01</td><td>219.52</td><td>439.57</td></tr>
+<tr data-scheme="WENO3Z"><th scope="row"><a href="?scheme=WENO3Z#scheme-picker">WENO3Z</a></th><td>14</td><td>352 / 777</td><td>234.86</td><td>221.33</td><td>350.20</td></tr>
+<tr data-scheme="WENO3JS"><th scope="row"><a href="?scheme=WENO3JS#scheme-picker">WENO3JS</a></th><td>14</td><td>352 / 777</td><td>235.14</td><td>220.33</td><td>351.14</td></tr>
+<tr data-scheme="TENO3"><th scope="row"><a href="?scheme=TENO3#scheme-picker">TENO3</a></th><td>14</td><td>352 / 777</td><td>240.27</td><td>223.26</td><td>349.02</td></tr>
+<tr data-scheme="CWENO3"><th scope="row"><a href="?scheme=CWENO3#scheme-picker">CWENO3</a></th><td>14</td><td>352 / 777</td><td>255.63</td><td>227.10</td><td>360.94</td></tr>
+<tr data-scheme="CWENO5"><th scope="row"><a href="?scheme=CWENO5#scheme-picker">CWENO5</a></th><td>14</td><td>275 / 777</td><td>263.60</td><td>247.70</td><td>387.05</td></tr>
+<tr data-scheme="superbee"><th scope="row"><a href="?scheme=superbee#scheme-picker">superbee</a></th><td>18</td><td>352 / 777</td><td>264.07</td><td>255.02</td><td>469.63</td></tr>
+<tr data-scheme="vanLeer"><th scope="row"><a href="?scheme=vanLeer#scheme-picker">vanLeer</a></th><td>18</td><td>—</td><td>270.14</td><td>267.10</td><td>517.86</td></tr>
+<tr data-scheme="THINCBVD"><th scope="row"><a href="?scheme=THINCBVD#scheme-picker">THINCBVD</a></th><td>18</td><td>275 / 777</td><td>319.19</td><td>306.39</td><td>553.92</td></tr>
+<tr data-scheme="WENO5JS"><th scope="row"><a href="?scheme=WENO5JS#scheme-picker">WENO5JS</a></th><td>18</td><td>275 / 777</td><td>378.80</td><td>344.39</td><td>541.46</td></tr>
+<tr data-scheme="WENO5Z"><th scope="row"><a href="?scheme=WENO5Z#scheme-picker">WENO5Z</a></th><td>18</td><td>275 / 777</td><td>383.31</td><td>352.53</td><td>539.37</td></tr>
+<tr data-scheme="TENO6"><th scope="row"><a href="?scheme=TENO6#scheme-picker">TENO6</a></th><td>18</td><td>275 / 777</td><td>386.16</td><td>347.68</td><td>571.61</td></tr>
+<tr data-scheme="TENO5"><th scope="row"><a href="?scheme=TENO5#scheme-picker">TENO5</a></th><td>18</td><td>275 / 777</td><td>400.36</td><td>362.11</td><td>547.27</td></tr>
+<tr data-scheme="WENO7JS"><th scope="row"><a href="?scheme=WENO7JS#scheme-picker">WENO7JS</a></th><td>18</td><td>206 / 777</td><td>400.70</td><td>357.14</td><td>556.66</td></tr>
+<tr data-scheme="TENO7"><th scope="row"><a href="?scheme=TENO7#scheme-picker">TENO7</a></th><td>18</td><td>206 / 777</td><td>404.92</td><td>360.04</td><td>564.06</td></tr>
+</tbody></table></div>
+<p>Eligible faces count the internal faces that can use an experimental stencil. The dash marks a standard method. The timer excludes mesh generation and initialization. The cost of one complete solve includes the effect of different iteration counts.</p>
+<p><a href="transport.016.csv" download>Download 315 timed solves (CSV) ↓</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/runs/53022353665">View the package tests</a></p></details>
+<details class="tx-method" id="all-costs"><summary>Earlier source build · all 21 methods on one Ubuntu runner</summary>
 <p>On this cylinder, the median time for TENO7 was 622.93 ms over 18 iterations, or 1.82 times the 341.93 ms for van Albada over 14 iterations. Wider stencils read more cell values and evaluate smoothness indicators for each molecular velocity. Total time also depends on convergence. These timings alone cannot tell which method gives the smallest error.</p>
 <p>These measurements used the <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/58fcbedb5655b5095a21b6e615f54c6e5998a45d">benchmark source</a> on the same Mach 1.5, Kn = 1 Shakhov cylinder. We used one logical CPU on an Ubuntu 24.04 GitHub runner with OpenFOAM v1912. We ran one warm-up and five measured solves per method, rotating and reversing their order. Only the solver process was timed. Clock speed and other activity can vary on shared machines.</p>
 <p>Coverage counts the internal faces eligible for the selected extended scheme after the upwind startup. A dash marks a standard method. Timings include convergence and the fallback at other faces. Use these ratios only within this table. The separate ARM laptop measurements below used a different build and machine.</p>
@@ -297,7 +333,7 @@ boltzmannStudio</code></pre>
 <tr data-scheme="TENO6"><th scope="row"><a href="?scheme=TENO6#scheme-picker">TENO6</a></th><td>18</td><td>275 / 777</td><td>638.88</td><td>2.48×</td></tr>
 </tbody></table></div>
 <p><a href="transport-21.csv" download>Download 105 timed solves (CSV) ↓</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/runs/53006744407">View the test run</a></p></details>
-<script defer src="transport.js?v=0160"></script>
+<script defer src="transport.js?v=0160b"></script>
 <h3>Five standard options on an ARM laptop</h3>
 <p>On this small cylinder case, upwind took 13 steps. Each of the other schemes took 18. The median time with van Albada was <b>1.68×</b> the upwind time. Peak memory stayed close to 37 MiB across all five choices.</p>
 <div class="tx-scroll" role="region" tabindex="0" aria-label="Measured cost by transport scheme, scroll horizontally to see all columns">
@@ -321,7 +357,7 @@ boltzmannStudio</code></pre>
 <p>This separate solver uses a three-dimensional discrete velocity lattice for elastic collisions. The OpenFOAM solver retains its finite-volume discretization.</p>
 <p><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/docs/dg.md">DG equations and convergence tests ↗</a></p></div>
 <div class="tx-callout"><h3>Diagnose hard-sphere convergence</h3>
-<p>For a Mach 1.5, Kn = 1 cylinder, the two modes with beam detection enabled reached the 120-step limit. With detection off, the adaptive mode converged in 64–65 steps and direct evaluation in 33–34 steps across three velocity grids. Adaptive evaluation took less time in each pair.</p>
+<p>For a Mach 1.5, Kn = 1 cylinder, the two modes with beam detection enabled reached the 120-step limit. With detection off, the adaptive mode converged in 64–65 steps and direct evaluation in 33–34 steps across three velocity grids. On the finest grid, the <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/runs/53022353665">AVX2 package test</a> took 14.39 s in adaptive mode and 34.31 s in direct mode with beam detection off.</p>
 <p>Use these settings for diagnostics. The default retains beam detection. Check velocity resolution before interpreting heat or force.</p>
 <p><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/docs/hard-sphere-016.md">Timings, field differences and raw data ↗</a></p></div>
 </div>
