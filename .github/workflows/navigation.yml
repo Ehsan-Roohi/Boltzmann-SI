@@ -1,0 +1,37 @@
+name: Navigation and transport picker
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'docs/assets/site-nav.js'
+      - 'docs/assets/support-nav.css'
+      - 'docs/boltzmannFoam/transport.js'
+      - 'tools/check-navigation.py'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/check-navigation.py
+            docs/index.html
+            docs/assets/*.css
+            docs/assets/*.js
+            docs/assets/logo.svg
+            docs/assets/umass_amherst.png
+            docs/news/index.html
+            docs/turbulence/index.html
+            docs/boltzmannFoam/index.html
+            docs/boltzmannFoam/transport.*
+            docs/theory/methods/dvm/index.html
+      - name: Check links, menus and solver choices in Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/nav"
+          "$RUNNER_TEMP/nav/bin/pip" install --disable-pip-version-check playwright==1.57.0
+          "$RUNNER_TEMP/nav/bin/python" tools/check-navigation.py

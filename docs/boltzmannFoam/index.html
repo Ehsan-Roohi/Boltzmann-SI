@@ -221,16 +221,55 @@ main section[id]{scroll-margin-top:16px}
 <section id="transport" aria-labelledby="transport-title">
 <p class="eyebrow">Launcher update · 31 December 2026</p>
 <div class="sectionhead"><h2 id="transport-title">Spatial transport and computing cost</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/commit/f7e729a63fe182f4c77ed918517b3da25337ef7d">View the change ↗</a></div>
-<p class="deck">For each molecular velocity, the solver estimates the distribution <i>f</i> at the cell face. The five schemes change this estimate while keeping the mesh and collision model fixed. Choose <b>Quality → Spatial transport</b> in boltzmannStudio or pass <code>--scheme</code> to boltzmannRun.</p>
+<p class="deck">For each molecular velocity, the solver estimates the distribution <i>f</i> at the cell face. The reconstruction schemes change this estimate while keeping the mesh and collision model fixed. Choose <b>Quality → Spatial transport</b> in boltzmannStudio or pass <code>--scheme</code> to boltzmannRun.</p>
 <div class="tx-compare">
 <div><h3>Which scheme should I use?</h3>
 <p>Start with <strong>van Albada</strong>, the second-order default in smooth regions. Compare with <strong>upwind</strong> to see how first-order numerical diffusion affects the result. Try <strong>van Leer</strong> for another slope limiter.</p>
 <p><strong>Limited linear</strong> reconstructs outgoing values face by face. <strong>Linear upwind</strong> uses a linear gradient. Check for overshoots near steep gradients and repeat on a finer grid before judging accuracy.</p></div>
-<div class="tx-callout"><h3>Try the new selector</h3>
-<p>Use the launcher on <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/main#start">main</a>. The tagged v0.15.1 launcher predates this option. Both use the same native solver version.</p>
-<pre><code>boltzmannRun cylinder --scheme vanAlbada</code></pre>
-<a class="tx-download" href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/heads/main.zip">Download main (ZIP) ↓</a></div>
+<div class="tx-callout" id="scheme-picker"><h3>Choose a transport scheme</h3>
+<label for="transport-choice">Spatial reconstruction</label>
+<select id="transport-choice" aria-describedby="tx-status">
+<optgroup label="Standard · launcher on main">
+<option value="vanAlbada">van Albada</option>
+<option value="upwind">First-order upwind</option>
+<option value="vanLeer">van Leer</option>
+<option value="linearUpwind">Linear upwind</option>
+<option value="limitedLinear">Limited linear</option>
+</optgroup>
+<optgroup label="Experimental · source build">
+<option value="eno2" data-cells="4">ENO2</option>
+<option value="minmod" data-cells="4">MUSCL minmod</option>
+<option value="superbee" data-cells="4">MUSCL superbee</option>
+<option value="MC" data-cells="4">MUSCL MC</option>
+<option value="THINCBVD" data-cells="6">MUSCL THINC-BVD</option>
+<option value="CWENO3" data-cells="4">CWENO3</option>
+<option value="CWENO5" data-cells="6">CWENO5</option>
+<option value="WENO3JS" data-cells="4">WENO3-JS</option>
+<option value="WENO3Z" data-cells="4">WENO3-Z</option>
+<option value="WENO5JS" data-cells="6">WENO5-JS</option>
+<option value="WENO5Z" data-cells="6">WENO5-Z</option>
+<option value="WENO7JS" data-cells="8">WENO7-JS</option>
+<option value="TENO3" data-cells="4">TENO3</option>
+<option value="TENO5" data-cells="6">TENO5</option>
+<option value="TENO6" data-cells="6">TENO6</option>
+<option value="TENO7" data-cells="8">TENO7</option>
+</optgroup></select>
+<p id="tx-status" aria-live="polite">The five standard schemes use the launcher on main. The experimental schemes require a separate source build.</p>
+<pre><code id="tx-command">boltzmannRun cylinder --scheme vanAlbada --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-vanAlbada</code></pre>
+<div class="tx-actions"><button type="button" id="tx-copy" hidden>Copy command</button>
+<a class="tx-download" id="tx-package" href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/heads/main.zip">Download main (ZIP) ↓</a></div>
 </div>
+</div>
+<details class="tx-method" id="extended"><summary>Using TENO7 and the other 15 experimental options</summary>
+<p>The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/feature/kinetic-face-reconstruction#extended-spatial-transport-experimental">experimental branch</a> adds scalar reconstructions for steady calculations. It includes TENO3, TENO5, TENO6, TENO7, WENO, CWENO, ENO2 and MUSCL variants. Select a method above to generate a command for your own computer.</p>
+<p>Download the experimental source and run these commands inside the extracted directory on Ubuntu 24.04. Precompiled v0.15.1 binaries do not support the extra methods.</p>
+<pre><code>bash install.sh --compile --prefix "$HOME/boltzmannFoam-faces"
+export PATH="$HOME/boltzmannFoam-faces/bin-links:$PATH"
+boltzmannStudio</code></pre>
+<p>TENO7 uses seven cell averages per upwind direction. Both directions together need eight aligned cells. Faces without a full uniform stencil use the van Albada path. Check <code>Extended transport</code> in <code>log.boltzmannFoam</code> for coverage. The solver stops if no face qualifies. A formal order on smooth data does not imply that order for the entire mesh or at a shock.</p>
+<p><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/heads/feature/kinetic-face-reconstruction.zip">Download the experimental source (ZIP)</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/workflows/transport.yml">Check build and test results</a></p>
+</details>
+<script defer src="transport.js"></script>
 <h3>Time to convergence on one CPU core</h3>
 <p>On this small cylinder case, upwind took 13 steps. Each of the other schemes took 18. The median time with van Albada was <b>1.68×</b> the upwind time. Peak memory stayed close to 37 MiB across all five choices.</p>
 <div class="tx-scroll" role="region" tabindex="0" aria-label="Measured cost by transport scheme, scroll horizontally to see all columns">
