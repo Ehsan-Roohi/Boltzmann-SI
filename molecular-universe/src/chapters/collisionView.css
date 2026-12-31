@@ -1,18 +1,12 @@
 .pair-view:not([hidden]) {
   position: absolute;
   z-index: 5;
-  pointer-events: auto;
+  pointer-events: none;
   container-type: size;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto;
   gap: 8px;
   padding: 13px;
-  border: 1px solid #6fa7d377;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #112c4bf5, #051226f7);
-  box-shadow:
-    0 12px 40px #020d204d,
-    0 0 0 150vmax #03132850;
   color: #eef8ff;
 }
 .pair-open .labels,
@@ -23,8 +17,7 @@
 .pair-head,
 .pair-key,
 .pair-actions,
-.pair-tabs,
-.pair-cards {
+.pair-tabs {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,27 +29,6 @@
 }
 .pair-key {
   gap: 14px;
-}
-.pair-cards {
-  align-items: stretch;
-}
-.pair-card {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  border: 1px solid #719bc844;
-  border-radius: 13px;
-  background: #071b30a8;
-  text-align: center;
-  padding: 9px 0 0;
-}
-.pair-card.selected {
-  background: #18375a80;
-  border-color: #85dbff;
-}
-.pair-card b {
-  font-size: clamp(14px, 3.6cqw, 20px);
 }
 .pair-image {
   position: relative;
@@ -87,18 +59,6 @@
 .pair-reading p {
   margin: 5px 0;
   color: #b9c9de;
-}
-@container (width < 550px) {
-  .pair-card:not(.selected) {
-    display: none;
-  }
-  .pair-card b {
-    display: none;
-  }
-  .pair-card {
-    grid-template-rows: 1fr;
-    padding: 0;
-  }
 }
 @container (width < 300px) or (height < 270px) {
   .pair-view .btn {
@@ -133,7 +93,6 @@
   .pair-view:not([hidden]) {
     padding: 6px;
     gap: 3px;
-    border-radius: 10px;
   }
 }
 .follow-intro .story.lesson h2 {
@@ -142,15 +101,31 @@
 .pair-open .pair-view .btn:disabled {
   opacity: 0.55;
 }
-@container (width >= 550px) {
-  .pair-card b {
-    display: none;
-  }
-  .pair-card {
-    padding: 0;
-    grid-template-rows: 1fr;
-  }
-  .pair-tabs .btn {
-    flex: 1 1 0;
-  }
+
+.pair-open .gl {
+  opacity: 0.33;
+}
+.pair-head,
+.pair-image svg {
+  filter: drop-shadow(0 1px 3px #010817);
+}
+.pair-view .btn {
+  pointer-events: auto;
+  background: #0b1c34dd;
+  border: 1px solid #7590af80;
+  color: white;
+}
+.pair-view .btn.main {
+  background: #a6eaff;
+  color: #061729;
+}
+.pair-view .btn:hover {
+  border-color: #fff;
+}
+.pair-tabs,
+.pair-actions,
+.pair-head {
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
 }

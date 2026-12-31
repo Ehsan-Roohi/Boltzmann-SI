@@ -693,6 +693,12 @@ export class FollowChapter extends Chapter {
     const inside = this.view === 'first';
     if (inside) w.tp[4 * k + 3] = 0;
     w.commit(1 / 60, g.N);
+    if (this.examining) {
+      w.ghost.commit(0);
+      w.lines.commit();
+      w.over.commit();
+      return;
+    }
     if (this.show.trail) {
       const T = this.trail,
         n = T.length;

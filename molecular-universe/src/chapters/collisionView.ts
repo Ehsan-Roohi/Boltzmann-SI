@@ -18,9 +18,7 @@ const defs = colours
   .join('');
 
 export class CollisionView {
-  private cards = names.map((name, i) =>
-    h('div', { class: 'pair-card' }, h('b', null, name), h('div', { class: 'pair-image' })),
-  );
+  private image = h('div', { class: 'pair-image' });
   private tabs = names.map((name, i) => button(name, () => this.select(i)));
   private timer = h('span');
   private legend = h('div', { class: 'pair-key' });
@@ -31,7 +29,7 @@ export class CollisionView {
     'section',
     { class: 'pair-view', hidden: true, 'aria-label': 'Collision replay' },
     h('div', { class: 'pair-head' }, this.legend, this.timer),
-    h('div', { class: 'pair-cards' }, this.cards),
+    this.image,
     h('div', { class: 'pair-tabs' }, this.tabs),
     h('div', { class: 'pair-actions' }, this.replayButton, this.nextButton),
   );
@@ -61,7 +59,7 @@ export class CollisionView {
     this.timer.textContent = 'Finding next collision…';
     this.legend.replaceChildren();
     this.info.replaceChildren(h('h3', null, 'Collision details'));
-    this.cards.forEach((c) => c.lastElementChild!.replaceChildren());
+    this.image.replaceChildren();
     this.el.querySelectorAll('button').forEach((b) => (b.disabled = true));
   }
   set(c: CollisionRecord, radii: number[], species: string[]) {
@@ -126,7 +124,7 @@ export class CollisionView {
           y = cy + (w * t * 53) / max;
         if (!contact) paths += line(cx - (vi[j][0] * 94) / max, cy - (vi[j][1] * 94) / max, cx, cy, color, true);
         if (t > 0) paths += line(cx, cy, x, y, color);
-        balls += `<circle cx="${x}" cy="${y}" r="${r[j]}" fill="url(#pair-fill-${i}-${j})" stroke="${color}"/>`;
+        balls += `<circle cx="${x}" cy="${y}" r="${r[j]}" fill="url(#pair-fill-${j})" stroke="${color}"/>`;
         if (!contact) {
           const len = (48 * Math.hypot(u, w)) / max;
           if (len > 1)
@@ -138,20 +136,15 @@ export class CollisionView {
           line(23, 116, 267, 116, 'white', true) +
           line(145, 116, 145, 176, 'white') +
           `<g fill="white"><circle cx="${145 - r[0]}" cy="116" r="3"/><circle cx="${145 + r[1]}" cy="116" r="3"/><circle cx="145" cy="116" r="5"/><circle cx="145" cy="116" r="11" fill="none" stroke="white"/><text x="145" y="201" text-anchor="middle" font-size="18">Point of contact</text></g>`;
-      return `<svg role="img" aria-label="${names[i]} collision" viewBox="0 0 290 232"><defs>${defs.replace(/pair-fill-/g, 'pair-fill-' + i + '-')}</defs>${paths + balls + arrows}</svg>`;
+      return `<svg role="img" aria-label="${names[i]} collision" viewBox="0 0 290 232"><defs>${defs}</defs>${paths + balls + arrows}</svg>`;
     };
     this.select(1);
     if (!REDUCED) this.replay();
   }
   private paint(k: number, t: number) {
     if (!this.event || !this.drawScene) return;
-    this.cards.forEach((card, i) => {
-      const active = i === k;
-      if (active || card.classList.contains('selected') || !card.lastElementChild!.childElementCount)
-        card.lastElementChild!.innerHTML = this.drawScene!(i, active ? t : i - 1);
-      card.classList.toggle('selected', active);
-      this.tabs[i].setAttribute('aria-pressed', String(active));
-    });
+    this.image.innerHTML = this.drawScene(k, t);
+    this.tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === k)));
     this.timer.textContent = t === 0 ? 'Contact' : (t < 0 ? '−' : '+') + Math.abs(t * this.span).toFixed(2) + ' ps';
   }
   select(i: number) {
@@ -178,10 +171,10 @@ export class CollisionView {
         inline = mobile || h <= 500;
       const left = inline ? 9 : (this.app.root.querySelector<HTMLElement>('.story')?.offsetWidth ?? 0) + 38;
       const area = w - i.right - left - 10;
-      const width = Math.min(980, area);
+      const width = Math.min(760, area);
       const top = mobile ? 52 : h <= 500 ? 42 : 66;
       const avail = h - top - i.bottom - 6;
-      const height = Math.min(avail, width >= 550 ? width * 0.28 + 160 : Math.min(480, width * 0.8 + 155));
+      const height = Math.min(avail, Math.min(690, width * 0.8 + 140));
       Object.assign(this.el.style, {
         width: width + 'px',
         height: height + 'px',
