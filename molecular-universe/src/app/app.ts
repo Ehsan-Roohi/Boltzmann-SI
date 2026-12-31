@@ -711,7 +711,9 @@ export class App {
       ...box(S.say),
       ...(lv > 1 && S.more ? box(S.more, 'more') : []),
       ...(lv > 2 && S.deep ? box(S.deep, 'more') : []),
-      ...HISTORY.filter((e) => e.lesson === c.id + '/' + T.id).map((e) => {
+      ...HISTORY.filter(
+        (e) => e.lesson === c.id + '/' + T.id && (e.slide === undefined || e.slide === this.step + 1),
+      ).map((e) => {
         const target = e.see;
         return h(
           'details',

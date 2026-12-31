@@ -53,7 +53,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
       },
       {
         title: 'A grain of pollen',
-        say: 'The picture is now a tenth of a millimetre high. The round grain is pollen, 30 micrometres across, less than half as wide as a hair. It looks like nothing, and yet the air that would fit into its place contains 350 billion molecules.',
+        say: 'As you zoom into the sunbeam, the dust you see is illustrative. The specks are much larger than individual air molecules.\n\nThe picture is now a tenth of a millimetre high. The round grain is pollen, 30 micrometres across, less than half as wide as a hair. It looks like nothing, and yet the air that would fit into its place contains 350 billion molecules.',
         do: () => c.go(-3.95, 4),
       },
       {

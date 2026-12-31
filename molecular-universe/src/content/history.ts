@@ -1,5 +1,7 @@
 export interface HistoryEntry {
   lesson: string;
+  /** Optional one-based slide number within the lesson. */
+  slide?: number;
   year: string;
   who: string;
   text: string;
@@ -13,6 +15,7 @@ const doi = (d: string, t: string) => `<a href="https://doi.org/${d}" target="_b
 export const history: HistoryEntry[] = [
   {
     lesson: 'air/zoom',
+    slide: 4,
     year: '1738',
     who: 'Daniel Bernoulli and the molecular origin of pressure',
     text: 'Even when the air in this room seems still, molecules keep hitting the walls, floor and ceiling. Could these invisible impacts explain air pressure? In 1738, Daniel Bernoulli proposed just that in _Hydrodynamica_. He pictured tiny particles striking a piston. At a fixed temperature, squeezing the gas into half the volume doubles the rate of impacts per unit area and doubles the pressure. This explains Boyle’s law. Bernoulli’s model also linked pressure to the square of particle speed at fixed density. This early step toward the kinetic theory of gases attracted little attention for more than a century.',
