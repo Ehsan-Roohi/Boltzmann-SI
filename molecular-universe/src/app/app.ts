@@ -534,6 +534,19 @@ export class App {
     panelScroll: number;
   }[] = [];
 
+  private rememberLesson(): void {
+    if (!this.current || this.touring || this.busy) return;
+    this.returns.push({
+      chapter: this.current,
+      topic: this.topicId,
+      step: this.step,
+      notes: Array.from(this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note'), (note) => note.open),
+      bodyScroll: this.storyEl.scrollTop,
+      panelScroll: this.panelScroll.scrollTop,
+    });
+    if (this.returns.length > 50) this.returns.shift();
+  }
+
   private async returnToLesson(): Promise<void> {
     if (this.busy || this.touring) return;
     const saved = this.returns.pop();
@@ -552,17 +565,7 @@ export class App {
   async goto(id: string, quiet = false): Promise<void> {
     const c = this.chapters.find((q) => q.id === id);
     if (!c || c === this.current || this.busy) return;
-    if (this.current && !quiet && !this.touring) {
-      this.returns.push({
-        chapter: this.current,
-        topic: this.topicId,
-        step: this.step,
-        notes: Array.from(this.storyEl.querySelectorAll<HTMLDetailsElement>('.history-note'), (note) => note.open),
-        bodyScroll: this.storyEl.scrollTop,
-        panelScroll: this.panelScroll.scrollTop,
-      });
-      if (this.returns.length > 50) this.returns.shift();
-    }
+    if (!quiet) this.rememberLesson();
     this.busy = true;
     this.root.classList.remove('opening');
     const initial = !this.current;
@@ -723,6 +726,7 @@ export class App {
               'details',
               { class: 'method-note' },
               h('summary', null, S.advancedNote.title),
+              S.advancedNote.illustration?.(),
               ...box(S.advancedNote.text),
             ),
           ]
@@ -744,6 +748,12 @@ export class App {
                   type: 'button',
                   class: 'btn',
                   onclick: async () => {
+                    if (
+                      target.id === c.id &&
+                      target.topic &&
+                      (target.topic !== this.topicId || (target.step ?? 0) !== this.step)
+                    )
+                      this.rememberLesson();
                     await this.goto(target.id);
                     if (target.topic && this.current?.id === target.id) this.openTopic(target.topic, target.step);
                   },
@@ -765,7 +775,12 @@ export class App {
       nc = this.chapters[this.chapters.indexOf(c) + 1],
       first = !this.topic && !this.step,
       origin = this.returns[this.returns.length - 1],
-      backLabel = origin ? 'Back to Chapter ' + (this.chapters.indexOf(origin.chapter) + 1) : '',
+      backLabel =
+        origin?.chapter === c
+          ? 'Back to previous slide'
+          : origin
+            ? 'Back to Chapter ' + (this.chapters.indexOf(origin.chapter) + 1)
+            : '',
       hasNext = !last || !!nt || !!nc;
     append(clear(this.story), [
       this.chapterHeading(c, T.title),

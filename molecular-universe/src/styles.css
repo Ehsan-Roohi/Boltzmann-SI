@@ -2712,3 +2712,40 @@ strong.loss {
     min-height: 40px;
   }
 }
+
+.excluded-model {
+  margin: 10px 0 14px;
+  padding: 8px 10px 12px;
+  border: 1px solid var(--line2);
+  background: #08172c;
+  border-radius: 10px;
+}
+.excluded-model canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.excluded-model output {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  color: #ffcf80;
+  margin: 2px 0 9px;
+}
+.excluded-model label {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  font-size: 13px;
+}
+.excluded-model input {
+  min-width: 0;
+  width: 100%;
+}
+.excluded-model button {
+  display: block;
+  margin: 10px auto 0;
+}
+.story .method-note .eq {
+  font-size: 14px;
+}

@@ -15,7 +15,7 @@ const doi = (d: string, t: string) => `<a href="https://doi.org/${d}" target="_b
 export const history: HistoryEntry[] = [
   {
     lesson: 'air/zoom',
-    slide: 4,
+    slide: 1,
     year: '1738',
     who: 'Daniel Bernoulli and the molecular origin of pressure',
     text: 'Even when the air in this room seems still, molecules keep hitting the walls, floor and ceiling. Could these invisible impacts explain air pressure? In 1738, Daniel Bernoulli proposed just that in _Hydrodynamica_. He pictured tiny particles striking a piston. At a fixed temperature, squeezing the gas into half the volume doubles the rate of impacts per unit area and doubles the pressure. This explains Boyle’s law. Bernoulli’s model also linked pressure to the square of particle speed at fixed density. This early step toward the kinetic theory of gases attracted little attention for more than a century.',
@@ -46,10 +46,11 @@ export const history: HistoryEntry[] = [
     see: { id: 'maxwell-boltzmann', topic: 'sort', step: 2, label: 'Watch the law appear' },
   },
   {
-    lesson: 'air/empty',
+    lesson: 'air/zoom',
+    slide: 4,
     year: '1865',
     who: 'Josef Loschmidt estimates the size of a molecule',
-    text: 'Combining the mean free path with the volume of the condensed gas, he obtains a diameter near one nanometre for the molecules of air. It is a few times too large, and it is the first sound estimate. The number of molecules in a unit volume of gas now bears his name.',
+    text: 'In 1865, Josef Loschmidt combined the mean free path with the volume of the condensed gas to estimate the effective diameter of the molecules that make up air. His result, about one nanometre, was a few times too large but was the first sound estimate. The number of molecules per unit volume of an ideal gas at standard temperature and pressure is now called the Loschmidt constant.',
     src: `See ${doi('10.1142/p281', 'Brush and Hall (2003)')}.`,
     see: { id: 'air', topic: 'empty', step: 1, label: 'Gather the molecules of a room' },
   },

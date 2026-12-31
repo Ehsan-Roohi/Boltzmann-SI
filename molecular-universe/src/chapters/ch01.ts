@@ -9,6 +9,7 @@ import { REDUCED } from '../engine/rig';
 import { C, SPEED, speciesRGB } from '../engine/colors';
 import { button, buttons, group, only, readout, slider, toggle, type Control, type Readout } from '../ui/controls';
 import { eng, fmt, h, int, sup } from '../ui/dom';
+import { excludedVolume } from './excludedVolume';
 import { rich } from '../ui/tex';
 import { ATM, KB, meanSpacing } from '../physics/constants';
 import { cMean } from '../physics/gases';
@@ -91,7 +92,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
       {
         title: 'How far apart are molecules?',
         say: 'The white lines show the distances from the centre of one molecule to the centres of up to five nearby molecules. These distances differ because the molecules are scattered irregularly through space.\n\nImagine dividing the gas volume into as many equal cubes as there are molecules. At 20 °C and 1 atm, each cube would have sides about **3.42 nm** long. We call this length the **characteristic intermolecular spacing**.\n\nThis is about nine times the effective collision diameter of a nitrogen molecule. Most of the gas volume is empty space.',
-        more: 'The characteristic intermolecular spacing is$$\\delta=\\left(\\frac{V}{N}\\right)^{1/3}=n^{-1/3}$$Here $V$ is the volume, $N$ the number of molecules and $n$ the number density. The ideal gas law gives$$\\delta=\\left(\\frac{k_B T}{p}\\right)^{1/3}$$Increasing pressure at constant temperature reduces this spacing. Raising the temperature at constant pressure increases it.\n\n**Note:** This characteristic length need not equal the actual distance to the nearest neighbour.',
+        more: 'The volume per molecule is $V/N$. Its cube root gives the characteristic spacing:$$\\delta=(V/N)^{1/3}=n^{-1/3}=\\left(\\frac{k_BT}{p}\\right)^{1/3}$$Here $V$ is the gas volume, $N$ the number of molecules and $n=N/V$ the number density. The last equality follows from the ideal gas law, $pV=Nk_BT$.\n\nIncreasing pressure at constant temperature reduces this spacing. Raising temperature at constant pressure increases it.\n\n**Note:** This characteristic length need not equal the actual distance to the nearest neighbour.',
         do: () => {
           c.view({ dist: true, calm: true });
           c.go(c.close, 3);
@@ -99,15 +100,22 @@ const TOPICS = (c: AirChapter): Topic[] => [
       },
       {
         title: 'Gather them all',
-        say: 'All molecules of this box have been put into one corner and stacked like oranges. They fill less than a thousandth of the box. Everything else was empty space. The air of the whole room, gathered like this, would be a cube only 43 centimetres wide.',
-        more: 'The molecules themselves take up the fraction $\\phi=n\\pi d^3/6\\approx7\\times10^{-4}$ of the volume.',
-        deep: 'Equal spheres fill at most 74 % of a space. The **excluded volume** is something else: the centre of one sphere is kept out of a sphere of radius $d$ around another one. That is four molecular volumes per molecule, van der Waals’ $b$.',
+        say: 'This cube represents a tiny sample of air from the room at the start of the chapter. We have gathered the molecules into one corner and stacked them tightly, like oranges.\n\nAt 20 °C and 1 atm, the molecules themselves occupy less than one thousandth of the cube. More than **99.9% of the gas volume is empty space**.\n\nIf we packed all the molecules in the original **90 m³ room** the same way, the resulting cube would be just **43 cm** on each side.',
+        more: 'For a hard sphere of diameter $d$, the radius is $d/2$. Its volume is$$V_m=\\frac43\\pi\\left(\\frac d2\\right)^3=\\frac{\\pi d^3}{6}$$For $N$ identical spheres in volume $V$, divide their total volume by $V$ to find the occupied fraction:$$\\phi=\\frac{NV_m}{V}=\\frac{n\\pi d^3}{6}=\\frac{\\pi}{6}\\left(\\frac{d}{\\delta}\\right)^3$$The last step uses $n=\\delta^{-3}$. For air, the panel adds up the sphere volumes for each gas species. The occupied fraction counts only the spheres, excluding the gaps between them.',
+        advancedNote: {
+          title: 'What is excluded volume?',
+          illustration: excludedVolume,
+          text: 'The blue and orange spheres each have diameter $d$. Their centres cannot get closer than $d$. At contact, the orange centre lies on the boundary of the transparent sphere. Its interior is off limits to the **centre** of the orange sphere.\n\nThe forbidden region has twice the radius of one molecule, so its volume is eight times as large:$$V_{\\rm pair}=\\frac43\\pi d^3=8V_m$$Each pair must be counted only once. Sharing this contribution between two molecules gives$$b_1=\\frac12V_{\\rm pair}=4V_m$$For a dilute gas of identical hard spheres, the molar van der Waals parameter is $b=N_A b_1=4N_A V_m$, where $N_A$ is the Avogadro constant. The corresponding dilute-gas fraction is $nb_1=4\\phi$.',
+        },
         do: () => c.view({ pack: true }),
       },
       {
-        title: 'Squeeze it, heat it',
-        say: 'Change pressure and temperature. Twice the pressure puts twice as many molecules into the same space. Heating at the same pressure drives them apart. Watch the number per volume and the characteristic intermolecular spacing.',
-        more: 'This is the ideal gas law, $n=p/kT$. It does not ask what the molecules are made of. At equal pressure and temperature every gas has the same number of molecules per volume.',
+        title: 'Effect of pressure and temperature on molecular behaviour',
+        say: '**Higher pressure at constant temperature**\n\nMore molecules occupy each unit of volume, so their characteristic spacing decreases. They travel shorter distances between collisions and collide more often. Their mean speed stays the same.\n\n**Higher temperature at constant pressure**\n\nMolecules move faster, but there are fewer of them per unit volume. With more space between them, they travel farther between collisions. In this model, the collision frequency per molecule decreases.\n\nThe pressure and temperature sliders update the gas properties and the molecular motion together.',
+        advancedNote: {
+          title: 'How pressure and temperature affect each quantity',
+          text: 'For an ideal gas of one species, the number density $n$, characteristic spacing $\\delta$ and mean speed $\\bar c$ obey$$n=\\frac{p}{k_BT}\\propto\\frac pT$$$$\\delta=n^{-1/3}\\propto(T/p)^{1/3}$$$$\\bar c=\\sqrt{\\frac{8k_BT}{\\pi m}}\\propto\\sqrt T$$Here $m$ is the molecular mass and $T$ is the absolute temperature.\n\nFor **identical hard spheres of fixed diameter** $d$, the mean free path and collision frequency per molecule are$$\\lambda=\\frac{1}{\\sqrt2\\,\\pi d^2n}\\propto\\frac Tp$$$$\\nu=\\frac{\\bar c}{\\lambda}\\propto\\frac p{\\sqrt T}$$The panel reports speed, mean free path and collision frequency for nitrogen in air. The simulation includes collisions with other species and uses temperature-dependent effective diameters, so its temperature dependence can differ from these fixed-diameter predictions.',
+        },
         do: () => c.go(-7.4, 2.5),
       },
     ],
@@ -326,8 +334,8 @@ export class AirChapter extends Chapter {
       sp: readout('Characteristic intermolecular spacing', '', { sym: '\\delta' }),
       d: readout('Effective collision diameter of nitrogen', 'nm', { sym: 'd' }),
       l: readout('Mean free path', '', { sym: '\\lambda' }),
-      nu: readout('Collisions of one molecule', 'per second'),
-      v: readout('Mean speed of nitrogen', 'm/s', { sym: '\\bar c' }),
+      nu: readout('Collision frequency', 's⁻¹', { sym: '\\nu' }),
+      v: readout('Mean molecular speed', 'm/s', { sym: '\\bar c' }),
       room: readout('Molecules in this room (90 m³)'),
       phi: readout('Volume taken by the molecules themselves', '', { sym: '\\phi' }),
       pk: readout('All of them packed'),
@@ -397,11 +405,12 @@ export class AirChapter extends Chapter {
     );
     panel.append(
       only('empty', group('How empty?', R.phi.el, R.pk.el, R.ex.el, buttons(this.packBtn))),
-      only('motion', group('Motion', R.v.el, R.nu.el)),
+
       only(
         'zoom empty motion',
         group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el, R.l.el, only('zoom', R.room.el), formulas),
       ),
+      group('Nitrogen in air', R.v.el, R.nu.el),
       group(
         'Show',
         layer('Nitrogen', 'N2', C.N2),
@@ -430,7 +439,9 @@ export class AirChapter extends Chapter {
     if (v.apart) this.app.tool.pullTo(1);
     if (!!v.pack !== this.packing) this.gather(!!v.pack);
   }
-  onTopic(): void {
+  onTopic(id: string, step: number): void {
+    const motion = this.R.v.el.parentElement;
+    if (motion) motion.hidden = !(id === 'motion' || (id === 'empty' && step === 2));
     this.view({});
   }
   exit(): void {
