@@ -71,9 +71,11 @@ nav[aria-label="Main"] a{white-space:nowrap}
 
 <style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 <style>
-.hero{padding:clamp(30px,5vw,72px) 0 clamp(18px,2.4vw,30px);border:0;max-width:none}
+.hero{padding:clamp(22px,2.7vw,36px) 0 clamp(22px,3vw,40px);border:0;max-width:none}
 .hero h1{font-size:clamp(1.9rem,3.4vw,3.5rem)}.hero .tag{display:block;margin-top:.35em;font-size:.5em;font-weight:500;color:var(--ink);line-height:1.2}.hero .pn{color:var(--wine);font-size:.55em;font-weight:500;white-space:nowrap}
-.hero .sub{margin:18px 0 0;color:var(--muted);font-size:clamp(1.02rem,1.4vw,1.25rem);line-height:1.5;max-width:58ch}
+.hero .sub{margin:0;color:var(--muted);font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.55;max-width:98ch}
+.hero .by{margin-top:12px;line-height:1.5}
+.hero .btns{margin-top:18px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
 .btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1.5px solid var(--wine);color:var(--wine);font-weight:650;text-decoration:none;font-size:.98rem}
 .btn:hover{background:#f6eef1}.btn.pri{background:var(--wine);color:#fff}.btn.pri:hover{background:#5e001c}
@@ -107,10 +109,20 @@ nav[aria-label="Main"] a{white-space:nowrap}
 @media(max-width:1000px){.vc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.vc,.nums{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vc a{transition:none}}
-.hero .pn{letter-spacing:-.02em}.duo{display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1.778fr);gap:clamp(14px,2vw,26px);margin-bottom:clamp(26px,4vw,52px)}.duo .hv{margin:0}.duo .hv a img{aspect-ratio:1032/800}.duo figcaption b{color:var(--ink)}
+.hero .pn{letter-spacing:-.02em}
+.duo{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,8fr);gap:clamp(18px,2.4vw,32px);margin:clamp(20px,2.2vw,30px) 0;padding-bottom:clamp(18px,2vw,26px);border-bottom:1px solid var(--line)}
+.duo .hv{margin:0}
+.duo .feature-link{display:block;text-decoration:none;border-radius:8px}
+.duo h2{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:clamp(1.55rem,2.45vw,2.25rem);margin:0 0 12px}
+.duo h2 span{color:var(--wine);font:600 clamp(.78rem,1.1vw,.92rem)/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:0}
+.duo .feature-link:hover h2,.duo .feature-link:focus-visible h2{color:var(--wine)}
+.duo .feature-link:hover :is(img,video),.duo .feature-link:focus-visible :is(img,video){border-color:var(--wine)}
+.duo .vortex img{aspect-ratio:2/1;object-fit:contain}
+.duo figcaption{line-height:1.5;margin:10px 0 0;font-size:clamp(.9rem,1.1vw,1rem)}
+.duo figcaption a{color:var(--wine);font-weight:600}
 .nums.four{grid-template-columns:repeat(4,minmax(0,1fr))}.nums a,.rh a{color:var(--wine);font-weight:600;text-decoration:none}.nums a:hover,.rh a:hover{text-decoration:underline}
 .route{padding-bottom:0}.rh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px clamp(18px,4vw,48px);align-items:end}.rh h2{font-size:clamp(1.5rem,2.4vw,2.2rem)}.rh p{margin:0;color:var(--muted);line-height:1.5}
-@media(max-width:820px){.duo{grid-template-columns:1fr}}
+@media(max-width:719px){.duo{grid-template-columns:1fr;gap:24px}.duo h2{margin-bottom:9px}}
 @media(max-width:1000px){.nums.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.nums.four,.rh{grid-template-columns:1fr}.hero .pn{white-space:normal}}
 </style>
@@ -186,20 +198,31 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <main>
 <section class="hero" aria-labelledby="h-t">
 <h1 id="h-t">Boltzmann Super Intelligence <span class="pn">(Deterministic solvers and PINNs for Boltzmann)</span></h1>
-<p class="sub">We solve the Boltzmann equation for the velocity distribution itself, in two ways. <a href="boltzmann/"><strong style="color:var(--ink)">Deterministic solvers</strong></a>, among them our <a href="theory/methods/rayspec/">RaySpec</a> and <a href="boltzmannFoam/">boltzmannFoam v0.15.1</a>, compute the full collision integral without sampling noise. <a href="theory/methods/pinn/"><strong style="color:var(--ink)">Ray-PINN</strong></a> is a physics-informed network trained on the kinetic equation alone. We check them against each other and against DSMC.</p>
-<p class="btns"><a class="btn pri" href="benchmark/">Explore the benchmark</a><a class="btn" href="publications/">Read the papers</a><a class="btn" href="perspective/">New Perspective</a></p>
 <p class="by">Research led by <a href="https://github.com/Ehsan-Roohi" target="_blank" rel="noopener">Ehsan Roohi, Ph.D.</a> &middot; University of Massachusetts Amherst</p>
-<p class="support-note"><a href="support/#access">ACCESS Accelerate <span>· 1.5 million initial credits</span> <span aria-hidden="true">→</span></a></p>
-</section>
 
 <div class="duo">
-<figure class="hv"><a href="boltzmann/#cylinder-kn"><img src="assets/hero_cylinder_fsm.jpg" width="1032" height="800" alt="Temperature around a cylinder at Mach 10: deterministic Boltzmann solution above, DSMC below, with contour lines that meet"></a>
-<figcaption><b>Deterministic.</b> Argon at Mach 10 past a cylinder, full Boltzmann equation: temperature from the fast spectral solver (upper half) and from DSMC (lower half). Drag agrees within 0.2&nbsp;% from Kn 0.25 to 0.01.</figcaption></figure>
-<figure class="hv"><video autoplay muted loop playsinline preload="auto" poster="assets/hero_cylinder.jpg" aria-label="Argon at Mach 10 past a cylinder: temperature around the body and the distribution function at a moving marker, from the trained Boltzmann network">
+<figure class="hv vortex">
+<a href="turbulence/" class="feature-link">
+<h2>Turbulence <span>Taylor–Green · Re = 1600 &rarr;</span></h2>
+<img src="turbulence/card.webp" width="1200" height="600" fetchpriority="high" alt="Tangled vortex tubes in the three-dimensional Taylor–Green flow at peak dissipation">
+</a>
+<figcaption>We solved the full Boltzmann equation in three dimensions to follow the breakup of the Taylor–Green vortex. The largest difference from Navier–Stokes was 0.15% of peak dissipation. <a href="turbulence/#re400">Compare the results at Re = 400</a>.</figcaption>
+</figure>
+<figure class="hv">
+<a href="cylinder/" class="feature-link">
+<h2>PINNs <span>Cylinder · Mach 10 &rarr;</span></h2>
+<video autoplay muted loop playsinline preload="auto" poster="assets/hero_cylinder.jpg" aria-label="Argon at Mach 10 past a cylinder: temperature around the body and the distribution function at a moving marker, from the trained Boltzmann network">
 <source src="assets/hero_cylinder_640.mp4" type="video/mp4" media="(max-width: 700px)"><source src="assets/hero_cylinder.mp4" type="video/mp4">
 <img src="assets/hero_cylinder.jpg" alt="Temperature around the Mach 10 cylinder and the distribution function at a point, from the trained Boltzmann network"></video>
-<figcaption><b>Network.</b> The same flow at Kn 0.25 from our trained network: every frame is its output. Drag and heat load are within 0.2&nbsp;% of DSMC.</figcaption></figure>
+</a>
+<figcaption>Our physics-informed neural network predicts the temperature and molecular velocity distribution around a cylinder at Kn = 0.25. Drag and heat load agree with DSMC within 0.2%.</figcaption>
+</figure>
 </div>
+
+<p class="sub">We solve the Boltzmann equation for the velocity distribution itself, in two ways. <a href="boltzmann/"><strong style="color:var(--ink)">Deterministic solvers</strong></a>, among them our <a href="theory/methods/rayspec/">RaySpec</a> and <a href="boltzmannFoam/">boltzmannFoam v0.15.1</a>, compute the full collision integral without sampling noise. <a href="theory/methods/pinn/"><strong style="color:var(--ink)">Ray-PINN</strong></a> is a physics-informed network trained on the kinetic equation alone. We check them against each other and against DSMC.</p>
+<p class="btns"><a class="btn pri" href="benchmark/">Explore the benchmark</a><a class="btn" href="publications/">Read the papers</a><a class="btn" href="perspective/">New Perspective</a></p>
+<p class="support-note"><a href="support/#access">ACCESS Accelerate <span>· 1.5 million initial credits</span> <span aria-hidden="true">→</span></a></p>
+</section>
 
 <section class="nums four" aria-label="In numbers">
 <div><b>5 + 1</b><span>five deterministic methods and one network <a href="theory/methods/">side by side</a> on the same equation, with DSMC as the check</span></div>
@@ -326,7 +349,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <section class="route" aria-labelledby="det-t">
 <div class="rh"><h2 id="det-t">Deterministic solutions</h2><p>The full collision integral, without statistical noise; the error can be measured by refining the grid. <a href="boltzmann/">Deterministic Boltzmann &rarr;</a></p></div>
 <div class="vc">
-<a class="wide" href="turbulence/"><div class="pic fill"><img src="turbulence/card.webp" width="1200" height="600" alt="Hundreds of thin vortex tubes of the Taylor–Green flow at Reynolds number 1600 in rainbow colours, from the full Boltzmann equation" loading="lazy"></div><div class="t"><h3>Turbulence</h3><div class="n">Re 1600</div><p>The Taylor–Green vortex breaks up into turbulence, computed with the full Boltzmann equation for hard spheres in three dimensions. The loss of energy follows Navier–Stokes within 0.15&nbsp;% of its maximum. With a film.</p><span class="go">Turbulence &rarr;</span></div></a>
+<a class="wide" href="boltzmann/#cylinder-kn"><div class="pic"><img src="assets/hero_cylinder_fsm.jpg" width="1032" height="800" alt="Temperature around the cylinder from the fast spectral solver above and DSMC below" loading="lazy"></div><div class="t"><h3>Hypersonic cylinder</h3><div class="n">Mach 10</div><p>For argon flowing past a cylinder, the fast spectral Boltzmann solver and DSMC predict drag within 0.2% of each other from Kn = 0.25 to 0.01. Compare their temperature contours above and below the centreline.</p><span class="go">Compare the cylinder solutions &rarr;</span></div></a>
 <a href="benchmark/shock-tube/"><div class="pic"><img src="benchmark/shock-tube/tube-card.webp" alt="Density in the viscous shock tube at t = 1, shaded where it changes quickly: the reflected shock splits near the wall, with a vortex behind it" loading="lazy"></div><div class="t"><h3>Viscous shock tube</h3><div class="n">Re 50</div><p>Nitrogen in two dimensions and time: the reflected shock splits near the wall, with two vortices behind it. Full Boltzmann equation, 480 × 196 cells.</p><span class="go">Shock tube &rarr;</span></div></a>
 <a href="boltzmann/#n2shock"><div class="pic"><img src="boltzmann/fig/n2_M7_wcu_vs_dsmc_rykov_rt.png" alt="Density and temperatures across a Mach 7 nitrogen shock: deterministic solution, DSMC, Rykov model and the experiment of Robben and Talbot" loading="lazy"></div><div class="t"><h3>Nitrogen shock</h3><div class="n">60 levels</div><p>Mach 7 with discrete rotational levels, by conservative projection: normalised profiles within 0.012 of DSMC.</p><span class="go">Nitrogen shock &rarr;</span></div></a>
 <a href="thermal-creep/"><div class="pic fill"><img src="thermal-creep/fig/tc_hero.jpg" alt="Flow through a short channel between two reservoirs at Kn = 10" loading="lazy"></div><div class="t"><h3>Thermal creep</h3><div class="n">&le; 0.7&nbsp;%</div><p>Kn 10: mass flow through a short channel against DSMC, with the error of each grid measured.</p><span class="go">Thermal creep &rarr;</span></div></a>

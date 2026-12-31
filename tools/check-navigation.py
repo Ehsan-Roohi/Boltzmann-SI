@@ -25,6 +25,15 @@ with sync_playwright() as pw:
         nav = page.locator('#si-nav')
         if not path:
             assert page.locator('#news li').count()==3
+            hero = page.locator('.hero .duo')
+            assert hero.locator('a.feature-link').evaluate_all('links => links.map(a=>a.getAttribute("href"))') == ['turbulence/', 'cylinder/']
+            assert hero.locator('a[href="turbulence/#re400"]').count()==1
+            assert page.locator('.vc a[href="boltzmann/#cylinder-kn"]').count()==1
+            assert page.locator('img[src="turbulence/card.webp"]').count()==1
+            vortex = hero.locator('.vortex img')
+            vortex.evaluate('img => img.decode()')
+            assert vortex.evaluate('img => img.naturalWidth')==1200
+            assert hero.locator('video').get_attribute('poster')=='assets/hero_cylinder.jpg'
         if path=='news/':
             assert page.locator('.entries li').count()>=24
         if path=='boltzmannFoam/':
@@ -47,9 +56,20 @@ with sync_playwright() as pw:
             page.goto(root+path+'#all-costs',wait_until='domcontentloaded')
             page.wait_for_selector('#all-costs[open]')
             assert page.locator('#all-costs tbody tr').count()==21
-        for width in (1280,851,768,390,320):
+        for width in (1280,851,768,720,719,390,320):
             page.set_viewport_size(dict(width=width,height=850))
             page.wait_for_timeout(85)
+            if not path:
+                first = vortex.bounding_box()
+                second = hero.locator('video').bounding_box()
+                assert first['y'] < 480 and first['x'] + first['width'] <= width, (width,first)
+                assert hero.evaluate('el=>el.scrollWidth<=el.clientWidth+1'), width
+                if width>=720:
+                    assert abs(first['y'] - second['y'])<2 and abs(first['height'] - second['height'])<2, (width,first,second)
+                    assert first['x'] + first['width'] < second['x']
+                else:
+                    assert first['y'] + first['height'] < second['y']
+                    assert abs(first['width'] - second['width'])<2
             button=page.locator('.si-toggle')
             if width<=850:
                 button.click()
