@@ -48,11 +48,11 @@ with sync_playwright() as pw:
                 assert 'undefined' not in text and ' ms.' in text
                 ext=picker.locator('option:checked').get_attribute('data-cells')
                 archive=page.locator('#tx-package').get_attribute('href')
-                if ext:
-                    assert archive.endswith('/58fcbedb5655b5095a21b6e615f54c6e5998a45d.zip')
-                    assert '--compile' in text
-                else:
-                    assert archive.endswith('/refs/heads/main.zip')
+                assert archive.endswith('/refs/tags/v0.16.0.zip')
+                assert 'v0.16.0' in text and '--compile' not in text
+                assert ('Steady flows only' in text) == bool(ext)
+            assert page.locator('#dg-016 a').count()==2
+            assert page.locator('#source-016').count()==1
             page.goto(root+path+'#all-costs',wait_until='domcontentloaded')
             page.wait_for_selector('#all-costs[open]')
             assert page.locator('#all-costs tbody tr').count()==21

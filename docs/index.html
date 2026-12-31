@@ -219,7 +219,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 </figure>
 </div>
 
-<p class="sub">We solve the Boltzmann equation for the velocity distribution itself, in two ways. <a href="boltzmann/"><strong style="color:var(--ink)">Deterministic solvers</strong></a>, among them our <a href="theory/methods/rayspec/">RaySpec</a> and <a href="boltzmannFoam/">boltzmannFoam v0.15.1</a>, compute the full collision integral without sampling noise. <a href="theory/methods/pinn/"><strong style="color:var(--ink)">Ray-PINN</strong></a> is a physics-informed network trained on the kinetic equation alone. We check them against each other and against DSMC.</p>
+<p class="sub">We solve the Boltzmann equation for the velocity distribution itself, in two ways. <a href="boltzmann/"><strong style="color:var(--ink)">Deterministic solvers</strong></a>, among them our <a href="theory/methods/rayspec/">RaySpec</a> and <a href="boltzmannFoam/">boltzmannFoam v0.16.0</a>, compute the full collision integral without sampling noise. <a href="theory/methods/pinn/"><strong style="color:var(--ink)">Ray-PINN</strong></a> is a physics-informed network trained on the kinetic equation alone. We check them against each other and against DSMC.</p>
 <p class="btns"><a class="btn pri" href="benchmark/">Explore the benchmark</a><a class="btn" href="publications/">Read the papers</a><a class="btn" href="perspective/">New Perspective</a></p>
 <p class="support-note"><a href="support/#access">ACCESS Accelerate <span>· 1.5 million initial credits</span> <span aria-hidden="true">→</span></a></p>
 </section>
@@ -232,15 +232,15 @@ nav[aria-label="Main"] a{white-space:nowrap}
 </section>
 
 <section id="news" aria-labelledby="news-t"><div class="si-news-heading"><h2 id="news-t">Latest news</h2><a href="news/">News archive →</a></div>
-<ul class="si-news"><li><time datetime="2026-12-31">31 Dec 2026</time><h3><a href="boltzmannFoam/#transport">21 transport choices in boltzmannFoam</a></h3><p>Choose from five standard schemes and 16 experimental options, including WENO5-Z and TENO7.</p></li>
+<ul class="si-news"><li><time datetime="2026-12-31">31 Dec 2026</time><h3><a href="boltzmannFoam/#transport">boltzmannFoam v0.16.0 released</a></h3><p>All three Ubuntu packages include 21 transport schemes. Try the new 1D DG shock tube in Studio.</p></li>
 <li><time datetime="2026-12-31">31 Dec 2026</time><h3><a href="turbulence/#re400">Taylor–Green turbulence results</a></h3><p>At Re = 400 and Mach 0.5, compare the Boltzmann and ES-BGK predictions for kinetic energy and dissipation.</p></li>
-<li><time datetime="2026-12-30">30 Dec 2026</time><h3><a href="boltzmannFoam/#new-015">New collision models in v0.15.1</a></h3><p>The stable release adds VSS, GSS and Lennard–Jones interactions.</p></li>
+<li><time datetime="2026-12-30">30 Dec 2026</time><h3><a href="boltzmannFoam/#new-015">New collision models in v0.15.1</a></h3><p>Version 0.15.1 added VSS, GSS and Lennard–Jones interactions.</p></li>
 </ul></section>
 <section id="boltzmannfoam" aria-labelledby="foam-title">
 <div class="bfhead"><div>
-<p class="eyebrow">OpenFOAM solver · Stable release · v0.15.1</p>
+<p class="eyebrow">OpenFOAM solver · Stable release · v0.16.0</p>
 <h2 id="foam-title"><a href="boltzmannFoam/">boltzmannFoam</a></h2>
-</div><div class="btns"><a class="btn pri" href="boltzmannFoam/#wedge">Full integral vs. DSMC →</a><a class="btn" href="boltzmannFoam/#source-015">Install v0.15.1</a></div></div>
+</div><div class="btns"><a class="btn pri" href="boltzmannFoam/#wedge">Full integral vs. DSMC →</a><a class="btn" href="boltzmannFoam/#source-016">Install v0.16.0</a></div></div>
 <p class="bflead">Compare the full Boltzmann integral with DSMC in the wedge, cylinder and X-38 cases. The D1 cavity checks heat flux against RaySpec. <a href="boltzmannFoam/#algorithm">How the algorithms work</a> · <a href="boltzmannFoam/#transport">21 transport schemes and their cost →</a></p>
 <div class="bffields"><a href="boltzmannFoam/#wedge"><div class="field-label"><b>Hard-sphere wedge →</b><span>Boltzmann above · DSMC below · Same scale</span></div><img loading="lazy" width="1996" height="1248" src="boltzmannFoam/fields-0.14/split25-temperature.png" alt="Hard-sphere wedge gas temperature in kelvin"><svg class="validation" viewBox="0 0 530 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hs-0-ti hs-0-desc">
 <title id="hs-0-ti">Drag per span · N/m</title><desc id="hs-0-desc">The red curve refines space at fixed velocity resolution. The teal curve refines velocity on the base mesh. The dashed line shows SPARTA DSMC.</desc><rect width="530" height="325" fill="white"/>
@@ -281,7 +281,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 </g></svg></a>
 </div>
 <div class="bfnote"><p>On the revised X-38 geometry, drag differs by −0.35% from SPARTA on the same wall and +3.28% from published DSMC. See the <a href="boltzmannFoam/#x38-geometry">three-view geometry check</a>. For Orion, the shock comparison uses two <a href="boltzmannFoam/#orion-geometry">capsule profiles</a> and a qualitative reference image.</p>
-<p><a href="boltzmannFoam/#lofthouse">Lofthouse · All 32 references</a> · <a href="boltzmannFoam/results-0.14/#perspective">Accuracy and runtime</a> · <a href="boltzmannFoam/results-0.14/">Grid checks</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.15.1">GitHub release</a></p></div>
+<p><a href="boltzmannFoam/#lofthouse">Lofthouse · All 32 references</a> · <a href="boltzmannFoam/results-0.14/#perspective">Accuracy and runtime</a> · <a href="boltzmannFoam/results-0.14/">Grid checks</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.16.0">GitHub release</a></p></div>
 </section>
 <section id="viscous-shock-tube" aria-labelledby="tube-title">
   <div class="bfhead">

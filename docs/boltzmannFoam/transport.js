@@ -10,19 +10,19 @@
     times.set(row.dataset.scheme,row.cells[3].textContent.trim());
   }
   const base = 'https://github.com/Ehsan-Roohi/boltzmannFoam/archive/';
-  const tested = '58fcbedb5655b5095a21b6e615f54c6e5998a45d';
+  const release = 'refs/tags/v0.16.0.zip';
   function show() {
     const option = pick.selectedOptions[0];
     const key = option.value;
     const cells = option.dataset.cells;
     code.textContent = 'boltzmannRun cylinder --scheme ' + key +
       ' --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-' + key;
-    link.href = base + (cells ? tested : 'refs/heads/main') + '.zip';
-    link.textContent = cells ? 'Tested source (ZIP) ↓' : 'Download main (ZIP) ↓';
+    link.href = base + release;
+    link.textContent = 'Download v0.16.0 (ZIP) ↓';
     const label = cells
-      ? "Experimental. Build with --compile for steady flows. Both directions require "+cells+" aligned cells. Other faces use van Albada."
-      : "Standard option on main. The v0.15.1 tag predates the selector.";
-    status.textContent = label+" Median for this cylinder on the Ubuntu runner was "+times.get(key)+" ms.";
+      ? "Experimental in v0.16.0. Steady flows only. Both directions require "+cells+" aligned cells. Other faces use van Albada."
+      : "Standard option in v0.16.0.";
+    status.textContent = label+" Median in the reference cylinder test was "+times.get(key)+" ms.";
     copy.textContent = 'Copy command';
   }
   pick.addEventListener('change',show);
