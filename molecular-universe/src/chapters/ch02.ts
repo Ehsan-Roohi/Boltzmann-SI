@@ -60,14 +60,17 @@ export class FollowChapter extends Chapter {
         },
         {
           title: 'The path is a zigzag',
-          say: 'From far away you see many flights in a row. The cloud in the middle is the box of molecules, now quite small. Every collision sends the molecule somewhere else, forwards as often as backwards. It flies nearly 500 metres in one second, and yet after this second it is only about a centimetre away from its starting point.',
-          more: 'The distance grows with the square root of time, $\\langle r^2\\rangle=6Dt$, with the diffusion coefficient $D\\approx2\\times10^{-5}\\ \\mathrm{m^2/s}$. To cross a still room, a molecule needs most of a day.',
+          say: 'From far away you can see many flights in a row. The small cloud in the middle is the box of molecules. Each collision can change the direction of motion.\n\nIn one second, a nitrogen molecule in air travels nearly **500 metres** along its zigzag path. Yet the typical straight-line distance from its starting point is only about **one centimetre**. Individual molecules can end up closer or farther away.',
+          advancedNote: {
+            title: 'The Einstein relation for diffusion · Why 6?',
+            text: 'The **mean squared displacement (MSD)** is the average squared distance from each molecule’s starting point. In still, isotropic gas, after many collisions and before walls affect the motion, the Einstein relation gives$$\\mathrm{MSD}=\\langle|\\Delta\\mathbf r|^2\\rangle=6Dt$$Here $t$ is elapsed time and $D$ is the diffusion coefficient in $\\mathrm{m^2/s}$. Each of the three directions contributes $2Dt$, so the sum is $3(2Dt)=6Dt$.\n\nThe mean path length grows in proportion to $t$, while the root mean square displacement grows as $\\sqrt t$:$$r_{\\mathrm{rms}}=\\sqrt{6Dt}$$For $D\\approx2\\times10^{-5}\\,\\mathrm{m^2/s}$ and $t=1$ s, this gives about 1.1 cm.',
+          },
           do: () => this.ask('orbit', 300, 50),
           pose: { yaw: 0.7, pitch: 0.4, dist: 185 },
         },
         {
           title: 'On board',
-          say: 'Ride with the selected molecule. Most molecules pass you by. Press **Next collision** to skip the wait.\n\nFor each collision, the camera turns towards the **turquoise molecule** and replays its final approach in slow motion. The countdown shows the time to contact. After a one-second pause, the camera turns to follow your new direction.',
+          say: 'Ride with the selected molecule. Most molecules pass you by. Press **Next collision** to skip the wait.\n\nAs the **turquoise molecule** approaches, the camera pulls back to show your **gold molecule** too. The countdown shows the time to contact. A white flash marks the contact point during a one-second pause. Watch the molecules separate before you ride along in the new direction.',
           do: () => {
             this.ask('first', 14);
             this.next();
@@ -621,7 +624,14 @@ export class FollowChapter extends Chapter {
       return;
     }
     if (this.board.active) {
-      if (this.playing) this.board.step(dt);
+      if (this.playing) {
+        const advance = this.board.step(dt);
+        if (advance > 0) {
+          this.board.watching = true;
+          md.advance(md.time + advance, 1500, true);
+          this.board.watching = false;
+        }
+      }
       this.ui();
       this.draw();
       return;
