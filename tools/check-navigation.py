@@ -19,7 +19,8 @@ with sync_playwright() as pw:
     page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(root) else r.abort())
     for path in ['', 'news/', 'turbulence/', 'boltzmannFoam/', 'theory/methods/dvm/']:
         print('Checking',root+path,flush=True)
-        page.goto(root+path,wait_until='domcontentloaded')
+        suffix = '?scheme=TENO7#scheme-picker' if path=='boltzmannFoam/' else ''
+        page.goto(root+path+suffix,wait_until='domcontentloaded')
         page.wait_for_selector('nav#si-nav.si-ready')
         nav = page.locator('#si-nav')
         if not path:
@@ -28,12 +29,14 @@ with sync_playwright() as pw:
             assert page.locator('.entries li').count()>=24
         if path=='boltzmannFoam/':
             picker=page.locator('#transport-choice')
+            assert picker.input_value()=='TENO7'
             keys=picker.locator('option').evaluate_all('opts=>opts.map(o=>o.value)')
             assert len(set(keys))==21 and 'TENO7' in keys
             for key in keys:
                 picker.select_option(key)
                 assert '--scheme '+key+' ' in page.locator('#tx-command').inner_text()
-                assert 'undefined' not in page.locator('#tx-status').inner_text()
+                text=page.locator('#tx-status').inner_text()
+                assert 'undefined' not in text and ' ms.' in text
                 ext=picker.locator('option:checked').get_attribute('data-cells')
                 assert bool(ext)==('feature/' in page.locator('#tx-package').get_attribute('href'))
         for width in (1280,851,768,390,320):

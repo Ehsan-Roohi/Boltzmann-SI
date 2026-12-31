@@ -266,11 +266,38 @@ main section[id]{scroll-margin-top:16px}
 <pre><code>bash install.sh --compile --prefix "$HOME/boltzmannFoam-faces"
 export PATH="$HOME/boltzmannFoam-faces/bin-links:$PATH"
 boltzmannStudio</code></pre>
-<p>TENO7 uses seven cell averages per upwind direction. Both directions together need eight aligned cells. Faces without a full uniform stencil use the van Albada path. Check <code>Extended transport</code> in <code>log.boltzmannFoam</code> for coverage. The solver stops if no face qualifies. A formal order on smooth data does not imply that order for the entire mesh or at a shock.</p>
+<p>TENO7 uses seven cell averages per upwind direction. Both directions together need eight aligned cells. On the snapped mesh we allow relative geometric deviations of up to 0.5%. Use <code>lineTolerance 1e-6;</code> in <code>solution</code> for a stricter check. Other faces follow the van Albada path. Check <code>Extended transport</code> in <code>log.boltzmannFoam</code> for coverage. The solver stops if no face qualifies. A formal order on smooth data does not imply that order for the entire mesh or at a shock.</p>
 <p><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/heads/feature/kinetic-face-reconstruction.zip">Download the experimental source (ZIP)</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/workflows/transport.yml">Check build and test results</a></p>
 </details>
+<details class="tx-method" id="all-costs"><summary>Compare all 21 options on one Ubuntu runner</summary>
+<p>Each method solved the same Mach 1.5, Kn = 1 Shakhov cylinder. We used one logical CPU on an Ubuntu 24.04 GitHub runner with OpenFOAM v1912. We ran one warm-up and five measured solves per method, rotating and reversing their order. Only the solver process was timed. Clock speed and other activity can vary on shared machines.</p>
+<p>Coverage counts the internal faces eligible for the selected extended scheme after the upwind startup. A dash marks a standard method. Timings include convergence and the fallback at other faces. Use these ratios only within this table. The separate ARM laptop measurements below used a different build and machine.</p>
+<div class="tx-scroll" role="region" tabindex="0" aria-label="All solver timing results"><table><caption>Same mesh and runner · 403 spatial cells × 452 velocity nodes · five measured solves per choice</caption><thead><tr><th scope="col">Scheme</th><th scope="col">Steps</th><th scope="col">Eligible faces</th><th scope="col">Median (ms)</th><th scope="col">vs. upwind</th></tr></thead><tbody>
+<tr data-scheme="upwind"><th scope="row"><a href="?scheme=upwind#scheme-picker">upwind</a></th><td>13</td><td>—</td><td>257.20</td><td>1.00×</td></tr>
+<tr data-scheme="minmod"><th scope="row"><a href="?scheme=minmod#scheme-picker">minmod</a></th><td>14</td><td>352 / 777</td><td>326.76</td><td>1.27×</td></tr>
+<tr data-scheme="eno2"><th scope="row"><a href="?scheme=eno2#scheme-picker">eno2</a></th><td>14</td><td>352 / 777</td><td>328.83</td><td>1.28×</td></tr>
+<tr data-scheme="MC"><th scope="row"><a href="?scheme=MC#scheme-picker">MC</a></th><td>14</td><td>352 / 777</td><td>329.80</td><td>1.28×</td></tr>
+<tr data-scheme="vanAlbada"><th scope="row"><a href="?scheme=vanAlbada#scheme-picker">vanAlbada</a></th><td>14</td><td>—</td><td>341.93</td><td>1.33×</td></tr>
+<tr data-scheme="linearUpwind"><th scope="row"><a href="?scheme=linearUpwind#scheme-picker">linearUpwind</a></th><td>18</td><td>—</td><td>363.08</td><td>1.41×</td></tr>
+<tr data-scheme="WENO3JS"><th scope="row"><a href="?scheme=WENO3JS#scheme-picker">WENO3JS</a></th><td>14</td><td>352 / 777</td><td>380.05</td><td>1.48×</td></tr>
+<tr data-scheme="WENO3Z"><th scope="row"><a href="?scheme=WENO3Z#scheme-picker">WENO3Z</a></th><td>14</td><td>352 / 777</td><td>381.64</td><td>1.48×</td></tr>
+<tr data-scheme="TENO3"><th scope="row"><a href="?scheme=TENO3#scheme-picker">TENO3</a></th><td>14</td><td>352 / 777</td><td>382.48</td><td>1.49×</td></tr>
+<tr data-scheme="CWENO3"><th scope="row"><a href="?scheme=CWENO3#scheme-picker">CWENO3</a></th><td>14</td><td>352 / 777</td><td>406.13</td><td>1.58×</td></tr>
+<tr data-scheme="limitedLinear"><th scope="row"><a href="?scheme=limitedLinear#scheme-picker">limitedLinear</a></th><td>18</td><td>—</td><td>433.42</td><td>1.69×</td></tr>
+<tr data-scheme="CWENO5"><th scope="row"><a href="?scheme=CWENO5#scheme-picker">CWENO5</a></th><td>14</td><td>275 / 777</td><td>438.49</td><td>1.70×</td></tr>
+<tr data-scheme="superbee"><th scope="row"><a href="?scheme=superbee#scheme-picker">superbee</a></th><td>18</td><td>352 / 777</td><td>470.62</td><td>1.83×</td></tr>
+<tr data-scheme="vanLeer"><th scope="row"><a href="?scheme=vanLeer#scheme-picker">vanLeer</a></th><td>18</td><td>—</td><td>477.51</td><td>1.86×</td></tr>
+<tr data-scheme="THINCBVD"><th scope="row"><a href="?scheme=THINCBVD#scheme-picker">THINCBVD</a></th><td>18</td><td>275 / 777</td><td>562.41</td><td>2.19×</td></tr>
+<tr data-scheme="WENO5JS"><th scope="row"><a href="?scheme=WENO5JS#scheme-picker">WENO5JS</a></th><td>18</td><td>275 / 777</td><td>591.08</td><td>2.30×</td></tr>
+<tr data-scheme="WENO5Z"><th scope="row"><a href="?scheme=WENO5Z#scheme-picker">WENO5Z</a></th><td>18</td><td>275 / 777</td><td>592.83</td><td>2.30×</td></tr>
+<tr data-scheme="TENO5"><th scope="row"><a href="?scheme=TENO5#scheme-picker">TENO5</a></th><td>18</td><td>275 / 777</td><td>603.34</td><td>2.35×</td></tr>
+<tr data-scheme="WENO7JS"><th scope="row"><a href="?scheme=WENO7JS#scheme-picker">WENO7JS</a></th><td>18</td><td>206 / 777</td><td>613.11</td><td>2.38×</td></tr>
+<tr data-scheme="TENO7" class="tx-default"><th scope="row"><a href="?scheme=TENO7#scheme-picker">TENO7</a></th><td>18</td><td>206 / 777</td><td>622.93</td><td>2.42×</td></tr>
+<tr data-scheme="TENO6"><th scope="row"><a href="?scheme=TENO6#scheme-picker">TENO6</a></th><td>18</td><td>275 / 777</td><td>638.88</td><td>2.48×</td></tr>
+</tbody></table></div>
+<p><a href="transport-21.csv" download>Download 105 timed solves (CSV) ↓</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/runs/53006744407">View the test run</a></p></details>
 <script defer src="transport.js"></script>
-<h3>Time to convergence on one CPU core</h3>
+<h3>Five standard options on an ARM laptop</h3>
 <p>On this small cylinder case, upwind took 13 steps. Each of the other schemes took 18. The median time with van Albada was <b>1.68×</b> the upwind time. Peak memory stayed close to 37 MiB across all five choices.</p>
 <div class="tx-scroll" role="region" tabindex="0" aria-label="Measured cost by transport scheme, scroll horizontally to see all columns">
 <table><caption>Argon · Shakhov model · Mach 1.5 · Kn = 1 · 403 cells × 456 velocity nodes</caption>

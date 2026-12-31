@@ -6,8 +6,8 @@
   const copy = document.getElementById('tx-copy');
   if (!pick || !status || !link || !code || !copy) return;
   const times = new Map();
-  for (const row of document.querySelectorAll('#transport tbody tr')) {
-    times.set(row.cells[0].textContent.trim(),row.cells[2].textContent.trim());
+  for (const row of document.querySelectorAll('#all-costs tbody tr')) {
+    times.set(row.dataset.scheme,row.cells[3].textContent.trim());
   }
   const base = 'https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/heads/';
   function show() {
@@ -18,11 +18,10 @@
       ' --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-' + key;
     link.href = base + (cells ? 'feature/kinetic-face-reconstruction' : 'main') + '.zip';
     link.textContent = cells ? 'Experimental source (ZIP) ↓' : 'Download main (ZIP) ↓';
-    status.textContent = cells
-      ? 'Experimental. Compile the source below. Both directions need ' + cells +
-        ' aligned cells. Other faces use van Albada. No timing is reported here for this option.'
-      : 'Standard option on main. Median solver time for the cylinder below was ' +
-        times.get(key) + ' ms. The tagged v0.15.1 launcher predates the selector.';
+    const label = cells
+      ? "Experimental source build. Both directions require "+cells+" aligned cells. Other faces use van Albada."
+      : "Standard option on main. The v0.15.1 tag predates the selector.";
+    status.textContent = label+" Median for this cylinder on the Ubuntu runner was "+times.get(key)+" ms.";
     copy.textContent = 'Copy command';
   }
   pick.addEventListener('change',show);
@@ -38,5 +37,7 @@
       }
     });
   }
+  const request = new URLSearchParams(location.search).get("scheme");
+  if (times.has(request)) pick.value = request;
   show();
 })();
