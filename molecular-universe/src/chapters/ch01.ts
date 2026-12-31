@@ -75,7 +75,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
       {
         title: 'One molecule',
         say: 'A nitrogen molecule consists of two atoms about one tenth of a nanometre ($10^{-10}$ m) apart. As the molecule travels, it spins about a trillion times per second.\n\nFrom the room to this view, we have zoomed in by a factor of more than a billion. An orange magnified as much as this molecule would be about the size of the Earth.',
-        more: 'We use van der Waals radii to draw the two atoms in a dumbbell shape. This shape is for display only. The gas temperature determines the characteristic rate of rotation.\n\nFor collision calculations, each molecule is treated as a single hard sphere. The model ignores rotation during collisions and does not exchange energy between translational and rotational motion.',
+        more: 'We use van der Waals radii to draw the two atoms of each diatomic molecule. The computer randomly samples each molecule’s rotation speed from a distribution determined by the gas temperature and the molecule’s moment of inertia.\n\nFor collision calculations, the model treats each molecule as a smooth, hard sphere. The rotation you see is for display only and has no effect on the outcome of collisions. This simulation does not model energy exchange between translational and rotational degrees of freedom.',
         do: () => {
           c.view({ calm: true });
           c.go(-8.92, 4);
