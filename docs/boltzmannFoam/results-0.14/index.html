@@ -21,11 +21,11 @@
 <main>
 <section class="opening" aria-labelledby="title">
 <div>
-<p class="eyebrow">Stable release · Grid study</p>
+<p class="eyebrow">Version 0.14 · Grid study</p>
 <h1 id="title">boltzmannFoam<span>0.14 results</span></h1>
 <p class="lede">How much does the solution change on a finer grid? For a Mach 10 wedge, the two finest spatial meshes agree within <strong>0.17% on drag</strong> and <strong>0.43% on the heating profile</strong>. Refining the molecular velocities separately still changes that profile by <strong>0.64%</strong>.</p>
 <div class="actions"><a class="btn fill" href="#perspective">Accuracy and time ↓</a><a class="btn" href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.14">Get v0.14 ↗</a><a class="btn" href="#data">Download data</a></div>
-<p class="fine"><a href="../#source-014">Install the v0.14 ZIP</a> or <a href="../#install">clone the release tag</a>.</p>
+<p class="fine">The current version is v0.15.1: <a href="../#source-015">install it</a> or read <a href="../#new-015">what is new</a>. It treats planes of symmetry and wall corners differently, and this study has not been repeated with it.</p>
 </div>
 <figure><a class="frame" href="grid-study.png"><img src="grid-study.png" width="1914" height="1320" alt="Four plots show D1 heat-flux differences, wedge load and profile changes, the peak near the trailing edge and X-38 pressure histories."></a>
 <figcaption>Open the full figure to inspect all four panels. The dotted lines mark the 0.5% comparison target and the X-38 pressure-change threshold. Panel D includes runs that did not converge.</figcaption></figure>
@@ -149,7 +149,7 @@
 <p class="note">The original grid study used the 0.14 release candidate. The solver overview distinguishes full integral comparisons from the earlier model convergence tests. The native solver sources and CUDA cavity implementation are unchanged in the final release. The <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.14/docs/release-014.md">verification notes</a> describe the release tests and the remaining accuracy limits.</p>
 <p class="deck">The tables separate accepted runs, pairwise changes and unfinished checks. The D1 columns <code>n</code> and <code>N</code> give spatial intervals and Fourier grid size per axis. Wedge drag and heat are per unit span. The X-38 coefficients use a 0.012 m² reference area.</p>
 <div class="links"><a href="cases.csv" download>Run summaries ↓</a><a href="changes-percent.csv" download>Grid comparisons ↓</a><a href="d1-components.csv" download>D1 components ↓</a><a href="unconverged.json" download>Excluded runs ↓</a><a href="grid-study.png" download>Figure ↓</a></div>
-<p class="note fine"><a href="../">Solver overview</a> · <a href="../#install">Install v0.14</a> · <a href="../results-0.12.1/">0.12.1 verification archive</a></p>
+<p class="note fine"><a href="../">Solver overview</a> · <a href="../#install">Install v0.15.1</a> · <a href="../results-0.12.1/">0.12.1 verification archive</a></p>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
