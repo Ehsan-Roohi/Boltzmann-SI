@@ -1,0 +1,22 @@
+#transport {scroll-margin-top:5rem}
+#transport p {max-width:88ch; line-height:1.58}
+#transport .tx-compare {display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:clamp(18px,4vw,52px);margin:28px 0 34px}
+#transport .tx-compare>* {min-width:0}
+#transport h3 {font-size:1.22rem; font-weight:650; margin:0 0 12px; letter-spacing:-.012em}
+#transport .tx-callout {background:#f1f5f4; padding:22px; border-left:3px solid #12695e}
+#transport pre {padding:12px 14px; color:#173545; background:#fff; border:1px solid #d6dfde; white-space:pre-wrap; overflow-wrap:anywhere; font: .89rem/1.55 Consolas,monospace; border-radius:4px}
+#transport code {font-family:Consolas,monospace; white-space:inherit}
+#transport .tx-download,#transport .tx-csv {color:#840028; font-weight:650; text-underline-offset:.2em}
+#transport .tx-scroll {display:block; overflow-x:auto; margin:18px 0 12px}
+#transport .tx-scroll table {display:table; min-width:742px; width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; border:none}
+#transport .tx-scroll caption {font-size:.95rem; color:#42565e; text-align:left; padding:0 0 12px}
+#transport .tx-scroll :is(th,td) {display:table-cell; background:transparent; padding:11px 12px; text-align:right; color:inherit; white-space:nowrap; text-transform:none; border:none; border-bottom:1px solid #d3dddb; letter-spacing:normal; font-size:.96rem}
+#transport .tx-scroll th:first-child {text-align:left}
+#transport .tx-scroll thead th {background:#1b353c; color:#fff; font:600 .85rem/1.5 Inter,"Segoe UI",Arial,sans-serif}
+#transport .tx-scroll .tx-default {background-color:#f7edf0; color:#790027}
+#transport .tx-scroll td:nth-child(3) {width:25%}
+#transport .tx-bar {display:block; padding:3px 6px; background:linear-gradient(90deg,#c6e1dc var(--size),transparent var(--size)); color:#162e36; font-weight:650}
+#transport .tx-caption {font-size:.9rem;color:#506169}
+#transport .tx-method {margin:15px 0; padding:14px 0; border-block:1px solid #d4deda; border-radius:0}
+#transport .tx-method summary {font-weight:650; cursor:pointer}
+@media(max-width:825px){#transport .tx-compare {grid-template-columns:1fr} #transport .tx-callout {padding:16px}}
