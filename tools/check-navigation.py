@@ -48,11 +48,20 @@ with sync_playwright() as pw:
                 assert 'undefined' not in text and ' ms.' in text
                 ext=picker.locator('option:checked').get_attribute('data-cells')
                 archive=page.locator('#tx-package').get_attribute('href')
-                if ext:
-                    assert archive.endswith('/58fcbedb5655b5095a21b6e615f54c6e5998a45d.zip')
-                    assert '--compile' in text
-                else:
-                    assert archive.endswith('/refs/heads/main.zip')
+                assert archive.endswith('/refs/tags/v0.16.0.zip')
+                assert 'v0.16.0' in text and '--compile' not in text
+                assert ('Steady flows only' in text) == bool(ext)
+                cols = page.locator('#package-costs tr[data-scheme="'+key+'"] td').all_text_contents()
+                assert len(cols)==5
+                for n in range(3):
+                    page.select_option('#tx-cpu',index=n)
+                    assert cols[n+2]+' ms.' in page.locator('#tx-status').inner_text()
+            for target in ('docs/dg.md', 'docs/hard-sphere-016.md', 'actions/runs/53022353665'):
+                assert page.locator('#dg-016 a[href$="'+target+'"]').count()==1, target
+            assert page.locator('#source-016').count()==1
+            page.goto(root+path+'#package-costs',wait_until='domcontentloaded')
+            page.wait_for_selector('#package-costs[open]')
+            assert page.locator('#package-costs tbody tr').count()==21
             page.goto(root+path+'#all-costs',wait_until='domcontentloaded')
             page.wait_for_selector('#all-costs[open]')
             assert page.locator('#all-costs tbody tr').count()==21
@@ -85,6 +94,6 @@ with sync_playwright() as pw:
             if width<=850:
                 button.click()
                 assert not nav.locator('summary').first.is_visible()
-        print('Passed all five widths',flush=True)
+        print('Passed all seven widths',flush=True)
     browser.close()
 server.shutdown()
