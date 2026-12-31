@@ -112,10 +112,7 @@ const TOPICS = (c: AirChapter): Topic[] => [
       {
         title: 'Effect of pressure and temperature on molecular behaviour',
         say: '**Higher pressure at constant temperature**\n\nMore molecules occupy each unit of volume, so their characteristic spacing decreases. They travel shorter distances between collisions and collide more often. Their mean speed stays the same.\n\n**Higher temperature at constant pressure**\n\nMolecules move faster, but there are fewer of them per unit volume. With more space between them, they travel farther between collisions. In this model, the collision frequency per molecule decreases.\n\nThe pressure and temperature sliders update the gas properties and the molecular motion together.',
-        advancedNote: {
-          title: 'How pressure and temperature affect each quantity',
-          text: 'For an ideal gas of one species, the number density $n$, characteristic spacing $\\delta$ and mean speed $\\bar c$ obey$$n=\\frac{p}{k_BT}\\propto\\frac pT$$$$\\delta=n^{-1/3}\\propto(T/p)^{1/3}$$$$\\bar c=\\sqrt{\\frac{8k_BT}{\\pi m}}\\propto\\sqrt T$$Here $m$ is the molecular mass and $T$ is the absolute temperature.\n\nFor **identical hard spheres of fixed diameter** $d$, the mean free path and collision frequency per molecule are$$\\lambda=\\frac{1}{\\sqrt2\\,\\pi d^2n}\\propto\\frac Tp$$$$\\nu=\\frac{\\bar c}{\\lambda}\\propto\\frac p{\\sqrt T}$$The panel reports speed, mean free path and collision frequency for nitrogen in air. The simulation includes collisions with other species and uses temperature-dependent effective diameters, so its temperature dependence can differ from these fixed-diameter predictions.',
-        },
+        more: 'At constant temperature, increasing the pressure puts more collision partners in the path of each nitrogen molecule. The molecules collide more often even though their mean speed stays the same.\n\nAt constant pressure, heating the air reduces the number of molecules per unit volume. The effective collision diameters also decrease, so a nitrogen molecule is less likely to hit another molecule over a given distance. Its mean free path grows faster than its mean speed, so it collides less often.',
         do: () => c.go(-7.4, 2.5),
       },
     ],
@@ -247,7 +244,7 @@ export class AirChapter extends Chapter {
   private cP!: Control;
   private flash: { i: number; j: number; t: number }[] = [];
   private rng = new Rng(9);
-  private resultsNote!: HTMLElement;
+  private gatherControls!: HTMLElement;
   private nitrogenPanel!: HTMLElement;
   private packBtn!: HTMLButtonElement;
   private drag = false;
@@ -387,44 +384,59 @@ export class AirChapter extends Chapter {
       this.layers[k] = t;
       return t.el;
     };
+    const line = (text: string) => h('p', { html: rich(text) });
     const formulas = h(
       'details',
-      { class: 'gas-formulas', 'data-min': '3' },
-      h('summary', null, 'How are these values calculated?'),
-      h('p', { html: rich('Number density: $n=p/(k_BT)$, with pressure in pascals and temperature in kelvin.') }),
-      h('p', { html: rich('Characteristic spacing: $\\delta=n^{-1/3}$.') }),
-      h('p', {
-        html: rich(
-          'Hard-sphere diameter: $d^2=\\frac{5}{16\\mu}\\sqrt{mk_BT/\\pi}$, using the molecular mass and viscosity of nitrogen.',
-        ),
-      }),
-      h('p', {
-        html: rich(
-          'Mean free path: $\\lambda=\\bar c/\\nu$, the mean speed of nitrogen divided by its collision rate in air.',
-        ),
-      }),
-      h('p', { html: rich('Particles in the room: $N=nV$, with $V=90\\,\\mathrm{m}^3$.') }),
-    );
-    this.resultsNote = h(
-      'details',
       { class: 'gas-formulas air-results' },
-      h('summary', null, 'How are these five values calculated?'),
-      ...[
-        '**Molecular volume fraction** $\\phi=\\sum_i n_i\\pi d_i^3/6$. Add the sphere volumes per unit volume for each gas species.',
-        '**Packed cube** $L=(\\phi V/0.7405)^{1/3}$. The room volume is $V=90\\,\\mathrm{m}^3$. Spheres fill about 74% of the packed cube.',
-        '**Excluded volume fraction** $\\approx 4\\phi$ in the dilute hard-sphere approximation. Multiply each fraction by 100 for a percentage.',
-        '**Mean speed** $\\bar c=\\sqrt{8k_BT/(\\pi m)}$, where $m$ is the mass of one nitrogen molecule.',
-        '**Collision frequency** $\\nu=\\sum_i n_i\\sigma_i\\bar g_i$. For each species, multiply its number density by its collision cross section with nitrogen and their mean relative speed, then add the rates.',
-      ].map((line) => h('p', { html: rich(line) })),
+      h('summary', null, 'How are these values calculated?'),
+      line(
+        '**Number density** $n=p/(k_BT)$. Use pressure in pascals and temperature in kelvin. For species $j$ with mole fraction $x_j$, $n_j=x_j n$.',
+      ),
+      line('**Characteristic spacing** $\\delta=n^{-1/3}$.'),
+      only('zoom', line('**Molecules in the room** $N=nV$, with $V=90\\,\\mathrm{m}^3$.')),
+      line('**Effective collision diameter** for species $i$ of molecular mass $m_i$'),
+      line('$d_i=\\left[\\frac{5}{16\\mu_i(T)}\\sqrt{\\frac{m_i k_BT}{\\pi}}\\right]^{1/2}$'),
+      line(
+        'Viscosity follows $\\mu_i(T)=\\mu_{i,0}(T/T_0)^{\\omega_i}$, with $T_0=273\\,\\mathrm K$. The reference viscosity and exponent depend on the species.',
+      ),
+      only(
+        'empty',
+        h(
+          'div',
+          null,
+          line(
+            '**Molecular volume fraction** $\\phi=\\sum_j N_j\\pi d_j^3/(6V_{\\rm box})$. Here $N_j$ counts the molecules of species $j$ in the simulated box of volume $V_{\\rm box}$.',
+          ),
+          line(
+            '**Packed cube** $L=(\\phi V/0.7405)^{1/3}$ for the $90\\,\\mathrm{m}^3$ room. Spheres fill about 74% of the cube.',
+          ),
+          line('**Excluded volume fraction** is estimated as $4\\phi$. Multiply fractions by 100 for percentages.'),
+        ),
+      ),
+      line('**Nitrogen in air** · Here $i$ is nitrogen. The collision partners $j$ are nitrogen, oxygen and argon.'),
+      line('**Mean speed** $\\bar c_i=\\sqrt{8k_BT/(\\pi m_i)}$.'),
+      line('**Collision frequency** per nitrogen molecule'),
+      line('$\\nu_i=\\sum_j n_j\\pi d_{ij}^2\\sqrt{\\frac{8k_BT}{\\pi m_{ij}}}$'),
+      line(
+        'For each partner, multiply its number density by the collision cross section and the mean relative speed. Add the three rates.',
+      ),
+      line('Pair diameter $d_{ij}=(d_i+d_j)/2$.'),
+      line('Reduced mass $m_{ij}=m_i m_j/(m_i+m_j)$.'),
+      line('**Mean free path** $\\lambda_i=\\bar c_i/\\nu_i$.'),
     );
+    this.gatherControls = buttons(this.packBtn);
     this.nitrogenPanel = group('Nitrogen in air', R.v.el, R.nu.el);
     panel.append(
-      only('empty', group('How empty?', R.phi.el, R.pk.el, R.ex.el, h('h3', null, 'Nitrogen in air'), this.resultsNote, buttons(this.packBtn))),
+      only(
+        'empty',
+        group('How empty?', R.phi.el, R.pk.el, R.ex.el, h('h3', null, 'Nitrogen in air'), this.gatherControls),
+      ),
       only(
         'zoom empty motion',
-        group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el, R.l.el, only('zoom', R.room.el), formulas),
+        group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el, R.l.el, only('zoom', R.room.el)),
       ),
       only('motion', this.nitrogenPanel),
+      only('zoom empty motion', formulas),
       group(
         'Show',
         layer('Nitrogen', 'N2', C.N2),
@@ -455,7 +467,7 @@ export class AirChapter extends Chapter {
   }
   onTopic(id: string): void {
     const { v, nu } = this.R;
-    if (id === 'empty') this.resultsNote.before(v.el, nu.el);
+    if (id === 'empty') this.gatherControls.before(v.el, nu.el);
     else this.nitrogenPanel.append(v.el, nu.el);
     this.view({});
   }
