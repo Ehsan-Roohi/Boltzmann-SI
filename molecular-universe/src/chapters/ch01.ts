@@ -99,8 +99,8 @@ const TOPICS = (c: AirChapter): Topic[] => [
         },
       },
       {
-        title: 'Gather them all',
-        say: 'This cube represents a tiny sample of air from the room at the start of the chapter. We have gathered the molecules into one corner and stacked them tightly, like oranges.\n\nAt 20 °C and 1 atm, the molecules themselves occupy less than one thousandth of the cube. More than **99.9% of the gas volume is empty space**.\n\nIf we packed all the molecules in the original **90 m³ room** the same way, the resulting cube would be just **43 cm** on each side.',
+        title: 'How much space do the molecules themselves occupy?',
+        say: 'This cube represents a tiny sample of air from the **90 m³ room** at the start of the chapter. To see how much empty space lies between molecules, we have gathered them into one corner of the cube and packed them tightly together, like oranges.\n\nAt 20 °C and 1 atm, the molecules together occupy less than one thousandth of the gas volume. In other words, **more than 99.9% of the gas volume is empty space**.\n\nNow imagine packing all the air molecules in that same 90 m³ room the same way. They would all fit into a cube just **43 cm** on each side!',
         more: 'For a hard sphere of diameter $d$, the radius is $d/2$. Its volume is$$V_m=\\frac43\\pi\\left(\\frac d2\\right)^3=\\frac{\\pi d^3}{6}$$For $N$ identical spheres in volume $V$, divide their total volume by $V$ to find the occupied fraction:$$\\phi=\\frac{NV_m}{V}=\\frac{n\\pi d^3}{6}=\\frac{\\pi}{6}\\left(\\frac{d}{\\delta}\\right)^3$$The last step uses $n=\\delta^{-3}$. For air, the panel adds up the sphere volumes for each gas species. The occupied fraction counts only the spheres, excluding the gaps between them.',
         advancedNote: {
           title: 'What is excluded volume?',
@@ -247,6 +247,8 @@ export class AirChapter extends Chapter {
   private cP!: Control;
   private flash: { i: number; j: number; t: number }[] = [];
   private rng = new Rng(9);
+  private resultsNote!: HTMLElement;
+  private nitrogenPanel!: HTMLElement;
   private packBtn!: HTMLButtonElement;
   private drag = false;
 
@@ -337,11 +339,11 @@ export class AirChapter extends Chapter {
       nu: readout('Collision frequency', 's⁻¹', { sym: '\\nu' }),
       v: readout('Mean molecular speed', 'm/s', { sym: '\\bar c' }),
       room: readout('Molecules in this room (90 m³)'),
-      phi: readout('Volume taken by the molecules themselves', '', { sym: '\\phi' }),
-      pk: readout('All of them packed'),
-      ex: readout('Excluded volume'),
+      phi: readout('Molecular volume fraction', '', { sym: '\\phi' }),
+      pk: readout('Packed cube side (90 m³ room)'),
+      ex: readout('Excluded volume fraction'),
     });
-    R.ex.el.dataset.min = '3';
+
     this.cT = slider({
       label: 'Temperature',
       sym: 'T',
@@ -403,14 +405,26 @@ export class AirChapter extends Chapter {
       }),
       h('p', { html: rich('Particles in the room: $N=nV$, with $V=90\\,\\mathrm{m}^3$.') }),
     );
+    this.resultsNote = h(
+      'details',
+      { class: 'gas-formulas air-results' },
+      h('summary', null, 'How are these five values calculated?'),
+      ...[
+        '**Molecular volume fraction** $\\phi=\\sum_i n_i\\pi d_i^3/6$. Add the sphere volumes per unit volume for each gas species.',
+        '**Packed cube** $L=(\\phi V/0.7405)^{1/3}$. The room volume is $V=90\\,\\mathrm{m}^3$. Spheres fill about 74% of the packed cube.',
+        '**Excluded volume fraction** $\\approx 4\\phi$ in the dilute hard-sphere approximation. Multiply each fraction by 100 for a percentage.',
+        '**Mean speed** $\\bar c=\\sqrt{8k_BT/(\\pi m)}$, where $m$ is the mass of one nitrogen molecule.',
+        '**Collision frequency** $\\nu=\\sum_i n_i\\sigma_i\\bar g_i$. For each species, multiply its number density by its collision cross section with nitrogen and their mean relative speed, then add the rates.',
+      ].map((line) => h('p', { html: rich(line) })),
+    );
+    this.nitrogenPanel = group('Nitrogen in air', R.v.el, R.nu.el);
     panel.append(
-      only('empty', group('How empty?', R.phi.el, R.pk.el, R.ex.el, buttons(this.packBtn))),
-
+      only('empty', group('How empty?', R.phi.el, R.pk.el, R.ex.el, h('h3', null, 'Nitrogen in air'), this.resultsNote, buttons(this.packBtn))),
       only(
         'zoom empty motion',
         group('The gas', this.cT.el, this.cP.el, R.n.el, R.sp.el, R.d.el, R.l.el, only('zoom', R.room.el), formulas),
       ),
-      group('Nitrogen in air', R.v.el, R.nu.el),
+      only('motion', this.nitrogenPanel),
       group(
         'Show',
         layer('Nitrogen', 'N2', C.N2),
@@ -439,9 +453,10 @@ export class AirChapter extends Chapter {
     if (v.apart) this.app.tool.pullTo(1);
     if (!!v.pack !== this.packing) this.gather(!!v.pack);
   }
-  onTopic(id: string, step: number): void {
-    const motion = this.R.v.el.parentElement;
-    if (motion) motion.hidden = !(id === 'motion' || (id === 'empty' && step === 2));
+  onTopic(id: string): void {
+    const { v, nu } = this.R;
+    if (id === 'empty') this.resultsNote.before(v.el, nu.el);
+    else this.nitrogenPanel.append(v.el, nu.el);
     this.view({});
   }
   exit(): void {
@@ -777,11 +792,8 @@ export class AirChapter extends Chapter {
         ? `${fmt(this.packInfo.solid * 100, 2)} %`
         : `${fmt(this.packInfo.solid * 100, 2)} %`,
     );
-    R.pk.set(
-      `a cube ${fmt(side * 100, 2)} cm wide`,
-      'every molecule of this room, stacked like oranges (74 % filled)',
-    );
-    R.ex.set(`${fmt(this.packInfo.solid * 400, 2)} %`, 'four molecular volumes per molecule, the van der Waals b');
+    R.pk.set(`${fmt(side * 100, 2)} cm`);
+    R.ex.set(`${fmt(this.packInfo.solid * 400, 2)} %`);
   }
   private gather(on: boolean): void {
     this.packing = on;
