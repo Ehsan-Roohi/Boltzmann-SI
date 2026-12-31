@@ -19,7 +19,7 @@ function papers(root){
     cats.forEach(function(c){c.hidden=order==='year'});if(years)years.hidden=order!=='year'}
   function run(push){var w=norm(q.value.trim()).split(/\s+/).filter(Boolean),n=0;
     items.forEach(function(e,i){var ok=(!theme||(' '+e.getAttribute('data-themes')+' ').indexOf(' '+theme+' ')>=0)&&w.every(function(t){return txt[i].indexOf(t)>=0});e.hidden=!ok;if(ok)n++});
-    all('.rg-group,.rg-year').forEach(function(y){y.hidden=!y.querySelector('.rg-paper:not([hidden])')});
+    all('.rg-group,.rg-year').forEach(function(y){var k=y.querySelectorAll('.rg-paper:not([hidden])').length,s=y.querySelector('.rg-gh span');y.hidden=!k;if(s)s.textContent=k});
     if(order==='subject')cats.forEach(function(y){y.hidden=!y.querySelector('.rg-paper:not([hidden])')});
     btn.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme')===theme)});ord.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-order')===order)});
     out.textContent=n===items.length?n+' papers':n+' of '+items.length+' papers';
@@ -33,7 +33,7 @@ function zoom(){
   var imgs=[].slice.call(document.querySelectorAll('main.rg figure img'));if(!imgs.length||!window.HTMLDialogElement)return;
   var d=h('dialog','rg-zoom',document.body),x=h('button','',d,'Close'),im=h('img','',d);x.type='button';x.addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){if(e.target===d||e.target===im)d.close()});
-  imgs.forEach(function(i){if(i.closest('a'))return;i.tabIndex=0;i.setAttribute('role','button');function open(){im.src=i.currentSrc||i.src;im.alt=i.alt;d.showModal()}i.addEventListener('click',open);i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})})}
+  imgs.forEach(function(i){if(i.closest('a'))return;i.tabIndex=0;i.setAttribute('role','button');function open(){im.src=i.src;im.alt=i.alt;d.showModal()}i.addEventListener('click',open);i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})})}
 /* the bar of the area: bring the current entry into view on narrow screens */
 function bar(){var c=document.querySelector('.rg-bar [aria-current]'),b=document.querySelector('.rg-bar nav');if(c&&b&&b.scrollWidth>b.clientWidth)b.scrollLeft=c.offsetLeft-b.offsetLeft-(b.clientWidth-c.offsetWidth)/2}
 function go(){[].forEach.call(document.querySelectorAll('.rg-papers'),papers);zoom();bar()}
