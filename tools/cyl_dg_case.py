@@ -28,10 +28,9 @@ RUNS = {
     "0.1": ("cyl_vhs_kn01", "352 elements, order 2, 80³ velocities, 47 scattering directions", INTP % ("28 to 40", "2")),
     "0.05": ("cyl_det_kn005", "352 elements, order 2, 80³ velocities, 47 scattering directions", INTP % ("12 to 24", "1")),
     "0.01": ("cyl_det_kn001", "1760 elements, order 2, 80³ velocities, 24 scattering directions",
-             "The discontinuous Galerkin solution has a larger domain (x/R from −6.2 to 5.2, y/R to 4.5) than this DSMC run and the fast "
-             "spectral solution (x/R from −2.3 to 3.3, y/R to 2.6); its differences from DSMC in the wake and near y/R = 2.6 come mainly from "
-             "that. Against a DSMC run on the larger domain it differs by +0.03 % in drag, +0.10 % in total heat flux and −0.04 % in the "
-             "pressure on the rear of the cylinder."),
+             "The discontinuous Galerkin solution differs from DSMC by +0.03 % in drag, +0.10 % in total heat flux and −0.1 % in the pressure on the "
+             "rear (standard error of DSMC there: 0.2 %); its largest differences, except in density, are in the bow shock above y/R = 3, where its elements (0.3 to 0.5 R) are wider than the "
+             "shock (about 0.2 R)."),
 }
 
 
