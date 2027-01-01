@@ -14,11 +14,19 @@ from scipy.interpolate import griddata
 U = 12.9106
 P2, P3 = 0.5 * U * U, 0.5 * U ** 3
 NAME = "Deterministic Boltzmann (VHS): discontinuous Galerkin fast spectral method (%s)"
+# two nodes of the map grid lie at r = 1.0015 and 1.0061: the DSMC map is a cell average there (Kn 0.25), or interpolated from cells at r > 1.008 (Kn 0.1, 0.05)
+WALL = "Two nodes of the grid lie almost on the wall (r < 1.01 R). "
+AVER = WALL + ("There a DSMC value is the average over a grid cell in which the density changes by almost a factor of two, and the other solutions are "
+               "values at the node. The largest differences in density, %s %% depending on the solver, are at these two nodes.")
+INTP = WALL + ("They are closer to it than the DSMC cells used for the map, so the DSMC value there is interpolated from cells farther out. The largest "
+               "differences in density, %s %% depending on the solver, are at these two nodes; elsewhere they are at most %s %%.")
 # Kn: case, resolution (elements, order in space, velocity grid, directions in the collision integral), sentence for the note of the case
 RUNS = {
     "0.25": ("cyl_vhs_kn025", "352 elements, order 2, 80³ velocities, 47 scattering directions",
-             "Next to the wall (r < 1.1 R) a DSMC value is the average over a grid cell in which the density changes by up to a factor of two, "
-             "and the other solutions are values at the node: this gives the differences of 24 to 33 % in density there, for every solver."),
+             AVER % "24 to 33" + " Between 160° and 180°, where the heat flux is 0.01 % of its maximum, the heat flux of the discontinuous Galerkin "
+             "solution is 31 % below DSMC; it is not converged there."),
+    "0.1": ("cyl_vhs_kn01", "352 elements, order 2, 80³ velocities, 47 scattering directions", INTP % ("28 to 40", "2")),
+    "0.05": ("cyl_det_kn005", "352 elements, order 2, 80³ velocities, 47 scattering directions", INTP % ("12 to 24", "1")),
     "0.01": ("cyl_det_kn001", "1760 elements, order 2, 80³ velocities, 24 scattering directions",
              "The discontinuous Galerkin solution has a larger domain (x/R from −6.2 to 5.2, y/R to 4.5) than this DSMC run and the fast "
              "spectral solution (x/R from −2.3 to 3.3, y/R to 2.6); its differences from DSMC in the wake and near y/R = 2.6 come mainly from "
@@ -66,6 +74,9 @@ def add(D, out, kn):
     L = np.load(os.path.join(D, "kn" + kn, "stagline.npz"))
     for q, k, f in (("rho", "n", 1), ("ux", "ux", U), ("T", "T", 1), ("Txx", "Txx", 1), ("Tyy", "Tyy", 1), ("qx", "qx", P3)):
         c["lines"]["l:" + q]["data"]["dgfs"] = sxy(L["x"], np.asarray(L["dg_" + k]) * f)
+    if kn == "0.1":
+        c["note"] = c["note"].replace("The fast spectral and conservative projection solutions are", "The fast spectral, discontinuous Galerkin fast spectral "
+                                      "and conservative projection solutions are")
     if note and note not in (c.get("note") or ""):
         c["note"] = ((c.get("note") or "") + " " + note).strip()
     with open(p, "w") as fh:
