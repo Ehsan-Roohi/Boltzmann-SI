@@ -48,7 +48,7 @@ with sync_playwright() as pw:
                 assert 'undefined' not in text and ' ms.' in text
                 ext=picker.locator('option:checked').get_attribute('data-cells')
                 archive=page.locator('#tx-package').get_attribute('href')
-                assert archive.endswith('/refs/tags/v0.16.1.zip')
+                assert archive.endswith('/refs/tags/v0.16.2.zip')
                 assert 'v0.16.0' in text and '--compile' not in text
                 assert ('Steady flows only' in text) == bool(ext)
                 cols = page.locator('#package-costs tr[data-scheme="'+key+'"] td').all_text_contents()

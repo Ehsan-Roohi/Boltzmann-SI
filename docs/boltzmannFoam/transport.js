@@ -11,7 +11,7 @@
     timings.set(row.dataset.scheme, Array.from(row.cells).slice(3).map(cell => Number(cell.textContent)));
   }
   const base = 'https://github.com/Ehsan-Roohi/boltzmannFoam/archive/';
-  const release = 'refs/tags/v0.16.1.zip';
+  const release = 'refs/tags/v0.16.2.zip';
   function show() {
     const option = pick.selectedOptions[0];
     const key = option.value;
@@ -19,7 +19,7 @@
     code.textContent = 'boltzmannRun cylinder --scheme ' + key +
       ' --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-' + key;
     link.href = base + release;
-    link.textContent = 'Download v0.16.1 (ZIP) ↓';
+    link.textContent = 'Download v0.16.2 (ZIP) ↓';
     const label = cells
       ? "Experimental. Steady flows only. Both directions require "+cells+" aligned cells. Other faces use van Albada."
       : "Standard option.";
