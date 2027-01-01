@@ -11,7 +11,7 @@
     timings.set(row.dataset.scheme, Array.from(row.cells).slice(3).map(cell => Number(cell.textContent)));
   }
   const base = 'https://github.com/Ehsan-Roohi/boltzmannFoam/archive/';
-  const release = 'refs/tags/v0.16.0.zip';
+  const release = 'refs/tags/v0.16.1.zip';
   function show() {
     const option = pick.selectedOptions[0];
     const key = option.value;
@@ -19,15 +19,15 @@
     code.textContent = 'boltzmannRun cylinder --scheme ' + key +
       ' --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-' + key;
     link.href = base + release;
-    link.textContent = 'Download v0.16.0 (ZIP) ↓';
+    link.textContent = 'Download v0.16.1 (ZIP) ↓';
     const label = cells
-      ? "Experimental in v0.16.0. Steady flows only. Both directions require "+cells+" aligned cells. Other faces use van Albada."
-      : "Standard option in v0.16.0.";
+      ? "Experimental. Steady flows only. Both directions require "+cells+" aligned cells. Other faces use van Albada."
+      : "Standard option.";
     const time = timings.get(key)[cpu.selectedIndex];
     const relative = time / timings.get('vanAlbada')[cpu.selectedIndex];
     const comparison = key === 'vanAlbada' ? 'Baseline for this runner.' :
       relative.toFixed(2)+'× the van Albada time on this runner.';
-    status.textContent = label+' Median for five solves was '+time.toFixed(2)+' ms. '+comparison;
+    status.textContent = label+' Median for five solves with v0.16.0 was '+time.toFixed(2)+' ms. '+comparison;
     copy.textContent = 'Copy command';
   }
   pick.addEventListener('change',show);

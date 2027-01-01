@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>boltzmannFoam v0.16.0 | Flow fields and validation | Boltzmann-SI</title>
-<meta name="description" content="Explore boltzmannFoam v0.16.0. Compare full Boltzmann calculations with independent DSMC measurements of drag and heating and download the OpenFOAM solver.">
+<title>boltzmannFoam v0.16.1 | Flow fields and validation | Boltzmann-SI</title>
+<meta name="description" content="Explore boltzmannFoam v0.16.1. Compare full Boltzmann calculations with independent DSMC measurements of drag and heating and download the OpenFOAM solver.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/">
 <link rel="icon" href="../assets/icon.svg">
 <meta property="og:image" content="https://ehsan-roohi.github.io/Boltzmann-SI/boltzmannFoam/fields-0.14/smooth/wedgeHS-temperature.png">
@@ -186,11 +186,11 @@ main section[id]{scroll-margin-top:16px}
 </div></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main id="full-area">
 <section class="landing" aria-labelledby="solver-title">
-<div><p class="eyebrow"><span class="release">Stable · v0.16.0</span> OpenFOAM solver</p>
+<div><p class="eyebrow"><span class="release">Stable · v0.16.1</span> OpenFOAM solver</p>
 <h1 id="solver-title">boltzmannFoam</h1>
 <p class="lede">Compare the full Boltzmann collision integral with an independent DSMC calculation. Both halves show the same Mach 10 argon flow over the same wedge, with a shared color scale.</p>
-<div class="actions"><a class="btn fill" href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.0.zip">Download v0.16.0 ↓</a><a class="btn" href="#algorithm">How it works</a></div>
-<div class="links"><a href="#transport">21 transport schemes</a><a href="#dg-016">DG and hard spheres</a><a href="#wedge">Wedge loads</a><a href="#lofthouse">Lofthouse cases</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.16.0">v0.16.0 source ↗</a><a href="#cavity">Cavity vs. RaySpec</a></div>
+<div class="actions"><a class="btn fill" href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.1.zip">Download v0.16.1 ↓</a><a class="btn" href="#algorithm">How it works</a></div>
+<div class="links"><a href="#transport">21 transport schemes</a><a href="#dg-016">DG and hard spheres</a><a href="#wedge">Wedge loads</a><a href="#lofthouse">Lofthouse cases</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.16.1">v0.16.1 source ↗</a><a href="#cavity">Cavity vs. RaySpec</a></div>
 </div>
 <figure data-comparison class="cf-view" aria-label="10° wedge · Mach 10 comparison"><div class="cf-title">10° wedge · Mach 10<small>Hard spheres · Kn = <span data-now>0.25</span></small></div>
 <a class="cf-picture" href="fields-0.14/split25-temperature.png" aria-label="Upper half full Boltzmann and lower half SPARTA DSMC, temperature · 10° wedge · Mach 10 · Kn = 0.25 · Full size"><img fetchpriority="high" src="fields-0.14/split25-temperature.png" alt="Upper half full Boltzmann and lower half SPARTA DSMC, temperature · 10° wedge · Mach 10 · Kn = 0.25" width="1996" height="1248"></a><figcaption><div class="cf-toolbar"><div class="cf-tags" role="group" aria-label="Knudsen number for 10° wedge · Mach 10"><span>Kn</span><button type="button" data-action="kn" data-value="0.25" aria-pressed="true">0.25</button><button type="button" data-action="kn" data-value="0.05" aria-pressed="false">0.05</button></div><div class="cf-tags" role="group" aria-label="10° wedge · Mach 10 field"><button type="button" data-action="field" data-value="temperature" aria-pressed="true">Temperature</button><button type="button" data-action="field" data-value="mach" aria-pressed="false">Mach</button></div></div><div data-load="0.25"><div class="cf-description">Full HS integral above · SPARTA DSMC below · 3,905 cells</div><div class="cf-files"><a download href="fields-0.14/wedgeHS-section.csv">Boltzmann ↓</a><a download href="fields-0.14/split25-DSMC.csv.gz">DSMC ↓</a><a download href="fields-0.14/split25-blocks.csv">Blocks ↓</a></div></div><div data-load="0.05" hidden><div class="cf-description">Full HS integral above · SPARTA DSMC below · 6,796 cells</div><div class="cf-files"><a download href="fields-0.14/hs05-section.csv">Boltzmann ↓</a><a download href="fields-0.14/split05-DSMC.csv.gz">DSMC ↓</a><a download href="fields-0.14/split05-blocks.csv">Blocks ↓</a></div></div><span data-notice aria-live="polite"></span></figcaption>
@@ -199,8 +199,8 @@ main section[id]{scroll-margin-top:16px}
 <nav class="guide" aria-label="On this page"><a href="#algorithm">Algorithm</a><a href="#transport">Transport costs</a><a href="#cavity">Cavity</a><a href="#wedge">Wedge vs. DSMC</a><a href="#lofthouse">Lofthouse</a><a href="#x38">X-38</a><a href="#capsule">Orion</a><a href="#results-0.14">Grid checks</a><a href="#station">Stations</a><a href="#dg-016">DG and hard spheres</a><a href="#install">Install</a></nav>
 <div class="modes"><label><input type="checkbox" id="original-views"> Original contours</label><span id="view-status" aria-live="polite">Smoothed display</span><a href="#display-notes">Plot method</a></div>
 <section id="algorithm" aria-labelledby="algorithm-title">
-<p class="eyebrow">Numerical method · v0.16.0</p>
-<div class="sectionhead"><h2 id="algorithm-title">How boltzmannFoam solves the equation</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.16.0">Source code ↗</a></div>
+<p class="eyebrow">Numerical method · v0.16.1</p>
+<div class="sectionhead"><h2 id="algorithm-title">How boltzmannFoam solves the equation</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.16.1">Source code ↗</a></div>
 <p class="deck">The unknown <i>f</i>(<b>x</b>, <b>v</b>) describes how molecules at a position are distributed over velocity. For steady flow, transport balances the gain and loss of molecules at each velocity.</p>
 <div class="kinetic-law" aria-label="Molecular velocity dot spatial gradient of f equals gain minus collision frequency times f"><span><b>v</b> · ∇<sub>x</sub> <i>f</i><small>Transport</small></span><i>=</i><span><i>Q</i><sup>+</sup>(<i>f</i>, <i>f</i>)<small>Gain</small></span><i>−</i><span>ν(<i>f</i>) <i>f</i><small>Loss</small></span></div>
 <div class="alg-pair">
@@ -208,12 +208,12 @@ main section[id]{scroll-margin-top:16px}
 <p>The native solver stores <i>f</i> at discrete molecular velocities in each mesh cell. It reconstructs the distribution at cell faces and sweeps through the mesh in the direction of travel.</p>
 <p>For hard spheres (HS), variable hard spheres (VHS), variable and generalized soft spheres and Lennard–Jones molecules, the solver evaluates the nonlinear collision integral using Fourier transforms. The spectral resolution adapts to the local gas. A correction enforces the collision invariants for mass, three components of momentum and energy.</p>
 <p>Shakhov supplies the initial estimate and predicts changes between evaluations. As the distribution changes, the solver refreshes the spectral integral in selected cells. A final check evaluates the full equation. The reported convergence status distinguishes an equation check from a plateau in the loads.</p>
-<div class="links"><a href="../theory/methods/fast-spectral/">Fast spectral method →</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/docs/conservation.md">Five collision invariants ↗</a></div></article>
+<div class="links"><a href="../theory/methods/fast-spectral/">Fast spectral method →</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/docs/conservation.md">Five collision invariants ↗</a></div></article>
 <article><p class="eyebrow">CUDA · D1 square cavity</p><h3>What is RaySpec?</h3>
 <p>RaySpec combines integration along molecular trajectories with fast spectral collisions. Trace a velocity backward to the wall. Molecules emitted from that wall contribute to <i>f</i> if they reach the point without another collision. Collisions along the path supply the rest.</p>
 <p>The D1 solver uses the same characteristic approach. It separates directions at rays through the corners, where the upstream wall changes. It integrates along each ray and balances incoming and outgoing mass at the diffuse walls.</p>
 <p>For this comparison, a finite-volume solution supplies the starting density, velocity and temperature. The solver computes heat flux independently of the archived RaySpec values. We compare those values after the solve at the same 6,400 positions.</p>
-<div class="links"><a href="../theory/methods/rayspec/">RaySpec equations →</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/docs/cavity-d1.md">D1 implementation ↗</a></div></article>
+<div class="links"><a href="../theory/methods/rayspec/">RaySpec equations →</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/docs/cavity-d1.md">D1 implementation ↗</a></div></article>
 </div>
 <details><summary>Other collision models and what the checks mean</summary><p><code>CarlemanHardSphere</code> uses colliding pairs on a discrete velocity lattice. BGK, ellipsoidal BGK and Shakhov are also available as relaxation models. The figures on this page identify the collision model of each calculation. Local collision conservation, global boundary balance, mesh convergence and agreement with a reference are separate tests.</p></details>
 </section>
@@ -264,17 +264,17 @@ main section[id]{scroll-margin-top:16px}
 <a href="#package-costs">Compare all 21 timings and face coverage ↓</a>
 <pre><code id="tx-command">boltzmannRun cylinder --scheme vanAlbada --method Shakhov --mach 1.5 --kn 1 --quality fast --cores 1 --case test-vanAlbada</code></pre>
 <div class="tx-actions"><button type="button" id="tx-copy" hidden>Copy command</button>
-<a class="tx-download" id="tx-package" href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.0.zip">Download v0.16.0 (ZIP) ↓</a></div>
+<a class="tx-download" id="tx-package" href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.1.zip">Download v0.16.1 (ZIP) ↓</a></div>
 </div>
 </div>
 <details class="tx-method" id="extended"><summary>Using TENO7 and the other 15 experimental options</summary>
-<p>The <a href="#source-016">v0.16.0 packages</a> include all 21 choices. The 16 experimental schemes reconstruct the distribution at each molecular velocity in steady flows. TENO7 uses an inverse smoothness cutoff. The collision operator stays the same.</p>
-<p>Extract the v0.16.0 ZIP and run these commands in its top directory on Ubuntu 24.04. The installer selects the matching build for x86-64, AVX2/FMA or ARM64.</p>
-<pre><code>bash install.sh --prefix "$HOME/boltzmannFoam-0160"
-export PATH="$HOME/boltzmannFoam-0160/bin-links:$PATH"
+<p>The <a href="#source-016">packages for Ubuntu 24.04</a> include all 21 choices. The 16 experimental schemes reconstruct the distribution at each molecular velocity in steady flows. TENO7 uses an inverse smoothness cutoff. The collision operator stays the same.</p>
+<p>Extract the v0.16.1 ZIP and run these commands in its top directory on Ubuntu 24.04. The installer selects the matching build for x86-64, AVX2/FMA or ARM64.</p>
+<pre><code>bash install.sh --prefix "$HOME/boltzmannFoam-0161"
+export PATH="$HOME/boltzmannFoam-0161/bin-links:$PATH"
 boltzmannStudio</code></pre>
 <p>TENO7 uses seven cell averages per upwind direction. Both directions together need eight aligned cells. On the snapped mesh we allow relative geometric deviations of up to 0.5%. Use <code>lineTolerance 1e-6;</code> in <code>solution</code> for a stricter check. Other faces follow the van Albada path. Check <code>Extended transport</code> in <code>log.boltzmannFoam</code> for coverage. The solver stops if no face qualifies. A formal order on smooth data does not imply that order for the entire mesh or at a shock.</p>
-<p><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.0.zip">Download v0.16.0 (ZIP)</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/workflows/ubuntu.yml">Check package tests</a></p>
+<p><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.1.zip">Download v0.16.1 (ZIP)</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/workflows/ubuntu.yml">Check package tests</a></p>
 </details>
 <details class="tx-method" id="package-costs"><summary>Compare v0.16.0 packages across all 21 methods</summary>
 <p>Each column reports the median solver time in milliseconds after one warm-up and five measured solves per method. We rotated and reversed the order on one logical CPU for each Ubuntu 24.04 runner. Each package used its own host. Compare methods <b>within a column</b>. Differences between columns include hardware and runner load.</p>
@@ -333,7 +333,7 @@ boltzmannStudio</code></pre>
 <tr data-scheme="TENO6"><th scope="row"><a href="?scheme=TENO6#scheme-picker">TENO6</a></th><td>18</td><td>275 / 777</td><td>638.88</td><td>2.48×</td></tr>
 </tbody></table></div>
 <p><a href="transport-21.csv" download>Download 105 timed solves (CSV) ↓</a> · <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/actions/runs/53006744407">View the test run</a></p></details>
-<script defer src="transport.js?v=0160b"></script>
+<script defer src="transport.js?v=0161"></script>
 <h3>Five standard options on an ARM laptop</h3>
 <p>On this small cylinder case, upwind took 13 steps. Each of the other schemes took 18. The median time with van Albada was <b>1.68×</b> the upwind time. Peak memory stayed close to 37 MiB across all five choices.</p>
 <div class="tx-scroll" role="region" tabindex="0" aria-label="Measured cost by transport scheme, scroll horizontally to see all columns">
@@ -548,6 +548,19 @@ boltzmannStudio</code></pre>
 </div>
 </section>
 
+<section id="new-0161" aria-labelledby="new-0161-title">
+<p class="eyebrow">Version 0.16.1 · January 2027</p>
+<div class="sectionhead"><h2 id="new-0161-title">What is new in version 0.16.1</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/docs/release-0161.md">Checks and limits ↗</a></div>
+<div class="dual"><div><h3>Thinner cells at cold walls</h3><p>Gas is dense next to a cold wall. The plane meshes of <code>boltzmannRun</code> and <code>boltzmannStudio</code> began with a cell that was too thick for it, and the heat flux came out too high. They now have up to 14 thin layers at the wall where the gas needs them.</p></div>
+<div><h3>Corners and the start of a run</h3><p>The thin layers also go around the sharp corners of a square. Its total heat is now 2.5% too high at Kn&nbsp;=&nbsp;0.01, where it was 10.5%. A run also no longer stops when a cell behind a body loses nearly all its gas in one of the first steps.</p></div></div>
+<div class="cf-compare" tabindex="0" role="region" aria-label="First cell and heat flux with versions 0.16.0 and 0.16.1"><table aria-label="Cylinder at Mach 10, first cell at the wall and error of the stagnation heat flux"><thead><tr><th scope="col" rowspan="2">Kn</th><th scope="colgroup" colspan="2">First cell at the wall</th><th scope="colgroup" colspan="2">Heat-flux error · Shakhov</th><th scope="col">Full integral</th></tr><tr><th scope="col" style="text-align:right">0.16.0</th><th scope="col">0.16.1</th><th scope="col">0.16.0</th><th scope="col">0.16.1</th><th scope="col">0.16.1</th></tr></thead><tbody>
+<tr><th scope="row">0.05</th><td>0.98 mm</td><td>0.38 mm</td><td>+1.9%</td><td>+1.2%</td><td>+1.0%</td></tr>
+<tr><th scope="row">0.01</th><td>0.98 mm</td><td>0.059 mm</td><td>+10.8%</td><td>+3.0%</td><td>+3.0%</td></tr>
+<tr><th scope="row">0.002</th><td>0.98 mm</td><td>0.014 mm</td><td>+48.7%</td><td>+3.5%</td><td>+3.7%</td></tr></tbody></table></div>
+<p>Cylinder of 0.3048 m at Mach 10 in argon, wall at 500 K, quality <code>normal</code>. The error is that of the heat flux at the stagnation point, against the same model on <a href="fields-fitted/loads.csv" download>meshes fitted to the wall and the shock</a>. Drag agrees within 0.2%.</p>
+<p class="finding"><b>Still open: slender bodies.</b> The launcher’s meshes do not follow the shock. That leaves about 3% on the cylinder and more on a slender body. On a wedge with a half angle of 10°, the total heat is 6% too high at Kn&nbsp;=&nbsp;0.01 and 26% at Kn&nbsp;=&nbsp;0.002. The <a href="#wedge">wedge results on this page</a> use fitted meshes. Bodies in space keep their earlier meshes. The summary of a run names the thickness of its first cell.</p>
+</section>
+
 <section id="new-015" aria-labelledby="new-015-title">
 <p class="eyebrow">Version 0.15 · December 2026</p>
 <div class="sectionhead"><h2 id="new-015-title">What is new in version 0.15</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/main/CHANGES.md">All changes ↗</a></div>
@@ -555,29 +568,29 @@ boltzmannStudio</code></pre>
 <div><h3>Corners of the wall</h3><p>Thin cells along a wall bend at its corners, and the solver mistook the bend for a change in the gas. On the tutorial mesh of the <a href="../ramp/">Mach 3.2 ramp</a>, the largest error at the corner falls from 11 to 7% for heat flux and from 11 to 6% for shear stress.</p></div>
 <div><h3>Start and steady state</h3><p>A gas at rest that is read from a file now starts at its own temperature. One test case used to begin at 378&nbsp;K instead of 273&nbsp;K. Flows that choke now converge with the default settings. With version 0.14 the ramp never settled. It now takes 235 steps with the Shakhov model.</p></div>
 <div><h3>Three more collision models</h3><p>Version 0.15.1 adds variable soft spheres (VSS), generalized soft spheres (GSS) and the Lennard–Jones potential. In a uniform gas, stress and heat flux relax at the theoretical rate within 0.03%. No full flow has been compared with DSMC for these three models yet.</p><div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/docs/collision-models.md">Collision model guide ↗</a></div></div></div>
-<p class="finding"><b>Still open: the wall cells that the launcher makes.</b> The meshes of <code>boltzmannRun</code> and <code>boltzmannStudio</code> start with a cell that is too thick for a cold wall below Kn&nbsp;=&nbsp;0.05. At quality <code>normal</code>, version 0.15.1 gives a stagnation heat flux on the Mach 10 cylinder that is 2% too high at Kn&nbsp;=&nbsp;0.05, 11% at Kn&nbsp;=&nbsp;0.01 and 49% at Kn&nbsp;=&nbsp;0.002. Drag stays within 2%. This check compares the Shakhov model on the launcher’s mesh and on a <a href="fields-fitted/loads.csv" download>mesh fitted to the wall</a>. For heat flux at small Kn, use a mesh that starts with one mean free path of the gas at the wall, as in the <a href="#cylinder-table">cylinder table</a>. The summary of a run names the thickness of its first cell.</p>
+<p class="finding"><b>Wall cells of the launcher.</b> With versions up to 0.16.0, the meshes of <code>boltzmannRun</code> and <code>boltzmannStudio</code> start with a cell that is too thick for a cold wall below Kn&nbsp;=&nbsp;0.05. <a href="#new-0161">Version 0.16.1 corrects this for plane bodies</a>.</p>
 <p class="deck">The hard-sphere wedge, X-38, Orion and the grid study on this page were computed with version 0.14 and have not been repeated. Total loads hardly depend on the new treatment of symmetry planes. The heat flux in the two cells next to such a plane does.</p>
 <div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/main/docs/release-015.md">Checks of version 0.15 ↗</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.15.1/docs/release-0151.md">Checks of version 0.15.1 ↗</a></div>
 </section>
 
 <section id="source-016" aria-labelledby="source-015-title"><span id="source-015"></span><span id="source-014"></span>
 <p class="eyebrow">Ubuntu 24.04 · OpenFOAM v1912 · Double precision</p>
-<div class="sectionhead"><h2 id="source-015-title">Install the v0.16.0 package</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.16.0">GitHub release ↗</a></div>
-<p style="margin-top:14px">Extract the <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.0.zip">release ZIP</a> and run these commands from its top directory. A separate prefix preserves an existing installation. The installer verifies the version and checksums of the matching x86-64, AVX2/FMA or ARM64 programs. Add <code>--compile</code> to build from source.</p>
-<pre style="margin:16px 0"><code>bash install.sh --prefix "$HOME/boltzmannFoam-0160"
-export PATH="$HOME/boltzmannFoam-0160/bin-links:$PATH"
+<div class="sectionhead"><h2 id="source-015-title">Install the v0.16.1 package</h2><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/releases/tag/v0.16.1">GitHub release ↗</a></div>
+<p style="margin-top:14px">Extract the <a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.1.zip">release ZIP</a> and run these commands from its top directory. A separate prefix preserves an existing installation. The installer verifies the version and checksums of the matching x86-64, AVX2/FMA or ARM64 programs. Add <code>--compile</code> to build from source.</p>
+<pre style="margin:16px 0"><code>bash install.sh --prefix "$HOME/boltzmannFoam-0161"
+export PATH="$HOME/boltzmannFoam-0161/bin-links:$PATH"
 boltzmannRun --version
 boltzmannRun grid-check --help</code></pre>
 <p>The last command explains how to check grid convergence before you compare loads and profiles. Optional controls check the starting mass, momentum and energy, limit steady fluxes or take a positive transient step.</p>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/docs/grid-check.md">Grid checks</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/docs/conservation-014.md">Conservation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/docs/collision-models.md">Collision models</a><a href="results-0.14/#perspective">Comparison with the Perspective →</a></div>
-<details id="install" open><summary>Build or install from the v0.16.0 Git tag</summary><p>Install v0.16.0 on Ubuntu 24.04 or WSL. The installer checks the packaged double-precision CPU programs for OpenFOAM v1912. The optional <a href="#cuda-d1">D1 cavity</a> requires a separate CUDA environment to run. To keep an earlier installation, follow the <a href="#source-016">separate prefix instructions</a>.</p>
-<pre><code>git clone --branch v0.16.0 --depth 1 \
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/docs/grid-check.md">Grid checks</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/docs/conservation-014.md">Conservation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/docs/collision-models.md">Collision models</a><a href="results-0.14/#perspective">Comparison with the Perspective →</a></div>
+<details id="install" open><summary>Build or install from the v0.16.1 Git tag</summary><p>Install v0.16.1 on Ubuntu 24.04 or WSL. The installer checks the packaged double-precision CPU programs for OpenFOAM v1912. The optional <a href="#cuda-d1">D1 cavity</a> requires a separate CUDA environment to run. To keep an earlier installation, follow the <a href="#source-016">separate prefix instructions</a>.</p>
+<pre><code>git clone --branch v0.16.1 --depth 1 \
   https://github.com/Ehsan-Roohi/boltzmannFoam.git
 cd boltzmannFoam
 ./install.sh</code></pre>
 <p>In a new terminal, launch <code>boltzmannStudio</code> or try a cylinder from the command line. It takes about one minute on two cores.</p>
 <pre><code>boltzmannRun cylinder --mach 10 --kn 0.25 --wall 500</code></pre>
-<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.0.zip">Download v0.16.0 ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.0/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.16.0/tutorials/discreteMethods/boltzmannFoam/x38Vehicle">X-38 tutorial</a></div></details>
+<div class="links"><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/archive/refs/tags/v0.16.1.zip">Download v0.16.1 ZIP ↓</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/LAPTOP.md">Installation guide</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/blob/v0.16.1/CITATION.cff">Cite the software</a><a href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/v0.16.1/tutorials/discreteMethods/boltzmannFoam/x38Vehicle">X-38 tutorial</a></div></details>
 </section>
 <section class="legacy" aria-label="Earlier studies"><h3>Earlier studies</h3>
 <p id="results-0.12.1">Past runs retain their original version, model and stopping criteria. <a href="results-0.12.1/">0.12.1 comparisons</a> · <a href="archive.html#cost">Earlier CPU timings</a> · <a id="cases" href="archive.html#cases">Cases A–F</a> · <a id="loads" href="archive.html#loads">Archived surface loads</a></p>
