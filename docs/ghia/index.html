@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghia cavity with the Boltzmann equation | Boltzmann-SI</title>
+<meta name="description" content="Explore RaySpec solutions of the lid-driven square cavity from Re = 100 to 10,000. Compare streamlines and centreline velocities with Ghia, Ghia and Shin.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/ghia/">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="ghia.css">
+<link rel="stylesheet" href="../assets/support-nav.css?v=20261231b">
+<script defer src="../assets/site-nav.js"></script>
+<script defer src="../assets/search.js"></script>
+<script defer src="ghia.js"></script>
+</head>
+<body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
+<a href="../">Home</a>
+<details><summary>Research</summary><div class="si-panel si-wide"><div><strong>Foundations</strong><a href="../method/">Method overview</a><a href="../theory/">Kinetic theory</a><a href="../rarefied/">Rarefied gas dynamics</a><a href="../visualizing-kinetic-theory/">Visualizing kinetic theory</a><a href="../molecular-universe/">The molecular universe</a><a href="../theory/methods/">Solver overview</a></div><div><strong>Numerical methods</strong><a href="../theory/methods/dvm/">Discrete velocities</a><a href="../theory/methods/fast-spectral/">Fast spectral</a><a href="../theory/methods/dg/">Discontinuous Galerkin</a><a href="../theory/methods/projection/">Conservative projection</a><a href="../theory/methods/rayspec/">RaySpec</a><a href="../theory/methods/pinn/">Ray-PINN</a><a href="../theory/methods/dsmc/">DSMC</a></div></div></details>
+<details class="si-current"><summary>Discoveries</summary><div class="si-panel si-wide"><div><strong>Flow physics</strong><a href="../turbulence/">Turbulence</a><a href="../shocks/">Shocks</a><a href="../benchmark/shock-tube/">Shock tube</a><a href="../ghia/" aria-current="page">Ghia cavity</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/">Deep cavity PINNs</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a></div><div><strong>Cases and models</strong><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../step/">Backward-facing step</a><a href="../ramp/">Choked ramp channel</a><a href="../radiometer/">Crookes radiometer</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a></div></div></details>
+<details><summary>Software</summary><div class="si-panel"><div><a href="../boltzmannFoam/">boltzmannFoam</a><a href="../momentFoam/">momentFoam</a><a href="../boltzmannFoam/#transport">Transport costs</a></div></div></details>
+<a href="../benchmark/">Benchmark</a>
+<details class="si-right"><summary>Library</summary><div class="si-panel"><div><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a href="../news/">News archive</a></div></div></details>
+<details class="si-right"><summary>About</summary><div class="si-panel"><div><a href="../collaboration/">Collaborate with us</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></div></div></details>
+<a href="../support/" class="support-link">Support</a>
+</div></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+<main>
+<div class="intro"><div><div class="cap">RaySpec 1.4 &nbsp; / &nbsp; Lid-driven cavity</div>
+<h1>The Ghia cavity with Boltzmann</h1></div><a href="#method">How the solver works ↓</a></div>
+<div class="choose" role="group" aria-label="Select Reynolds number">
+<strong>Reynolds number</strong>
+<a href="#re100" data-re="100">100</a>
+<a href="#re400" data-re="400">400</a>
+<a href="#re1000" data-re="1000" aria-current="true">1,000</a>
+<a href="#re3200" data-re="3200">3,200</a>
+<a href="#re5000" data-re="5000">5,000</a>
+<a href="#re10000" data-re="10000">10,000</a>
+</div>
+<div id="cases" aria-live="polite">
+<figure id="re1000" class="result">
+<div class="plots">
+<a href="re1000-speed.webp"><img src="re1000-speed.webp" width="1260" height="1134" fetchpriority="high" alt="Speed relative to the lid and white streamlines at Re = 1,000. The lid drives a clockwise vortex."></a>
+<a href="re1000-lines.webp"><img src="re1000-lines.webp" width="1190" height="1188" alt="Horizontal and vertical centreline velocities at Re = 1,000. RaySpec curves and the Ghia reference points."></a>
+</div>
+<figcaption>
+<div><h2>Re = 1,000 &nbsp;·&nbsp; Steady</h2><p>The lid drives a clockwise vortex. Two smaller vortices turn in the opposite direction in the lower corners.</p></div>
+<div class="meta">49 × 49 stations &nbsp;·&nbsp; Kn ≈ 0.0000889<br><a href="re1000-fields.webp">Velocity and temperature maps ↗</a></div>
+</figcaption>
+</figure>
+<figure id="re100" class="result">
+<div class="plots">
+<a href="re100-speed.webp"><img src="re100-speed.webp" width="1260" height="1134" loading="lazy" alt="Speed relative to the lid and white streamlines at Re = 100. The main vortex sits high and to the right of the centre."></a>
+<a href="re100-lines.webp"><img src="re100-lines.webp" width="1190" height="1188" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 100. RaySpec curves and the Ghia reference points."></a>
+</div>
+<figcaption>
+<div><h2>Re = 100 &nbsp;·&nbsp; Steady</h2><p>The main vortex sits high and to the right of the centre. The gas just below the lid moves to the right.</p></div>
+<div class="meta">49 × 49 stations &nbsp;·&nbsp; Kn ≈ 0.000889<br><a href="re100-fields.webp">Velocity and temperature maps ↗</a></div>
+</figcaption>
+</figure>
+<figure id="re400" class="result">
+<div class="plots">
+<a href="re400-speed.webp"><img src="re400-speed.webp" width="1260" height="1134" loading="lazy" alt="Speed relative to the lid and white streamlines at Re = 400. The return flow strengthens along the bottom."></a>
+<a href="re400-lines.webp"><img src="re400-lines.webp" width="1190" height="1188" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 400. RaySpec curves and the Ghia reference points."></a>
+</div>
+<figcaption>
+<div><h2>Re = 400 &nbsp;·&nbsp; Steady</h2><p>The return flow strengthens along the bottom. The marked vertical velocity at x/L = 0.9063 is the value printed in the original table.</p></div>
+<div class="meta">49 × 49 stations &nbsp;·&nbsp; Kn ≈ 0.000222<br><a href="re400-fields.webp">Velocity and temperature maps ↗</a></div>
+</figcaption>
+</figure>
+<figure id="re3200" class="result">
+<div class="plots">
+<a href="re3200-speed.webp"><img src="re3200-speed.webp" width="1260" height="1134" loading="lazy" alt="Speed relative to the lid and white streamlines at Re = 3,200. The main vortex moves closer to the centre."></a>
+<a href="re3200-lines.webp"><img src="re3200-lines.webp" width="1190" height="1188" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 3,200. RaySpec curves and the Ghia reference points."></a>
+</div>
+<figcaption>
+<div><h2>Re = 3,200 &nbsp;·&nbsp; Steady</h2><p>The main vortex moves closer to the centre. The diamond at y/L = 0.4531 marks the reported horizontal velocity of −0.86636.</p></div>
+<div class="meta">65 × 65 stations &nbsp;·&nbsp; Kn ≈ 0.0000278<br><a href="re3200-fields.webp">Velocity and temperature maps ↗</a></div>
+</figcaption>
+</figure>
+<figure id="re5000" class="result">
+<div class="plots">
+<a href="re5000-speed.webp"><img src="re5000-speed.webp" width="1260" height="1134" loading="lazy" alt="Speed relative to the lid and white streamlines at Re = 5,000. A small vortex is visible near the top left."></a>
+<a href="re5000-lines.webp"><img src="re5000-lines.webp" width="1190" height="1188" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 5,000. RaySpec curves and the Ghia reference points."></a>
+</div>
+<figcaption>
+<div><h2>Re = 5,000 &nbsp;·&nbsp; Steady</h2><p>A small vortex is visible near the top left. Thinner regions of high speed follow the moving lid and the right wall.</p></div>
+<div class="meta">97 × 97 stations &nbsp;·&nbsp; Kn ≈ 0.0000178<br><a href="re5000-fields.webp">Velocity and temperature maps ↗</a></div>
+</figcaption>
+</figure>
+<figure id="re10000" class="result">
+<div class="plots">
+<a href="re10000-speed.webp"><img src="re10000-speed.webp" width="1260" height="1134" loading="lazy" alt="Speed relative to the lid and white streamlines at Re = 10,000. This is a single instant at tU/L = 100."></a>
+<a href="re10000-lines.webp"><img src="re10000-lines.webp" width="1190" height="1188" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 10,000. RaySpec curves and the Ghia reference points."></a>
+</div>
+<figcaption>
+<div><h2>Re = 10,000 &nbsp;·&nbsp; Unsteady at <i>tU/L</i> = 100</h2><p>This is a single instant at tU/L = 100. The symbols represent a steady solution. The diamond marks the tabulated value at y/L = 0.5.</p></div>
+<div class="meta">129 × 129 stations &nbsp;·&nbsp; Kn ≈ 0.00000889<br><a href="re10000-fields.webp">Velocity and temperature maps ↗</a><br><a href="re10000-history.webp">Energy and velocity histories ↗</a></div>
+</figcaption>
+</figure>
+</div>
+<section id="method"><h2>What drives the vortex?</h2><div>
+<p>The top wall moves to the right at a constant speed <i>U</i>, at Mach 0.055. The other three walls are stationary. Gas moving with the lid turns down the right wall and returns along the bottom. As the Reynolds number increases, the centre of the main vortex moves towards the middle of the square.</p>
+<p>RaySpec solves the Boltzmann equation for hard spheres with diffuse reflection at the walls. It follows molecules along straight paths and evaluates the full collision integral to correct the flow. The steady solutions use more grid points near the walls. At Re = 10,000 the solver advances in time on 129 × 129 stations, in steps of 0.05 <i>L/U</i>.</p>
+<p><a href="../theory/methods/rayspec/#ghia">RaySpec method and convergence results →</a></p>
+</div></section>
+<section><h2>Reading the profiles</h2><div>
+<p>The blue curve shows the horizontal velocity along the vertical centreline. The green curve shows the vertical velocity along the horizontal centreline. Both are divided by the lid speed. The curves use cubic interpolation between stations.</p>
+<p>Red symbols show the 17 points per profile reported by <a href="https://doi.org/10.1016/0021-9991(82)90058-4">Ghia, Ghia and Shin (1982)</a> for incompressible flow. Diamonds flag three entries in the reference tables that warrant a closer look. The plots retain the published values.</p>
+<p>At Re = 10,000 the time trace covers 100 lid travel times. The final snapshot and the steady reference answer different questions. The instantaneous profiles do not measure the error of a steady solution.</p>
+<p><a href="re10000-history.webp">See the time history at Re = 10,000 →</a> &nbsp; · &nbsp; <a href="../cavity/">Explore the rarefied cavity →</a></p>
+</div></section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+</body>
+</html>

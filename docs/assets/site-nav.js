@@ -1,6 +1,13 @@
 (() => {
   const nav = document.getElementById('si-nav');
   if (!nav) return;
+  const cavity = nav.querySelector('a[href$="cavity/"]:not([href$="deep-cavity/"])');
+  if (cavity && !nav.querySelector('a[href$="ghia/"]')) {
+    const ghia = document.createElement('a');
+    ghia.href = new URL('../ghia/', cavity.href).href;
+    ghia.textContent = 'Ghia cavity';
+    cavity.before(ghia);
+  }
   const toggle = nav.querySelector('.si-toggle');
   const items = Array.from(nav.querySelectorAll('details'));
   const narrow = matchMedia('(max-width:850px)');

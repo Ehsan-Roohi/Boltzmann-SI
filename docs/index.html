@@ -183,12 +183,21 @@ nav[aria-label="Main"] a{white-space:nowrap}
 .bffields a:hover b{color:var(--wine)}
 @media(max-width:790px){.bffields a{grid-template-columns:minmax(0,1fr)}.bffields .field-label,.bffields .cf-home .cf-cardlink{padding:10px 13px}.bffields .field-label span{font-size:.85rem}}
 </style><link rel="stylesheet" href="boltzmannFoam/fields-0.14/comparisons/compare.css"><script defer src="boltzmannFoam/fields-0.14/comparisons/compare.js"></script><link rel="stylesheet" href="assets/news.css">
+<style>
+#ghia-cavity{display:grid;grid-template-columns:minmax(220px,31%) 1fr;align-items:center;gap:clamp(20px,4.4vw,64px);border-top:1px solid var(--line);padding-block:clamp(24px,3vw,42px)}
+#ghia-cavity .ghia-picture{display:block;max-width:350px;justify-self:center}
+#ghia-cavity img{display:block;width:100%;height:auto;border-radius:5px}
+#ghia-cavity h2{font:500 clamp(1.9rem,3vw,2.8rem)/1.09 Georgia,serif;letter-spacing:-.035em;margin:0 0 13px}
+#ghia-cavity p:not(.eyebrow){line-height:1.58;color:var(--muted);margin:0 0 12px;max-width:66ch}
+#ghia-cavity .ghia-open{display:inline-block;color:var(--wine);font-weight:650;margin-top:4px}
+@media(max-width:660px){#ghia-cavity{grid-template-columns:1fr}#ghia-cavity .ghia-picture{width:min(72vw,285px)}}
+</style>
 </head>
 <body>
 <header><a href="./" aria-label="Boltzmann-SI home"><img src="assets/logo.svg" alt="Boltzmann-SI — Boltzmann Super Intelligence"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
 <a href="./" aria-current="page">Home</a>
 <details><summary>Research</summary><div class="si-panel si-wide"><div><strong>Foundations</strong><a href="method/">Method overview</a><a href="theory/">Kinetic theory</a><a href="rarefied/">Rarefied gas dynamics</a><a href="visualizing-kinetic-theory/">Visualizing kinetic theory</a><a href="molecular-universe/">The molecular universe</a><a href="theory/methods/">Solver overview</a></div><div><strong>Numerical methods</strong><a href="theory/methods/dvm/">Discrete velocities</a><a href="theory/methods/fast-spectral/">Fast spectral</a><a href="theory/methods/dg/">Discontinuous Galerkin</a><a href="theory/methods/projection/">Conservative projection</a><a href="theory/methods/rayspec/">RaySpec</a><a href="theory/methods/pinn/">Ray-PINN</a><a href="theory/methods/dsmc/">DSMC</a></div></div></details>
-<details><summary>Discoveries</summary><div class="si-panel si-wide"><div><strong>Flow physics</strong><a href="turbulence/">Turbulence</a><a href="shocks/">Shocks</a><a href="benchmark/shock-tube/">Shock tube</a><a href="cavity/">Rarefied cavity</a><a href="deep-cavity/">Deep cavity PINNs</a><a href="thermal-creep/">Thermal creep</a><a href="cold-to-hot/">Cold to hot</a></div><div><strong>Cases and models</strong><a href="cylinder/">Cylinder</a><a href="sphere/">Sphere</a><a href="step/">Backward-facing step</a><a href="ramp/">Choked ramp channel</a><a href="radiometer/">Crookes radiometer</a><a href="boltzmann/">Deterministic Boltzmann</a><a href="moments/">Moment methods</a></div></div></details>
+<details><summary>Discoveries</summary><div class="si-panel si-wide"><div><strong>Flow physics</strong><a href="turbulence/">Turbulence</a><a href="shocks/">Shocks</a><a href="benchmark/shock-tube/">Shock tube</a><a href="ghia/">Ghia cavity</a><a href="cavity/">Rarefied cavity</a><a href="deep-cavity/">Deep cavity PINNs</a><a href="thermal-creep/">Thermal creep</a><a href="cold-to-hot/">Cold to hot</a></div><div><strong>Cases and models</strong><a href="cylinder/">Cylinder</a><a href="sphere/">Sphere</a><a href="step/">Backward-facing step</a><a href="ramp/">Choked ramp channel</a><a href="radiometer/">Crookes radiometer</a><a href="boltzmann/">Deterministic Boltzmann</a><a href="moments/">Moment methods</a></div></div></details>
 <details><summary>Software</summary><div class="si-panel"><div><a href="boltzmannFoam/">boltzmannFoam</a><a href="momentFoam/">momentFoam</a><a href="boltzmannFoam/#transport">Transport costs</a></div></div></details>
 <a href="benchmark/">Benchmark</a>
 <details class="si-right"><summary>Library</summary><div class="si-panel"><div><a href="publications/">Publications</a><a href="presentations/">Presentations</a><a href="news/">News archive</a></div></div></details>
@@ -236,6 +245,14 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <li><time datetime="2026-12-31">31 Dec 2026</time><h3><a href="boltzmannFoam/#transport">boltzmannFoam v0.16.0 released</a></h3><p>All three Ubuntu packages include 21 transport schemes. Try the new 1D DG shock tube in Studio.</p></li>
 <li><time datetime="2026-12-31">31 Dec 2026</time><h3><a href="turbulence/#re400">Taylor–Green turbulence results</a></h3><p>At Re = 400 and Mach 0.5, compare the Boltzmann and ES-BGK predictions for kinetic energy and dissipation.</p></li>
 </ul></section>
+<section id="ghia-cavity" aria-labelledby="ghia-heading">
+<a class="ghia-picture" href="ghia/" aria-label="Open the Ghia cavity results at Re = 1,000"><img src="ghia/re1000-card.webp" alt="RaySpec streamlines and speed in a square cavity at Re = 1,000" width="780" height="780" loading="lazy"></a>
+<div><p class="eyebrow">RaySpec 1.4 &nbsp; / &nbsp; Hard-sphere Boltzmann</p>
+<h2 id="ghia-heading">The Ghia cavity</h2>
+<p>A moving lid sets the gas in motion. At Re = 1,000, a large clockwise vortex fills the square and two smaller vortices occupy its lower corners.</p>
+<p>Compare velocity profiles with Ghia, Ghia and Shin at six Reynolds numbers. The last case shows a snapshot of the unsteady flow at Re = 10,000.</p>
+<a class="ghia-open" href="ghia/">Explore the cavity results →</a></div>
+</section>
 <section id="boltzmannfoam" aria-labelledby="foam-title">
 <div class="bfhead"><div>
 <p class="eyebrow">OpenFOAM solver · Stable release · v0.16.1</p>
