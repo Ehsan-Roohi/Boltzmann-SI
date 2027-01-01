@@ -2,8 +2,13 @@
   const links = [...document.querySelectorAll('.choose a')];
   const cases = [...document.querySelectorAll('#cases .result')];
   function select(id) {
+    if (id === 'motion') id = 're10000';
     const active = cases.find(el => el.id === id) || document.getElementById('re1000');
-    for (const fig of cases) fig.hidden = fig !== active;
+    for (const fig of cases) {
+      fig.hidden = fig !== active;
+      const film = fig.querySelector('video');
+      if (fig.hidden && film && !film.paused) film.pause();
+    }
     for (const link of links) {
       if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -16,7 +21,8 @@
     try { history.replaceState(null, '', link.hash); } catch {}
   }));
   window.addEventListener('hashchange', () => {
-    if (location.hash.startsWith('#re')) select(location.hash.slice(1));
+    if (/^#(?:re\d+|motion)$/.test(location.hash)) select(location.hash.slice(1));
   });
   select(location.hash.slice(1));
+  if (location.hash === '#motion') document.getElementById('motion').scrollIntoView();
 })();

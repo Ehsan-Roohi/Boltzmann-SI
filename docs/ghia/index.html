@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ghia cavity with the Boltzmann equation | Boltzmann-SI</title>
-<meta name="description" content="Explore RaySpec solutions of the lid-driven square cavity from Re = 100 to 10,000. Compare streamlines and centreline velocities with Ghia, Ghia and Shin.">
+<meta name="description" content="Explore RaySpec solutions of the lid-driven square cavity from Re = 100 to 10,000. Compare velocity, pressure and vorticity, inspect the corner vortices and watch the unsteady flow.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/ghia/">
 <link rel="icon" href="../assets/icon.svg">
-<link rel="stylesheet" href="ghia.css">
+<link rel="stylesheet" href="ghia.css?v=fields2">
 <link rel="stylesheet" href="../assets/support-nav.css?v=20261231b">
 <script defer src="../assets/site-nav.js"></script>
 <script defer src="../assets/search.js"></script>
-<script defer src="ghia.js"></script>
+<script defer src="ghia.js?v=fields2"></script>
 </head>
 <body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
@@ -37,9 +37,10 @@
 <a href="#re10000" data-re="10000">10,000</a>
 </div>
 <div id="cases" aria-live="polite">
-<figure id="re1000" class="result">
+<article class="result study" id="re1000" aria-label="Reynolds number 1000">
+<figure>
 <div class="plots">
-<a href="re1000-speed.webp"><img src="re1000-speed.webp" width="1640" height="1276" fetchpriority="high" alt="Speed relative to the lid and black streamlines at Re = 1,000. The lid drives a clockwise vortex."></a>
+<a href="re1000-speed.webp"><img src="re1000-speed.webp" width="1640" height="1276" fetchpriority="high" alt="Speed relative to the lid and black streamfunction contours at Re = 1,000. The lid drives a clockwise vortex."></a>
 <a href="re1000-lines.webp"><img src="re1000-lines.webp" width="1640" height="1367" alt="Horizontal and vertical centreline velocities at Re = 1,000. RaySpec curves and the Ghia reference points."></a>
 </div>
 <figcaption>
@@ -47,9 +48,27 @@
 <div class="meta">49 × 49 stations &nbsp;·&nbsp; Kn ≈ 0.0000889<br><a href="re1000-fields.webp">Velocity and temperature maps ↗</a></div>
 </figcaption>
 </figure>
-<figure id="re100" class="result">
+<div class="compare">
+<h3>Pressure and vorticity</h3>
+<p class="sub">Reference pressure comes from the steady momentum balance. Vorticity uses a signed asinh scale to show the core and both walls. Across both interior cuts, the largest gap in <i>p*</i> is 0.000761. Refining the reference grid from 256² to 512² changes <i>p*</i> by up to 0.001147. <a href="#references">Definitions and grid check ↓</a></p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<fieldset class="axes"><legend class="sr-only">Choose a centreline for Re = 1,000</legend>
+<input type="radio" class="vertical" name="cut1000" id="v1000" checked><label for="v1000">Vertical · x/L = 0.5</label>
+<input type="radio" class="horizontal" name="cut1000" id="h1000"><label for="h1000">Horizontal · y/L = 0.5</label>
+<div class="pair cut-v"><a href="re1000-vertical-pressure.webp"><img src="re1000-vertical-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the vertical centreline against the reconstructed reference, Re = 1,000"></a><a href="re1000-vertical-vorticity.webp"><img src="re1000-vertical-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the vertical centreline against the archived reference, Re = 1,000"></a></div>
+<div class="pair cut-h"><a href="re1000-horizontal-pressure.webp"><img src="re1000-horizontal-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the horizontal centreline against the reconstructed reference, Re = 1,000"></a><a href="re1000-horizontal-vorticity.webp"><img src="re1000-horizontal-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the horizontal centreline against the archived reference, Re = 1,000"></a></div>
+</fieldset>
+</div>
+<details class="corners"><summary>Corner vortices · three enlarged views</summary>
+<p class="sub">Follow the closed loops around each vortex. The two solutions share the same contour levels in each panel. At this Reynolds number the upper-left view shows the turn below the lid.</p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<div class="magnify"><a href="re1000-ul.webp"><img src="re1000-ul.webp" width="1020" height="1028" loading="lazy" alt="Upper-left streamfunction contours, Re = 1,000"></a><a href="re1000-ll.webp"><img src="re1000-ll.webp" width="1020" height="1028" loading="lazy" alt="Lower-left streamfunction contours, Re = 1,000"></a><a href="re1000-lr.webp"><img src="re1000-lr.webp" width="1020" height="1028" loading="lazy" alt="Lower-right streamfunction contours, Re = 1,000"></a></div>
+</details>
+</article>
+<article class="result study" id="re100" aria-label="Reynolds number 100">
+<figure>
 <div class="plots">
-<a href="re100-speed.webp"><img src="re100-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamlines at Re = 100. The main vortex sits high and to the right of the centre."></a>
+<a href="re100-speed.webp"><img src="re100-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamfunction contours at Re = 100. The main vortex sits high and to the right of the centre."></a>
 <a href="re100-lines.webp"><img src="re100-lines.webp" width="1640" height="1367" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 100. RaySpec curves and the Ghia reference points."></a>
 </div>
 <figcaption>
@@ -57,9 +76,27 @@
 <div class="meta">49 × 49 stations &nbsp;·&nbsp; Kn ≈ 0.000889<br><a href="re100-fields.webp">Velocity and temperature maps ↗</a></div>
 </figcaption>
 </figure>
-<figure id="re400" class="result">
+<div class="compare">
+<h3>Pressure and vorticity</h3>
+<p class="sub">Reference pressure comes from the steady momentum balance. Vorticity uses a signed asinh scale to show the core and both walls. Across both interior cuts, the largest gap in <i>p*</i> is 0.000886. Refining the reference grid from 256² to 512² changes <i>p*</i> by up to 0.000055. <a href="#references">Definitions and grid check ↓</a></p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<fieldset class="axes"><legend class="sr-only">Choose a centreline for Re = 100</legend>
+<input type="radio" class="vertical" name="cut100" id="v100" checked><label for="v100">Vertical · x/L = 0.5</label>
+<input type="radio" class="horizontal" name="cut100" id="h100"><label for="h100">Horizontal · y/L = 0.5</label>
+<div class="pair cut-v"><a href="re100-vertical-pressure.webp"><img src="re100-vertical-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the vertical centreline against the reconstructed reference, Re = 100"></a><a href="re100-vertical-vorticity.webp"><img src="re100-vertical-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the vertical centreline against the archived reference, Re = 100"></a></div>
+<div class="pair cut-h"><a href="re100-horizontal-pressure.webp"><img src="re100-horizontal-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the horizontal centreline against the reconstructed reference, Re = 100"></a><a href="re100-horizontal-vorticity.webp"><img src="re100-horizontal-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the horizontal centreline against the archived reference, Re = 100"></a></div>
+</fieldset>
+</div>
+<details class="corners"><summary>Corner vortices · three enlarged views</summary>
+<p class="sub">Follow the closed loops around each vortex. The two solutions share the same contour levels in each panel. At this Reynolds number the upper-left view shows the turn below the lid.</p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<div class="magnify"><a href="re100-ul.webp"><img src="re100-ul.webp" width="1020" height="1028" loading="lazy" alt="Upper-left streamfunction contours, Re = 100"></a><a href="re100-ll.webp"><img src="re100-ll.webp" width="1020" height="1028" loading="lazy" alt="Lower-left streamfunction contours, Re = 100"></a><a href="re100-lr.webp"><img src="re100-lr.webp" width="1020" height="1028" loading="lazy" alt="Lower-right streamfunction contours, Re = 100"></a></div>
+</details>
+</article>
+<article class="result study" id="re400" aria-label="Reynolds number 400">
+<figure>
 <div class="plots">
-<a href="re400-speed.webp"><img src="re400-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamlines at Re = 400. The return flow strengthens along the bottom."></a>
+<a href="re400-speed.webp"><img src="re400-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamfunction contours at Re = 400. The return flow strengthens along the bottom."></a>
 <a href="re400-lines.webp"><img src="re400-lines.webp" width="1640" height="1367" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 400. RaySpec curves and the Ghia reference points."></a>
 </div>
 <figcaption>
@@ -67,9 +104,27 @@
 <div class="meta">49 × 49 stations &nbsp;·&nbsp; Kn ≈ 0.000222<br><a href="re400-fields.webp">Velocity and temperature maps ↗</a></div>
 </figcaption>
 </figure>
-<figure id="re3200" class="result">
+<div class="compare">
+<h3>Pressure and vorticity</h3>
+<p class="sub">Reference pressure comes from the steady momentum balance. Vorticity uses a signed asinh scale to show the core and both walls. Across both interior cuts, the largest gap in <i>p*</i> is 0.000992. Refining the reference grid from 256² to 512² changes <i>p*</i> by up to 0.000430. <a href="#references">Definitions and grid check ↓</a></p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<fieldset class="axes"><legend class="sr-only">Choose a centreline for Re = 400</legend>
+<input type="radio" class="vertical" name="cut400" id="v400" checked><label for="v400">Vertical · x/L = 0.5</label>
+<input type="radio" class="horizontal" name="cut400" id="h400"><label for="h400">Horizontal · y/L = 0.5</label>
+<div class="pair cut-v"><a href="re400-vertical-pressure.webp"><img src="re400-vertical-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the vertical centreline against the reconstructed reference, Re = 400"></a><a href="re400-vertical-vorticity.webp"><img src="re400-vertical-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the vertical centreline against the archived reference, Re = 400"></a></div>
+<div class="pair cut-h"><a href="re400-horizontal-pressure.webp"><img src="re400-horizontal-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the horizontal centreline against the reconstructed reference, Re = 400"></a><a href="re400-horizontal-vorticity.webp"><img src="re400-horizontal-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the horizontal centreline against the archived reference, Re = 400"></a></div>
+</fieldset>
+</div>
+<details class="corners"><summary>Corner vortices · three enlarged views</summary>
+<p class="sub">Follow the closed loops around each vortex. The two solutions share the same contour levels in each panel. At this Reynolds number the upper-left view shows the turn below the lid.</p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<div class="magnify"><a href="re400-ul.webp"><img src="re400-ul.webp" width="1020" height="1028" loading="lazy" alt="Upper-left streamfunction contours, Re = 400"></a><a href="re400-ll.webp"><img src="re400-ll.webp" width="1020" height="1028" loading="lazy" alt="Lower-left streamfunction contours, Re = 400"></a><a href="re400-lr.webp"><img src="re400-lr.webp" width="1020" height="1028" loading="lazy" alt="Lower-right streamfunction contours, Re = 400"></a></div>
+</details>
+</article>
+<article class="result study" id="re3200" aria-label="Reynolds number 3200">
+<figure>
 <div class="plots">
-<a href="re3200-speed.webp"><img src="re3200-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamlines at Re = 3,200. The main vortex moves closer to the centre."></a>
+<a href="re3200-speed.webp"><img src="re3200-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamfunction contours at Re = 3,200. The main vortex moves closer to the centre."></a>
 <a href="re3200-lines.webp"><img src="re3200-lines.webp" width="1640" height="1367" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 3,200. RaySpec curves and the Ghia reference points."></a>
 </div>
 <figcaption>
@@ -77,9 +132,27 @@
 <div class="meta">65 × 65 stations &nbsp;·&nbsp; Kn ≈ 0.0000278<br><a href="re3200-fields.webp">Velocity and temperature maps ↗</a></div>
 </figcaption>
 </figure>
-<figure id="re5000" class="result">
+<div class="compare">
+<h3>Pressure and vorticity</h3>
+<p class="sub">Reference pressure comes from the steady momentum balance. Vorticity uses a signed asinh scale to show the core and both walls. Across both interior cuts, the largest gap in <i>p*</i> is 0.000601. Refining the reference grid from 256² to 512² changes <i>p*</i> by up to 0.004024. <a href="#references">Definitions and grid check ↓</a></p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<fieldset class="axes"><legend class="sr-only">Choose a centreline for Re = 3,200</legend>
+<input type="radio" class="vertical" name="cut3200" id="v3200" checked><label for="v3200">Vertical · x/L = 0.5</label>
+<input type="radio" class="horizontal" name="cut3200" id="h3200"><label for="h3200">Horizontal · y/L = 0.5</label>
+<div class="pair cut-v"><a href="re3200-vertical-pressure.webp"><img src="re3200-vertical-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the vertical centreline against the reconstructed reference, Re = 3,200"></a><a href="re3200-vertical-vorticity.webp"><img src="re3200-vertical-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the vertical centreline against the archived reference, Re = 3,200"></a></div>
+<div class="pair cut-h"><a href="re3200-horizontal-pressure.webp"><img src="re3200-horizontal-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the horizontal centreline against the reconstructed reference, Re = 3,200"></a><a href="re3200-horizontal-vorticity.webp"><img src="re3200-horizontal-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the horizontal centreline against the archived reference, Re = 3,200"></a></div>
+</fieldset>
+</div>
+<details class="corners"><summary>Corner vortices · three enlarged views</summary>
+<p class="sub">Follow the closed loops around each vortex. The two solutions share the same contour levels in each panel.</p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<div class="magnify"><a href="re3200-ul.webp"><img src="re3200-ul.webp" width="1020" height="1028" loading="lazy" alt="Upper-left streamfunction contours, Re = 3,200"></a><a href="re3200-ll.webp"><img src="re3200-ll.webp" width="1020" height="1028" loading="lazy" alt="Lower-left streamfunction contours, Re = 3,200"></a><a href="re3200-lr.webp"><img src="re3200-lr.webp" width="1020" height="1028" loading="lazy" alt="Lower-right streamfunction contours, Re = 3,200"></a></div>
+</details>
+</article>
+<article class="result study" id="re5000" aria-label="Reynolds number 5000">
+<figure>
 <div class="plots">
-<a href="re5000-speed.webp"><img src="re5000-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamlines at Re = 5,000. A small vortex is visible near the top left."></a>
+<a href="re5000-speed.webp"><img src="re5000-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamfunction contours at Re = 5,000. A small vortex is visible near the top left."></a>
 <a href="re5000-lines.webp"><img src="re5000-lines.webp" width="1640" height="1367" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 5,000. RaySpec curves and the Ghia reference points."></a>
 </div>
 <figcaption>
@@ -87,27 +160,109 @@
 <div class="meta">97 × 97 stations &nbsp;·&nbsp; Kn ≈ 0.0000178<br><a href="re5000-fields.webp">Velocity and temperature maps ↗</a></div>
 </figcaption>
 </figure>
-<figure id="re10000" class="result">
+<div class="compare">
+<h3>Pressure and vorticity</h3>
+<p class="sub">Reference pressure comes from the steady momentum balance. Vorticity uses a signed asinh scale to show the core and both walls. Across both interior cuts, the largest gap in <i>p*</i> is 0.002136. Refining the reference grid from 256² to 512² changes <i>p*</i> by up to 0.006378. <a href="#references">Definitions and grid check ↓</a></p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<fieldset class="axes"><legend class="sr-only">Choose a centreline for Re = 5,000</legend>
+<input type="radio" class="vertical" name="cut5000" id="v5000" checked><label for="v5000">Vertical · x/L = 0.5</label>
+<input type="radio" class="horizontal" name="cut5000" id="h5000"><label for="h5000">Horizontal · y/L = 0.5</label>
+<div class="pair cut-v"><a href="re5000-vertical-pressure.webp"><img src="re5000-vertical-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the vertical centreline against the reconstructed reference, Re = 5,000"></a><a href="re5000-vertical-vorticity.webp"><img src="re5000-vertical-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the vertical centreline against the archived reference, Re = 5,000"></a></div>
+<div class="pair cut-h"><a href="re5000-horizontal-pressure.webp"><img src="re5000-horizontal-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the horizontal centreline against the reconstructed reference, Re = 5,000"></a><a href="re5000-horizontal-vorticity.webp"><img src="re5000-horizontal-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the horizontal centreline against the archived reference, Re = 5,000"></a></div>
+</fieldset>
+</div>
+<details class="corners" open><summary>Corner vortices · three enlarged views</summary>
+<p class="sub">Follow the closed loops around each vortex. The two solutions share the same contour levels in each panel.</p>
+<div class="keys"><span>RaySpec</span><span>Steady FlowMLLab NS · 512²</span></div>
+<div class="magnify"><a href="re5000-ul.webp"><img src="re5000-ul.webp" width="1020" height="1028" loading="lazy" alt="Upper-left streamfunction contours, Re = 5,000"></a><a href="re5000-ll.webp"><img src="re5000-ll.webp" width="1020" height="1028" loading="lazy" alt="Lower-left streamfunction contours, Re = 5,000"></a><a href="re5000-lr.webp"><img src="re5000-lr.webp" width="1020" height="1028" loading="lazy" alt="Lower-right streamfunction contours, Re = 5,000"></a></div>
+</details>
+</article>
+<article class="result study" id="re10000" aria-label="Reynolds number 10000">
+<figure>
 <div class="plots">
-<a href="re10000-speed.webp"><img src="re10000-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamlines at Re = 10,000. This is a single instant at tU/L = 100."></a>
+<a href="re10000-speed.webp"><img src="re10000-speed.webp" width="1640" height="1276" loading="lazy" alt="Speed relative to the lid and black streamfunction contours at Re = 10,000. This is a single instant at tU/L = 100."></a>
 <a href="re10000-lines.webp"><img src="re10000-lines.webp" width="1640" height="1367" loading="lazy" alt="Horizontal and vertical centreline velocities at Re = 10,000. RaySpec curves and the Ghia reference points."></a>
 </div>
 <figcaption>
 <div><h2>Re = 10,000 &nbsp;·&nbsp; Unsteady at <i>tU/L</i> = 100</h2><p>This is a single instant at tU/L = 100. The symbols represent a steady solution. The diamond marks the tabulated value at y/L = 0.5.</p></div>
-<div class="meta">129 × 129 stations &nbsp;·&nbsp; Kn ≈ 0.00000889<br><a href="re10000-fields.webp">Velocity and temperature maps ↗</a><br><a href="re10000-history.webp">Energy and velocity histories ↗</a></div>
+<div class="meta">129 × 129 stations &nbsp;·&nbsp; Kn ≈ 0.00000889<br><a href="re10000-fields.webp">Velocity and temperature maps ↗</a><br><a href="#motion">Watch the 36-second film ↓</a><br><a href="re10000-history.webp">Energy and velocity histories ↗</a></div>
 </figcaption>
 </figure>
+<div class="compare">
+<h3>Pressure and vorticity</h3>
+<p class="sub">Reference pressure comes from the steady momentum balance. Vorticity uses a signed asinh scale to show the core and both walls. The snapshot and the steady solution represent different states. <a href="#references">Definitions and grid check ↓</a></p>
+<div class="keys"><span>RaySpec at tU/L = 100</span><span>Steady FlowMLLab NS · 512²</span></div>
+<fieldset class="axes"><legend class="sr-only">Choose a centreline for Re = 10,000</legend>
+<input type="radio" class="vertical" name="cut10000" id="v10000" checked><label for="v10000">Vertical · x/L = 0.5</label>
+<input type="radio" class="horizontal" name="cut10000" id="h10000"><label for="h10000">Horizontal · y/L = 0.5</label>
+<div class="pair cut-v"><a href="re10000-vertical-pressure.webp"><img src="re10000-vertical-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the vertical centreline against the reconstructed reference, Re = 10,000"></a><a href="re10000-vertical-vorticity.webp"><img src="re10000-vertical-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the vertical centreline against the archived reference, Re = 10,000"></a></div>
+<div class="pair cut-h"><a href="re10000-horizontal-pressure.webp"><img src="re10000-horizontal-pressure.webp" width="1456" height="998" loading="lazy" alt="Centre-relative pressure on the horizontal centreline against the reconstructed reference, Re = 10,000"></a><a href="re10000-horizontal-vorticity.webp"><img src="re10000-horizontal-vorticity.webp" width="1456" height="998" loading="lazy" alt="Signed vorticity on the horizontal centreline against the archived reference, Re = 10,000"></a></div>
+</fieldset>
 </div>
-<section id="method"><h2>What drives the vortex?</h2><div>
-<p>The top wall moves to the right at a constant speed <i>U</i>, at Mach 0.055. The other three walls are stationary. Gas moving with the lid turns down the right wall and returns along the bottom. As the Reynolds number increases, the centre of the main vortex moves towards the middle of the square.</p>
-<p>RaySpec solves the Boltzmann equation for hard spheres with diffuse reflection at the walls. It follows molecules along straight paths and evaluates the full collision integral to correct the flow. The steady solutions use more grid points near the walls. At Re = 10,000 the solver advances in time on 129 × 129 stations, in steps of 0.05 <i>L/U</i>.</p>
-<p><a href="../theory/methods/rayspec/#ghia">RaySpec method and convergence results →</a></p>
+<details class="corners" open><summary>Corner vortices · three enlarged views</summary>
+<p class="sub">Follow the closed loops around each vortex. The two solutions share the same contour levels in each panel.</p>
+<div class="keys"><span>RaySpec at tU/L = 100</span><span>Steady FlowMLLab NS · 512²</span></div>
+<div class="magnify"><a href="re10000-ul.webp"><img src="re10000-ul.webp" width="1020" height="1028" loading="lazy" alt="Upper-left streamfunction contours, Re = 10,000"></a><a href="re10000-ll.webp"><img src="re10000-ll.webp" width="1020" height="1028" loading="lazy" alt="Lower-left streamfunction contours, Re = 10,000"></a><a href="re10000-lr.webp"><img src="re10000-lr.webp" width="1020" height="1028" loading="lazy" alt="Lower-right streamfunction contours, Re = 10,000"></a></div>
+</details>
+<div class="motion" id="motion">
+<h3>Watch the oscillations at Re = 10,000</h3>
+<p class="sub" id="movie-note">Watch the upper left and the bottom wall as the vorticity shifts. At 00:20 the film follows the gas velocity at point B, one tenth of a cavity width below the lid. Its vertical component peaks roughly every 2.3 <i>L/U</i> over the last 20 time units.</p>
+<video controls playsinline muted preload="none" width="1440" height="810" poster="re10000-poster.webp" aria-label="Vorticity fluctuations and probe velocity in the unsteady cavity" aria-describedby="movie-note cadence"><source src="re10000-unsteady.mp4" type="video/mp4"><a href="re10000-unsteady.mp4">Open the silent film</a></video>
+<p class="sub" id="cadence">The first 20 maps show departures from the mean of the saved fields, with colour limits of ±2 <i>U/L</i>. Maps are 5 <i>L/U</i> apart and cannot resolve a cycle. The second part uses every recorded probe value from <i>tU/L</i> = 80 to 100, spaced by 0.05. <a href="re10000-unsteady.mp4" download>Download MP4</a></p>
+</div>
+</article>
+</div>
+<section id="method">
+<h2>How RaySpec solves the cavity</h2>
+<div>
+<p>A square of side <i>L</i> contains a hard-sphere gas. Its lid moves to the right at speed <i>U</i> (Mach 0.055). All four walls have the same temperature. The moving lid drives the main clockwise vortex, while smaller vortices form along the stationary walls.</p>
+<p class="formula" aria-label="The time derivative of f plus molecular velocity dotted with the spatial gradient of f equals the Boltzmann collision integral.">∂<sub>t</sub> f + ξ · ∇<sub>x</sub> f = Q<sub>HS</sub>(f, f)</p>
+<p>The distribution <i>f</i> depends on two spatial coordinates and three components of molecular velocity <i>ξ</i>. RaySpec 1.4 stores the departure <i>h</i> from a reference Maxwellian, <i>f = M₀(1 + h)</i>. This keeps small changes in a low-speed gas visible numerically.</p>
+<ol class="algorithm">
+<li><strong>Evaluate collisions.</strong> At each station the solver transfers the velocity samples to a Fourier grid and evaluates the full nonlinear hard-sphere collision integral. It corrects the discrete collision moments to conserve mass, momentum and energy.</li>
+<li><strong>Follow the molecules back to a wall.</strong> For each direction the solver traces a straight ray upstream. Diffuse reflection supplies a wall Maxwellian at the local wall velocity. Its density balances the incoming mass flux so there is no net flow through the wall.</li>
+<li><strong>Integrate along each ray.</strong> The distribution at the station combines the attenuated wall contribution with the accumulated gas source. RaySpec uses cubic Hermite interpolation at grid crossings and along the ray. A mass correction compensates for interpolation drift.</li>
+<li><strong>Reduce the residual.</strong> A 26-moment model estimates a correction from the imbalance left by the full step. GMRES uses a linearised Navier–Stokes–Fourier model with slip and temperature jump to accelerate this solve. The next kinetic evaluation checks the corrected distribution against the full collision integral.</li>
+<li><strong>Read out the flow.</strong> Velocity moments of <i>f</i> give density, mean velocity and temperature. The five steady cases use Anderson mixing and monitor the largest change in the scaled hydrodynamic variables. The unsteady case advances the distribution in time.</li>
+</ol>
+<details class="notes"><summary>Numerical settings and time integration</summary>
+<table><caption>Station counts include the walls. Stations cluster near them.</caption>
+<thead><tr><th scope="col">Re</th><th scope="col">Stations</th><th scope="col">Directions</th><th scope="col">Speeds</th><th scope="col">Fourier grid</th></tr></thead>
+<tbody>
+<tr><th scope="row">100, 400, 1,000</th><td>49²</td><td>48</td><td>224</td><td>32³</td></tr>
+<tr><th scope="row">3,200</th><td>65²</td><td>24</td><td>80</td><td>24³</td></tr>
+<tr><th scope="row">5,000</th><td>97²</td><td>24</td><td>80</td><td>24³</td></tr>
+<tr><th scope="row">10,000</th><td>129²</td><td>24</td><td>80</td><td>24³</td></tr>
+</tbody></table>
+<p>At Re = 100, 400, 1,000, 3,200 and 5,000 the solver evaluated the full collision integral 10, 8, 8, 7 and 10 times, respectively. The final scaled changes ranged from 2.66 × 10⁻⁸ to 4.54 × 10⁻⁷. These changes measure iteration progress. The grid comparison below addresses a separate source of uncertainty.</p>
+<p>At Re = 10,000 the initial state combines a steady Navier–Stokes solution with its least stable mode, scaled to a peak perturbation of 0.02<i>U</i>. A second-order backward difference (BDF2) uses two previous distributions. Each step starts from <i>2fⁿ − fⁿ⁻¹</i> and applies two full collision evaluations with corrections. The run covers 2,000 steps of 0.05 <i>L/U</i>.</p>
+<p>The independent FlowMLLab reference does not enter the kinetic iteration.</p>
+</details>
+<p><a href="../theory/methods/rayspec/#ghia">More on RaySpec and convergence →</a></p>
 </div></section>
-<section><h2>Reading the profiles</h2><div>
-<p>On the map, blue marks the slowest gas. Green marks half the lid speed and red marks the lid speed. The blue curve shows the horizontal velocity along the vertical centreline. The green curve shows the vertical velocity along the horizontal centreline. Both are divided by the lid speed. The curves use cubic interpolation between stations.</p>
-<p>Red symbols show the 17 points per profile reported by <a href="https://doi.org/10.1016/0021-9991(82)90058-4">Ghia, Ghia and Shin (1982)</a> for incompressible flow. Diamonds flag three entries in the reference tables that warrant a closer look. The plots retain the published values.</p>
-<p>At Re = 10,000 the time trace covers 100 lid travel times. The final snapshot and the steady reference answer different questions. The instantaneous profiles do not measure the error of a steady solution.</p>
-<p><a href="re10000-history.webp">See the time history at Re = 10,000 →</a> &nbsp; · &nbsp; <a href="../cavity/">Explore the rarefied cavity →</a></p>
+<section id="references">
+<h2>How to read the comparisons</h2>
+<div>
+<p><strong>Velocity.</strong> Colour gives the gas speed divided by the lid speed. In the velocity plot, blue shows <i>u/U</i> at <i>x/L = 0.5</i> and green shows <i>v/U</i> at <i>y/L = 0.5</i>. Red symbols are the 17 values per profile from <a href="https://doi.org/10.1016/0021-9991(82)90058-4">Ghia, Ghia and Shin (1982)</a>. Diamonds flag three entries retained as tabulated.</p>
+<p><strong>Pressure.</strong> Each curve uses its own centre pressure <i>p<sub>c</sub></i> as zero. The plotted quantity is <i>p* = (p − p<sub>c</sub>)/(ρ₀U²)</i>. RaySpec gives <i>p = ρRT</i>. The steady, no-slip FlowMLLab archive stores velocity and vorticity. We reconstruct pressure by integrating the steady incompressible momentum balance from the centre along each cut.</p>
+<p><strong>Vorticity.</strong> The sign convention is <i>ω<sub>z</sub> = ∂v/∂x − ∂u/∂y</i>. Clockwise rotation is negative. We differentiate cubic splines through RaySpec velocities and use the stored vorticity for FlowMLLab. The asinh scale expands the core while retaining both wall values. Tick labels give <i>ω<sub>z</sub>L/U</i> directly.</p>
+<p><strong>Corner views.</strong> The black contours on the speed map and the blue curves in the enlargements trace the divergence-free part of the RaySpec velocity. We solve <i>−∇²ψ = ω<sub>z</sub></i> with constant zero wall values on a uniform 513 × 513 display grid. Each close-up uses identical contour levels for this reconstruction and the stored FlowMLLab streamfunction.</p>
+<details class="notes"><summary>Pressure reconstruction and grid sensitivity</summary>
+<p>With lengths scaled by <i>L</i> and velocities by <i>U</i>, the steady reference uses the following pressure gradients. Subscripts on velocity and vorticity denote derivatives.</p>
+<div class="formula">∂<sub>x</sub>p* = −u u<sub>x</sub> − v u<sub>y</sub> − ω<sub>y</sub>/Re<br>∂<sub>y</sub>p* = −u v<sub>x</sub> − v v<sub>y</sub> + ω<sub>x</sub>/Re</div>
+<p>The table gives the largest absolute difference in <i>p*</i> across both centrelines, excluding the outer 2% at each end. The first column of differences compares RaySpec with the 512² reference. The second compares reference grids. The differences mix resolution, boundary conditions and flow physics.</p>
+<table><thead><tr><th scope="col">Re</th><th scope="col">RaySpec vs 512²</th><th scope="col">256² vs 512²</th></tr></thead>
+<tbody>
+<tr><th scope="row">100</th><td>0.000886</td><td>0.000055</td></tr>
+<tr><th scope="row">400</th><td>0.000992</td><td>0.000430</td></tr>
+<tr><th scope="row">1,000</th><td>0.000761</td><td>0.001147</td></tr>
+<tr><th scope="row">3,200</th><td>0.000601</td><td>0.004024</td></tr>
+<tr><th scope="row">5,000</th><td>0.002136</td><td>0.006378</td></tr>
+<tr><th scope="row">10,000*</th><td>0.002128</td><td>0.012734</td></tr>
+</tbody></table>
+<p>* At Re = 10,000 the instantaneous gas field at <i>tU/L = 100</i> and the steady numerical solution represent different states. Their difference is for context only.</p>
+</details>
+<p><a href="../cavity/">Explore the rarefied cavity →</a></p>
 </div></section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
