@@ -25,7 +25,7 @@ p{font-size:1.025rem;line-height:1.59;margin:0 0 1em;max-width:75ch}
 .choose a:hover{border-color:var(--wine)}
 .choose [aria-current]{color:white;background:var(--wine);border-color:var(--wine)}
 .result{margin:16px 0 32px;scroll-margin-top:80px}
-.plots{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:white;gap:1.4%;border:1px solid var(--line);padding:clamp(4px,1vw,14px);border-radius:6px}
+.plots{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;background:white;gap:1.4%;border:1px solid var(--line);padding:clamp(4px,1vw,14px);border-radius:6px}
 .plots img{display:block;width:100%;height:auto;cursor:zoom-in}
 figcaption{align-items:flex-start;padding:21px 0 0;gap:16px 30px}
 figcaption>div:first-child{flex:1 1 55%}
