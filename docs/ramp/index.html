@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Argon at Mach 3.23 in a channel that a ramp narrows from 1 m to 0.59 m. The stream chokes, a shock runs back to the inlet, and the channel fills with subsonic gas. Steady solutions at seven Knudsen numbers from 0.22 to 0.0011 with the full Boltzmann equation, R13, R26 and DSMC.">
+<meta name="description" content="A brief overview of Mach 3.2 argon flow through a channel with a ramp.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/ramp/">
 <title>Choked Ramp Channel | Boltzmann-SI</title>
 <style>
@@ -35,41 +35,14 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <link rel="stylesheet" href="../assets/support-nav.css?v=20261231b"><script defer src="../assets/site-nav.js"></script>
 <script defer src="../assets/search.js"></script>
 <style>
-main figure{max-width:1068px;margin:20px 0 14px;border:1px solid var(--line);background:#fff;padding:clamp(8px,1.4vw,18px);border-radius:3px}
-main figure img,main figure video{display:block;width:100%;height:auto}
-figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:10px;max-width:100ch}figcaption b{color:var(--wine)}
-.scroll{overflow-x:auto;max-width:1068px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:640px;margin:14px 0 6px}
-th,td{border-bottom:1px solid var(--line);padding:7px 14px;text-align:right;font-size:.92rem;line-height:1.4}th{color:var(--muted);font-weight:600;vertical-align:bottom}
-td{white-space:nowrap}td:first-child,th:first-child{text-align:left}th.g{text-align:center;border-bottom-color:transparent}th.l,td.l{border-left:1px solid var(--line)}
-ul.plain{line-height:1.6;max-width:76ch;padding-left:1.2em;margin:0 0 12px}ul.plain li{margin-bottom:6px}
-.small{color:var(--muted);font-size:.9rem;line-height:1.5}
-a.go{color:var(--wine);font-weight:600}h3{font-size:1.05rem;line-height:1.3;margin:22px 0 6px}
-.geo svg{display:block;width:100%;height:auto}.geo text{font:600 19px Inter,"Segoe UI",Arial,sans-serif;fill:#1d282b}.geo .q{font-weight:500;fill:#52636a}
-.geo .in{fill:#fff;paint-order:stroke;stroke:#3b7abb;stroke-width:9px;stroke-linejoin:round}.geo .so{fill:#840028;paint-order:stroke;stroke:#eef0ec;stroke-width:9px;stroke-linejoin:round}
-@media(max-width:700px){.geo text{font-size:40px}.geo .wide{display:none}.geo .in,.geo .so{stroke-width:14px}}
-.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;max-width:1068px;margin:16px 0 18px;padding:0;list-style:none}
-.stages li{border-top:3px solid var(--line);padding-top:10px;font-size:.95rem;line-height:1.55}.stages li:nth-child(1){border-color:#d4572f}.stages li:nth-child(2){border-color:#8fbce0}.stages li:nth-child(3){border-color:#2b6cb0}.stages b{display:block;margin-bottom:3px}
-@media(max-width:760px){.stages{grid-template-columns:1fr}}
-.ex{max-width:1068px;border:1px solid var(--line);background:#fff;border-radius:3px;margin:18px 0 20px;padding:clamp(10px,1.6vw,20px)}
-.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:14px}.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.grp>span{font-size:.86rem;font-weight:600;color:var(--muted);margin-right:4px}
-.grp button{font:600 .9rem/1.2 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;min-height:36px;cursor:pointer;font-variant-numeric:tabular-nums}
-.grp button:hover{border-color:var(--wine);color:var(--wine)}.grp button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}.grp button:disabled{color:#8b979c;background:#f3f5f4;border-style:dashed;cursor:not-allowed}
-.grp button:focus-visible,.grip:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
-.now{font-size:.95rem;margin:0 0 10px;max-width:none}.now b{font-variant-numeric:tabular-nums}
-.flow{position:relative;width:100%;aspect-ratio:3.5/1;overflow:hidden;background:#dfe5e3}
-.flow img{position:absolute;inset:0;width:100%;height:100%;display:block}.flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tag{position:absolute;left:1.2%;font:650 .8rem/1 Inter,"Segoe UI",Arial,sans-serif;background:rgba(255,255,255,.92);color:var(--ink);padding:5px 8px;border-radius:3px;pointer-events:none}.tag.up{top:7%}.tag.low{bottom:7%}
-.grip{position:absolute;right:0;width:44px;height:44px;margin-top:-22px;border:0;background:none;padding:0;cursor:ns-resize;touch-action:none}
-.grip::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;border:2px solid var(--ink)}.grip::after{content:"";position:absolute;left:16px;top:15px;width:12px;height:14px;background:linear-gradient(var(--ink) 2px,transparent 2px 6px,var(--ink) 6px 8px,transparent 8px 12px,var(--ink) 12px)}
-.scale{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 40px;flex-wrap:wrap;margin-top:8px;font-size:.84rem;color:var(--muted)}
-.bar{flex:0 1 420px;min-width:240px;margin-left:auto}.bar i{display:block;height:12px;border-radius:2px}.bar div{position:relative;height:1.5em;margin-top:3px}.bar div span{position:absolute;transform:translateX(-50%);white-space:nowrap}.bar div span:first-child{transform:none}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.tri h3{margin:0 0 6px;font-size:.92rem;line-height:1.35}.tri h3 span{display:block;font-weight:450;color:var(--muted)}.tri img{display:block;width:100%;height:auto;aspect-ratio:430/310}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0;font-size:.88rem;color:var(--ink)}.key span{display:inline-flex;align-items:center;gap:8px}.key svg{width:34px;height:12px;flex:none}
-.ex table{margin:20px 0 4px;width:100%;max-width:820px}
-@media(max-width:820px){.tri{grid-template-columns:1fr;max-width:460px}}
-@media(max-width:560px){.tag{font-size:.7rem;padding:4px 6px}.bar{flex-basis:100%}th,td{padding:6px 9px;font-size:.84rem}.ex table{min-width:0}.ex th,.ex td{padding:6px 4px;font-size:.78rem}.ex td:first-child{white-space:normal}}
+main{padding-block:clamp(20px,3vw,36px) 32px}
+main h1{max-width:24ch;margin:0 0 16px;text-wrap:balance}
+main .lede{max-width:68ch;margin:0 0 25px}
+main figure{max-width:860px;margin:0}
+main svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:5px}
+main figcaption{font-size:.9rem;color:var(--muted);margin:9px 0 23px;line-height:1.5}
+main .note{font-size:.94rem;color:var(--muted)}
 </style>
-<noscript><style>.ctl,.grip{display:none}</style></noscript>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
 <a href="../">Home</a>
@@ -82,139 +55,26 @@ a.go{color:var(--wine);font-weight:600}h3{font-size:1.05rem;line-height:1.3;marg
 <a href="../support/" class="support-link">Support</a>
 </div></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
-<h1>A ramp that chokes a Mach 3.2 stream</h1>
-<p class="lede">Argon at Mach 3.23 enters a channel that a ramp narrows from 1 m to 0.59 m. The stream cannot get through. A shock runs back to the inlet, and the channel ends up full of dense, subsonic gas. We follow the flow to its steady state at seven Knudsen numbers, from 0.22 to 0.0011, with the full Boltzmann equation, the regularised 13- and 26-moment equations (R13, R26) and direct simulation Monte Carlo (DSMC).</p>
-<div class="toc"><a href="#channel">The channel</a><a href="#chokes">How it chokes</a><a href="#steady">Steady flow at seven Knudsen numbers</a><a href="#agreement">Agreement of the methods</a><a href="#data">Data and ready cases</a></div>
-
-<section id="channel" aria-labelledby="channel-h"><h2 id="channel-h">The channel</h2>
-<figure class="geo"><svg viewBox="0 0 1256 400" role="img" aria-labelledby="geo-t geo-d"><title id="geo-t">The ramp channel</title><desc id="geo-d">Side view. Argon at Mach 3.23 and 150 K enters from the left through an inlet 1 m high. The lower wall rises at 10 degrees from x = 0.2 m to 0.41 m at x = 2.5 m and is then flat up to the outlet at 3.5 m, which is 0.59 m high and opens into a vacuum. Behind the inlet the gas is at Mach 0.36. It passes Mach 1 near x = 3.1 m.</desc>
-<image href="fig/ramp-channel.webp" x="190" y="78" width="840" height="240" preserveAspectRatio="none"/>
-<path d="M190 78H238.0M190 318H238.0" stroke="#1d282b" stroke-width="2.5" stroke-dasharray="8 5" fill="none"/>
-<path d="M60 100H168" stroke="#840028" stroke-width="3"/><path d="M178 100l-13 -6.5v13z" fill="#840028"/><path d="M60 149H168" stroke="#840028" stroke-width="3"/><path d="M178 149l-13 -6.5v13z" fill="#840028"/><path d="M60 198H168" stroke="#840028" stroke-width="3"/><path d="M178 198l-13 -6.5v13z" fill="#840028"/><path d="M60 247H168" stroke="#840028" stroke-width="3"/><path d="M178 247l-13 -6.5v13z" fill="#840028"/><path d="M60 296H168" stroke="#840028" stroke-width="3"/><path d="M178 296l-13 -6.5v13z" fill="#840028"/>
-<text x="24" y="48">Argon, Mach 3.23, 150 K</text><text x="1232" y="48" text-anchor="end">Vacuum</text><text class="q wide" x="610" y="60" text-anchor="middle">Diffuse walls, 150 K</text>
-<path d="M1040 106H1082" stroke="#d4572f" stroke-width="3"/><path d="M1092 106l-13 -6.5v13z" fill="#d4572f"/><path d="M1040 149H1082" stroke="#d4572f" stroke-width="3"/><path d="M1092 149l-13 -6.5v13z" fill="#d4572f"/><path d="M1040 192H1082" stroke="#d4572f" stroke-width="3"/><path d="M1092 192l-13 -6.5v13z" fill="#d4572f"/>
-<path d="M212 84V312M205 84H219M205 312H219" stroke="#fff" stroke-width="2.2" fill="none"/><text class="in" x="226" y="205">1 m</text>
-<path d="M1112 78V219.6M1105 78H1119M1105 219.6H1119" stroke="#1d282b" stroke-width="1.8" fill="none"/><text x="1124" y="156">0.59 m</text>
-<text class="in" x="420" y="182">Mach 0.36</text><text class="so" x="924" y="152" text-anchor="end">Mach 1</text>
-<text class="q" x="650" y="303" text-anchor="middle">Ramp, 10°</text><path class="wide" d="M1000 219.6V318M993 318H1007" stroke="#52636a" stroke-width="1.6" fill="none"/><text class="q wide" x="990" y="277" text-anchor="end">0.41 m</text>
-<path d="M190 346H1030.0M190 340v12M238.0 340v12M790.0 340v12M1030.0 340v12" stroke="#52636a" stroke-width="1.8" fill="none"/><text class="q" x="190" y="352" dy="1.05em" text-anchor="middle">0</text><text class="q wide" x="238.0" y="352" dy="1.05em" text-anchor="middle">0.2 m</text><text class="q" x="790.0" y="352" dy="1.05em" text-anchor="middle">2.5 m</text><text class="q" x="1030.0" y="352" dy="1.05em" text-anchor="middle">3.5 m</text>
-</svg>
-<figcaption><b>Geometry and steady flow at Kn = 0.0043.</b> The colours show the Mach number from the full Boltzmann equation: blue is slower than sound, orange faster, and the red line is Mach 1. A tenth of the gas that passes flows between two neighbouring streamlines.</figcaption></figure>
-<p>The lower wall is flat for the first 0.2 m, rises at about 10° to 0.41 m at x = 2.5 m and is flat again up to the outlet at x = 3.5 m. The gas is argon with variable-hard-sphere molecules (ω = 0.81). The walls scatter the molecules diffusely at 150 K, the temperature of the stream. Over the first 0.2 m (dashed) both sides are planes of symmetry. Through the inlet the molecules of the stream come in and those of the gas can leave. The outlet opens into a vacuum. The stream is prescribed at the inlet itself, so the shock cannot move out in front of the channel, as it would in an open stream.</p>
-<p>The Knudsen number is Kn = λ/H, with the mean free path λ of the stream and the height H = 1 m of the inlet. The pressure of the stream sets it, from 0.01 to 2 Pa. Geometry, gas and conditions are those of the public DSMC cases <a href="https://github.com/A-Divazi/dsmcFoamPlus-v2406/tree/main/cases" target="_blank" rel="noopener">ramp-*pa-fine of A. Divazi</a>.</p>
-<ul class="plain">
-<li><strong>Full Boltzmann</strong> (ours): <a href="../boltzmannFoam/">boltzmannFoam</a> with the full collision integral, 8,160 to 33,900 cells.</li>
-<li><strong>R13 and R26</strong> (ours): <a href="../momentFoam/">momentFoam</a>, 12,120 to 32,450 cells.</li>
-<li><strong>DSMC</strong>: a program of our own for this channel, 116,000 to 1.57 million cells.</li>
-</ul></section>
-
-<section id="chokes" aria-labelledby="chokes-h"><h2 id="chokes-h">How the channel chokes</h2>
-<p>A supersonic stream can pass a narrowing channel as long as no normal shock stands in it. Behind such a shock at Mach 3.23 the gas gets through a contraction of at most 1.30, even without friction. This channel contracts by 1.69, and the boundary layers on its walls narrow it further. A shock that has formed inside must therefore leave through the inlet.</p>
-<figure><video controls muted playsinline preload="none" width="1280" height="640" poster="fig/ramp-chokes.jpg" aria-label="Film of the Mach number in the channel at Knudsen number 0.0043 from DSMC, from the uniform stream to 174 milliseconds. Two oblique shocks cross at first. Then a normal shock forms and moves upstream until it stands at the inlet and the whole channel is subsonic except near the outlet."><source src="fig/ramp-chokes.mp4" type="video/mp4"><a href="fig/ramp-chokes.mp4">Watch the film (MP4)</a></video>
-<figcaption><b>174 milliseconds at Kn = 0.0043, DSMC.</b> Mach number from the uniform stream to the steady state. The dark line is Mach 1, and the curve below shows how much gas is in the channel.</figcaption></figure>
-<ol class="stages">
-<li><b>Up to 40 ms: it looks finished</b>Two oblique shocks cross, and the core stays supersonic up to the outlet. From 8 to 40 ms the first 1.2 m of the middle line do not change. Only the slow gas along the walls keeps growing.</li>
-<li><b>57 to 132 ms: the shock runs back</b>The crossing point closes to a normal shock with subsonic gas behind it, 1.16 m from the inlet. It moves upstream at about 12 m/s, a sixtieth of the speed of the stream, and faster near the end.</li>
-<li><b>After 132 ms: the channel is choked</b>The shock stands at the inlet, and only the last 0.4 m of the core are faster than sound. After 170 ms the gas in the channel stays within 0.2&nbsp;% of its final amount.</li>
-</ol>
-<h3>The long way to the steady state</h3>
-<p>The stream crosses the channel in 4.75 ms, but the steady state takes 100 to 180 ms, or 21 to 38 crossings. After 20 ms the channel holds only 47 to 65&nbsp;% of its final gas. At Kn = 0.043 and above it fills without a pause. At 0.0043 and below it stays near half of its final gas until the shock starts to move. A simulation in time that stops there shows a flow that looks steady and is not.</p>
-<figure><picture><source media="(max-width:620px)" srcset="fig/ramp-filling-narrow.svg" width="430" height="540"><img src="fig/ramp-filling.svg" width="960" height="460" loading="lazy" alt="Gas in the channel in per cent of the steady state against time from the uniform stream. DSMC at Knudsen numbers 0.22, 0.087 and 0.043 rises steadily and is full after about 100 milliseconds. At 0.0043 and below the curves stay near 50 per cent for tens of milliseconds and reach 100 per cent only after 138 to 180 milliseconds."></picture>
-<figcaption><b>Gas in the channel from the uniform stream on.</b> DSMC, and the Navier–Stokes equations with slip for the three smallest Knudsen numbers. The DSMC cells at Kn = 0.0043 were 4 to 6 mm long here, 0.9 to 1.4 mean free paths of the stream. On cells of 3 mm the steady channel holds 2&nbsp;% less gas. In the Navier–Stokes solution this case is steady after 138 ms, not 170.</figcaption></figure>
-<p>boltzmannFoam and momentFoam solve the steady equations. Even so, boltzmannFoam fills the channel step by step when it starts from the stream: on a coarse mesh at Kn = 0.0022 it took 297 steps, against 46 from slow gas of about the final mass. Both starts end at the same solution, with wall loads within 0.14&nbsp;%.</p>
-</section>
-
-<section id="steady" aria-labelledby="steady-h"><h2 id="steady-h">The steady flow at seven Knudsen numbers</h2>
-<p>Choose a Knudsen number. Above the dashed line the picture shows the chosen solver, below it DSMC, with the same colours and contour lines. Drag the line to see more of either.</p>
-<div class="ex" id="explorer">
-<div class="ctl"><div class="grp" role="group" aria-label="Knudsen number"><span>Kn</span><button type="button" data-p="0.01" aria-pressed="false">0.22</button><button type="button" data-p="0.025" aria-pressed="false">0.087</button><button type="button" data-p="0.05" aria-pressed="false">0.043</button><button type="button" data-p="0.1" aria-pressed="false">0.022</button><button type="button" data-p="0.5" aria-pressed="true">0.0043</button><button type="button" data-p="1" aria-pressed="false">0.0022</button><button type="button" data-p="2" aria-pressed="false">0.0011</button></div>
-<div class="grp" role="group" aria-label="Quantity in the picture"><span>Show</span><button type="button" data-q="mach" aria-pressed="true">Mach number</button><button type="button" data-q="temperature" aria-pressed="false">Temperature</button><button type="button" data-q="pressure" aria-pressed="false">Pressure</button></div>
-<div class="grp" role="group" aria-label="Solver above the line"><span>Above the line</span><button type="button" data-s="boltzmannfoam" aria-pressed="true">Full Boltzmann</button><button type="button" data-s="r13" aria-pressed="false">R13</button><button type="button" data-s="r26" aria-pressed="false">R26</button></div></div>
-<p class="now" id="ex-now" aria-live="polite"><b>Kn = 0.0043</b>: stream at 0.5 Pa, mean free path 4.3 mm, steady after 170 ms</p>
-<div class="flow" id="ex-flow"><img id="ex-low" src="fig/ramp-0.5pa-dsmc-mach.webp" width="1680" height="480" alt=""><img id="ex-up" src="fig/ramp-0.5pa-boltzmannfoam-mach.webp" width="1680" height="480" style="clip-path:polygon(0 0,100% 0,100.00% 29.50%,71.43% 29.50%,34.29% 41.00%,5.71% 50.00%,0.00% 50.00%)" alt="Mach number in the channel at Knudsen number 0.0043: full Boltzmann solution above the dashed line, DSMC below"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="ex-line" points="0.00,50.00 5.71,50.00 34.29,41.00 71.43,29.50 100.00,29.50" fill="none" stroke="#1d282b" stroke-width="2" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/></svg><span class="tag up" id="ex-tag">Full Boltzmann</span><span class="tag low">DSMC</span><button type="button" class="grip" id="ex-grip" role="slider" aria-orientation="vertical" aria-label="Height of the dividing line" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="top:29.50%"></button></div>
-<div class="scale"><span>Flow from left to right, 3.5 m long. Contour lines: <span id="ex-step">every 0.1, red at Mach 1</span></span><div class="bar"><i id="ex-bar" style="background:linear-gradient(90deg,#0b2f5b,#18477c,#245f9d,#3977b7,#5890c6,#77a9d5,#9ac2e2,#c8dce8,#f5f5ee,#f5e5d2,#f4d4b5,#f4c398,#f3b37b)"></i><div id="ex-ticks"><span style="left:0.0%">0</span><span style="left:33.33%">0.5</span><span style="left:66.67%">1</span><span style="left:100.0%">1.5</span></div></div></div>
-<div class="tri"><div><h3>Mach number <span>on the middle line of the channel</span></h3><img id="ex-l1" src="fig/ramp-0.5pa-line-mach.svg" width="430" height="310" loading="lazy" alt="Mach number on the middle line against x at the chosen Knudsen number, all methods"></div><div><h3>Pressure on the lower wall <span>over that of the stream</span></h3><img id="ex-l2" src="fig/ramp-0.5pa-line-pressure.svg" width="430" height="310" loading="lazy" alt="Pressure on the lower wall against x at the chosen Knudsen number, all methods"></div><div><h3>Heat into the lower wall <span>in % of the energy flux of the stream</span></h3><img id="ex-l3" src="fig/ramp-0.5pa-line-heat.svg" width="430" height="310" loading="lazy" alt="Heat flux into the lower wall against x at the chosen Knudsen number, all methods"></div></div>
-<p class="key"><span><svg viewBox="0 0 34 12" aria-hidden="true"><circle cx="17" cy="6" r="4.6" fill="#fff" stroke="#1d282b" stroke-width="1.6"/></svg>DSMC</span><span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6H33" stroke="#b23a58" stroke-width="4.4" fill="none"/></svg>Full Boltzmann</span><span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6H33" stroke="#e8890c" stroke-width="2.6" stroke-dasharray="7 3.5" fill="none"/></svg>R13</span><span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6H33" stroke="#1f5fa8" stroke-width="3" stroke-dasharray="2 2.6" fill="none"/></svg><span id="ex-key">R26</span></span></p>
-<div class="scroll"><table><thead><tr><th scope="col">Loads per metre of depth</th><th scope="col">DSMC</th><th scope="col">Full Boltzmann</th><th scope="col">R13</th><th scope="col">R26</th></tr></thead><tbody id="ex-loads"><tr><td>Lower wall, drag (N)</td><td>3.381</td><td>+0.8&nbsp;%</td><td>+0.7&nbsp;%</td><td>+0.7&nbsp;%</td></tr><tr><td>Lower wall, normal force (N)</td><td>21.07</td><td>+0.6&nbsp;%</td><td>+0.7&nbsp;%</td><td>+0.6&nbsp;%</td></tr><tr><td>Lower wall, heat (W)</td><td>364.8</td><td>+0.7&nbsp;%</td><td>−0.3&nbsp;%</td><td>−0.4&nbsp;%</td></tr><tr><td>Upper wall, drag (N)</td><td>0.3781</td><td>+1.9&nbsp;%</td><td>+1.5&nbsp;%</td><td>+1.4&nbsp;%</td></tr><tr><td>Upper wall, normal force (N)</td><td>21.14</td><td>+0.6&nbsp;%</td><td>+0.6&nbsp;%</td><td>+0.6&nbsp;%</td></tr><tr><td>Upper wall, heat (W)</td><td>359.0</td><td>+0.3&nbsp;%</td><td>−0.6&nbsp;%</td><td>−0.7&nbsp;%</td></tr></tbody></table></div>
-<p class="small" style="margin:6px 0 0">For the pictures DSMC is smoothed lightly from Kn = 0.0043 down. All numbers and points come from the unsmoothed fields.</p>
-</div>
-<p>Behind the inlet the gas is at Mach 0.36 to 0.40, with about 16 times the pressure of the stream. One molecule in seven leaves again through the inlet, and one in five at Kn = 0.22. On its way the gas speeds up and passes Mach 1 in the last 0.1 to 0.4 m before the outlet. What the Knudsen number changes most is the heat: the walls take up 67&nbsp;% of the energy that the stream brings at Kn = 0.22 and 9&nbsp;% at Kn = 0.0011.</p>
-<div class="scroll"><table>
-<thead><tr><th scope="col">Kn</th><th scope="col">Stream pressure</th><th scope="col">Mean free path</th><th scope="col">Molecules that leave<br>through the inlet</th><th scope="col">Mach 1 on the<br>middle line at x =</th><th scope="col">Energy into the walls</th><th scope="col">Steady after</th></tr></thead>
-<tbody>
-<tr><td>0.22</td><td>0.01 Pa</td><td>217 mm</td><td>21&nbsp;%</td><td>3.38 m</td><td>67&nbsp;%</td><td>125 ms</td></tr>
-<tr><td>0.087</td><td>0.025 Pa</td><td>87 mm</td><td>15&nbsp;%</td><td>3.28 m</td><td>60&nbsp;%</td><td>100 ms</td></tr>
-<tr><td>0.043</td><td>0.05 Pa</td><td>43 mm</td><td>14&nbsp;%</td><td>3.17 m</td><td>50&nbsp;%</td><td>100 ms</td></tr>
-<tr><td>0.022</td><td>0.1 Pa</td><td>22 mm</td><td>14&nbsp;%</td><td>3.08 m</td><td>38&nbsp;%</td><td>110 ms</td></tr>
-<tr><td>0.0043</td><td>0.5 Pa</td><td>4.3 mm</td><td>14&nbsp;%</td><td>3.12 m</td><td>18&nbsp;%</td><td>170 ms</td></tr>
-<tr><td>0.0022</td><td>1 Pa</td><td>2.2 mm</td><td>14&nbsp;%</td><td>3.15 m</td><td>13&nbsp;%</td><td>166 ms*</td></tr>
-<tr><td>0.0011</td><td>2 Pa</td><td>1.1 mm</td><td>14&nbsp;%</td><td>3.18 m</td><td>9&nbsp;%</td><td>180 ms*</td></tr>
-</tbody></table></div>
-<p class="small">Flow and heat from the full Boltzmann solutions. Energy: heat into all walls over the kinetic energy and enthalpy of the stream. Steady: from then on the gas in the channel stays within 0.2&nbsp;% of its final amount, in DSMC or, with *, in the Navier–Stokes solution.</p>
-</section>
-
-<section id="agreement" aria-labelledby="agree-h"><h2 id="agree-h">Agreement of the methods</h2>
-<div class="scroll"><table>
-<thead><tr><th></th><th class="g l" colspan="3" scope="colgroup">Wall loads, largest difference from DSMC</th><th class="g l" colspan="3" scope="colgroup">Mach number, mean difference from DSMC</th></tr>
-<tr><th scope="col">Kn</th><th class="l" scope="col">Full Boltzmann</th><th scope="col">R13</th><th scope="col">R26</th><th class="l" scope="col">Full Boltzmann</th><th scope="col">R13</th><th scope="col">R26</th></tr></thead>
-<tbody>
-<tr><td>0.22</td><td class="l">0.4&nbsp;%</td><td>6.8&nbsp;%</td><td>no solution</td><td class="l">0.7&nbsp;%</td><td>9.4&nbsp;%</td><td>–</td></tr>
-<tr><td>0.087</td><td class="l">1.0&nbsp;%</td><td>1.9&nbsp;%</td><td>1.5&nbsp;%</td><td class="l">0.7&nbsp;%</td><td>5.4&nbsp;%</td><td>5.2&nbsp;%</td></tr>
-<tr><td>0.043</td><td class="l">1.6&nbsp;%</td><td>1.7&nbsp;%</td><td>0.7&nbsp;%</td><td class="l">0.7&nbsp;%</td><td>3.0&nbsp;%</td><td>2.8&nbsp;%</td></tr>
-<tr><td>0.022</td><td class="l">1.2&nbsp;%</td><td>1.0&nbsp;%</td><td>0.7&nbsp;%</td><td class="l">0.6&nbsp;%</td><td>1.7&nbsp;%</td><td>1.7&nbsp;%</td></tr>
-<tr><td>0.0043</td><td class="l">1.9&nbsp;%</td><td>1.5&nbsp;%</td><td>1.4&nbsp;%</td><td class="l">0.8&nbsp;%</td><td>1.0&nbsp;%</td><td>1.0&nbsp;%</td></tr>
-<tr><td>0.0022</td><td class="l">1.7&nbsp;%</td><td>2.7&nbsp;%</td><td>2.8&nbsp;%</td><td class="l">1.5&nbsp;%</td><td>1.5&nbsp;%</td><td>1.5&nbsp;%</td></tr>
-<tr><td>0.0011</td><td class="l">4.8&nbsp;%</td><td>5.8&nbsp;%</td><td>5.9&nbsp;%</td><td class="l">2.1&nbsp;%</td><td>2.0&nbsp;%</td><td>2.0&nbsp;%</td></tr>
-</tbody></table></div>
-<p class="small">Wall loads: drag, normal force and heat of the lower and of the upper wall. Mach number: mean over the area of the channel, relative to the mean Mach number.</p>
-<ul class="plain">
-<li><strong>Down to Kn = 0.0022</strong> the full Boltzmann solution is within 1.9&nbsp;% of DSMC in all six loads. R13 and R26 are as close from Kn = 0.087 to 0.0043.</li>
-<li><strong>At Kn = 0.22</strong> the layer behind the inlet, in which the stream meets the dense gas, reaches half a metre into the channel. The moment equations put a boundary condition in its place. R13 is then off by 2 to 3&nbsp;% in the forces and by 6 to 7&nbsp;% in the heat, and with R26 we found no solution. Most of their difference in the Mach number comes from this layer. Beyond the first five mean free paths they are within 2&nbsp;% of DSMC from Kn = 0.087 down.</li>
-<li><strong>At Kn = 0.0011</strong> the three solvers agree with one another within 1.2&nbsp;% in the heat, and DSMC gives 3 to 6&nbsp;% more. Its heat depends on the cells at the wall. On the lower wall it was 21&nbsp;% above R13 with cells of 0.21 mm, and it is 6&nbsp;% above with 0.06 mm, just below the mean free path at the wall. DSMC is the less certain value here.</li>
-<li><strong>The start of the DSMC runs.</strong> From Kn = 0.22 to 0.0043 DSMC ran from the uniform stream to the steady state. At 0.043 and 0.0043 the loads come from a second run, with more molecules or finer cells, that started from the Boltzmann solution. At 0.043 both runs agree within 0.4&nbsp;%. At 0.0022 and 0.0011 DSMC started from the R13 solution and covered 0.4 and 0.24 ms. That tests the loads of the walls, not how the channel fills.</li>
-<li><strong>Cells behind the inlet.</strong> The full Boltzmann solution needs cells there that are shorter than the mean free path of the stream. With 3.6 mm at Kn = 0.0022 and 0.0011 the gas in the channel came out 1 and 2&nbsp;% too thin. With 0.65 mm its density is within 1&nbsp;% of R13.</li>
-</ul></section>
-
-<section id="data" aria-labelledby="data-h"><h2 id="data-h">Data and ready cases</h2>
-<p><a class="go" href="data/ramp_loads.csv">Wall loads of all runs (CSV)</a>: drag, normal force and heat of both walls per metre of depth, with the differences from DSMC in the loads and in the fields.</p>
-<p>Both solvers come with this channel at Kn = 0.0043 on a coarse mesh as the tutorial rampMach3.2: <a class="go" href="https://github.com/Ehsan-Roohi/boltzmannFoam/tree/main/tutorials/discreteMethods/boltzmannFoam/rampMach3.2" target="_blank" rel="noopener">boltzmannFoam</a> with the Shakhov model, about 8 minutes on one core, and <a class="go" href="https://github.com/Ehsan-Roohi/momentFoam/tree/main/tutorials/rampMach3.2" target="_blank" rel="noopener">momentFoam</a> with R13 or R26, some seconds. See also the <a class="go" href="../step/">backward-facing step</a> and the <a class="go" href="../moments/">moment methods</a>.</p>
-</section>
+<h1>Choked flow in a ramp channel</h1>
+<p class="lede">Argon enters at Mach 3.2. A ramp narrows the channel and the flow chokes. We use the Boltzmann equation to study how the gas responds to this constriction.</p>
+<figure>
+<svg viewBox="0 0 800 216" role="img" aria-labelledby="channel-title channel-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="channel-title">Ramp channel schematic</title>
+<desc id="channel-desc">Argon enters from the left. The lower wall rises towards the outlet while the upper wall remains flat.</desc>
+<defs>
+<pattern id="wall" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="#e2e7e5"/><path d="M0 0V10" stroke="#b1c0bc" stroke-width="2"/></pattern>
+<marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="5" orient="auto"><path fill="#840028" d="M0 0L10 4L0 8Z"/></marker>
+</defs>
+<path d="M174 22H716V39H174ZM174 181H387L716 110V198H174Z" fill="url(#wall)"/>
+<path d="M174 39H716M174 181H387L716 110" stroke="#1d282b" fill="none" stroke-linejoin="round" stroke-width="3"/>
+<path d="M130 70H238 M130 110H238 M130 150H238" stroke="#840028" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<g fill="#1d282b" font-size="20" font-family="Segoe UI,Arial,sans-serif">
+<text x="22" y="103">Argon</text><text x="22" y="131" fill="#840028">Mach 3.2</text>
+<text x="536" y="131" transform="rotate(-12 536 131)">Ramp</text><text x="726" y="81">Outlet</text>
+</g></svg>
+<figcaption>Channel geometry, schematic. The drawing is not to scale.</figcaption>
+</figure>
+<p class="note">A detailed comparison of the flow solutions is in preparation.</p>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
-<script>
-(() => {
-  const D = {"0.01":{"kn":"0.22","lam":"217 mm","t":"after 125 ms","loads":{"dsmc":[0.101651,-0.403187,28.8557,0.0404238,0.403314,26.4573],"boltzmannfoam":[0.101888,-0.403444,28.8812,0.0405704,0.403548,26.4807],"r13":[0.103518,-0.413762,26.9066,0.0412874,0.413803,24.9802]}},"0.025":{"kn":"0.087","lam":"87 mm","t":"after 100 ms","loads":{"dsmc":[0.224667,-1.00943,62.3851,0.0767072,1.01171,59.8576],"boltzmannfoam":[0.225882,-1.01229,62.6137,0.0774643,1.01443,59.9942],"r13":[0.227334,-1.0145,61.3551,0.0779424,1.01613,58.7442],"r26":[0.226162,-1.01718,61.5482,0.0768238,1.01871,58.968]}},"0.05":{"kn":"0.043","lam":"43 mm","t":"after 100 ms","loads":{"dsmc":[0.413839,-2.04824,102.267,0.117224,2.05526,100.143],"boltzmannfoam":[0.415593,-2.04706,103.311,0.119057,2.05325,100.688],"r13":[0.416646,-2.04342,102.439,0.119231,2.04854,99.577],"r26":[0.415544,-2.04706,102.46,0.11806,2.05208,99.6383]}},"0.1":{"kn":"0.022","lam":"22 mm","t":"after 110 ms","loads":{"dsmc":[0.769146,-4.14813,157.672,0.171567,4.16171,154.894],"boltzmannfoam":[0.77234,-4.16063,158.209,0.173541,4.17403,155.242],"r13":[0.772925,-4.15716,157.025,0.173237,4.16951,153.811],"r26":[0.772115,-4.15899,156.976,0.172449,4.17122,153.791]}},"0.5":{"kn":"0.0043","lam":"4.3 mm","t":"after 170 ms","loads":{"dsmc":[3.38065,-21.0725,364.803,0.37809,21.144,359.004],"boltzmannfoam":[3.40656,-21.2068,367.526,0.385137,21.2745,360.213],"r13":[3.40587,-21.2097,363.601,0.383782,21.277,356.78],"r26":[3.40566,-21.2093,363.259,0.383519,21.2766,356.46]}},"1":{"kn":"0.0022","lam":"2.2 mm","t":"after 166 ms (Navier–Stokes)","loads":{"dsmc":[6.52041,-42.1675,529.165,0.53543,42.2717,516.589],"boltzmannfoam":[6.5766,-42.4549,520.421,0.54186,42.5893,510.177],"r13":[6.57422,-42.4569,514.919,0.540098,42.5929,505.602],"r26":[6.57423,-42.4558,514.459,0.54002,42.5918,505.155]}},"2":{"kn":"0.0011","lam":"1.1 mm","t":"after 180 ms (Navier–Stokes)","loads":{"dsmc":[12.7005,-84.2138,772.749,0.743849,84.5323,746.09],"boltzmannfoam":[12.809,-84.8714,735.761,0.762477,85.139,722.352],"r13":[12.8016,-84.9727,728.199,0.756299,85.2475,715.806],"r26":[12.8027,-85.0249,727.241,0.755331,85.2997,714.983]}}};
-  const scales = {"mach":{"css":"linear-gradient(90deg,#0b2f5b,#18477c,#245f9d,#3977b7,#5890c6,#77a9d5,#9ac2e2,#c8dce8,#f5f5ee,#f5e5d2,#f4d4b5,#f4c398,#f3b37b)","ticks":[[0,0.0],[0.5,33.33],[1,66.67],[1.5,100.0]]},"temperature":{"css":"linear-gradient(90deg,#000004,#110a30,#320a5e,#57106e,#781c6d,#9a2865,#bc3754,#d84c3e,#ed6925,#f98c0a,#fbb61a,#f4df53,#fcffa4)","ticks":[[1,5.26],[2,31.58],[3,57.89],[4,84.21]]},"pressure":{"css":"linear-gradient(90deg,#440154,#481f70,#443983,#3b528b,#31688e,#287c8e,#21918c,#20a486,#35b779,#5ec962,#90d743,#c8e020,#fde725)","ticks":[[0,0.0],[5,29.41],[10,58.82],[15,88.24]]}};
-  const words = {mach: ['Mach number', 'every 0.1, red at Mach 1'], temperature: ['Temperature', 'every 0.5 of the stream temperature'], pressure: ['Pressure', 'every 1 of the stream pressure']};
-  const names = {boltzmannfoam: 'Full Boltzmann', r13: 'R13', r26: 'R26'}, order = Object.keys(names), loads = ["Lower wall, drag (N)", "Lower wall, normal force (N)", "Lower wall, heat (W)", "Upper wall, drag (N)", "Upper wall, normal force (N)", "Upper wall, heat (W)"];
-  const $ = id => document.getElementById(id), box = $('explorer'), now = {p: '0.5', q: 'mach', s: 'boltzmannfoam', c: 50};
-  const channel = [[0, 1], [.2, 1], [1.2, .82], [2.5, .59], [3.5, .59]];            /* x in m, height of the channel there */
-  const number = v => { const a = Math.abs(v); return a >= 1000 ? a.toFixed(0) : a.toPrecision(4); };
-  const percent = v => (v < 0 ? '\u2212' : '+') + Math.abs(v).toFixed(1) + '\u00a0%';
-  function line() {                                                                   /* the dividing line follows the channel */
-    const pts = channel.map(([x, h]) => [100 * x / 3.5, (100 - now.c) * h]);
-    $('ex-up').style.clipPath = 'polygon(0 0,100% 0,' + [...pts].reverse().map(a => a[0].toFixed(2) + '% ' + a[1].toFixed(2) + '%').join(',') + ')';
-    $('ex-line').setAttribute('points', pts.map(a => a.join()).join(' '));
-    $('ex-grip').style.top = pts[4][1] + '%'; $('ex-grip').setAttribute('aria-valuenow', Math.round(now.c));
-  }
-  function show() {
-    const d = D[now.p], has = 'r26' in d.loads;
-    if (!has && now.s === 'r26') now.s = 'boltzmannfoam';
-    box.querySelectorAll('.ctl button').forEach(b => { const [k, v] = Object.entries(b.dataset)[0]; b.setAttribute('aria-pressed', String(now[k] === v)); if (v === 'r26') { b.disabled = !has; b.title = has ? '' : 'No solution with R26 at Kn = ' + d.kn; } });
-    const f = s => 'fig/ramp-' + now.p + 'pa-' + s;
-    $('ex-low').src = f('dsmc-' + now.q + '.webp'); $('ex-up').src = f(now.s + '-' + now.q + '.webp');
-    $('ex-up').alt = words[now.q][0] + ' in the channel at Knudsen number ' + d.kn + ': ' + names[now.s] + ' above the dashed line, DSMC below';
-    $('ex-tag').textContent = names[now.s]; $('ex-key').textContent = has ? 'R26' : 'R26: no solution'; $('ex-step').textContent = words[now.q][1];
-    $('ex-bar').style.background = scales[now.q].css; $('ex-ticks').innerHTML = scales[now.q].ticks.map(t => '<span style="left:' + t[1] + '%">' + t[0] + '</span>').join('');
-    [['ex-l1', 'mach'], ['ex-l2', 'pressure'], ['ex-l3', 'heat']].forEach(([i, k]) => { $(i).src = f('line-' + k + '.svg'); });
-    $('ex-now').innerHTML = '<b>Kn = ' + d.kn + '</b>: stream at ' + now.p + ' Pa, mean free path ' + d.lam + ', steady ' + d.t;
-    $('ex-loads').innerHTML = loads.map((t, i) => '<tr><td>' + t + '</td><td>' + number(d.loads.dsmc[i]) + '</td>' + order.map(s => '<td>' + (d.loads[s] ? percent(100 * (d.loads[s][i] / d.loads.dsmc[i] - 1)) : '\u2013') + '</td>').join('') + '</tr>').join('');
-  }
-  box.addEventListener('click', e => { const b = e.target.closest('.ctl button'); if (!b) return; const [k, v] = Object.entries(b.dataset)[0]; now[k] = v; show(); });
-  const grip = $('ex-grip'), set = c => { now.c = Math.min(100, Math.max(0, c)); line(); };
-  grip.addEventListener('pointerdown', e => { e.preventDefault(); grip.focus({preventScroll: true}); grip.setPointerCapture(e.pointerId); });
-  grip.addEventListener('pointermove', e => { if (!grip.hasPointerCapture(e.pointerId)) return; const r = $('ex-flow').getBoundingClientRect(); set(100 - 100 * (e.clientY - r.top) / r.height / .59); });
-  grip.addEventListener('keydown', e => { const step = {ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 20, PageDown: -20, Home: -100, End: 100}[e.key]; if (step) { e.preventDefault(); set(now.c + step); } });
-})();
-</script>
 </body></html>
