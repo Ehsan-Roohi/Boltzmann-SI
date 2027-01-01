@@ -558,8 +558,8 @@ boltzmannStudio</code></pre>
 <tr><th scope="row">0.05</th><td>0.98 mm</td><td>0.38 mm</td><td>+1.9%</td><td>+1.2%</td><td>+0.4%</td></tr>
 <tr><th scope="row">0.01</th><td>0.98 mm</td><td>0.079 mm</td><td>+10.8%</td><td>+3.0%</td><td>+0.1%</td></tr>
 <tr><th scope="row">0.002</th><td>0.98 mm</td><td>0.016 mm</td><td>+48.7%</td><td>+3.5%</td><td>+0.2%</td></tr></tbody></table></div>
-<p>Cylinder of 0.3048 m at Mach 10 in argon, wall at 500 K, quality <code>normal</code>, Shakhov model. The error is that of the heat flux at the stagnation point, against the same model on <a href="fields-fitted/loads.csv" download>meshes fitted to the wall and the shock</a>. Drag agrees within 0.5%.</p>
-<p class="finding"><b>Still open: slender bodies.</b> The gas between the shock and a slender body is a thin layer with few cells across it. On a wedge with a half angle of 10°, the total heat is 4% too high at Kn&nbsp;=&nbsp;0.01 and 8% at Kn&nbsp;=&nbsp;0.002. With version 0.16.1 it was 6 and 26%. The <a href="#wedge">wedge results on this page</a> use fitted meshes. Bodies in space keep their earlier meshes. The summary of a run names the thickness of its first cell.</p>
+<p>Cylinder of 0.3048 m at Mach 10 in argon, wall at 500 K, quality <code>normal</code>, Shakhov model. The error is that of the heat flux at the stagnation point, against the same model on <a href="fields-fitted/loads.csv" download>meshes fitted to the wall and the shock</a>. The full integral gives +0.2% at Kn&nbsp;=&nbsp;0.01 and +0.1% at Kn&nbsp;=&nbsp;0.002. Drag agrees within 0.5%.</p>
+<p class="finding"><b>Still open: slender bodies.</b> On a wedge with a half angle of 10°, the total heat is 4% too high at Kn&nbsp;=&nbsp;0.01 and 8% at Kn&nbsp;=&nbsp;0.002. With version 0.16.1 it was 6 and 26%. Quality <code>fine</code> gives 1 and 7%. We do not know yet what is behind the rest at Kn&nbsp;=&nbsp;0.002. The <a href="#wedge">wedge results on this page</a> use fitted meshes. Bodies in space keep their earlier meshes. The summary of a run names the thickness of its first cell.</p>
 </section>
 
 <section id="new-015" aria-labelledby="new-015-title">
