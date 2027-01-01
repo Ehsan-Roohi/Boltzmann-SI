@@ -7,7 +7,7 @@
 <meta name="description" content="Explore RaySpec solutions of the lid-driven square cavity from Re = 100 to 10,000. Compare velocity, pressure and vorticity, inspect the corner vortices and watch the unsteady flow.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/ghia/">
 <link rel="icon" href="../assets/icon.svg">
-<link rel="stylesheet" href="ghia.css?v=fields2">
+<link rel="stylesheet" href="ghia.css?v=vortices10">
 <link rel="stylesheet" href="../assets/support-nav.css?v=20261231b">
 <script defer src="../assets/site-nav.js"></script>
 <script defer src="../assets/search.js"></script>
@@ -200,9 +200,34 @@
 </fieldset>
 </div>
 <details class="corners" open><summary>Corner vortices · three enlarged views</summary>
-<p class="sub">Follow the closed loops around each vortex. The two solutions share the same contour levels in each panel.</p>
+<p class="sub">This is one instant in an oscillating flow. The reference is steady. At this instant the centres differ by 1.33%, 1.63% and 2.05% of the cavity width, from left to right.</p>
+<fieldset class="states layers">
+<legend class="sr-only">Choose which contours to show for RaySpec at tU/L = 100</legend>
+<input type="radio" class="sr-only show-rs" name="view-instant" id="rs-instant" checked><label for="rs-instant">RaySpec</label>
+<input type="radio" class="sr-only show-ref" name="view-instant" id="ref-instant"><label for="ref-instant">Steady NS</label>
+<input type="radio" class="sr-only show-both" name="view-instant" id="both-instant"><label for="both-instant">Overlay</label>
 <div class="keys"><span>RaySpec at tU/L = 100</span><span>Steady FlowMLLab NS · 512²</span></div>
-<div class="magnify"><a href="re10000-ul.webp"><img src="re10000-ul.webp" width="1020" height="1028" loading="lazy" alt="Upper-left streamfunction contours, Re = 10,000"></a><a href="re10000-ll.webp"><img src="re10000-ll.webp" width="1020" height="1028" loading="lazy" alt="Lower-left streamfunction contours, Re = 10,000"></a><a href="re10000-lr.webp"><img src="re10000-lr.webp" width="1020" height="1028" loading="lazy" alt="Lower-right streamfunction contours, Re = 10,000"></a></div>
+<div class="magnify only-rs"><a href="re10000-snapshot-ul.webp"><img src="re10000-snapshot-ul.webp" width="1020" height="1028" loading="lazy" alt="RaySpec at tU/L = 100 · Upper-left streamfunction contours, Re = 10,000"></a><a href="re10000-snapshot-ll.webp"><img src="re10000-snapshot-ll.webp" width="1020" height="1028" loading="lazy" alt="RaySpec at tU/L = 100 · Lower-left streamfunction contours, Re = 10,000"></a><a href="re10000-snapshot-lr.webp"><img src="re10000-snapshot-lr.webp" width="1020" height="1028" loading="lazy" alt="RaySpec at tU/L = 100 · Lower-right streamfunction contours, Re = 10,000"></a></div>
+<div class="magnify only-ref"><a href="re10000-reference-ul.webp"><img src="re10000-reference-ul.webp" width="1020" height="1028" loading="lazy" alt="Steady FlowMLLab NS · Upper-left streamfunction contours, Re = 10,000"></a><a href="re10000-reference-ll.webp"><img src="re10000-reference-ll.webp" width="1020" height="1028" loading="lazy" alt="Steady FlowMLLab NS · Lower-left streamfunction contours, Re = 10,000"></a><a href="re10000-reference-lr.webp"><img src="re10000-reference-lr.webp" width="1020" height="1028" loading="lazy" alt="Steady FlowMLLab NS · Lower-right streamfunction contours, Re = 10,000"></a></div>
+<div class="magnify both"><a href="re10000-instant-ul.webp"><img src="re10000-instant-ul.webp" width="1020" height="1028" loading="lazy" alt="RaySpec at tU/L = 100 and steady FlowMLLab NS · Upper-left streamfunction contours, Re = 10,000"></a><a href="re10000-instant-ll.webp"><img src="re10000-instant-ll.webp" width="1020" height="1028" loading="lazy" alt="RaySpec at tU/L = 100 and steady FlowMLLab NS · Lower-left streamfunction contours, Re = 10,000"></a><a href="re10000-instant-lr.webp"><img src="re10000-instant-lr.webp" width="1020" height="1028" loading="lazy" alt="RaySpec at tU/L = 100 and steady FlowMLLab NS · Lower-right streamfunction contours, Re = 10,000"></a></div>
+</fieldset>
+</details>
+<details class="notes offsets">
+<summary>Why do the contours differ? · 20 saved fields</summary>
+<p>The overlay preserves both sets of coordinates. RaySpec models a gas at finite Mach number with diffuse walls on 129² stations. The incompressible Navier–Stokes reference uses no slip and 512² cells. Besides these differences, the gas flow changes with time.</p>
+<table>
+<caption>Distance between the strongest positive streamfunction peaks and the steady 512² reference, as a percentage of cavity width <i>L</i></caption>
+<thead><tr><th scope="col">Comparison</th><th scope="col">Upper left</th><th scope="col">Lower left</th><th scope="col">Lower right</th></tr></thead>
+<tbody>
+<tr><th scope="row">RaySpec at <i>tU/L</i> = 100</th><td>1.33%</td><td>1.63%</td><td>2.05%</td></tr>
+<tr><th scope="row">Median of the 20 offsets</th><td>1.36%</td><td>4.38%</td><td>1.88%</td></tr>
+<tr><th scope="row">Steady NS on 256² cells</th><td>0.25%</td><td>0.23%</td><td>0.51%</td></tr>
+</tbody></table>
+<p>We fit a local cubic spline around the highest positive peak in each corner. The last row checks the effect of changing the reference grid.</p>
+<p>The blue circles mark the peaks in 19 RaySpec fields. The green diamond is the last field, at <i>tU/L</i> = 100. The red cross marks the steady 512² reference. Each panel has its own spatial limits.</p>
+<a href="re10000-samples.webp" class="peak-map"><img src="re10000-samples.webp" loading="lazy" width="1960" height="819" alt="Positions in 20 saved fields. The strongest peak spans the widest region in the lower left. The red crosses mark steady reference peaks."></a>
+<p>The maps are five lid travel times apart, too far apart to follow a full oscillation. Where a vortex splits, the strongest peak can switch lobes. The markers show positions at sampled times.</p>
+<p>Doubling the display grid from 513 to 1,025 nodes per side shifted the three peaks in the last snapshot by at most 0.015% of <i>L</i>. This checks the reconstruction. It does not measure the accuracy of the simulation grid.</p>
 </details>
 <div class="motion" id="motion">
 <h3>Watch the oscillations at Re = 10,000</h3>
