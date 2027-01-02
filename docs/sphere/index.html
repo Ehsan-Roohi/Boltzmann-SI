@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Rarefied flow past a sphere from Mach 1 to Mach 10: a kinetic PINN and a deterministic solution of the full Boltzmann equation, checked against DSMC.">
+<meta name="description" content="Hard-sphere gas past a sphere at Mach 1 to 10 and three degrees of rarefaction: deterministic solutions of the full Boltzmann equation against DSMC, with grid convergence and data files.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/sphere/">
-<title>Rarefied Sphere PINN | Boltzmann-SI</title>
+<title>Sphere, Mach 1 to 10: deterministic Boltzmann solutions | Boltzmann-SI</title>
 <style>
 :root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
@@ -45,6 +45,15 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 <link rel="stylesheet" href="../assets/support-nav.css?v=20261231b"><script defer src="../assets/site-nav.js"></script>
 <script defer src="../assets/search.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,2.4vw,34px);align-items:start}.two figure{margin-top:0}.two figure svg{min-width:0}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table caption{caption-side:top;text-align:left;font:600 1rem Georgia,serif;color:var(--ink);padding:10px 0 4px}
+table.cond{min-width:0;width:100%;margin-top:0}table.cond th,table.cond td{text-align:left;vertical-align:top;line-height:1.5}table.cond td:first-child{width:10em;color:var(--muted)}table.cond .katex{white-space:normal}
+table.peaks{min-width:780px}table.peaks th,table.peaks td{padding:5px 11px;white-space:nowrap}table.peaks th{white-space:normal;vertical-align:bottom}
+table.c2{min-width:680px}table.c2 th,table.c2 td{padding:5px 13px;white-space:nowrap}
+table.dl{min-width:860px}table.dl th,table.dl td{text-align:left;padding:7px 10px;font-size:.88rem}
+figure a{display:block}section{scroll-margin-top:12px}
+</style>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
 <a href="../">Home</a>
@@ -57,123 +66,251 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <a href="../support/" class="support-link">Support</a>
 </div></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
-<h1>Rarefied flow past a sphere, Mach 1 to 10</h1>
-<p class="lede">A monatomic gas flows past a sphere with a diffuse wall at the free-stream temperature, from Mach 1 to 10. The page shows two solutions. The first is an axisymmetric kinetic PINN at rarefaction parameter \(\delta\) = 1 (Kn ≈ 0.9). It is trained in closed loop on the Shakhov (S-model) equation and reads no reference solution; its drag and heat transfer are within 0.4 % of a converged deterministic solution of the same equation. The second is a deterministic solution of the full Boltzmann equation for hard spheres, without a collision model, at \(\delta\) = 0.1, 1 and 10. Both are compared with DSMC. December 2026.</p>
-<nav class="toc" aria-label="On this page"><a href="#problem">0 · Problem</a><a href="#method">1 · Method</a><a href="#loads">2 · Drag and heat transfer</a><a href="#boltzmann">3 · Full Boltzmann</a><a href="#fields">4 · Flow field</a><a href="#checks">5 · Checks</a></nav>
+<h1>Flow past a sphere, Mach 1 to 10</h1>
+<p class="lede">A gas of hard spheres flows past a sphere at five Mach numbers and three degrees of rarefaction, from nearly free-molecular flow to a thin bow shock. In all 15 cases the full Boltzmann equation is solved deterministically, without a collision model, with the fast spectral method on successively finer spatial grids. DSMC with the same molecules is the reference. Drag agrees with it within 0.15 % and heat transfer within 0.4 % in every case; from Mach 2 on both agree within 0.1 %.</p>
+<nav class="toc" aria-label="On this page"><a href="#problem">1 · Problem</a><a href="#method">2 · Method</a><a href="#loads">3 · Loads</a><a href="#surface">4 · Surface</a><a href="#stagnation">5 · Stagnation line</a><a href="#d01">6 · \(\delta\) = 0.1</a><a href="#d1">7 · \(\delta\) = 1</a><a href="#d10">8 · \(\delta\) = 10</a><a href="#differences">9 · Differences</a><a href="#grids">10 · Grid convergence</a><a href="#iterations">11 · Iterations</a><a href="#checks">12 · Checks and limits</a><a href="#data">13 · Data</a></nav>
+<p class="muted">A neural-network solution of this flow is on a separate page: <a href="pinn/">Sphere with a PINN</a>.</p>
 
-<section id="problem"><span class="step-no">0 · The problem</span>
-<h2>What is solved</h2>
-<p>A sphere of radius R in a uniform stream at speed \(U_\infty\) along x. The gas is monatomic; the wall is diffuse at \(T_w = T_\infty\). The rarefaction parameter is \(\delta = R\,p_\infty/(\mu_\infty v_\infty)\) with \(v_\infty = \sqrt{2kT_\infty/m}\), so \(\delta\) = 1 corresponds to a free-stream mean free path of about 0.9 R. The flow is axisymmetric: it is solved in the meridian plane (x, r) with the velocity written in the local cylindrical frame.</p>
-<p>The loads follow Sharipov and Volkov (<em>J. Fluid Mech.</em> 942, A17, 2022): \(C_D = F/(\tfrac12\rho_\infty U_\infty^2\pi R^2)\) and \(C_Q = Q/(2\pi R^2\rho_\infty U_\infty^3)\), where Q is the net heat flow into the sphere. Their hard-sphere DSMC values are the external reference.</p>
-</section>
-
-<section id="method"><span class="step-no">1 · Method</span>
-<h2>Axisymmetric kinetic PINN</h2>
-<p>The steady kinetic equation in the meridian plane is</p>
-<p class="eq">\[\xi_x\,\partial_x f + \zeta\cos\varphi\,\partial_r f - \frac{\zeta\sin\varphi}{r}\,\partial_\varphi f = \nu\,(f_S - f),\qquad \nu = \delta\, n\, T^{1/2},\]</p>
-<p>with \(f_S\) the Shakhov target (correct Prandtl number). As for the cylinder, it is solved in integral form along straight backward rays, now in three dimensions: f is the free-stream or wall Maxwellian attenuated along the ray plus the integral of \(\nu f_S\) times the attenuation. A network gives the fields (n, u, T, q) at any (x, r); f is reconstructed exactly from them, and training drives the fields to equal the moments of the reconstructed f. The \(\varphi\)-derivative (curvature) term enters through the rotation of the fields along the 3-D rays.</p>
-<ul class="nnl">
-<li>Velocity quadrature: directions split at the sphere's tangent cone, with extra panels around the free-stream beam (angular width ~1/S at Mach 10); speeds up to 28 \(v_\infty\) at Mach 10.</li>
-<li>Mach 10 was reached by continuation (Mach 5 → 7 → 10); a cold start gives the same loads within 0.05 %.</li>
-<li>FP64 on one NVIDIA B200; the fields network has 4 layers of width 128. The final loads are averages of the network parameters over the last 500 steps.</li>
-</ul>
-</section>
-
-<section id="loads"><span class="step-no">2 · Physical results</span>
-<h2>Drag and heat-transfer coefficients</h2>
-<div class="scroll"><table>
-<thead><tr><th>Mach</th><th>PINN (S-model)</th><th>S-model, deterministic</th><th>PINN − S-model</th><th>Boltzmann, deterministic</th><th>DSMC, HS (this work)</th><th>DSMC, HS (S&amp;V 2022)</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>3.621 / 0.2889</td><td>3.617 / 0.2878</td><td>+0.1 % / +0.4 %</td><td>3.681 / 0.2914</td><td>3.685 / 0.2919</td><td>3.683 / 0.2909</td></tr>
-<tr><td>2</td><td>2.270 / 0.1947</td><td>2.269 / 0.1946</td><td>+0.1 % / +0.1 %</td><td>2.273 / 0.1949</td><td>2.275 / 0.1948</td><td>2.278 / 0.1953</td></tr>
-<tr><td>5</td><td>1.763 / 0.1666</td><td>1.760 / 0.1664</td><td>+0.2 % / +0.1 %</td><td>1.733 / 0.1647</td><td>1.734 / 0.1647</td><td>1.734 / 0.1649</td></tr>
-<tr><td>7</td><td>1.716 / 0.1657</td><td>1.713 / 0.1657</td><td>+0.2 % / 0.0 %</td><td>1.682 / 0.1632</td><td>1.681 / 0.1632</td><td>—</td></tr>
-<tr><td>10</td><td>1.691 / 0.1659</td><td>1.689 / 0.1662</td><td>+0.1 % / −0.2 %</td><td>1.655 / 0.1628</td><td>1.656 / 0.1629</td><td>1.659 / 0.1633</td></tr>
+<section id="problem"><span class="step-no">1 · Problem</span>
+<h2>The flow and its conditions</h2>
+<div class="two"><figure class="schem"><svg viewBox="50 30 660 500" role="img" aria-labelledby="sp-t sp-d" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1d282b">
+<title id="sp-t">The sphere problem</title><desc id="sp-d">A monatomic gas at Mach 1 to 10 flows from the left past a sphere of radius R with a diffuse wall at the free-stream temperature. At high Mach number a bow shock stands ahead of the body. The angle theta is measured from the front stagnation point. The flow is the same in every plane through the axis.</desc>
+<defs><marker id="sp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d282b"/></marker></defs>
+<circle cx="400" cy="280" r="225" fill="none" stroke="#52636a" stroke-width="1.4"/>
+<text x="572" y="98" fill="#52636a">outer boundary,</text><text x="572" y="116" fill="#52636a">6 to 80 <tspan font-style="italic">R</tspan></text>
+<g stroke="#52636a" stroke-width="1.6" marker-end="url(#sp-a)"><line x1="76" y1="170" x2="140" y2="170"/><line x1="76" y1="225" x2="140" y2="225"/><line x1="76" y1="335" x2="140" y2="335"/><line x1="76" y1="390" x2="140" y2="390"/></g>
+<text x="62" y="92">hard spheres,</text><text x="62" y="112">Mach 1 to 10</text><text x="62" y="140">n<tspan dy="4" font-size="10">∞</tspan><tspan dy="-4">, T</tspan><tspan dy="4" font-size="10">∞</tspan><tspan dy="-4">, U</tspan><tspan dy="4" font-size="10">∞</tspan></text>
+<path d="M480 490 Q190 280 480 70" fill="none" stroke="#ced7d4" stroke-width="9"/><path d="M480 490 Q190 280 480 70" fill="none" stroke="#52636a" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="424" y="150" fill="#52636a">bow shock</text>
+<line x1="176" y1="280" x2="350" y2="280" stroke="#52636a" stroke-dasharray="2 4"/><text x="196" y="272" fill="#52636a">stagnation line</text>
+<line x1="450" y1="280" x2="624" y2="280" stroke="#52636a" stroke-dasharray="2 4"/><text x="540" y="272" fill="#52636a">wake</text>
+<circle cx="400" cy="280" r="50" fill="#ced7d4" fill-opacity="0.55" stroke="#1d282b" stroke-width="2"/><ellipse cx="400" cy="280" rx="16" ry="50" fill="none" stroke="#52636a" stroke-width="0.8" stroke-dasharray="3 3"/><circle cx="400" cy="280" r="2"/>
+<line x1="400" y1="280" x2="435.4" y2="315.4" stroke="#1d282b"/><text x="422" y="300" font-style="italic">R</text>
+<path d="M372 280 A28 28 0 0 1 383.3 257.5" fill="none" stroke="#1d282b" stroke-width="1.1"/><line x1="400" y1="280" x2="370.2" y2="239.9" stroke="#1d282b" stroke-width="0.8" stroke-dasharray="3 3"/><text x="361" y="266" font-style="italic">θ</text>
+<text x="424" y="356">diffuse wall, T<tspan dy="4" font-size="10">w</tspan><tspan dy="-4"> = T</tspan><tspan dy="4" font-size="10">∞</tspan></text>
+<g stroke="#1d282b" stroke-width="1.2" marker-end="url(#sp-a)"><line x1="80" y1="500" x2="122" y2="500"/><line x1="80" y1="500" x2="80" y2="458"/></g><text x="127" y="504" font-style="italic">x</text><text x="77" y="452" font-style="italic">r</text>
+</svg></figure>
+<div>
+<div class="scroll"><table class="cond"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>
+<tr><td>Gas</td><td>monatomic, hard spheres</td></tr>
+<tr><td>Free stream</td><td>Mach 1, 2, 5, 7 and 10 at temperature \(T_\infty\), number density \(n_\infty\) and pressure \(p_\infty\)</td></tr>
+<tr><td>Wall</td><td>\(T_w = T_\infty\), diffuse reflection</td></tr>
+<tr><td>Rarefaction parameter</td><td>\(\delta = R\,p_\infty/(\mu_\infty v_\infty)\) with \(v_\infty=\sqrt{2kT_\infty/m}\) and the viscosity \(\mu_\infty\); \(\delta\) = 0.1, 1 and 10</td></tr>
+<tr><td>Knudsen number</td><td>\(\mathrm{Kn}=\lambda_\infty/R=0.903/\delta\), about 9, 0.9 and 0.09</td></tr>
+<tr><td>Drag coefficient</td><td>\(C_D = F/(\tfrac12\rho_\infty U_\infty^2\,\pi R^2)\), <em>F</em> the force on the sphere</td></tr>
+<tr><td>Heat-transfer coefficient</td><td>\(C_Q = Q/(2\pi R^2\rho_\infty U_\infty^3)\), <em>Q</em> the net heat flow into the sphere</td></tr>
 </tbody></table></div>
-<p class="muted">Each column gives \(C_D\) / \(C_Q\) at \(\delta\) = 1. The two deterministic solutions come from the same solver (next section) and are extrapolated to zero cell size. HS: hard spheres. Our DSMC uses SPARTA (axisymmetric, hard spheres with the mass of argon); its standard error is at most 0.06 % in \(C_D\) and 0.10 % in \(C_Q\).</p>
-<figure><img src="fig/sph_cd_cq_vs_mach.png" alt="Drag and heat-transfer coefficients of the sphere against Mach number: PINN, deterministic S-model and Boltzmann solutions, and two DSMC data sets; below, the difference between PINN and S-model and between S-model and Boltzmann" loading="lazy"><figcaption>\(C_D\) and \(C_Q\) at \(\delta\) = 1. Lower panels: the two parts of the difference between the PINN and the full Boltzmann equation. Circles: PINN minus the deterministic solution of the same S-model, the error of the network. Diamonds: S-model minus Boltzmann, the error of the collision model.</figcaption></figure>
-<p><strong>What the remaining difference is.</strong> The PINN solves the S-model, while DSMC simulates hard spheres. Solving both equations with one deterministic solver separates the two parts. The network is within 0.2 % in \(C_D\) and 0.4 % in \(C_Q\) of the converged S-model solution. The S-model itself is 1.8 % and 1.2 % below the Boltzmann equation at Mach 1, within 0.2 % of it at Mach 2, and above it by 1.6–2.0 % in \(C_D\) and 1.1–2.1 % in \(C_Q\) from Mach 5 to 10. So the gap between the PINN and DSMC is the collision model, not the network. Closing it needs the full Boltzmann collision operator, which the next section solves.</p>
-<figure><img src="fig/sph_surface.png" alt="Local axial force and wall heat flux on the sphere against the angle from the stagnation point, Mach 1 to 10: PINN lines, deterministic S-model dotted, DSMC circles" loading="lazy"><figcaption>Surface distributions at Mach 1, 2, 5, 7 and 10, \(\delta\) = 1. Lines: PINN (S-model); dotted: deterministic S-model solution; circles: our hard-sphere DSMC. At every angle the PINN and the deterministic S-model solution differ by at most 0.6 % of the largest value in the axial force and 1.3 % in the heat flux.</figcaption></figure>
+</div></div>
+<p>The steady Boltzmann equation \(\mathbf v\cdot\nabla f = Q(f,f)\) is solved with the collision integral of hard spheres. The flow is the same in every plane through the axis, so space has two coordinates, \(r\) and \(\theta\), and velocity has three. The coefficients follow Sharipov and Volkov (<a href="https://doi.org/10.1017/jfm.2022.356"><em>J. Fluid Mech.</em> 942, A17, 2022</a>), whose DSMC values are a second, external reference.</p>
 </section>
 
-<section id="boltzmann"><span class="step-no">3 · Full Boltzmann</span>
-<h2>Deterministic solution of the full Boltzmann equation</h2>
-<p>The PINN solves a model of the collision integral. Here the same flow is solved with the full Boltzmann collision operator for hard spheres, at five Mach numbers and \(\delta\) = 0.1, 1 and 10. There is no collision model, no network, and no DSMC data in the solution. The results were computed in December 2026 with a new solver, second order in space, and replace the first-order results shown on this page before, whose heat transfer was up to 8 % too high at \(\delta\) = 10.</p>
-<ul class="nnl">
-<li><strong>Space.</strong> Finite volumes on a polar grid, second order, with 48, 64 and 96 cells from the front to the rear stagnation point. On the finest grid the cell at the wall is 0.001 to 0.01 R thick, and the free stream is imposed at 6 to 80 R.</li>
-<li><strong>Velocity.</strong> Cylindrical velocity grids of 48 × 24 × 24 points (Mach 1) to 140 × 40 × 24 points (Mach 10).</li>
-<li><strong>Collisions.</strong> Fast spectral method with 180 directions on a velocity cube of 64³, 96³ or 144³ points. The size of the cube is fitted to every cell, because the temperature goes from \(T_\infty\) up to 32 \(T_\infty\). Mass, momentum and energy are conserved to round-off. With this operator the viscosity agrees with the exact hard-sphere value within 0.01 %, and the thermal conductivity within 0.2 %.</li>
-<li><strong>Iteration.</strong> General synthetic iterative scheme, GSIS (<a href="https://doi.org/10.1016/j.jcp.2020.109245">Su, Zhu and Wu, <em>J. Comput. Phys.</em> 407, 109245, 2020</a>): after each kinetic step the macroscopic equations are solved with the stress and heat flux of that step. Starting from a uniform gas, 19 to 49 iterations are enough at every \(\delta\). The ordinary iteration needs hundreds at \(\delta\) = 10, and more than a thousand at Mach 1.</li>
-<li><strong>Zero cell size.</strong> The loads are extrapolated from the two finest grids with second order. The correction to the finest grid is at most 0.05 %.</li>
-</ul>
-<div class="scroll"><table>
-<thead><tr><th>Mach</th><th>Boltzmann, deterministic</th><th>S-model, deterministic</th><th>DSMC, HS (this work)</th><th>DSMC, HS (S&amp;V 2022)</th><th>DSMC (this work) − Boltzmann</th></tr></thead>
-<tbody>
-<tr><td colspan="6"><strong>\(\delta\) = 0.1</strong> (Kn ≈ 9)</td></tr>
-<tr><td>1</td><td><strong>4.869 / 0.4472</strong></td><td>4.830 / 0.4431</td><td>4.870 / 0.4459</td><td>4.876 / 0.4497</td><td>0.0 % / −0.3 %</td></tr>
-<tr><td>2</td><td><strong>2.994 / 0.2933</strong></td><td>2.985 / 0.2925</td><td>2.996 / 0.2933</td><td>2.998 / 0.2938</td><td>+0.1 % / 0.0 %</td></tr>
-<tr><td>5</td><td><strong>2.154 / 0.2352</strong></td><td>2.177 / 0.2371</td><td>2.156 / 0.2354</td><td>2.155 / 0.2352</td><td>+0.1 % / +0.1 %</td></tr>
-<tr><td>7</td><td><strong>2.034 / 0.2286</strong></td><td>2.071 / 0.2319</td><td>2.035 / 0.2287</td><td>—</td><td>0.0 % / +0.1 %</td></tr>
-<tr><td>10</td><td><strong>1.953 / 0.2245</strong></td><td>2.007 / 0.2296</td><td>1.953 / 0.2245</td><td>1.953 / 0.2246</td><td>0.0 % / 0.0 %</td></tr>
-<tr><td colspan="6"><strong>\(\delta\) = 1</strong> (Kn ≈ 0.9)</td></tr>
-<tr><td>1</td><td><strong>3.681 / 0.2914</strong></td><td>3.617 / 0.2878</td><td>3.685 / 0.2919</td><td>3.683 / 0.2909</td><td>+0.1 % / +0.1 %</td></tr>
-<tr><td>2</td><td><strong>2.273 / 0.1949</strong></td><td>2.269 / 0.1946</td><td>2.275 / 0.1948</td><td>2.278 / 0.1953</td><td>+0.1 % / −0.1 %</td></tr>
-<tr><td>5</td><td><strong>1.733 / 0.1647</strong></td><td>1.760 / 0.1664</td><td>1.734 / 0.1647</td><td>1.734 / 0.1649</td><td>0.0 % / 0.0 %</td></tr>
-<tr><td>7</td><td><strong>1.682 / 0.1632</strong></td><td>1.713 / 0.1657</td><td>1.681 / 0.1632</td><td>—</td><td>0.0 % / 0.0 %</td></tr>
-<tr><td>10</td><td><strong>1.655 / 0.1628</strong></td><td>1.689 / 0.1662</td><td>1.656 / 0.1629</td><td>1.659 / 0.1633</td><td>+0.1 % / 0.0 %</td></tr>
-<tr><td colspan="6"><strong>\(\delta\) = 10</strong> (Kn ≈ 0.09)</td></tr>
-<tr><td>1</td><td><strong>2.065 / 0.0928</strong></td><td>2.056 / 0.0927</td><td>2.062 / 0.0932</td><td>2.061 / 0.0934</td><td>−0.1 % / +0.4 %</td></tr>
-<tr><td>2</td><td><strong>1.528 / 0.0764</strong></td><td>1.526 / 0.0762</td><td>1.526 / 0.0764</td><td>1.531 / 0.0770</td><td>−0.1 % / 0.0 %</td></tr>
-<tr><td>5</td><td><strong>1.236 / 0.0705</strong></td><td>1.242 / 0.0704</td><td>1.235 / 0.0705</td><td>1.243 / 0.0715</td><td>−0.1 % / 0.0 %</td></tr>
-<tr><td>7</td><td><strong>1.198 / 0.0702</strong></td><td>1.208 / 0.0704</td><td>1.198 / 0.0702</td><td>—</td><td>−0.1 % / 0.0 %</td></tr>
-<tr><td>10</td><td><strong>1.174 / 0.0700</strong></td><td>1.188 / 0.0706</td><td>1.174 / 0.0700</td><td>1.179 / 0.0707</td><td>0.0 % / 0.0 %</td></tr>
+<section id="method"><span class="step-no">2 · Method</span>
+<h2>How the solution is computed</h2>
+<div class="scroll"><table class="cond"><thead><tr><th>Part</th><th>Choice</th></tr></thead><tbody>
+<tr><td>Collision integral</td><td>fast spectral method: a Fourier series on a velocity cube of 64³, 96³ or 144³ points with 12 × 15 = 180 collision directions (<a href="../theory/methods/fast-spectral/">equations and algorithm</a>). The cube is fitted to the distribution function of every cell, because the temperature goes from \(T_\infty\) up to 32 \(T_\infty\). The viscosity of this operator is within 0.01 % of the exact hard-sphere value, the thermal conductivity within 0.2 %.</td></tr>
+<tr><td>Conservation</td><td>mass, momentum and energy are conserved to round-off in every collision evaluation</td></tr>
+<tr><td>Velocity grid</td><td>cylindrical coordinates around the flow direction: 48 × 24 × 24 points at Mach 1 to 140 × 40 × 24 at Mach 10</td></tr>
+<tr><td>Space</td><td>second-order finite volumes on a polar grid with 48, 64 and 96 cells from the front to the rear stagnation point</td></tr>
+<tr><td>Steady state</td><td>general synthetic iterative scheme, GSIS (<a href="https://doi.org/10.1016/j.jcp.2020.109245">Su, Zhu and Wu, <em>J. Comput. Phys.</em> 407, 109245, 2020</a>): after each kinetic step the macroscopic equations are solved with the stress and heat flux of that step</td></tr>
+<tr><td>Stopping rule</td><td>over the last four iterations both coefficients vary by less than 2 × 10<sup>−5</sup>, and from one iteration to the next density, velocity and temperature change by less than 0.1 % in 99 % of the cells</td></tr>
+<tr><td>Zero cell size</td><td>the coefficients of the two finest grids are extrapolated with second order</td></tr>
 </tbody></table></div>
-<p class="muted">Each column gives \(C_D\) / \(C_Q\). Sharipov and Volkov give 0.5 % as the uncertainty of their values.</p>
-<figure><img src="fig/sph_boltzmann_cd_cq.png" alt="Drag and heat-transfer coefficients against Mach number at delta 0.1, 1 and 10: deterministic Boltzmann and S-model solutions and two DSMC data sets; below, the difference of the DSMC data from the Boltzmann solution" loading="lazy"><figcaption>\(C_D\) and \(C_Q\) at \(\delta\) = 0.1, 1 and 10. Lower panels: difference of the DSMC data from the deterministic Boltzmann solution. Squares with error bars (two standard errors): our DSMC. Crosses: Sharipov and Volkov (2022).</figcaption></figure>
-<p><strong>What it shows.</strong> At \(\delta\) = 0.1 and 1 the deterministic solution agrees with the DSMC of Sharipov and Volkov within 0.3 % in \(C_D\) and 0.6 % in \(C_Q\), and with our DSMC within 0.1 % and 0.4 %. At \(\delta\) = 10 the differences are at most 0.6 % and 1.4 % from Sharipov and Volkov, and 0.2 % and 0.4 % from our DSMC. The error of the S-model is largest at \(\delta\) = 0.1 and Mach 10, 2.8 % in \(C_D\) and 2.3 % in \(C_Q\); at \(\delta\) = 10 it is at most 1.2 % and 1.0 %.</p>
-<figure><img src="fig/sph_boltzmann_surface.png" alt="Axial force and heat flux along the sphere at delta 0.1, 1 and 10 and five Mach numbers: deterministic Boltzmann lines and DSMC circles" loading="lazy"><figcaption>Axial force and heat flux along the surface, from the front (0°) to the rear stagnation point (180°). Lines: deterministic Boltzmann solution. Circles: our DSMC.</figcaption></figure>
-<figure><img src="fig/sph_boltzmann_d10_ma5.png" alt="Density, temperature and Mach number around the sphere at Mach 5 and delta 10: deterministic Boltzmann above, DSMC below" loading="lazy"><figcaption>Mach 5, \(\delta\) = 10. Upper halves and solid lines: deterministic Boltzmann solution. Lower halves and dashed lines: DSMC.</figcaption></figure>
-<figure><img src="fig/sph_boltzmann_d10_ma10.png" alt="Density, temperature and Mach number around the sphere at Mach 10 and delta 10: deterministic Boltzmann above, DSMC below" loading="lazy"><figcaption>Mach 10, \(\delta\) = 10, same layout. The bow shock is thin and close to the body.</figcaption></figure>
-<figure><img src="fig/sph_gsis_convergence.png" alt="Error of the heat-transfer coefficient against the number of iterations, with and without the macroscopic step, for three cases" loading="lazy"><figcaption>Why the accelerated iteration is needed: distance of \(C_Q\) from its converged value against the number of iterations, with and without the macroscopic step (S-model collision term, 48 angular cells). Both iterations go to the same solution.</figcaption></figure>
+<h3 class="nn">The 15 runs on the finest grid and their DSMC references</h3>
+<div class="scroll"><table class="peaks"><thead><tr><th>\(\delta\)</th><th>Mach</th><th>cells \(r\times\theta\)</th><th>wall cell / <em>R</em></th><th>outer radius / <em>R</em></th><th>velocity grid</th><th>DSMC cells</th><th>particles (million)</th><th>s.e. of \(C_D\) (%)</th><th>s.e. of \(C_Q\) (%)</th></tr></thead><tbody>
+<tr><td>0.1</td><td>1</td><td>144 × 96</td><td>0.01</td><td>80</td><td>48 × 24 × 24</td><td>101 559</td><td>9.4</td><td>0.10</td><td>0.20</td></tr>
+<tr><td></td><td>2</td><td>128 × 96</td><td>0.01</td><td>40</td><td>52 × 26 × 24</td><td>75 246</td><td>5.4</td><td>0.07</td><td>0.09</td></tr>
+<tr><td></td><td>5</td><td>112 × 96</td><td>0.01</td><td>20</td><td>80 × 32 × 24</td><td>51 987</td><td>3.0</td><td>0.02</td><td>0.02</td></tr>
+<tr><td></td><td>7</td><td>112 × 96</td><td>0.01</td><td>20</td><td>100 × 34 × 24</td><td>51 987</td><td>3.1</td><td>0.03</td><td>0.03</td></tr>
+<tr><td></td><td>10</td><td>112 × 96</td><td>0.01</td><td>20</td><td>140 × 40 × 24</td><td>51 987</td><td>3.3</td><td>0.02</td><td>0.02</td></tr>
+<tr><td>1</td><td>1</td><td>128 × 96</td><td>0.01</td><td>40</td><td>48 × 24 × 24</td><td>75 246</td><td>5.3</td><td>0.05</td><td>0.10</td></tr>
+<tr><td></td><td>2</td><td>112 × 96</td><td>0.01</td><td>20</td><td>52 × 26 × 24</td><td>51 987</td><td>2.9</td><td>0.06</td><td>0.06</td></tr>
+<tr><td></td><td>5</td><td>96 × 96</td><td>0.0075</td><td>10</td><td>80 × 32 × 24</td><td>65 490</td><td>3.2</td><td>0.05</td><td>0.05</td></tr>
+<tr><td></td><td>7</td><td>96 × 96</td><td>0.00625</td><td>10</td><td>100 × 34 × 24</td><td>65 490</td><td>3.2</td><td>0.03</td><td>0.03</td></tr>
+<tr><td></td><td>10</td><td>96 × 96</td><td>0.005</td><td>10</td><td>140 × 40 × 24</td><td>65 490</td><td>3.3</td><td>0.04</td><td>0.03</td></tr>
+<tr><td>10</td><td>1</td><td>112 × 96</td><td>0.01</td><td>40</td><td>48 × 24 × 24</td><td>283 321</td><td>15.9</td><td>0.05</td><td>0.13</td></tr>
+<tr><td></td><td>2</td><td>96 × 96</td><td>0.005</td><td>6</td><td>52 × 26 × 24</td><td>95 874</td><td>3.3</td><td>0.07</td><td>0.10</td></tr>
+<tr><td></td><td>5</td><td>120 × 96</td><td>0.0015</td><td>6</td><td>80 × 32 × 24</td><td>119 450</td><td>4.5</td><td>0.03</td><td>0.03</td></tr>
+<tr><td></td><td>7</td><td>120 × 96</td><td>0.00125</td><td>6</td><td>100 × 34 × 24</td><td>165 086</td><td>2.4</td><td>0.04</td><td>0.04</td></tr>
+<tr><td></td><td>10</td><td>120 × 96</td><td>0.001</td><td>6</td><td>140 × 40 × 24</td><td>165 086</td><td>5.1</td><td>0.02</td><td>0.02</td></tr>
+</tbody></table></div>
+<p class="muted">Solver: cells, thickness of the cell at the wall, radius where the free stream is imposed, and velocity grid. DSMC: SPARTA, axisymmetric, hard spheres with the mass of argon; s.e.: standard error of the mean. Processors and run times: <a href="../benchmark/cost/">cost records</a>.</p>
 </section>
 
-<section id="fields"><span class="step-no">4 · Flow field</span>
-<h2>Mach 5 and 10 at \(\delta\) = 1</h2>
-<figure><img src="fig/sph_fields_ma5.png" alt="Density, temperature and local Mach number around the sphere at Mach 5: PINN upper halves, DSMC lower halves" loading="lazy"><figcaption>Mach 5, \(\delta\) = 1. Upper halves and solid isolines: PINN (S-model); lower halves and dashed isolines: DSMC (hard spheres). Density on a log scale. The near wake is almost empty: 0.2 R behind the sphere the density is 0.01 \(n_\infty\). DSMC temperature and Mach number are left blank where the density is below 0.005 \(n_\infty\).</figcaption></figure>
-<figure><img src="fig/sph_stagline_ma5.png" alt="Density, temperature and velocity along the front stagnation line at Mach 5: PINN, deterministic S-model and Boltzmann solutions, DSMC symbols" loading="lazy"><figcaption>Front stagnation line, Mach 5. The temperature peaks about a third of a radius ahead of the wall, at 6.92 \(T_\infty\) (PINN) and 6.91 (deterministic S-model), against 6.65 (Boltzmann) and 6.65 (DSMC). Upstream of the peak the S-model is too hot; the Boltzmann solution follows the DSMC along the whole line. DSMC values are averages over the cells within 5° of the axis.</figcaption></figure>
-<figure><img src="fig/sph_fields_ma10.png" alt="Density, temperature and local Mach number around the sphere at Mach 10: PINN upper halves, DSMC lower halves" loading="lazy"><figcaption>Mach 10, \(\delta\) = 1, same layout. Temperature isolines every 2 \(T_\infty\), Mach isolines every 1.</figcaption></figure>
-<figure><img src="fig/sph_stagline_ma10.png" alt="Density, temperature and velocity along the front stagnation line at Mach 10: PINN, deterministic S-model and Boltzmann solutions, DSMC symbols" loading="lazy"><figcaption>Front stagnation line, Mach 10. Peak temperature 24.1 \(T_\infty\) (PINN) and 23.9 (deterministic S-model), against 23.0 (Boltzmann) and 22.9 (DSMC).</figcaption></figure>
-<p><strong>Where the PINN is weakest.</strong> In the nearly empty wake from Mach 5 on. On the rear axis, between 1.2 and 3 R from the centre, its density is 5–39 % below the deterministic S-model solution at Mach 5, and up to 77 % below it at Mach 7 and 10, where the temperature is up to 15 % and 31 % too high. The density there is only 0.01–0.3 \(n_\infty\), and drag and heat transfer are not affected.</p>
-<figure><img src="fig/sph_vs_cyl_3d.png" alt="Three-dimensional view of the sphere and the cylinder at Mach 10: gas temperature on a plane through the axis and wall heat flux on the body, both from DSMC" loading="lazy"><figcaption>Sphere and cylinder at Mach 10 in three dimensions, both from DSMC: gas temperature on a plane through the body and wall heat flux on the body (flow from right to left). Around the sphere the gas can escape in every direction, so the shock sits close to the body and the hot layer is thin; around the cylinder it can only go over and under, and the hot layer is far thicker. The two cases are not at the same conditions (sphere: Kn about 0.9, wall at \(T_\infty\); cylinder: Kn = 0.25, wall at 2.5 \(T_\infty\), see the <a href="../cylinder/">cylinder page</a>), so this is a qualitative comparison.</figcaption></figure>
+<section id="loads"><span id="boltzmann"></span><span class="step-no">3 · Loads</span>
+<h2>Drag and heat transfer</h2>
+<div class="scroll"><table class="c2"><caption>Drag coefficient \(C_D\)</caption><thead><tr><th>\(\delta\)</th><th>Mach</th><th>Boltzmann</th><th>DSMC ± standard error</th><th>difference</th><th>DSMC, Sharipov and Volkov</th></tr></thead><tbody>
+<tr><td>0.1</td><td>1</td><td><strong>4.8685</strong></td><td>4.8698 ± 0.0049</td><td>−0.03 %</td><td>4.876</td></tr>
+<tr><td></td><td>2</td><td><strong>2.9943</strong></td><td>2.9961 ± 0.0021</td><td>−0.06 %</td><td>2.998</td></tr>
+<tr><td></td><td>5</td><td><strong>2.1543</strong></td><td>2.1563 ± 0.0005</td><td>−0.09 %</td><td>2.155</td></tr>
+<tr><td></td><td>7</td><td><strong>2.0338</strong></td><td>2.0346 ± 0.0005</td><td>−0.04 %</td><td>—</td></tr>
+<tr><td></td><td>10</td><td><strong>1.9530</strong></td><td>1.9528 ± 0.0004</td><td>+0.01 %</td><td>1.953</td></tr>
+<tr><td>1</td><td>1</td><td><strong>3.6814</strong></td><td>3.6847 ± 0.0017</td><td>−0.09 %</td><td>3.683</td></tr>
+<tr><td></td><td>2</td><td><strong>2.2733</strong></td><td>2.2746 ± 0.0013</td><td>−0.05 %</td><td>2.278</td></tr>
+<tr><td></td><td>5</td><td><strong>1.7332</strong></td><td>1.7335 ± 0.0008</td><td>−0.02 %</td><td>1.734</td></tr>
+<tr><td></td><td>7</td><td><strong>1.6815</strong></td><td>1.6813 ± 0.0005</td><td>+0.02 %</td><td>—</td></tr>
+<tr><td></td><td>10</td><td><strong>1.6553</strong></td><td>1.6563 ± 0.0006</td><td>−0.06 %</td><td>1.659</td></tr>
+<tr><td>10</td><td>1</td><td><strong>2.0652</strong></td><td>2.0622 ± 0.0011</td><td>+0.14 %</td><td>2.061</td></tr>
+<tr><td></td><td>2</td><td><strong>1.5276</strong></td><td>1.5263 ± 0.0011</td><td>+0.08 %</td><td>1.531</td></tr>
+<tr><td></td><td>5</td><td><strong>1.2361</strong></td><td>1.2353 ± 0.0004</td><td>+0.06 %</td><td>1.243</td></tr>
+<tr><td></td><td>7</td><td><strong>1.1982</strong></td><td>1.1976 ± 0.0005</td><td>+0.06 %</td><td>—</td></tr>
+<tr><td></td><td>10</td><td><strong>1.1742</strong></td><td>1.1741 ± 0.0003</td><td>+0.01 %</td><td>1.179</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="c2"><caption>Heat-transfer coefficient \(C_Q\)</caption><thead><tr><th>\(\delta\)</th><th>Mach</th><th>Boltzmann</th><th>DSMC ± standard error</th><th>difference</th><th>DSMC, Sharipov and Volkov</th></tr></thead><tbody>
+<tr><td>0.1</td><td>1</td><td><strong>0.44722</strong></td><td>0.44587 ± 0.00087</td><td>+0.30 %</td><td>0.4497</td></tr>
+<tr><td></td><td>2</td><td><strong>0.29331</strong></td><td>0.29332 ± 0.00027</td><td>0.00 %</td><td>0.2938</td></tr>
+<tr><td></td><td>5</td><td><strong>0.23517</strong></td><td>0.23541 ± 0.00005</td><td>−0.10 %</td><td>0.2352</td></tr>
+<tr><td></td><td>7</td><td><strong>0.22862</strong></td><td>0.22874 ± 0.00006</td><td>−0.05 %</td><td>—</td></tr>
+<tr><td></td><td>10</td><td><strong>0.22451</strong></td><td>0.22451 ± 0.00004</td><td>0.00 %</td><td>0.2246</td></tr>
+<tr><td>1</td><td>1</td><td><strong>0.29142</strong></td><td>0.29185 ± 0.00028</td><td>−0.15 %</td><td>0.2909</td></tr>
+<tr><td></td><td>2</td><td><strong>0.19492</strong></td><td>0.19483 ± 0.00012</td><td>+0.05 %</td><td>0.1953</td></tr>
+<tr><td></td><td>5</td><td><strong>0.16470</strong></td><td>0.16465 ± 0.00007</td><td>+0.03 %</td><td>0.1649</td></tr>
+<tr><td></td><td>7</td><td><strong>0.16322</strong></td><td>0.16316 ± 0.00005</td><td>+0.04 %</td><td>—</td></tr>
+<tr><td></td><td>10</td><td><strong>0.16283</strong></td><td>0.16286 ± 0.00005</td><td>−0.02 %</td><td>0.1633</td></tr>
+<tr><td>10</td><td>1</td><td><strong>0.09282</strong></td><td>0.09319 ± 0.00012</td><td>−0.39 %</td><td>0.09339</td></tr>
+<tr><td></td><td>2</td><td><strong>0.07642</strong></td><td>0.07641 ± 0.00007</td><td>+0.01 %</td><td>0.07696</td></tr>
+<tr><td></td><td>5</td><td><strong>0.07052</strong></td><td>0.07050 ± 0.00002</td><td>+0.03 %</td><td>0.07150</td></tr>
+<tr><td></td><td>7</td><td><strong>0.07019</strong></td><td>0.07018 ± 0.00003</td><td>+0.02 %</td><td>—</td></tr>
+<tr><td></td><td>10</td><td><strong>0.07001</strong></td><td>0.07004 ± 0.00001</td><td>−0.04 %</td><td>0.07068</td></tr>
+</tbody></table></div>
+<p class="muted">Boltzmann: extrapolated to zero cell size. Difference: Boltzmann minus DSMC of this work. Sharipov and Volkov give 0.5 % as the uncertainty of their values.</p>
+<figure><a href="fig/sph-loads.png?v=20270102s1"><img src="fig/sph-loads.png?v=20270102s1" alt="Drag and heat-transfer coefficients of the sphere against the Mach number at delta 0.1, 1 and 10: Boltzmann solution and two DSMC data sets, and below the difference of the DSMC data from the Boltzmann solution" loading="lazy"></a><figcaption>Top: the coefficients. Bottom: difference of the two DSMC data sets from the Boltzmann solution. The error bars are two standard errors of our DSMC.</figcaption></figure>
+<p>The largest differences from our DSMC are at Mach 1, where the statistical error is largest: 0.3 % in \(C_Q\) at \(\delta\) = 0.1, one and a half standard errors, and 0.4 % at \(\delta\) = 10. The second is about what remains of the cell size and the time step of that DSMC run (<a href="#checks">section 12</a>). The values of Sharipov and Volkov agree with the solution within 0.25 % in \(C_D\) and 0.6 % in \(C_Q\) at \(\delta\) = 0.1 and 1, and within 0.6 % and 1.4 % at \(\delta\) = 10.</p>
+<p>The coefficients fall with the Mach number and level off, the sooner the denser the gas. From Mach 5 to 10 \(C_D\) still falls by 9 % at \(\delta\) = 0.1, but only by 5 % at \(\delta\) = 1 and 10, and \(C_Q\) at \(\delta\) = 10 by less than 1 %.</p>
 </section>
 
-<section id="checks"><span class="step-no">5 · Checks</span>
-<h2>How the results were checked</h2>
-<p><strong>PINN</strong></p>
-<ul class="nnl">
-<li><strong>Quadrature.</strong> The discrete velocity rule reproduces the free-stream density, velocity and temperature to about 1×10<sup>−4</sup> at every Mach number, and the analytic free-molecular \(C_D\), \(C_Q\) to better than 0.01 %.</li>
-<li><strong>Discretisation of the reconstruction.</strong> More ray points, a finer velocity rule or twice the wall angles change \(C_D\) and \(C_Q\) by at most 0.15 % (Mach 10) and 0.05 % (Mach 1–5).</li>
-<li><strong>The differential equation.</strong> On the reconstructed f the residual of the kinetic equation above is 10<sup>−5</sup>–10<sup>−4</sup> (median, relative); without the curvature term it would be 0.03–0.16.</li>
-<li><strong>Cost.</strong> One Mach number: 6–30 minutes on one B200, at most 14 GB of GPU memory.</li>
-</ul>
-<p><strong>Deterministic solver</strong></p>
+<section id="surface"><span class="step-no">4 · Surface</span>
+<h2>Force and heat flux along the surface</h2>
+<figure><a href="fig/sph-surface.png?v=20270102s1"><img src="fig/sph-surface.png?v=20270102s1" alt="Axial force and heat flux along the sphere at delta 0.1, 1 and 10 and five Mach numbers, Boltzmann lines and DSMC circles, with the differences below each panel" loading="lazy"></a><figcaption>Axial force per unit area \(f_x/(\tfrac12\rho_\infty U_\infty^2)\) and heat flux \(q/(\rho_\infty U_\infty^3)\) from the front (0°) to the rear stagnation point (180°). Lines: Boltzmann solution. Circles: every fourth DSMC value. Below each panel: Boltzmann minus DSMC in per cent of the largest DSMC value. The scatter near 0° is that of DSMC, whose surface elements become small there.</figcaption></figure>
+<p>Averaged over the surface the differences are at most 0.21 % of the maximum in the force and 0.58 % in the heat flux, both at Mach 1 and \(\delta\) = 0.1, and from Mach 5 on at most 0.07 % and 0.08 %. At Mach 1 the gas behind the sphere still pushes it upstream: at the rear stagnation point \(f_x\) is −0.13, −0.21 and −0.66 at \(\delta\) = 0.1, 1 and 10. The heat flux there changes sign. At \(\delta\) = 0.1 and 1 the rear of the sphere gives heat to the gas, \(q\) = −0.012 and −0.016; at \(\delta\) = 10 it receives heat, \(q\) = 0.011.</p>
+</section>
+
+<section id="stagnation"><span class="step-no">5 · Stagnation line</span>
+<h2>From the free stream to the front of the sphere</h2>
+<figure><a href="fig/sph-stagline.png?v=20270102s1"><img src="fig/sph-stagline.png?v=20270102s1" alt="Density, velocity and temperature along the front stagnation line at delta 0.1, 1 and 10 and five Mach numbers, Boltzmann lines and DSMC circles" loading="lazy"></a><figcaption>Density, velocity and temperature along the front stagnation line against the distance from the wall. \(T_0\) is the stagnation temperature, \(T_0/T_\infty = 1+\mathrm{Ma}^2/3\). Lines: Boltzmann solution. Circles: DSMC. Both are averages within 5° of the axis.</figcaption></figure>
+<div class="scroll"><table class="peaks"><thead><tr><th>\(\delta\)</th><th>Mach</th><th>largest \(T/T_\infty\)</th><th>DSMC</th><th>distance from the wall / <em>R</em></th><th>DSMC</th><th>\(f_x\) at the front</th><th>DSMC</th><th>\(q\) at the front</th><th>DSMC</th></tr></thead><tbody>
+<tr><td>0.1</td><td>1</td><td>1.307</td><td>1.322</td><td>0.31</td><td>0.32</td><td>4.920</td><td>4.970</td><td>0.7380</td><td>0.7388</td></tr>
+<tr><td></td><td>2</td><td>1.986</td><td>1.991</td><td>0.52</td><td>0.54</td><td>3.067</td><td>3.086</td><td>0.5285</td><td>0.5316</td></tr>
+<tr><td></td><td>5</td><td>5.936</td><td>5.940</td><td>0.84</td><td>0.84</td><td>2.264</td><td>2.269</td><td>0.4670</td><td>0.4675</td></tr>
+<tr><td></td><td>7</td><td>10.08</td><td>10.07</td><td>0.92</td><td>0.92</td><td>2.139</td><td>2.137</td><td>0.4608</td><td>0.4603</td></tr>
+<tr><td></td><td>10</td><td>18.49</td><td>18.48</td><td>0.97</td><td>0.97</td><td>2.053</td><td>2.053</td><td>0.4569</td><td>0.4573</td></tr>
+<tr><td>1</td><td>1</td><td>1.262</td><td>1.262</td><td>0.36</td><td>0.37</td><td>3.838</td><td>3.844</td><td>0.4857</td><td>0.4860</td></tr>
+<tr><td></td><td>2</td><td>1.969</td><td>1.967</td><td>0.44</td><td>0.44</td><td>2.450</td><td>2.453</td><td>0.3617</td><td>0.3618</td></tr>
+<tr><td></td><td>5</td><td>6.650</td><td>6.647</td><td>0.37</td><td>0.37</td><td>2.016</td><td>2.017</td><td>0.3505</td><td>0.3506</td></tr>
+<tr><td></td><td>7</td><td>11.88</td><td>11.87</td><td>0.34</td><td>0.34</td><td>1.978</td><td>1.985</td><td>0.3545</td><td>0.3558</td></tr>
+<tr><td></td><td>10</td><td>23.01</td><td>22.97</td><td>0.31</td><td>0.32</td><td>1.962</td><td>1.962</td><td>0.3587</td><td>0.3585</td></tr>
+<tr><td>10</td><td>1</td><td>1.272</td><td>1.273</td><td>0.33</td><td>0.33</td><td>2.715</td><td>2.722</td><td>0.1607</td><td>0.1628</td></tr>
+<tr><td></td><td>2</td><td>2.183</td><td>2.181</td><td>0.28</td><td>0.28</td><td>1.986</td><td>1.986</td><td>0.1431</td><td>0.1436</td></tr>
+<tr><td></td><td>5</td><td>8.690</td><td>8.696</td><td>0.19</td><td>0.18</td><td>1.831</td><td>1.829</td><td>0.1560</td><td>0.1563</td></tr>
+<tr><td></td><td>7</td><td>16.16</td><td>16.14</td><td>0.17</td><td>0.17</td><td>1.820</td><td>1.823</td><td>0.1597</td><td>0.1610</td></tr>
+<tr><td></td><td>10</td><td>31.99</td><td>31.91</td><td>0.16</td><td>0.16</td><td>1.814</td><td>1.816</td><td>0.1627</td><td>0.1632</td></tr>
+</tbody></table></div>
+<p class="muted">The largest temperature and its place come from a smooth fit around the peak, the same for both solutions. \(f_x\) and \(q\) at the front come from a fit \(a+b\theta^2\) up to 12°, in the units of section 4.</p>
+<p>The peak temperatures agree within 0.3 %, except at \(\delta\) = 0.1 and Mach 1, where the DSMC temperature scatters by about 1 %. At Mach 10 the peak is 18.5 \(T_\infty\) at \(\delta\) = 0.1, 23.0 at \(\delta\) = 1 and 32.0 at \(\delta\) = 10, and it moves from 0.97 <em>R</em> to 0.31 and 0.16 <em>R</em> from the wall. \(T_0\) is 34.3 \(T_\infty\).</p>
+</section>
+
+<section id="d01"><span class="step-no">6 · <span style="text-transform:none">\(\delta\) = 0.1</span></span>
+<h2>Nearly free-molecular flow</h2>
+<p>The mean free path is nine radii. There is no shock. Molecules that come back from the wall meet the free stream in a wide region ahead of the sphere. The high temperature there is mostly the difference between the mean velocities of these two groups. Behind the sphere, from Mach 5 on, the gas is almost gone: on the rear axis at 1.2 <em>R</em> from the centre the density is 0.008 \(n_\infty\) at Mach 5 and 0.012 \(n_\infty\) at Mach 10.</p>
+<figure><a href="fig/sph-fields-d01.webp?v=20270102s1"><img src="fig/sph-fields-d01.webp?v=20270102s1" alt="Temperature, density and local Mach number around the sphere at delta 0.1 and Mach 1, 2, 5, 7 and 10: Boltzmann solution in the upper halves, DSMC in the lower halves" loading="lazy"></a><figcaption>Flow field at \(\delta\) = 0.1 (Kn ≈ 9). Upper halves: Boltzmann solution on 96 cells from front to rear. Lower halves: DSMC, mirrored and averaged over the same cells. Both halves use the same levels, so a contour line that crosses the axis without a step marks agreement. The density levels are uneven. White: DSMC density below 0.005 \(n_\infty\), too few molecules for a temperature. The uneven DSMC lines at Mach 1 and 2 are statistical scatter.</figcaption></figure>
+</section>
+
+<section id="d1"><span class="step-no">7 · <span style="text-transform:none">\(\delta\) = 1</span></span>
+<h2>A shock merged with the gas at the wall</h2>
+<p>The mean free path is 0.9 <em>R</em>. From Mach 5 on a thick shock fills the space in front of the sphere and has no separate layer behind it. The temperature reaches 66 % of the way from \(T_\infty\) to \(T_0\) at Mach 10. At the front of the wall the density is 35 \(n_\infty\) at Mach 10.</p>
+<figure><a href="fig/sph-fields-d1.webp?v=20270102s1"><img src="fig/sph-fields-d1.webp?v=20270102s1" alt="Temperature, density and local Mach number around the sphere at delta 1 and Mach 1, 2, 5, 7 and 10: Boltzmann solution in the upper halves, DSMC in the lower halves" loading="lazy"></a><figcaption>Flow field at \(\delta\) = 1 (Kn ≈ 0.9). Upper halves: Boltzmann solution on 96 cells from front to rear. Lower halves: DSMC, mirrored and averaged over the same cells. Both halves use the same levels, so a contour line that crosses the axis without a step marks agreement. The density levels are uneven. White: DSMC density below 0.005 \(n_\infty\).</figcaption></figure>
+</section>
+
+<section id="d10"><span class="step-no">8 · <span style="text-transform:none">\(\delta\) = 10</span></span>
+<h2>A thin bow shock and a warm wake</h2>
+<p>The mean free path is 0.09 <em>R</em>. From Mach 5 on a thin bow shock stands close to the sphere, followed by a hot layer and a cold dense layer at the wall. At Mach 10 the temperature reaches 93 % of the way from \(T_\infty\) to \(T_0\). Collisions fill the wake: on the rear axis at 1.2 <em>R</em> from the centre the density at Mach 10 is 0.13 \(n_\infty\), eleven times the value at \(\delta\) = 0.1.</p>
+<figure><a href="fig/sph-fields-d10.webp?v=20270102s1"><img src="fig/sph-fields-d10.webp?v=20270102s1" alt="Temperature, density and local Mach number around the sphere at delta 10 and Mach 1, 2, 5, 7 and 10: Boltzmann solution in the upper halves, DSMC in the lower halves" loading="lazy"></a><figcaption>Flow field at \(\delta\) = 10 (Kn ≈ 0.09). Upper halves: Boltzmann solution on 96 cells from front to rear. Lower halves: DSMC, mirrored and averaged over the same cells. Both halves use the same levels, so a contour line that crosses the axis without a step marks agreement. The density levels are uneven.</figcaption></figure>
+</section>
+
+<section id="differences"><span class="step-no">9 · Differences</span>
+<h2>Differences over the whole field</h2>
+<div class="scroll"><table class="peaks"><thead><tr><th>\(\delta\)</th><th>Mach</th><th>\(n\)</th><th>\(u_x\)</th><th>\(u_r\)</th><th>\(T\)</th><th>wall \(f_x\)</th><th>wall \(q\)</th></tr></thead><tbody>
+<tr><td>0.1</td><td>1</td><td>0.44</td><td>0.90</td><td>2.74</td><td>0.98</td><td>0.21</td><td>0.58</td></tr>
+<tr><td></td><td>2</td><td>0.24</td><td>0.72</td><td>1.93</td><td>0.91</td><td>0.21</td><td>0.28</td></tr>
+<tr><td></td><td>5</td><td>0.10</td><td>0.55</td><td>1.70</td><td>0.68</td><td>0.07</td><td>0.08</td></tr>
+<tr><td></td><td>7</td><td>0.10</td><td>0.61</td><td>1.84</td><td>0.68</td><td>0.06</td><td>0.06</td></tr>
+<tr><td></td><td>10</td><td>0.11</td><td>0.63</td><td>1.32</td><td>0.73</td><td>0.04</td><td>0.04</td></tr>
+<tr><td>1</td><td>1</td><td>0.06</td><td>0.16</td><td>0.40</td><td>0.11</td><td>0.05</td><td>0.12</td></tr>
+<tr><td></td><td>2</td><td>0.07</td><td>0.20</td><td>0.52</td><td>0.25</td><td>0.04</td><td>0.09</td></tr>
+<tr><td></td><td>5</td><td>0.03</td><td>0.24</td><td>1.01</td><td>0.37</td><td>0.04</td><td>0.05</td></tr>
+<tr><td></td><td>7</td><td>0.04</td><td>0.21</td><td>0.89</td><td>0.30</td><td>0.04</td><td>0.05</td></tr>
+<tr><td></td><td>10</td><td>0.05</td><td>0.21</td><td>0.94</td><td>0.31</td><td>0.04</td><td>0.04</td></tr>
+<tr><td>10</td><td>1</td><td>0.06</td><td>0.16</td><td>0.23</td><td>0.06</td><td>0.06</td><td>0.26</td></tr>
+<tr><td></td><td>2</td><td>0.07</td><td>0.17</td><td>0.31</td><td>0.14</td><td>0.04</td><td>0.10</td></tr>
+<tr><td></td><td>5</td><td>0.04</td><td>0.11</td><td>0.32</td><td>0.11</td><td>0.02</td><td>0.05</td></tr>
+<tr><td></td><td>7</td><td>0.03</td><td>0.11</td><td>0.37</td><td>0.13</td><td>0.03</td><td>0.07</td></tr>
+<tr><td></td><td>10</td><td>0.04</td><td>0.10</td><td>0.38</td><td>0.12</td><td>0.01</td><td>0.05</td></tr>
+</tbody></table></div>
+<p class="muted">Root-mean-square difference between the Boltzmann solution on the finest grid and DSMC in per cent of the largest DSMC value: in the plane through the axis up to 3 <em>R</em> from the centre, weighted with the area of the cells, and over the surface of the sphere.</p>
+<p>At \(\delta\) = 1 and 10 the differences are at most 0.4 % in density, axial velocity and temperature. They are largest in \(u_r\), whose maximum is small, and at \(\delta\) = 0.1, where the DSMC scatter is largest.</p>
+</section>
+
+<section id="grids"><span class="step-no">10 · Grid convergence</span>
+<h2>Refinement of the spatial grid in every case</h2>
+<div class="scroll"><table class="peaks"><thead><tr><th>\(\delta\)</th><th>Mach</th><th>\(C_D\), 48</th><th>64</th><th>96</th><th>zero cell size</th><th>\(C_Q\), 48</th><th>64</th><th>96</th><th>zero cell size</th></tr></thead><tbody>
+<tr><td>0.1</td><td>1</td><td>4.8666</td><td>4.8677</td><td>4.8682</td><td><strong>4.8685</strong></td><td>0.44708</td><td>0.44716</td><td>0.44719</td><td><strong>0.44722</strong></td></tr>
+<tr><td></td><td>2</td><td>2.9935</td><td>2.9938</td><td>2.9941</td><td><strong>2.9943</strong></td><td>0.29324</td><td>0.29326</td><td>0.29329</td><td><strong>0.29331</strong></td></tr>
+<tr><td></td><td>5</td><td>2.1542</td><td>2.1543</td><td>2.1543</td><td><strong>2.1543</strong></td><td>0.23517</td><td>0.23517</td><td>0.23517</td><td><strong>0.23517</strong></td></tr>
+<tr><td></td><td>7</td><td>2.0338</td><td>2.0338</td><td>2.0338</td><td><strong>2.0338</strong></td><td>0.22863</td><td>0.22862</td><td>0.22862</td><td><strong>0.22862</strong></td></tr>
+<tr><td></td><td>10</td><td>1.9530</td><td>1.9530</td><td>1.9530</td><td><strong>1.9530</strong></td><td>0.22452</td><td>0.22451</td><td>0.22451</td><td><strong>0.22451</strong></td></tr>
+<tr><td>1</td><td>1</td><td>3.6818</td><td>3.6815</td><td>3.6814</td><td><strong>3.6814</strong></td><td>0.29152</td><td>0.29148</td><td>0.29145</td><td><strong>0.29142</strong></td></tr>
+<tr><td></td><td>2</td><td>—</td><td>2.2737</td><td>2.2735</td><td><strong>2.2733</strong></td><td>—</td><td>0.19498</td><td>0.19495</td><td><strong>0.19492</strong></td></tr>
+<tr><td></td><td>5</td><td>1.7335</td><td>1.7334</td><td>1.7333</td><td><strong>1.7332</strong></td><td>0.16477</td><td>0.16474</td><td>0.16471</td><td><strong>0.16470</strong></td></tr>
+<tr><td></td><td>7</td><td>1.6817</td><td>1.6816</td><td>1.6816</td><td><strong>1.6815</strong></td><td>0.16329</td><td>0.16326</td><td>0.16324</td><td><strong>0.16322</strong></td></tr>
+<tr><td></td><td>10</td><td>1.6554</td><td>1.6553</td><td>1.6553</td><td><strong>1.6553</strong></td><td>0.16289</td><td>0.16286</td><td>0.16284</td><td><strong>0.16283</strong></td></tr>
+<tr><td>10</td><td>1</td><td>2.0691</td><td>2.0673</td><td>2.0661</td><td><strong>2.0652</strong></td><td>0.09293</td><td>0.09287</td><td>0.09284</td><td><strong>0.09282</strong></td></tr>
+<tr><td></td><td>2</td><td>1.5285</td><td>1.5280</td><td>1.5278</td><td><strong>1.5276</strong></td><td>0.07649</td><td>0.07645</td><td>0.07643</td><td><strong>0.07642</strong></td></tr>
+<tr><td></td><td>5</td><td>1.2363</td><td>1.2362</td><td>1.2362</td><td><strong>1.2361</strong></td><td>0.07057</td><td>0.07055</td><td>0.07053</td><td><strong>0.07052</strong></td></tr>
+<tr><td></td><td>7</td><td>1.1984</td><td>1.1983</td><td>1.1983</td><td><strong>1.1982</strong></td><td>0.07024</td><td>0.07021</td><td>0.07020</td><td><strong>0.07019</strong></td></tr>
+<tr><td></td><td>10</td><td>1.1744</td><td>1.1743</td><td>1.1742</td><td><strong>1.1742</strong></td><td>0.07006</td><td>0.07003</td><td>0.07002</td><td><strong>0.07001</strong></td></tr>
+</tbody></table></div>
+<p class="muted">Cells from the front to the rear stagnation point; the radial cells are refined with them. At \(\delta\) = 1 and Mach 2 there are two grids.</p>
+<figure><a href="fig/sph-grids.png?v=20270102s1"><img src="fig/sph-grids.png?v=20270102s1" alt="Distance of the drag and heat-transfer coefficients on 48, 64 and 96 cells from the value extrapolated to zero cell size, for all cases, with a second-order reference line" loading="lazy"></a><figcaption>Distance from the extrapolated value. The dashed line falls with \(N^{-2}\). The differences at \(\delta\) = 0.1 and Mach 5 to 10 are so small, 0.004 % and less, that the order cannot be read from them.</figcaption></figure>
+<p>On the finest grid the distance from the extrapolated value is at most 0.05 % in \(C_D\) and 0.03 % in \(C_Q\), on the coarsest 0.2 % and 0.13 %. Both are largest at \(\delta\) = 10 and Mach 1.</p>
+</section>
+
+<section id="iterations"><span class="step-no">11 · Iterations</span>
+<h2>Convergence to the steady state</h2>
+<figure><a href="fig/sph-iterations.png?v=20270102s1"><img src="fig/sph-iterations.png?v=20270102s1" alt="Distance of the drag and heat-transfer coefficients from their final values against the number of iterations for six runs that start from a uniform gas" loading="lazy"></a><figcaption>Distance of the coefficients from their final value on the finest grid, for the six runs that started from a uniform gas. Circles: first iteration with the full collision integral. Before it a cheaper relaxation term stands in for the collision integral.</figcaption></figure>
+<p>From a uniform gas to the stopping rule of section 2 the runs need 19 iterations at \(\delta\) = 0.1, 28 and 33 at \(\delta\) = 1, and 43 and 49 at \(\delta\) = 10 (Mach 7 and 10). The first 8 to 26 of them use the cheaper relaxation term as a start. The other nine runs on the finest grid started from an earlier solution and stopped by the same rule.</p>
+<figure><a href="fig/sph_gsis_convergence.png?v=20270102s1"><img src="fig/sph_gsis_convergence.png?v=20270102s1" alt="Distance of the heat-transfer coefficient from its converged value against the number of iterations, with and without the macroscopic step, for three cases" loading="lazy"></a><figcaption>Why the macroscopic step is needed: distance of \(C_Q\) from its converged value with and without it. This test was made with the relaxation term only, on 48 cells. Both ways lead to the same solution. Without the macroscopic step \(C_Q\) is still 0.4 % away after 1200 iterations at \(\delta\) = 10 and Mach 1.</figcaption></figure>
+</section>
+
+<section id="checks"><span class="step-no">12 · Checks and limits</span>
+<h2>How the results were checked and what is not settled</h2>
+<h3 class="nn">Boltzmann solution</h3>
 <ul class="nnl">
 <li><strong>Exact limit.</strong> With almost no collisions (\(\delta\) = 10<sup>−5</sup>) the solver gives the analytic free-molecular \(C_D\) and \(C_Q\) within 0.05 % on the coarsest grid.</li>
-<li><strong>Grids.</strong> At Mach 10 (\(\delta\) = 1 and 10) a finer velocity grid, more directions, and larger and finer velocity cubes each change the loads by at most 0.07 %; at Mach 1 (\(\delta\) = 10) by at most 0.02 %. At Mach 1 and \(\delta\) = 10 the outer radius matters most: with the free stream at 12 R instead of 40 R, \(C_D\) is 1.4 % lower and \(C_Q\) 0.5 % higher. Between 40 R and 80 R they change by 0.001 % and 0.02 %.</li>
-<li><strong>Independent integration.</strong> The distribution function at the wall was also computed without the spatial scheme, by integrating the collision terms along straight lines through the flow. At Mach 5 (\(\delta\) = 1 and 10) and at Mach 1 and 2 (\(\delta\) = 10) the two values of \(C_D\) and \(C_Q\) agree within 0.07 % and 0.13 %.</li>
-<li><strong>Cost.</strong> Starting from a uniform gas, the finest grid takes 19 to 49 iterations and 9 to 39 minutes on one GPU (NVIDIA B200 or RTX PRO 6000); the first 6 to 26 iterations use the collision term of the S-model, which costs little. The largest case, Mach 10 at \(\delta\) = 10, takes 98 GB of GPU memory, 87 GB of it for arrays.</li>
-<li><strong>Cells at the wall.</strong> Molecules that leave the wall at a small angle to it are not resolved in the first one or two cells, so density and temperature are less accurate there. At Mach 10 and \(\delta\) = 0.1 the density at 0.006 R from the wall is about 6 % below DSMC, at \(\delta\) = 1 it differs by up to 2 %. In free-molecular flow, where the exact profile is known, the first cell shows an error of the same sign and size. Farther than 0.03 R from the wall, density and temperature on the front axis differ from DSMC by at most 0.4 % on average, and by 1.5 % at \(\delta\) = 0.1 and Mach 1 and 2, where the DSMC noise is largest. The force and the heat flux on the wall do not show this error.</li>
-<li><strong>Behind the sphere.</strong> At \(\delta\) = 0.1 and high Mach number the nearly empty region behind the sphere has a sharp edge, and the finite-volume scheme smears it. Within 5° of the rear axis, 0.5 to 6 R behind the sphere, the density on the finest grid is up to 16 % above DSMC at \(\delta\) = 0.1 (Mach 10), up to 4 % at \(\delta\) = 1 and up to 1 % at \(\delta\) = 10. On the grid of 64 cells the largest value is 29 %, about twice as much. At \(\delta\) = 0.1 and Mach 5 to 10 the density there is 0.04 to 0.6 \(n_\infty\). Without collisions the exact field is known, and the scheme shows the same excess there: at Mach 2 on 48 cells the density in this region is 0.005 to 0.014 \(n_\infty\) above the exact value, and at \(\delta\) = 0.1 it is 0.004 to 0.015 \(n_\infty\) above DSMC. The loads are not affected.</li>
-<li><strong>Bow shock downstream.</strong> At \(\delta\) = 10 and Mach 5 to 10 the bow shock is thin. Ahead of the sphere it is resolved, but 2 to 4 R downstream of the centre the radial cells of the finest grid are 2 to 4 local mean free paths long, and the peak density is up to 4 % (Mach 5), 6 % (Mach 7) and 10 % (Mach 10) below DSMC. It rises as the grid is refined: at Mach 10, 4 R downstream, it is 1.65, 1.71 and 1.85 \(n_\infty\) on 48, 64 and 96 cells, against 2.05 in DSMC, whose cells are 1.8 mean free paths long there. The flow there is supersonic, so the sphere does not feel this error.</li>
+<li><strong>Velocity grid, directions, cubes.</strong> At Mach 10 (\(\delta\) = 1 and 10) a finer velocity grid, more directions, and larger and finer velocity cubes each change the coefficients by at most 0.07 %; at Mach 1 (\(\delta\) = 10) by at most 0.02 %.</li>
+<li><strong>Outer boundary.</strong> It matters most at Mach 1 and \(\delta\) = 10: with the free stream at 12 <em>R</em> instead of 40 <em>R</em>, \(C_D\) is 1.4 % lower and \(C_Q\) 0.5 % higher. Between 40 <em>R</em> and 80 <em>R</em> they change by 0.001 % and 0.02 %.</li>
+<li><strong>Integration along straight lines.</strong> The distribution function at the wall was also computed without the spatial scheme, by integrating the collision terms along straight lines through the flow. At Mach 5 (\(\delta\) = 1 and 10) and at Mach 1 and 2 (\(\delta\) = 10) the two values of \(C_D\) and \(C_Q\) agree within 0.07 % and 0.13 %.</li>
+<li><strong>Cells at the wall.</strong> Molecules that leave the wall at a small angle to it are not resolved in the first one or two cells. In the first cell the density on the front axis differs from DSMC by up to 4 %. In free-molecular flow, where the exact profile is known, the first cell shows an error of the same kind. Farther than 0.03 <em>R</em> from the wall, density and temperature on the front axis differ from DSMC by at most 0.5 % on average, and by 1.5 % at \(\delta\) = 0.1 and Mach 1 and 2, where the scatter is largest. Force and heat flux on the wall do not show this error.</li>
+<li><strong>Behind the sphere.</strong> At \(\delta\) = 0.1 and high Mach number the nearly empty region behind the sphere has a sharp edge, and the finite volumes smear it. Within 5° of the rear axis, 0.5 to 6 <em>R</em> behind the sphere, the density is up to 16 % above DSMC at \(\delta\) = 0.1, up to 7 % at \(\delta\) = 1 and up to 1.5 % at \(\delta\) = 10 (Mach 5 to 10). On 64 cells the largest value is about twice as high. The coefficients are not affected.</li>
+<li><strong>Bow shock downstream.</strong> At \(\delta\) = 10 and Mach 5 to 10 the bow shock is resolved ahead of the sphere. From 2 to 4 <em>R</em> downstream of the centre the radial cells are 2 to 4 local mean free paths long, and the peak density is up to 4 % (Mach 5), 6 % (Mach 7) and 10 % (Mach 10) below DSMC. It rises as the grid is refined. The flow there is supersonic, so the sphere does not feel this error.</li>
+<li><strong>Cost.</strong> From a uniform gas the finest grid takes 9 to 39 minutes on one GPU (NVIDIA B200 or RTX PRO 6000). The largest case, Mach 10 at \(\delta\) = 10, takes 98 GB of GPU memory.</li>
 </ul>
-<p><strong>DSMC</strong></p>
+<h3 class="nn">DSMC reference</h3>
 <ul class="nnl">
-<li><strong>Exact limit.</strong> At Mach 10 and almost without collisions our DSMC gives the analytic free-molecular \(C_D\) and \(C_Q\) within 0.1 %, and the density on the front axis within 0.3 % between 0.01 R and 10 R from the wall.</li>
-<li><strong>Cells and particles.</strong> The cells ahead of the sphere are at most 0.9 local mean free paths long: down to 0.0025 R at Mach 5 and 0.00125 R at Mach 7 and 10 (\(\delta\) = 10). Around the sphere, up to 4 R from its centre, they are at most 1.0 mean free paths long. At Mach 2 to 10 only the tail of the bow shock farther downstream has larger cells; the flow there is supersonic and does not influence the sphere. The cells at Mach 1 are described below. 2 to 16 million particles, with cell weights proportional to r and to the cell length. The time step is at most 0.3 local mean collision times. Collision partners are chosen at random in the cell. The nearest-partner option of SPARTA is not used: together with cell weights, which copy particles, it lowered the heat flux between two parallel plates by 2.2 %.</li>
-<li><strong>Temperature of a cell.</strong> SPARTA takes the thermal energy about the mean velocity of the same samples, so the temperature is too low where few independent molecules cross a cell. At \(\delta\) = 0.1 this lowered it by about 4 % on the front axis (Mach 1) and by up to 40 % close to the wall behind the sphere. We take the thermal energy about the mean velocity of all averaging windows, smoothed over neighbouring cells; the energy of the azimuthal motion comes from additional runs that store the total kinetic energy. Behind the sphere, within 30° of the rear axis and from 0.02 R off the wall, the temperature then agrees with the deterministic solution within 1.2 % at Mach 1 and 2. From Mach 5 on the difference is up to 3.1 % within 0.1 R of the wall, where the gas is thinnest, and at most 1.7 % farther away. With 48 instead of 96 cells in the solver these two values are 6.7 % and 4.2 %, so a good part of the difference comes from its cells.</li>
-<li><strong>Mach 1 at \(\delta\) = 10.</strong> Here the loads depend on the flow up to about 20 R away, and three details matter. <em>Cells far from the sphere:</em> collisions between molecules at different places in a cell raise the viscosity, by about 0.11 (cell size / mean free path)<sup>2</sup> when the cell is not longer than the mean free path. With cells of 7 mean free paths beyond 6 R, \(C_D\) was 1.2 % lower and \(C_Q\) about 1 % higher than in the deterministic solution, although the cells near the sphere were small. The S-model solver with the same extra viscosity shows the same trend. <em>Start-up:</em> the flow becomes steady slowly after a uniform start. In a Navier–Stokes solution in time, \(C_D\) is 0.8 % too low at the time 90 \(R/v_\infty\), 0.3 % at 150, and within 0.05 % of its final value from 200 on. <em>Time step:</em> with a step of 0.4 local mean collision times at the front, and about 20 molecules in a cell there, \(C_Q\) was 0.8 % higher. Between two parallel plates this step raises the heat flux by 1.3 %, and half of it by 0.2 %. The runs used here have the free stream at 30 R, cells of at most 0.9 mean free paths up to 16 R and 1.8 up to 22 R, a time step of at most 0.2 local mean collision times, and averages from 198 \(R/v_\infty\) on. Their \(C_Q\) is 0.4 ± 0.1 % above the deterministic value. About as much is expected from what is left of the two errors: 0.2 % from the cells, according to the S-model solver with the extra viscosity, and 0.2 % from the time step.</li>
-<li><strong>What changed.</strong> The comparison with the deterministic solution showed three errors in our first DSMC runs of December 13, which are replaced here. SPARTA spreads the particles of an inflow cell uniformly in r instead of in proportion to r. With cells of 0.32 R this put too much gas near the axis ahead of the sphere, most at Mach 10: 6 to 7 % at a distance of 8 R and about 2 % at 4 R (\(\delta\) = 0.1 and 1). The new runs have fine inflow cells near the axis. At \(\delta\) = 10 and Mach 5 to 10 the cells in front of the sphere were 1.9 to 3.1 local mean free paths long at the wall. At Mach 1 and \(\delta\) = 10 the free-stream boundary at 12 R was too close. Together these errors reached 1.0 % in \(C_D\) and 1.8 % in \(C_Q\).</li>
+<li><strong>Exact limit.</strong> At Mach 10 and almost without collisions our DSMC gives the analytic free-molecular \(C_D\) and \(C_Q\) within 0.1 %, and the density on the front axis within 0.3 % between 0.01 <em>R</em> and 10 <em>R</em> from the wall.</li>
+<li><strong>Cells and time step.</strong> The cells ahead of the sphere are at most 0.9 local mean free paths long, down to 0.00125 <em>R</em> at Mach 7 and 10 (\(\delta\) = 10), and at most 1.0 up to 4 <em>R</em> from the centre. At Mach 2 to 10 only the tail of the bow shock farther downstream has larger cells. The time step is at most 0.3 local mean collision times. Cell weights are proportional to \(r\) and to the cell length. Collision partners are chosen at random in the cell. The nearest-partner option of SPARTA is not used: together with cell weights, which copy particles, it lowered the heat flux between two parallel plates by 2.2 %.</li>
+<li><strong>Temperature of a cell.</strong> SPARTA takes the thermal energy about the mean velocity of the same samples, so the temperature is too low where few independent molecules cross a cell. At \(\delta\) = 0.1 this lowered it by about 4 % on the front axis (Mach 1) and by up to 40 % close to the wall behind the sphere. We take the thermal energy about the mean velocity of all averaging windows, smoothed over neighbouring cells; the energy of the azimuthal motion comes from additional runs that store the total kinetic energy.</li>
+<li><strong>Mach 1 at \(\delta\) = 10.</strong> Here the loads depend on the flow up to about 20 <em>R</em> away. Collisions between molecules at different places in a cell raise the viscosity: with cells of 7 mean free paths beyond 6 <em>R</em>, \(C_D\) was 1.2 % lower and \(C_Q\) about 1 % higher. The flow becomes steady slowly after a uniform start, within 0.05 % from the time 200 \(R/v_\infty\) on. With a time step of 0.4 local mean collision times at the front \(C_Q\) was 0.8 % higher. The runs used here have the free stream at 30 <em>R</em>, cells of at most 0.9 mean free paths up to 16 <em>R</em> and 1.8 up to 22 <em>R</em>, a time step of at most 0.2 local mean collision times, and averages from 198 \(R/v_\infty\) on. About 0.2 % in \(C_Q\) is expected from what is left of each of the two errors, cells and time step. Together this is the 0.4 % difference in section 3.</li>
+<li><strong>Inflow.</strong> SPARTA spreads the particles of an inflow cell uniformly in \(r\) instead of in proportion to \(r\). With inflow cells of 0.32 <em>R</em> this put 6 to 7 % too much gas near the axis 8 <em>R</em> ahead of the sphere at Mach 10. All runs used here have fine inflow cells near the axis.</li>
 </ul>
+</section>
+
+<section id="data"><span class="step-no">13 · Data</span>
+<h2>Download and compare</h2>
+<div class="scroll"><table class="dl"><thead><tr><th>\(\delta\)</th><th>Wall</th><th>Stagnation line</th><th>Fields, one CSV file per Mach number</th><th>Interactive comparison</th></tr></thead><tbody>
+<tr><td>0.1</td><td><a href="data/sph-wall-d01.csv?v=20270102s1" download>force and heat flux</a> <span class="muted">(33 kB)</span></td><td><a href="data/sph-stagline-d01.csv?v=20270102s1" download>density, velocity, temperature</a> <span class="muted">(36 kB)</span></td><td><a href="data/sph-fields-d01.zip?v=20270102s1" download>density, velocity, temperature</a> <span class="muted">(1.5 MB)</span></td><td>Mach <a href="../benchmark/#sph_hs_d01_m1">1</a>, <a href="../benchmark/#sph_hs_d01_m2">2</a>, <a href="../benchmark/#sph_hs_d01_m5">5</a>, <a href="../benchmark/#sph_hs_d01_m7">7</a>, <a href="../benchmark/#sph_hs_d01_m10">10</a></td></tr>
+<tr><td>1</td><td><a href="data/sph-wall-d1.csv?v=20270102s1" download>force and heat flux</a> <span class="muted">(33 kB)</span></td><td><a href="data/sph-stagline-d1.csv?v=20270102s1" download>density, velocity, temperature</a> <span class="muted">(34 kB)</span></td><td><a href="data/sph-fields-d1.zip?v=20270102s1" download>density, velocity, temperature</a> <span class="muted">(1.4 MB)</span></td><td>Mach <a href="../benchmark/#sph_hs_d1_m1">1</a>, <a href="../benchmark/#sph_hs_d1_m2">2</a>, <a href="../benchmark/#sph_hs_d1_m5">5</a>, <a href="../benchmark/#sph_hs_d1_m7">7</a>, <a href="../benchmark/#sph_hs_d1_m10">10</a></td></tr>
+<tr><td>10</td><td><a href="data/sph-wall-d10.csv?v=20270102s1" download>force and heat flux</a> <span class="muted">(33 kB)</span></td><td><a href="data/sph-stagline-d10.csv?v=20270102s1" download>density, velocity, temperature</a> <span class="muted">(35 kB)</span></td><td><a href="data/sph-fields-d10.zip?v=20270102s1" download>density, velocity, temperature</a> <span class="muted">(1.6 MB)</span></td><td>Mach <a href="../benchmark/#sph_hs_d10_m1">1</a>, <a href="../benchmark/#sph_hs_d10_m2">2</a>, <a href="../benchmark/#sph_hs_d10_m5">5</a>, <a href="../benchmark/#sph_hs_d10_m7">7</a>, <a href="../benchmark/#sph_hs_d10_m10">10</a></td></tr>
+</tbody></table></div>
+<p class="muted">CSV with Boltzmann solution and DSMC in every file; units in the header. The field files hold the cell averages of the finest grid and DSMC averaged over the same cells, interpolated where fewer than four DSMC cells lie in a cell. Mach 10 flow past a cylinder with three deterministic methods: <a href="../cylinder/">Cylinder</a>. Normal shocks: <a href="../shocks/">Shocks</a>.</p>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
