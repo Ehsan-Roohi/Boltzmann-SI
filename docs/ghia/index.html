@@ -7,11 +7,11 @@
 <meta name="description" content="Explore RaySpec solutions of the lid-driven square cavity from Re = 100 to 10,000. Compare velocity, pressure and vorticity, inspect the corner vortices and watch the unsteady flow.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/ghia/">
 <link rel="icon" href="../assets/icon.svg">
-<link rel="stylesheet" href="ghia.css?v=vortices10">
+<link rel="stylesheet" href="ghia.css?v=start1">
 <link rel="stylesheet" href="../assets/support-nav.css?v=20261231b">
 <script defer src="../assets/site-nav.js"></script>
 <script defer src="../assets/search.js"></script>
-<script defer src="ghia.js?v=fields2"></script>
+<script defer src="ghia.js?v=start1"></script>
 </head>
 <body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
@@ -185,7 +185,7 @@
 </div>
 <figcaption>
 <div><h2>Re = 10,000 &nbsp;·&nbsp; Unsteady at <i>tU/L</i> = 100</h2><p>This is a single instant at tU/L = 100. The symbols represent a steady solution. The diamond marks the tabulated value at y/L = 0.5.</p></div>
-<div class="meta">129 × 129 stations &nbsp;·&nbsp; Kn ≈ 0.00000889<br><a href="re10000-fields.webp">Velocity and temperature maps ↗</a><br><a href="#motion">Watch the 36-second film ↓</a><br><a href="re10000-history.webp">Energy and velocity histories ↗</a></div>
+<div class="meta">129 × 129 stations &nbsp;·&nbsp; Kn ≈ 0.00000889<br><a href="re10000-fields.webp">Velocity and temperature maps ↗</a><br><a href="#same-start">Navier–Stokes from the same start ↓</a><br><a href="#motion">Watch the 36-second film ↓</a><br><a href="re10000-history.webp">Energy and velocity histories ↗</a></div>
 </figcaption>
 </figure>
 <div class="compare">
@@ -214,7 +214,7 @@
 </details>
 <details class="notes offsets">
 <summary>Why do the contours differ? · 20 saved fields</summary>
-<p>The overlay preserves both sets of coordinates. RaySpec models a gas at finite Mach number with diffuse walls on 129² stations. The incompressible Navier–Stokes reference uses no slip and 512² cells. Besides these differences, the gas flow changes with time.</p>
+<p>The overlay preserves both sets of coordinates. RaySpec models a gas at finite Mach number with diffuse walls on 129² stations. The incompressible Navier–Stokes reference uses no slip and 512² cells. Besides these differences, the gas flow changes with time. The comparison with a Navier–Stokes flow that also changes with time follows <a href="#same-start">below</a>.</p>
 <table>
 <caption>Distance between the strongest positive streamfunction peaks and the steady 512² reference, as a percentage of cavity width <i>L</i></caption>
 <thead><tr><th scope="col">Comparison</th><th scope="col">Upper left</th><th scope="col">Lower left</th><th scope="col">Lower right</th></tr></thead>
@@ -229,6 +229,33 @@
 <p>The maps are five lid travel times apart, too far apart to follow a full oscillation. Where a vortex splits, the strongest peak can switch lobes. The markers show positions at sampled times.</p>
 <p>Doubling the display grid from 513 to 1,025 nodes per side shifted the three peaks in the last snapshot by at most 0.015% of <i>L</i>. This checks the reconstruction. It does not measure the accuracy of the simulation grid.</p>
 </details>
+<div class="compare" id="same-start">
+<h3>Navier–Stokes from the same start</h3>
+<p class="sub">The comparisons above set one instant of a moving flow beside a steady solution. Here both flows move. A second, independent program solves the time-dependent Navier–Stokes equations from the same initial velocity, on 384² and 576² cells. At this small Knudsen number it should give the same flow as RaySpec.</p>
+<div class="pair" style="grid-template-columns:1fr"><a href="re10000-control.webp"><picture><source media="(max-width:600px)" srcset="re10000-control-phone.webp" width="930" height="1440"><img src="re10000-control.webp" width="1680" height="765" loading="lazy" alt="Kinetic energy and oscillation at Re = 10,000. By tU/L = 100 the kinetic energy has fallen by 2.5% in RaySpec, by 1.6% in Navier–Stokes from the same start and by 1.3% without the added mode. RaySpec and Navier–Stokes from the same start both oscillate with periods of 2.3 and 1.4 L/U. The third period of Navier–Stokes, 1.6 L/U, is only weak in RaySpec. Without the added mode it is the strongest."></picture></a></div>
+<p class="sub">The first graph shows the kinetic energy since the start. The second shows with which periods the velocity oscillates at three points of the cavity between <i>tU/L</i> = 50 and 100, and how strongly. The red lines are Navier–Stokes on 576² cells. The green lines are Navier–Stokes on 384² cells without the oscillation that was added to the start.</p>
+<p><strong>The periods agree.</strong> Both flows oscillate with periods of 2.3 and 1.4 <i>L/U</i>. Those of RaySpec are about 1% longer. Navier–Stokes has a third one, 1.6 <i>L/U</i>. RaySpec shows only a weak oscillation near it, three to four times weaker.</p>
+<p><strong>RaySpec loses energy too fast.</strong> By <i>tU/L</i> = 100 the kinetic energy has fallen by 1.6% in Navier–Stokes and by 2.5% in RaySpec. The gap opens during the first 60 <i>L/U</i> and then stays. The mean velocities of RaySpec are 0.4 to 1.0% low at their extremes. The likely cause is its resolution, 129² stations and time steps of 0.05 <i>L/U</i>. No finer RaySpec run has tested this yet.</p>
+<p><strong>The start decides which oscillation appears.</strong> The period of 2.3 <i>L/U</i> is that of the mode added to the start. Without it, Navier–Stokes (384² cells, up to <i>tU/L</i> = 100) finds a period of 1.63 <i>L/U</i>. <a href="https://doi.org/10.1016/j.compfluid.2004.12.004">Bruneau and Saad (2006)</a> found 1.64.</p>
+<p><strong>In the end two periods remain.</strong> At <i>tU/L</i> = 100 neither flow has settled, so Navier–Stokes was continued. The oscillation with a period of 1.6 <i>L/U</i> dies out, on the finer grid a little later. The periods 2.28 and 1.41 <i>L/U</i> stay, on both grids within 0.2%. RaySpec has the same two, 2.29 and 1.42. On 384² cells the energy settles at <i>tU/L</i> = 700, 2.75% below its first value, and stays there to the end of the run at 1500. On 576² cells the run ends at 715. The energy is then 2.63% below its first value and still falls slightly. RaySpec ended at <i>tU/L</i> = 100, so it is not known where its energy would settle.</p>
+<div class="pair" style="grid-template-columns:1fr"><a href="re10000-long.webp"><picture><source media="(max-width:600px)" srcset="re10000-long-phone.webp" width="930" height="1440"><img src="re10000-long.webp" width="1680" height="765" loading="lazy" alt="Navier–Stokes at Re = 10,000 over a long time. The kinetic energy falls more and more slowly. On 384² cells it stays 2.75% below its first value from tU/L = 700 on. The oscillation with a period of 1.63 L/U fades to zero by about tU/L = 400 to 500, the one of 1.41 grows and the one of 2.28 keeps its strength."></picture></a></div>
+<p class="sub">The first graph shows the kinetic energy, the second the strength of each oscillation in Navier–Stokes, measured over 100 <i>L/U</i> at a time. Solid lines are 384² cells, dashed lines 576² cells.</p>
+<p><strong>So this is a regular unsteady flow, not turbulence.</strong> Two periods and their combinations describe it.</p>
+<details class="notes" open><summary>The numbers side by side</summary>
+<table class="tight"><caption>Re = 10,000 from the same start. The velocities are means over <i>tU/L</i> = 50 to 100.</caption>
+<thead><tr><th scope="col"></th><th scope="col">RaySpec</th><th scope="col">Navier–Stokes 576²</th><th scope="col">Navier–Stokes 384²</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kinetic energy, change to <i>tU/L</i> = 100</th><td>−2.53%</td><td>−1.60%</td><td>−1.66%</td></tr>
+<tr><th scope="row">Lowest <i>u/U</i> at <i>x/L</i> = 0.5</th><td>−0.4491</td><td>−0.4537</td><td>−0.4534</td></tr>
+<tr><th scope="row">Highest <i>v/U</i> at <i>y/L</i> = 0.5</th><td>0.4519</td><td>0.4550</td><td>0.4545</td></tr>
+<tr><th scope="row">Lowest <i>v/U</i> at <i>y/L</i> = 0.5</th><td>−0.5753</td><td>−0.5777</td><td>−0.5774</td></tr>
+<tr><th scope="row">First period, <i>L/U</i></th><td>2.29</td><td>2.27</td><td>2.27</td></tr>
+<tr><th scope="row">Second period, <i>L/U</i></th><td>1.42</td><td>1.41</td><td>1.41</td></tr>
+<tr><th scope="row">Third period, <i>L/U</i></th><td>1.65, weak</td><td>1.62</td><td>1.63</td></tr>
+</tbody></table>
+<p>The Navier–Stokes program uses staggered cells clustered at the walls, central differences that conserve kinetic energy, and a fourth-order Runge–Kutta method with an exact projection. At Re = 1,000 and 192² cells it is within 0.001<i>U</i> of the benchmark of <a href="https://doi.org/10.1016/S0045-7930(98)00002-4">Botella and Peyret (1998)</a>. The mean values of RaySpec come from ten stored fields, 5 <i>L/U</i> apart.</p>
+</details>
+</div>
 <div class="motion" id="motion">
 <h3>Watch the oscillations at Re = 10,000</h3>
 <p class="sub" id="movie-note">Watch the upper left and the bottom wall as the vorticity shifts. At 00:20 the film follows the gas velocity at point B, one tenth of a cavity width below the lid. Its vertical component peaks roughly every 2.3 <i>L/U</i> over the last 20 time units.</p>
@@ -260,7 +287,7 @@
 <tr><th scope="row">10,000</th><td>129²</td><td>24</td><td>80</td><td>24³</td></tr>
 </tbody></table>
 <p>At Re = 100, 400, 1,000, 3,200 and 5,000 the solver evaluated the full collision integral 10, 8, 8, 7 and 10 times, respectively. The final scaled changes ranged from 2.66 × 10⁻⁸ to 4.54 × 10⁻⁷. These changes measure iteration progress. The grid comparison below addresses a separate source of uncertainty.</p>
-<p>At Re = 10,000 the initial state combines a steady Navier–Stokes solution with its least stable mode, scaled to a peak perturbation of 0.02<i>U</i>. A second-order backward difference (BDF2) uses two previous distributions. Each step starts from <i>2fⁿ − fⁿ⁻¹</i> and applies two full collision evaluations with corrections. The run covers 2,000 steps of 0.05 <i>L/U</i>.</p>
+<p>At Re = 10,000 the initial state combines a steady Navier–Stokes solution with one of its unstable modes (period 2.26 <i>L/U</i>), scaled to a peak perturbation of 0.02<i>U</i>. A second-order backward difference (BDF2) uses two previous distributions. Each step starts from <i>2fⁿ − fⁿ⁻¹</i> and applies two full collision evaluations with corrections. The run covers 2,000 steps of 0.05 <i>L/U</i>.</p>
 <p>The independent FlowMLLab reference does not enter the kinetic iteration.</p>
 </details>
 <p><a href="../theory/methods/rayspec/#ghia">More on RaySpec and convergence →</a></p>

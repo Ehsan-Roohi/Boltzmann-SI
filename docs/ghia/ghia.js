@@ -2,7 +2,7 @@
   const links = [...document.querySelectorAll('.choose a')];
   const cases = [...document.querySelectorAll('#cases .result')];
   function select(id) {
-    if (id === 'motion') id = 're10000';
+    if (id === 'motion' || id === 'same-start') id = 're10000';
     const active = cases.find(el => el.id === id) || document.getElementById('re1000');
     for (const fig of cases) {
       fig.hidden = fig !== active;
@@ -21,8 +21,8 @@
     try { history.replaceState(null, '', link.hash); } catch {}
   }));
   window.addEventListener('hashchange', () => {
-    if (/^#(?:re\d+|motion)$/.test(location.hash)) select(location.hash.slice(1));
+    if (/^#(?:re\d+|motion|same-start)$/.test(location.hash)) select(location.hash.slice(1));
   });
   select(location.hash.slice(1));
-  if (location.hash === '#motion') document.getElementById('motion').scrollIntoView();
+  if (/^#(?:motion|same-start)$/.test(location.hash)) document.querySelector(location.hash).scrollIntoView();
 })();

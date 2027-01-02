@@ -88,3 +88,4 @@ summary{cursor:pointer;font-weight:600;line-height:1.5}
 .show-rs:checked~.keys span:first-child,.show-ref:checked~.keys span:last-child,.show-both:checked~.keys span{display:inline}
 .peak-map img{display:block;width:100%;height:auto;cursor:zoom-in}
 @media(max-width:440px){.layers>label{margin-right:0;padding:10px 6px;font-size:.785rem}}
+.notes .tight td{white-space:nowrap}.notes .tight th{overflow-wrap:normal}
