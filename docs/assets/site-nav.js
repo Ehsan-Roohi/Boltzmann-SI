@@ -8,6 +8,13 @@
     ghia.textContent = 'Ghia cavity';
     cavity.before(ghia);
   }
+  const moments = nav.querySelector('a[href$="moments/"]');
+  if (moments && !nav.querySelector('a[href$="collision-disk/"]')) {
+    const disk = document.createElement('a');
+    disk.href = new URL('../collision-disk/', moments.href).href;
+    disk.textContent = 'Compensated collision disk';
+    moments.after(disk);
+  }
   const toggle = nav.querySelector('.si-toggle');
   const items = Array.from(nav.querySelectorAll('details'));
   const narrow = matchMedia('(max-width:850px)');

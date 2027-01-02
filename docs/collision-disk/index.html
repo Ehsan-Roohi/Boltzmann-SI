@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One event with one angle replaces all distant encounters in DSMC with Lennard-Jones and ab initio potentials. A film, results for argon and for a helium-argon shock, and the limits.">
+<link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/collision-disk/">
+<title>Compensated Collision Disk for DSMC | Boltzmann-SI</title>
+<style>
+:root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;--blue:#2b6cb0;--orange:#c0502a;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,5vw,86px)}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}header img{display:block;width:clamp(200px,22vw,260px);height:auto}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,36px);font-weight:550;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--wine)}
+h1{font-family:"Baskerville","Georgia",serif;font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.04em;font-weight:500;line-height:1.02;margin:clamp(24px,3vw,44px) 0 14px;text-wrap:balance}
+.lede{color:var(--muted);line-height:1.55;max-width:74ch;font-size:clamp(1rem,1.2vw,1.12rem);margin:0 0 28px}
+section{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.5rem,2.4vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h2 .n{font:500 .9rem/1 Inter,"Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px;vertical-align:4px}
+p{line-height:1.6;max-width:76ch;margin:0 0 12px}.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding-block:22px 32px;font-size:.9rem;color:var(--muted)}
+figure{max-width:975px;margin:20px 0 12px;border:1px solid var(--line);background:#fff;padding:clamp(8px,1.4vw,18px);border-radius:3px}
+/* The subtitles are in the picture, at its lower edge. The strip of 60 px below the picture is for the controls of the player, so that they do not cover the text. */
+figure{container-type:inline-size}figure video{display:block;width:100%;height:auto;height:calc(56.25cqw + 60px);object-fit:contain;object-position:50% 0;background:#fff}figure video:fullscreen{object-position:50% 50%;background:#000}
+figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;padding-top:8px}figcaption b{color:var(--wine)}
+.byline{color:var(--wine);margin:18px 0}.minor{font-size:.92rem;color:var(--muted)}
+main a:hover{color:var(--wine)}
+.scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;min-width:600px;max-width:900px}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:.92rem;line-height:1.5}th{color:var(--muted);font-weight:600}td:nth-child(n+2){white-space:nowrap}td:first-child{min-width:190px}
+@media(max-width:680px){header{min-height:72px;flex-wrap:wrap;padding-block:10px}nav{font-size:.85rem}footer{flex-wrap:wrap}}
+@media(max-width:680px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}nav[aria-label="Main"] a{white-space:nowrap}}
+/* nav-fit: menu items never break inside; if the menu does not fit beside the logo it moves whole to a row below */
+header{flex-wrap:wrap;row-gap:6px}
+nav[aria-label="Main"]{flex-wrap:wrap;row-gap:6px;gap:clamp(14px,1.6vw,26px)}
+nav[aria-label="Main"] a{white-space:nowrap}
+@media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
+</style>
+<link rel="stylesheet" href="../assets/method.css">
+<style>.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.dd>button::after{content:" ▾";font-size:.8em}.dd.cur>button{color:var(--wine)}
+.dd-menu{display:none;position:absolute;left:-14px;top:100%;z-index:50;background:#fff;border:1px solid var(--line,#ced7d4);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 0;min-width:220px}
+.dd-menu a{display:block;padding:7px 16px;white-space:nowrap;text-decoration:none}.dd-menu a:hover{background:#f4f6f4;text-decoration:none}.dd-menu a[aria-current]{color:var(--wine)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.dd-menu.dd-r{left:auto;right:-14px}@media(max-width:700px){.dd-menu.dd-r{position:fixed;left:12px;right:12px;top:auto;margin-top:1.7em;min-width:0}.dd-menu.dd-r a{white-space:normal}}</style>
+
+<style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
+<link rel="stylesheet" href="../assets/support-nav.css?v=20261231b"><script defer src="../assets/site-nav.js"></script>
+<script defer src="../assets/search.js"></script>
+</head><body>
+<header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
+<a href="../">Home</a>
+<details><summary>Research</summary><div class="si-panel si-wide"><div><strong>Foundations</strong><a href="../method/">Method overview</a><a href="../theory/">Kinetic theory</a><a href="../rarefied/">Rarefied gas dynamics</a><a href="../two-phase/">Two-phase flow and cavitation</a><a href="../les/">LES and subgrid-scale models</a><a href="../visualizing-kinetic-theory/">Visualizing kinetic theory</a><a href="../molecular-universe/">The molecular universe</a><a href="../theory/methods/">Solver overview</a></div><div><strong>Numerical methods</strong><a href="../theory/methods/dvm/">Discrete velocities</a><a href="../theory/methods/fast-spectral/">Fast spectral</a><a href="../theory/methods/dg/">Discontinuous Galerkin</a><a href="../theory/methods/projection/">Conservative projection</a><a href="../theory/methods/rayspec/">RaySpec</a><a href="../theory/methods/pinn/">Ray-PINN</a><a href="../theory/methods/dsmc/">DSMC</a></div></div></details>
+<details class="si-current"><summary>Discoveries</summary><div class="si-panel si-wide"><div><strong>Flow physics</strong><a href="../turbulence/">Turbulence</a><a href="../shocks/">Shocks</a><a href="../benchmark/shock-tube/">Shock tube</a><a href="../cavity/">Rarefied cavity</a><a href="../deep-cavity/">Deep cavity PINNs</a><a href="../thermal-creep/">Thermal creep</a><a href="../cold-to-hot/">Cold to hot</a></div><div><strong>Cases and models</strong><a href="../cylinder/">Cylinder</a><a href="../sphere/">Sphere</a><a href="../step/">Backward-facing step</a><a href="../ramp/">Choked ramp channel</a><a href="../radiometer/">Crookes radiometer</a><a href="../boltzmann/">Deterministic Boltzmann</a><a href="../moments/">Moment methods</a><a href="../collision-disk/" aria-current="page">Compensated collision disk</a></div></div></details>
+<details><summary>Software</summary><div class="si-panel"><div><a href="../boltzmannFoam/">boltzmannFoam</a><a href="../momentFoam/">momentFoam</a><a href="../boltzmannFoam/#transport">Transport costs</a></div></div></details>
+<a href="../benchmark/">Benchmark</a>
+<details class="si-right"><summary>Library</summary><div class="si-panel"><div><a href="../publications/">Publications</a><a href="../presentations/">Presentations</a><a href="../news/">News archive</a></div></div></details>
+<details class="si-right"><summary>About</summary><div class="si-panel"><div><a href="../collaboration/">Collaborate with us</a><a href="https://github.com/Ehsan-Roohi/Boltzmann-SI" target="_blank" rel="noopener">GitHub</a></div></div></details>
+<a href="../support/" class="support-link">Support</a>
+</div></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
+
+<main>
+<h1>Can one collision replace infinitely many?</h1>
+<p class="byline"><strong>Ahmad Shoja-Sani</strong> · Ferdowsi University of Mashhad<br><strong>Stefan Stefanov</strong> · Bulgarian Academy of Sciences, Sofia<br><strong>Ehsan Roohi</strong> · University of Massachusetts Amherst</p>
+<p class="lede">Atoms deflect each other at any distance. Strictly speaking, every atom therefore has infinitely many encounters, and almost all of them change nearly nothing. A particle simulation cannot follow them all.</p>
+<p>The usual way out is a cutoff: encounters beyond a chosen distance are left out. We replace all distant encounters by one event with one angle instead. The cross-sections for diffusion and viscosity stay exactly those of the complete potential. In a Mach&nbsp;10 flow past a cylinder this saves 88&nbsp;% of the collisions.</p>
+<figure id="film"><video controls muted playsinline preload="none" width="1920" height="1080" poster="compensated-disk.jpg" aria-label="Film on the compensated collision disk, with English subtitles in the picture and no sound"><source src="compensated-disk.mp4" type="video/mp4"><a href="compensated-disk.mp4">Download the film (MP4)</a></video><figcaption><b>Film · The compensated collision disk.</b> From the cutoff to the new disk, and both disks in a gas and in a Mach&nbsp;10 flow past a cylinder. English subtitles, 2 min 58 s, silent.</figcaption></figure>
+
+<section id="problem"><h2>Why distant encounters are costly</h2>
+<p>Direct simulation Monte Carlo (<a href="../theory/methods/dsmc/">DSMC</a>) represents a gas by particles that fly and collide in pairs. For each pair it needs a finite collision area. Realistic potentials, such as Lennard–Jones and ab initio potentials, have no end, so that this area is infinite.</p>
+<p>A cutoff decides two things at once: how much of the transport is lost, and how many collisions must be computed. Most of these collisions are weak. For argon at a pair energy of 300&nbsp;K, take a disk that loses at most 0.1&nbsp;% of the diffusion and viscosity cross-sections. Its outer half receives half of the collisions and gives only 9&nbsp;% of the viscosity cross-section.</p>
+</section>
+
+<section id="idea"><h2>A small core, one ring and one angle</h2>
+<p>The close encounters form a small disk, the core. There we keep the computed paths. All encounters outside the core, out to infinity, become one event. It has one area, drawn as a thin ring around the core, and one deflection angle. Two conditions fix the area and the angle at every pair energy: the cross-sections for diffusion and for viscosity must be those of the complete potential.</p>
+<p>For argon at a pair energy of 295&nbsp;K the core has the area 2.37 and the ring 0.61, in units of π<i>r</i>₀², where <i>r</i>₀ is the distance at which the potential changes sign. The angle is 23.1°. It is calculated and not fitted, and at all tabulated energies of argon, helium and the Lennard–Jones potential it lies between 18° and 26°. The usual disk with a cutoff at 3<i>r</i>₀ has the area 9.</p>
+<p>For a given core, no other replacement with the same two cross-sections needs fewer collisions. In a simulation program only the collision routine and its table change.</p>
+</section>
+
+<section id="results"><h2>What it saves and what stays the same</h2>
+<p>Both tests use argon and an ab initio potential. The full disk has its cutoff at 3<i>r</i>₀. The brackets give 95&nbsp;% confidence intervals.</p>
+<div class="scroll" tabindex="0"><table aria-label="Number of collisions and change in the result, full disk against compensated disk">
+<thead><tr><th scope="col">Test</th><th scope="col">Full disk</th><th scope="col">Compensated disk</th><th scope="col">Change in the result</th></tr></thead>
+<tbody>
+<tr><td>Gas at 200&nbsp;K that starts hotter in one direction</td><td>21.4 collisions per atom</td><td>7.2 collisions per atom</td><td>Relaxation time −0.15&nbsp;% [−0.43, 0.13]</td></tr>
+<tr><td>Flow past a cylinder at Mach&nbsp;10, equal time steps</td><td>80 billion collisions</td><td>9.4 billion collisions</td><td>Drag −0.13&nbsp;% [−0.15, −0.12]<br>Total heat flux −1.47&nbsp;% [−1.54, −1.40]</td></tr>
+</tbody></table></div>
+<p>On 12 processor cores a cylinder run took 9.0 hours with the full disk and 5.2 hours with the compensated disk. The program sets its time step from the collisions that it counts. With the longer steps that it chose for the compensated disk, a run took 2.4 hours.</p>
+<p>In argon shocks between Mach&nbsp;1.5 and Mach&nbsp;10 the full disk needs 6.6 to 17.6 times as many collisions as the simple variable-hard-sphere model. The compensated disk needs 1.44 to 1.68 times as many.</p>
+<p>In 25 other comparisons (gas in equilibrium, a thermal Riemann problem, shocks up to Mach&nbsp;10 and Couette flow) the mean differences from calculations with a cutoff are below 1&nbsp;%, and every 95&nbsp;% interval contains zero.</p>
+</section>
+
+<section id="core"><h2>Why a core is needed</h2>
+<p>One angle for all encounters, without a core, needs even fewer collisions. It also has the exact cross-sections for diffusion and viscosity, but the distribution of the angles is lost. A Mach&nbsp;5 shock in equal parts of helium and argon shows what this means. We solved the Boltzmann equation for it with a <a href="../theory/methods/fast-spectral/">deterministic method</a>, without particles, and also with DSMC.</p>
+<p>With one angle for the helium–argon pairs the density profiles stay the same. The third angular moment of the helium velocities, which describes how their directions are distributed, is 39.9&nbsp;% too large at its peak. With the compensated disk it changes by 0.04&nbsp;%. DSMC gives +40.1&nbsp;±&nbsp;2.8&nbsp;% and −0.3&nbsp;±&nbsp;2.4&nbsp;%. Almost all of the error, 98&nbsp;%, comes from the fastest 6&nbsp;% of the helium atoms.</p>
+</section>
+
+<section id="limits"><h2>Where a difference remains, and the limits</h2>
+<p>In the cylinder flow the total heat flux is 1.5&nbsp;% lower than with the full disk. This comes almost entirely from the way in which DS2V, Bird’s two-dimensional DSMC program, chooses collision partners, and not from the new disk. DS2V takes the nearest particle, unless the last collision of that particle was with the same partner. About seven of eight collisions of the full disk are weak, and they disturb this rule. The compensated disk has no weak collisions, and the rule acts fully. If the full disk remembers only the partners of strong collisions, the total heat fluxes of the two disks differ by −0.02&nbsp;% [−0.09, 0.05]. An independent program without such a rule gives −0.22&nbsp;% [−0.43, −0.02].</p>
+<p>The compensated disk is not made for molecules that have collided only once or a few times, as in a molecular beam. There the true angles still matter. So far it has been tested for monatomic gases only. Mixtures need one table for each pair of species.</p>
+</section>
+
+<section id="earlier"><h2>Earlier work</h2>
+<p>The replacement of all encounters by one angle that preserves the two cross-sections is due to H. Matsumoto, in the variable-sphere model (<a href="https://doi.org/10.1063/1.1517602" target="_blank" rel="noopener"><i>Physics of Fluids</i>, 2002</a>; <a href="https://doi.org/10.1063/1.1581570" target="_blank" rel="noopener"><i>AIP Conference Proceedings</i>, 2003</a>). Y. G. Ohr proposed it again (<a href="https://doi.org/10.1103/PhysRevE.108.035301" target="_blank" rel="noopener"><i>Physical Review E</i>, 2023</a>). New here is its use for the distant encounters only, with bounds for the error that remains and a rule for the size of the core.</p>
+</section>
+
+<section id="notes"><h2>Research notes</h2>
+<p>The results belong to the manuscript <i>A compensated collision disk for direct simulation Monte Carlo with Lennard–Jones and ab initio potentials</i>. It is in revision and not yet published. An earlier version, with another title and without the compensated disk, is on arXiv: <a href="https://arxiv.org/abs/2602.13601" target="_blank" rel="noopener">arXiv:2602.13601</a>.</p>
+<p class="minor">The film was drawn by scripts from the computed data. The scripts were written with the help of Claude (Anthropic). Part of the computations ran on the Unity Research Computing Platform and on the AI Computing Resource (AICR) of the Massachusetts Green High Performance Computing Center. S. Stefanov was partially supported by the Bulgarian Ministry of Education and Science under Grant No. D01-325/01.12.2023.</p>
+</section>
+</main>
+<footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>
+</body></html>
