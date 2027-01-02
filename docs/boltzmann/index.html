@@ -186,13 +186,14 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <div class="scroll"><table>
 <thead><tr><th>Kn</th><th>Fast spectral \(C_{d}\)</th><th>Fast spectral Q</th><th>Conservative projection \(C_{d}\)</th><th>Conservative projection Q</th><th>DG fast spectral \(C_{d}\)</th><th>DG fast spectral Q</th><th>DSMC \(C_{d}\) / Q</th></tr></thead>
 <tbody>
-<tr><td>0.25</td><td>+0.03 %</td><td>+0.17 %</td><td>−0.02 %</td><td>+0.09 %</td><td>−0.01 %</td><td>+0.10 %</td><td>1.8081 / 659.7</td></tr>
-<tr><td>0.1</td><td>+0.07 %</td><td>+0.30 %</td><td>0.00 %</td><td>+0.10 %</td><td>0.00 %</td><td>+0.09 %</td><td>1.6517 / 494.0</td></tr>
-<tr><td>0.05</td><td>–</td><td>+1.2 %</td><td>−0.10 %</td><td>−0.21 %</td><td>−0.04 %</td><td>+0.05 to +0.16 %</td><td>1.5371 / 375.6–376.0</td></tr>
+<tr><td>0.25</td><td>+0.02 %</td><td>+0.13 %</td><td>−0.03 %</td><td>+0.05 %</td><td>−0.02 %</td><td>+0.06 %</td><td>1.8083 / 660.0</td></tr>
+<tr><td>0.1</td><td>+0.05 %</td><td>+0.29 %</td><td>0.00 %</td><td>+0.09 %</td><td>0.00 %</td><td>+0.09 %</td><td>1.6518 / 494.0</td></tr>
+<tr><td>0.05</td><td>+0.11 %</td><td>+1.1 %</td><td>−0.04 %</td><td>−0.17 %</td><td>+0.03 %</td><td>+0.10 %</td><td>1.5361 / 375.8</td></tr>
 <tr><td><a href="#projection-kn001">0.01</a></td><td>+0.21 %</td><td>+1.8 %</td><td>+0.08 %</td><td>+0.14 %</td><td>+0.03 %</td><td>+0.10 %</td><td>1.3575 / 185.6</td></tr>
 <tr><td>0.002</td><td colspan="6">fast spectral done (\(C_{d}\) = 1.2721); DSMC done in Lofthouse's gas model only (<a href="#cylinder-kn">see the Lofthouse comparison</a>)</td><td>–</td></tr>
 </tbody></table></div>
 <p class="note">At Kn = 0.01 the DSMC run, the projection solution and the DG fast spectral solution extend to x/R ≈ 5.2 and y/R ≈ 4.5, the fast spectral solution only to 3.3 and 2.6. The smaller domain lowers the pressure on the rear of the cylinder (120° to 180°) by about 3.5 % and changes \(C_{d}\) and Q by less than 0.1 %. Since 1 January 2027 this DSMC run replaces an earlier one on the smaller domain (\(C_{d}\) = 1.3584, Q = 185.1), which was sampled before its wake had settled.</p>
+<p class="note" id="dsmc-runs">At Kn = 0.25, 0.1 and 0.05 the DSMC values also come from new runs since 1 January 2027. They continue the earlier runs, with the same cells, particles and time step but with corrected collision settings. After every restart, the earlier runs had too few collisions in the thin gas behind the cylinder. The correction raises the wall pressure between 160° and 180° by 4.5, 4.6 and 2.6 % and changes \(C_{d}\) and Q by less than 0.05 %. At Kn = 0.05 the projection solution had been compared with a separate DSMC run (0.5 mm cells everywhere, \(C_{d}\) = 1.5371, Q = 376.0). Now every method is compared with the same run.</p>
 <p><a href="#cylinder">Fast spectral at Kn = 0.25</a> · <a href="#cylinder-kn">fast spectral at all Kn, with higher moments</a> · <a href="#cylinder-projection">conservative projection</a> · <a href="../theory/methods/dg/">DG fast spectral method</a> · <a href="../cylinder/">Boltzmann PINN</a></p></section>
 
 <section id="cylinder"><h2>Cylinder, Mach 10, Kn = 0.25</h2>
@@ -200,19 +201,19 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <div class="scroll"><table>
 <thead><tr><th>Quantity</th><th>Fast spectral</th><th>DSMC</th><th>Fast spectral − DSMC</th></tr></thead>
 <tbody>
-<tr><td>Drag \(C_{d}\)</td><td>1.8087</td><td>1.8081</td><td>+0.03 %</td></tr>
-<tr><td>Wall pressure \(p_{0}\)</td><td>166.46</td><td>166.38</td><td>+0.05 %</td></tr>
-<tr><td>Wall heat flux \(q_{0}\)</td><td>675.26</td><td>674.21</td><td>+0.16 %</td></tr>
-<tr><td>Total heat load Q</td><td>660.84</td><td>659.73</td><td>+0.17 %</td></tr>
+<tr><td>Drag \(C_{d}\)</td><td>1.8087</td><td>1.8083</td><td>+0.02 %</td></tr>
+<tr><td>Wall pressure \(p_{0}\)</td><td>166.46</td><td>166.34</td><td>+0.08 %</td></tr>
+<tr><td>Wall heat flux \(q_{0}\)</td><td>675.26</td><td>674.54</td><td>+0.11 %</td></tr>
+<tr><td>Total heat load Q</td><td>660.84</td><td>659.95</td><td>+0.13 %</td></tr>
 </tbody></table></div>
 <p class="muted">\(p_{0}\) and \(q_{0}\) are taken in the first wall cell (\(\phi\) = 1.4°). An independent conservative-projection solve gives \(C_{d}\) = 1.8078 and a total heat load within 0.11 % of the fast-spectral value (<a href="#cylinder-projection">below</a>).</p>
 <h3>Stagnation line</h3>
-<p>Along the stagnation line the fast-spectral solution and DSMC agree to plotting accuracy in all six quantities. The peak temperature is 26.25 \(T_{\infty}\) (fast spectral) and 26.23 \(T_{\infty}\) (DSMC); the peak of \(T_{xx}\) is 51.3 and 51.2 \(T_{\infty}\).</p>
+<p>Along the stagnation line the fast-spectral solution and DSMC agree to plotting accuracy in all six quantities. The peak temperature is 26.25 \(T_{\infty}\) (fast spectral) and 26.22 \(T_{\infty}\) (DSMC); the peak of \(T_{xx}\) is 51.3 and 51.2 \(T_{\infty}\).</p>
 <figure><img src="fig/cyl_stagline_fsm_dsmc.png" alt="Stagnation-line profiles of density, velocity, heat flux and three temperatures: fast spectral against DSMC" loading="lazy"><figcaption>Stagnation line, from the free stream (x/R = −6) to the first wall cell. Line: fast spectral; circles: DSMC. Both are cell averages on the same polar cells (ray centre at \(\phi\) = 1.4°).</figcaption></figure>
 <h3>Wall distributions</h3>
-<figure><img src="fig/cyl_surface_fsm_dsmc.png" alt="Wall pressure, shear stress and heat flux against angle: fast spectral against DSMC" loading="lazy"><figcaption>Top: wall pressure p, shear stress \(\tau\) and heat flux q against \(\phi\). Bottom: fast spectral − DSMC in per cent of the maximum of each curve; largest 0.20 % (p), 0.62 % (\(\tau\)), 0.31 % (q). The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
+<figure><img src="fig/cyl_surface_fsm_dsmc.png" alt="Wall pressure, shear stress and heat flux against angle: fast spectral against DSMC" loading="lazy"><figcaption>Top: wall pressure p, shear stress \(\tau\) and heat flux q against \(\phi\). Bottom: fast spectral − DSMC in per cent of the maximum of each curve; largest 0.23 % (p), 0.47 % (\(\tau\)), 0.30 % (q). The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
 <h3>Flow field</h3>
-<p>Over the 3328 polar cells compared, the volume-weighted mean density difference between the fast-spectral solution and DSMC is 0.34 % (largest 8.9 %, in a single cell). Profiles along the 90° ray and the wake ray:</p>
+<p>Over the 3328 polar cells compared, the volume-weighted mean density difference between the fast-spectral solution and DSMC is 0.31 % (largest 8.9 %, in a single cell). Profiles along the 90° ray and the wake ray:</p>
 <figure><img src="fig/cyl_rays_fsm_dsmc.png" alt="Profiles of density, temperature, T_xx and heat flux along the 90 degree and wake rays: fast spectral against DSMC" loading="lazy"><figcaption>Top: ray at 90° (cell centres at \(\phi\) = 88.6°). Bottom: wake ray (\(\phi\) = 178.6°); density on a log scale. Line: fast spectral; circles: DSMC.</figcaption></figure>
 <figure><img src="fig/cyl_contours_fsm_dsmc.png" alt="Density, temperature, speed and heat-flux magnitude around the cylinder: fast-spectral Boltzmann solution in the upper half, DSMC in the lower half" loading="lazy"><figcaption>Mach 10 argon (VHS), Kn = 0.25, \(T_{w}\) = 2.5 \(T_{\infty}\). Upper half: deterministic fast-spectral solution of the Boltzmann equation. Lower half: DSMC (SPARTA, 2 mm cells), mirrored about the symmetry line y = 0. Both use the same contour levels: density n/\(n_{\infty}\), temperature T/\(T_{\infty}\), speed |u| and heat-flux magnitude |q| in the units of the notation table. The contour lines meet across y = 0 in every panel; the remaining differences are given by the line plots and tables above.</figcaption></figure>
 <h3>The flow seen from single molecules</h3>
@@ -238,14 +239,14 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <div class="scroll"><table>
 <thead><tr><th>Kn</th><th>\(C_{d}\) fast spectral / DSMC</th><th>\(p_{0}\) fast spectral / DSMC</th><th>\(q_{0}\) fast spectral / DSMC</th><th>Q fast spectral / DSMC</th></tr></thead>
 <tbody>
-<tr><td>0.25</td><td>1.8086 / 1.8081 (+0.03 %)</td><td>165.56 / 165.51 (+0.02 %)</td><td>672.2 / 671.4 (+0.11 %)</td><td>660.8 / 659.7 (+0.17 %)</td></tr>
-<tr><td>0.1</td><td>1.6528 / 1.6517 (+0.07 %)</td><td>159.66 / 159.50 (+0.10 %)</td><td>506.1 / 504.9 (+0.24 %)</td><td>495.5 / 494.0 (+0.30 %)</td></tr>
-<tr><td>0.05</td><td>1.5378 / –</td><td>154.76 / 154.69 (+0.05 %)</td><td>384.6 / 381.3 (+0.85 %)</td><td>380.0 / 375.6 (+1.2 %)</td></tr>
+<tr><td>0.25</td><td>1.8087 / 1.8083 (+0.02 %)</td><td>165.55 / 165.44 (+0.07 %)</td><td>672.2 / 671.4 (+0.12 %)</td><td>660.8 / 660.0 (+0.13 %)</td></tr>
+<tr><td>0.1</td><td>1.6525 / 1.6518 (+0.05 %)</td><td>159.66 / 159.46 (+0.13 %)</td><td>506.1 / 504.6 (+0.31 %)</td><td>495.5 / 494.0 (+0.29 %)</td></tr>
+<tr><td>0.05</td><td>1.5378 / 1.5361 (+0.11 %)</td><td>154.76 / 154.61 (+0.10 %)</td><td>384.6 / 381.8 (+0.74 %)</td><td>380.0 / 375.8 (+1.1 %)</td></tr>
 <tr><td>0.01</td><td>1.3604 / 1.3575 (+0.21 %)</td><td>148.59 / 148.34 (+0.17 %)</td><td>190.3 / 187.2 (+1.7 %)</td><td>188.9 / 185.6 (+1.8 %)</td></tr>
 <tr><td>0.002</td><td>1.2721 / –</td><td colspan="3">Fast-spectral solution done. The DSMC run at this Kn (17 million cells, 118 million particles) uses Lofthouse's gas model, not \(\omega\) = 0.81, so it is compared with Lofthouse below and not with the fast spectral solution.</td></tr>
 </tbody></table></div>
 <p class="muted">Units as in the notation table. Here \(p_{0}\) and \(q_{0}\) are means of the first three wall faces, so they differ slightly from the single-cell values in the Kn = 0.25 table above.</p>
-<figure><img src="fig/cyl_fsm_allkn_error.png" alt="Difference between fast spectral and DSMC in drag, stagnation pressure, stagnation heat flux and heat load, against Knudsen number" loading="lazy" style="min-width:0;max-width:720px;margin:auto"><figcaption>Fast spectral − DSMC, in per cent, against Kn (log scales; denser gas to the right). Drag and pressure stay within about 0.2 % at every Kn. The heat flux and heat load drift from 0.1–0.2 % at Kn = 0.25 to 1.7–1.8 % at Kn = 0.01: as the shock layer thins, the same velocity grid resolves it less well. This is the solver's known limit, not a change of physics.</figcaption></figure>
+<figure><img src="fig/cyl_fsm_allkn_error.png" alt="Difference between fast spectral and DSMC in drag, stagnation pressure, stagnation heat flux and heat load, against Knudsen number" loading="lazy" style="min-width:0;max-width:720px;margin:auto"><figcaption>Fast spectral − DSMC, in per cent, against Kn (log scales; denser gas to the right). Drag and pressure stay within about 0.2 % at every Kn. The heat flux and heat load drift from 0.1 % at Kn = 0.25 to 1.7–1.8 % at Kn = 0.01: as the shock layer thins, the same velocity grid resolves it less well. This is the solver's known limit, not a change of physics.</figcaption></figure>
 
 <h3>Wall distributions</h3>
 <figure><img src="fig/cyl_fsm_allkn_surface.png" alt="Wall pressure, shear stress and heat flux against angle at Kn 0.25, 0.1, 0.05 and 0.01: fast spectral lines against DSMC circles" loading="lazy"><figcaption>Wall pressure, shear stress and heat flux against the angle from the stagnation point, each scaled by its own stagnation value (pressure, heat flux) or maximum (shear). Lines: fast spectral; circles: DSMC (every third face). Pressure and heat flux on log scales, so the lee side, three orders of magnitude below the stagnation point, is visible: the solutions agree there as well. At Kn = 0.01 the fast spectral pressure behind 140° is 3 to 7 % below DSMC, because its domain is smaller (<a href="#cylinder-solvers">see the note on the domains</a>). As Kn falls the lee side fills (pressure and heating rise behind 150°) and the shear peak moves aft.</figcaption></figure>
@@ -281,20 +282,20 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <div class="scroll"><table>
 <thead><tr><th>Quantity</th><th>Projection, Kn 0.25 (64 × 90 cells)</th><th>DSMC</th><th>Projection, Kn 0.1 (96 × 72 cells)</th><th>DSMC</th><th>Projection, Kn 0.05 (64 × 48 cells)</th><th>DSMC</th></tr></thead>
 <tbody>
-<tr><td>Drag \(C_{d}\)</td><td>1.8078</td><td>1.8081</td><td>1.6517</td><td>1.6517</td><td>1.5355</td><td>1.5371</td></tr>
-<tr><td>Heat load to the half cylinder</td><td>660.3</td><td>659.7</td><td>494.5</td><td>494.0</td><td>375.2</td><td>376.0</td></tr>
-<tr><td>Stagnation pressure</td><td>–</td><td>–</td><td>160.6</td><td>160.5</td><td>155.6</td><td>155.5</td></tr>
-<tr><td>Stagnation heat flux</td><td>–</td><td>–</td><td>508.2</td><td>507.8</td><td>382.9</td><td>383.8</td></tr>
+<tr><td>Drag \(C_{d}\)</td><td>1.8078</td><td>1.8083</td><td>1.6517</td><td>1.6518</td><td>1.5355</td><td>1.5361</td></tr>
+<tr><td>Heat load to the half cylinder</td><td>660.3</td><td>660.0</td><td>494.5</td><td>494.0</td><td>375.2</td><td>375.8</td></tr>
+<tr><td>Stagnation pressure</td><td>–</td><td>–</td><td>160.6</td><td>160.4</td><td>155.6</td><td>155.5</td></tr>
+<tr><td>Stagnation heat flux</td><td>–</td><td>–</td><td>508.2</td><td>507.5</td><td>382.9</td><td>384.0</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Kn 0.25.</b> Root-mean-square differences of wall pressure, shear stress and heat flux: 0.06, 0.19 and 0.09 % of their maxima, the same as the DSMC noise (0.06, 0.15, 0.09 %). Flow fields within 0.01–0.15 % rms. Refining the spatial grid changes \(C_{d}\) by less than 0.01 % and the heat load by 0.02 %.</li>
-<li><b>Kn 0.1.</b> Windward and side wall values within 0.1–0.2 %; wall rms differences 0.04, 0.14 and 0.07 %, again at the DSMC noise (0.04, 0.14, 0.06 %). Flow fields within 0.1–0.2 % rms. The grid change moves \(C_{d}\) by less than 0.1 % and the heat load by 0.14 %.</li>
-<li><b>Kn 0.05.</b> \(C_{d}\) −0.10 % and heat load −0.21 % from DSMC; wall rms differences 0.04, 0.24 and 0.14 % of the maxima (DSMC noise 0.03, 0.17, 0.06 %); flow fields within 0.05–0.3 % rms; shock position within 0.005 R. The lee side, which converged last, ends within 1 % of DSMC, with no rear-face excess as at Kn 0.1. One spatial grid so far.</li>
+<li><b>Kn 0.25.</b> Root-mean-square differences of wall pressure, shear stress and heat flux: 0.05, 0.12 and 0.06 % of their maxima, close to the DSMC noise (0.04, 0.10, 0.06 %). Flow fields within 0.01–0.16 % rms. Refining the spatial grid changes \(C_{d}\) by less than 0.01 % and the heat load by 0.02 %.</li>
+<li><b>Kn 0.1.</b> Windward and side wall values within 0.1–0.2 %; wall rms differences 0.06, 0.15 and 0.08 %, a little above the DSMC noise (0.04, 0.12, 0.06 %). Flow fields within 0.02–0.16 % rms. Behind the cylinder (120° to 180°) the pressure is 0.9 % and the heat flux 0.5 % below DSMC. The grid change moves \(C_{d}\) by less than 0.1 % and the heat load by 0.14 %.</li>
+<li><b>Kn 0.05.</b> \(C_{d}\) −0.04 % and heat load −0.17 % from DSMC; wall rms differences 0.06, 0.27 and 0.14 % of the maxima (DSMC noise 0.05, 0.20, 0.08 %); flow fields within 0.04–0.26 % rms; shock position within 0.005 R. The lee side (120° to 180°), which converged last, ends 1.4 % below DSMC in pressure and 0.7 % in heat flux. One spatial grid so far.</li>
 </ul>
 <figure><img src="fig/cyl_proj_kn025_vs_dsmc.png" alt="Kn 0.25: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line density, temperatures, velocity and heat flux: projection method against DSMC" loading="lazy"><figcaption>Kn 0.25. Top: wall pressure, shear stress and heat flux against the angle from the stagnation point (line: DSMC; dots: projection method). Middle: projection / DSMC, with two standard errors of the DSMC in grey. Bottom: stagnation line, density, T, \(T_{xx}\), \(T_{yy}\), \(u_{x}\) and \(q_{x}\).</figcaption></figure>
 <figure><img src="fig/cyl_proj_kn01_vs_dsmc.png" alt="Kn 0.1: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.1, same layout.</figcaption></figure>
 <figure><img src="fig/cyl_proj_kn005_vs_dsmc.png" alt="Kn 0.05: wall pressure, shear stress and heat flux, their ratio to DSMC, and stagnation-line profiles: projection method against DSMC" loading="lazy"><figcaption>Kn 0.05, same layout.</figcaption></figure>
-<p class="note">Open point at Kn 0.1: on the lee side, beyond 150°, the projection pressure and heat flux are 2–9 % above DSMC on both spatial grids and are still falling slowly; the DSMC there has only 2–7 particles per cell.</p></section>
+<p class="note">Rear of the cylinder at Kn 0.1: beyond 150°, the projection pressure and heat flux were 2–9 % above the first DSMC run, which had too few collisions there (<a href="#dsmc-runs">see the note on the DSMC runs</a>). Against the new run they are lower on average, by 1.2 % in pressure and 0.8 % in heat flux (standard errors of DSMC: 0.2 and 0.4 %). They were still falling slowly at the end of the projection run.</p></section>
 
 <section id="projection-kn001" aria-labelledby="kn001-title">
 <span class="step-no">Conservative projection · Mach 10 · 25 December 2026</span>

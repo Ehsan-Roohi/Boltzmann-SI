@@ -53,7 +53,7 @@ def wall(z):
 
 
 # fast spectral - DSMC in per cent: drag, p0, q0 (means of the first three wall faces), total heat flux; the table of the page (section cylinder-kn)
-ERR = {"0.25": (0.03, 0.02, 0.11, 0.17), "0.1": (0.07, 0.10, 0.24, 0.30), "0.05": (None, 0.05, 0.85, 1.17), "0.01": (0.21, 0.17, 1.66, 1.78)}
+ERR = {"0.25": (0.02, 0.07, 0.12, 0.13), "0.1": (0.05, 0.13, 0.31, 0.29), "0.05": (0.11, 0.10, 0.74, 1.12), "0.01": (0.21, 0.17, 1.66, 1.78)}
 
 
 def surface():

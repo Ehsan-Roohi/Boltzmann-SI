@@ -102,11 +102,11 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <h3>The heat-flux budget</h3>
 <p>The moment ½C²C<sub>i</sub> of the steady Boltzmann equation gives an exact balance, \(q_i=-\tau_q\,[\,F+(\text{stress})+(\tfrac12\nabla\!\cdot\!R+\tfrac16\nabla\Delta)+(\text{convective and nonlinear})\,]\), with \(\tau_q=3\mu/(2p)\) and the Fourier driver \(F=\tfrac52\,p\nabla\theta\). Evaluated with the DSMC moments it closes to about 6 % in the band, and to 3 % with the exact VHS collision production of the fast spectral solver. Averaged over the band, as fractions of q along −∇T (positive: hot to cold):</p>
 <div class="scroll"><table><thead><tr><th>Driver</th><th>DSMC, Kn 0.25</th><th>Fast spectral, Kn 0.25</th><th>Boltzmann PINN, Kn 0.25</th><th>DSMC, Kn 0.1</th></tr></thead><tbody>
-<tr><td>Fourier</td><td>+1.01</td><td>+1.03</td><td>+0.99</td><td>+0.80</td></tr>
-<tr><td>Stress</td><td>+0.50</td><td>+0.51</td><td>+0.48</td><td>+0.53</td></tr>
-<tr><td>Higher moments ½∇·R + ⅙∇Δ</td><td>−0.59</td><td>−0.60</td><td>−0.57</td><td>−0.59</td></tr>
-<tr><td>Convective and nonlinear (mainly u·∇q)</td><td>−1.34</td><td>−1.36</td><td>−1.32</td><td>−1.06</td></tr>
-<tr><td>Sum</td><td>−0.41</td><td>−0.42</td><td>—</td><td>−0.32</td></tr>
+<tr><td>Fourier</td><td>+1.01</td><td>+1.03</td><td>+0.99</td><td>+0.81</td></tr>
+<tr><td>Stress</td><td>+0.50</td><td>+0.51</td><td>+0.48</td><td>+0.54</td></tr>
+<tr><td>Higher moments ½∇·R + ⅙∇Δ</td><td>−0.59</td><td>−0.60</td><td>−0.57</td><td>−0.60</td></tr>
+<tr><td>Convective and nonlinear (mainly u·∇q)</td><td>−1.34</td><td>−1.36</td><td>−1.32</td><td>−1.08</td></tr>
+<tr><td>Sum</td><td>−0.41</td><td>−0.42</td><td>—</td><td>−0.33</td></tr>
 <tr><td>Kinetic q</td><td>−0.43</td><td>−0.44</td><td>−0.43</td><td>−0.34</td></tr>
 </tbody></table></div>
 <figure><img src="../cylinder/fig/v4_cyl_qbudget_row.png" alt="Each group of the heat-flux balance projected on the temperature gradient: Fourier, stress, higher moments, convection" loading="lazy"><figcaption>Push of each driver along ∇T, divided by |q|<sub>max</sub>; red: towards cold-to-hot transport. Black line: the kinetic cold-to-hot band. Upper halves DSMC, lower halves fast spectral.</figcaption></figure>

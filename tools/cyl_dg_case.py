@@ -24,9 +24,9 @@ INTP = WALL + ("They are closer to it than the DSMC cells used for the map, so t
 RUNS = {
     "0.25": ("cyl_vhs_kn025", "352 elements, order 2, 80³ velocities, 47 scattering directions",
              AVER % "24 to 33" + " Between 160° and 180°, where the heat flux is 0.01 % of its maximum, the heat flux of the discontinuous Galerkin "
-             "solution is 31 % below DSMC; it is not converged there."),
+             "solution is 32 % below DSMC; it is not converged there."),
     "0.1": ("cyl_vhs_kn01", "352 elements, order 2, 80³ velocities, 47 scattering directions", INTP % ("28 to 40", "2")),
-    "0.05": ("cyl_det_kn005", "352 elements, order 2, 80³ velocities, 47 scattering directions", INTP % ("12 to 24", "1")),
+    "0.05": ("cyl_det_kn005", "352 elements, order 2, 80³ velocities, 47 scattering directions", INTP % ("12 to 24", "1.2")),
     "0.01": ("cyl_det_kn001", "1760 elements, order 2, 80³ velocities, 24 scattering directions",
              "The discontinuous Galerkin solution differs from DSMC by +0.03 % in drag, +0.10 % in total heat flux and −0.1 % in the pressure on the "
              "rear (standard error of DSMC there: 0.2 %); its largest differences, except in density, are in the bow shock above y/R = 3, where its elements (0.3 to 0.5 R) are wider than the "
