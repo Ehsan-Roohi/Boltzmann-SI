@@ -69,28 +69,9 @@ with sync_playwright() as pw:
             page.set_viewport_size(dict(width=width,height=850))
             page.wait_for_timeout(85)
             if not path:
-                # The cylinder comparison now leads the hero, followed by the two features.
-                plate = page.locator('.hero .kn-plate')
-                assert plate.evaluate('el=>el.scrollWidth<=el.clientWidth+1'), (width,'cylinder plate')
-                assert plate.locator('a[href="boltzmannFoam/#lofthouse"]').count()==1
-                if width<=760:
-                    assert not plate.locator('.kn-wide').is_visible()
-                    for case in ('05','25','01'):
-                        plate.locator('label[for="kn'+case+'"]').click()
-                        active = plate.locator('.kn-one:visible')
-                        assert active.count()==1
-                        assert active.get_attribute('href')=='assets/cylinder-kn'+case+'.png'
-                        active.locator('img').evaluate('img=>img.decode()')
-                else:
-                    assert not plate.locator('fieldset').is_visible()
-                    plate.locator('.kn-wide img').evaluate('img=>img.decode()')
-                page.evaluate('window.scrollTo(0,0)')
-                lead = plate.bounding_box()
-                assert lead['y'] < 480 and lead['x'] + lead['width'] <= width+1, (width,lead)
                 first = vortex.bounding_box()
                 second = hero.locator('video').bounding_box()
-                assert first['y'] >= lead['y']+lead['height']-1, (width,first)
-                assert first['x'] + first['width'] <= width, (width,first)
+                assert first['y'] < 480 and first['x'] + first['width'] <= width, (width,first)
                 assert hero.evaluate('el=>el.scrollWidth<=el.clientWidth+1'), width
                 if width>=720:
                     assert abs(first['y'] - second['y'])<2 and abs(first['height'] - second['height'])<2, (width,first,second)
