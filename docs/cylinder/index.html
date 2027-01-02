@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kinetic PINN that outputs the distribution function for hypersonic rarefied flow past a cylinder, BGK and Shakhov.">
+<meta name="description" content="Mach 10 argon past a cylinder at four Knudsen numbers: three deterministic solutions of the Boltzmann equation (fast spectral, conservative projection, DG fast spectral) against DSMC, with data files.">
 <link rel="canonical" href="https://ehsan-roohi.github.io/Boltzmann-SI/cylinder/">
-<title>Hypersonic Cylinder PINN | Boltzmann-SI</title>
+<title>Hypersonic cylinder: deterministic Boltzmann solutions | Boltzmann-SI</title>
 <style>
 :root{color-scheme:light;--ink:#1d282b;--muted:#52636a;--wine:#840028;--line:#ced7d4;--paper:#fcfcf9;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box;min-width:0}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--wine);outline-offset:5px}
@@ -45,6 +45,16 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <style>header .hdr-r{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}header img.umass{width:auto;height:calc(clamp(200px,23vw,280px)*.1857)}header{flex-wrap:wrap;column-gap:10px}header .hdr-r{display:contents}header .hdr-r>span[aria-hidden]{display:none}header nav{order:3;flex-basis:100%}header img.umass{align-self:flex-start;margin-left:auto}@media(max-width:1200px){header img.umass{width:auto;height:40px}}@media(max-width:400px){header{column-gap:8px}header img.umass{height:35px}}@media(max-width:360px){header img.umass{height:30px}}</style><script>addEventListener("load",function(){var b=document.querySelector("header > a img"),u=document.querySelector("header img.umass");function m(){if(innerWidth>1200&&b&&u&&b.offsetHeight)u.style.height=b.offsetHeight+"px";else if(u)u.style.height=""}m();addEventListener("resize",m)})</script>
 <link rel="stylesheet" href="../assets/support-nav.css?v=20261231b"><script defer src="../assets/site-nav.js"></script>
 <script defer src="../assets/search.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,2.4vw,34px);align-items:start}.two figure{margin-top:0}.two figure svg{min-width:0}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table caption{caption-side:top;text-align:left;font:600 1rem Georgia,serif;color:var(--ink);padding:10px 0 4px}
+table.cond{min-width:0;width:100%;margin-top:0}table.cond th,table.cond td{text-align:left;vertical-align:top;line-height:1.5}table.cond td:first-child{width:9.5em;color:var(--muted)}table.cond .katex{white-space:normal}
+table.meth{min-width:860px;width:100%}table.meth th,table.meth td{text-align:left;vertical-align:top;line-height:1.45}table.meth td:first-child{width:11em;color:var(--muted)}
+table.peaks{min-width:780px}table.peaks th,table.peaks td{padding:5px 11px;white-space:nowrap}table.peaks td:nth-child(2),table.peaks th:nth-child(2){text-align:left}
+table.left5{min-width:760px}table.left5 th,table.left5 td{padding:5px 13px}table.left5 th:nth-child(-n+5),table.left5 td:nth-child(-n+5){text-align:left}
+table.dl{min-width:900px}table.dl th,table.dl td{text-align:left;padding:7px 10px;font-size:.88rem}
+figure a{display:block}section{scroll-margin-top:12px}
+</style>
 </head><body>
 <header><a href="../" aria-label="Boltzmann-SI home"><img src="../assets/logo.svg" alt="Boltzmann-SI"></a><span class="hdr-r"><nav aria-label="Main" id="si-nav"><button type="button" class="si-toggle" aria-controls="si-links" aria-expanded="false">Menu</button><div class="si-links" id="si-links">
 <a href="../">Home</a>
@@ -57,432 +67,245 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <a href="../support/" class="support-link">Support</a>
 </div></nav><span aria-hidden="true" style="width:1px;align-self:stretch;margin:6px 0;background:var(--line,#ced7d4)"></span><a href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst" target="_blank" rel="noopener"><img class="umass" src="../assets/umass_amherst.png" alt="University of Massachusetts Amherst"></a></span></header>
 <main>
-<h1>Hypersonic rarefied flow past a cylinder</h1>
-<p class="lede">Argon at Mach 10 past a cylinder at Kn = 0.25, wall temperature 2.5 \(T_{\infty}\). The network outputs the distribution function f(x, v) itself. It is trained in closed loop: it reads no reference solution and enforces only the integral form of the kinetic equation, f = K[f]. The main result is the full Boltzmann equation (VHS argon, fast-spectral collision operator), checked against DSMC and a deterministic Boltzmann solver: the drag, stagnation pressure, stagnation heat flux and total heat load are within 0.2 % of DSMC, and f within 0.5–1.7 % of the deterministic f at seven of eight points. The BGK and Shakhov model equations, solved the same way, are shown after it. December 2026.</p>
-<nav class="toc" aria-label="On this page"><a href="#problem">0 · Problem</a><a href="#formula">1 · Formula</a><a href="#f">2 · Distribution function</a><a href="#algorithm">3 · Algorithm</a><a href="#results">4 · Results</a><a href="#notation">Problem and notation</a></nav>
-<p class="muted"><a href="../boltzmann/#projection-kn001">Mach 10 at Kn = 0.01</a> · The conservative projection solution includes flow maps, wall profiles against DSMC and a time-step comparison. Rear pressure is still drifting.</p>
+<h1>Hypersonic flow past a cylinder</h1>
+<p class="lede">Argon at Mach 10 past a circular cylinder at four Knudsen numbers, from 0.25 to 0.01. Three deterministic methods with separate codes solve the full Boltzmann equation: the fast spectral method on finite volumes, the conservative projection method and the discontinuous Galerkin fast spectral method. DSMC, a molecular simulation of the same gas, is the reference. In drag all twelve solutions are within 0.21 % of it. In heat load the projection and DG solutions are within 0.17 %, the fast spectral solutions within 1.8 %.</p>
+<nav class="toc" aria-label="On this page"><a href="#problem">1 · Problem</a><a href="#methods">2 · Methods</a><a href="#loads">3 · Loads</a><a href="#kn025">4 · Kn 0.25</a><a href="#kn01">5 · Kn 0.1</a><a href="#kn005">6 · Kn 0.05</a><a href="#kn001">7 · Kn 0.01</a><a href="#distribution">8 · Distribution function</a><a href="#moments">9 · Higher moments</a><a href="#antifourier">10 · Cold to hot</a><a href="#resolution">11 · Resolution</a><a href="#data">12 · Data</a></nav>
+<p class="muted">Neural-network solutions of this flow are on a separate page: <a href="pinn/">Cylinder with PINNs</a>.</p>
 
-<section id="problem"><span class="step-no">The problem</span>
-<h2>What is solved</h2>
-<figure class="schem"><svg viewBox="0 40 980 480" role="img" aria-labelledby="schem-t schem-d" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#1d282b">
-<title id="schem-t">Schematic of the cylinder problem and of the backward rays through a point P</title>
-<desc id="schem-d">Argon at Mach 10 flows from the left past a circular cylinder of radius R with a diffuse wall at 2.5 times the free-stream temperature. A bow shock stands ahead of the body and a rectangular box is the computational outer boundary. At a point P in the wake, the backward rays that end on the cylinder fill a wedge bounded by the two tangent lines; molecules with velocity v inside it come from the wall with the wall Maxwellian. A molecule with velocity v prime has a backward ray that starts on the outer boundary and carries the free-stream Maxwellian.</desc>
-<defs>
-<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d282b"/></marker>
-<marker id="ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#840028"/></marker>
-<marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b6cb0"/></marker>
-</defs>
-<!-- free stream arrows, left of the box -->
-<g stroke="#52636a" stroke-width="1.6" marker-end="url(#ah-ink)">
-<line x1="16" y1="120" x2="78" y2="120"/><line x1="16" y1="200" x2="78" y2="200"/><line x1="16" y1="360" x2="78" y2="360"/><line x1="16" y1="440" x2="78" y2="440"/>
-</g>
-<text x="20" y="274" font-style="italic">U<tspan dy="4" font-size="9">∞</tspan></text>
-<line x1="16" y1="282" x2="78" y2="282" stroke="#52636a" stroke-width="1.6" marker-end="url(#ah-ink)"/>
-<!-- computational outer boundary: x from -6.25 R to 5.23 R, |y| <= 4.59 R; origin (400, 280), 50 px per R -->
+<section id="problem"><span class="step-no">1 · Problem</span>
+<h2>The flow and its conditions</h2>
+<div class="two"><figure class="schem"><svg viewBox="60 30 640 500" role="img" aria-labelledby="sc-t sc-d" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1d282b">
+<title id="sc-t">The cylinder problem</title><desc id="sc-d">Argon at Mach 10 flows from the left past a circular cylinder of radius R with a diffuse wall at 2.5 times the free-stream temperature. A bow shock stands ahead of the body. The angle phi is measured from the stagnation point.</desc>
+<defs><marker id="sc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d282b"/></marker></defs>
 <rect x="87.5" y="50.5" width="574" height="459" fill="none" stroke="#52636a" stroke-width="1.4"/>
-<text x="652" y="72" text-anchor="end" fill="#52636a">computational outer boundary</text>
-<text x="100" y="78">free stream: argon,</text>
-<text x="100" y="95">Mach 10, n<tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">, T</tspan><tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">, U</tspan><tspan dy="4" font-size="9">∞</tspan></text>
-<!-- bow shock: x = -1.7 + 0.12 y^2 (sketch) -->
-<path d="M441.4 509.5 Q188.6 280 441.4 50.5" fill="none" stroke="#ced7d4" stroke-width="13" stroke-linecap="butt"/>
-<path d="M441.4 509.5 Q188.6 280 441.4 50.5" fill="none" stroke="#52636a" stroke-width="0.9" stroke-dasharray="5 4"/>
-<text x="405" y="105" fill="#52636a">bow shock (diffuse)</text>
-<!-- stagnation line and wake -->
-<line x1="88" y1="280" x2="350" y2="280" stroke="#52636a" stroke-width="1" stroke-dasharray="2 4"/>
-<text x="110" y="272" fill="#52636a">stagnation line (y = 0)</text>
-<line x1="450" y1="280" x2="660" y2="280" stroke="#52636a" stroke-width="1" stroke-dasharray="2 4"/>
-<text x="600" y="306" fill="#52636a">wake</text>
-<!-- wedge of backward rays from P that end on the body; tangent points (397.9, 230.0) and (436.5, 314.2) -->
-<path d="M520 225 L397.94 230.04 A50 50 0 0 1 436.50 314.18 Z" fill="#840028" fill-opacity="0.13"/>
-<line x1="520" y1="225" x2="397.94" y2="230.04" stroke="#840028" stroke-width="1.1"/>
-<line x1="520" y1="225" x2="436.50" y2="314.18" stroke="#840028" stroke-width="1.1"/>
-<!-- cylinder -->
-<circle cx="400" cy="280" r="50" fill="#ced7d4" fill-opacity="0.55" stroke="#1d282b" stroke-width="2"/>
-<circle cx="400" cy="280" r="2" fill="#1d282b"/>
-<text x="394" y="274" text-anchor="end">O</text>
-<line x1="400" y1="280" x2="364.6" y2="315.4" stroke="#1d282b" stroke-width="1"/>
-<text x="389" y="313" font-style="italic">R</text>
-<text x="350" y="352">diffuse wall, T<tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> = 2.5 T</tspan><tspan dy="4" font-size="9">∞</tspan></text>
-<!-- backward ray of v: from P to the wall point x_b (441.1, 251.6) -->
-<line x1="520" y1="225" x2="441.14" y2="251.58" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
-<circle cx="441.14" cy="251.58" r="2.6" fill="#840028"/>
-<text x="436" y="263" text-anchor="end" font-style="italic" fill="#840028">x<tspan dy="4" font-size="9">b</tspan></text>
-<circle cx="480.57" cy="238.29" r="4" fill="#c0502a"/>
-<!-- backward ray of v': from P to the outer boundary (312.0, 50.5) -->
-<line x1="520" y1="225" x2="312.04" y2="50.5" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="6 4"/>
-<circle cx="312.04" cy="50.5" r="2.6" fill="#2b6cb0"/>
-<!-- velocities at P -->
-<line x1="520" y1="225" x2="575.4" y2="206.3" stroke="#840028" stroke-width="2" marker-end="url(#ah-wine)"/>
-<text x="582" y="205" font-style="italic" font-weight="bold" fill="#840028">v</text>
-<line x1="520" y1="225" x2="557.2" y2="256.2" stroke="#2b6cb0" stroke-width="2" marker-end="url(#ah-blue)"/>
-<text x="562" y="270" font-style="italic" font-weight="bold" fill="#2b6cb0">v′</text>
-<circle cx="520" cy="225" r="3.4" fill="#1d282b"/>
-<text x="525" y="212" font-weight="bold">P</text>
-<!-- axes -->
-<g stroke="#1d282b" stroke-width="1.2" marker-end="url(#ah-ink)"><line x1="110" y1="488" x2="152" y2="488"/><line x1="110" y1="488" x2="110" y2="446"/></g>
-<text x="157" y="492" font-style="italic">x</text><text x="106" y="440" font-style="italic">y</text>
-<text x="124" y="476" fill="#52636a" font-size="11">origin O, r = (x² + y²)<tspan dy="-4" font-size="8">1/2</tspan></text>
-<!-- legend -->
-<rect x="690" y="88" width="24" height="15" fill="#840028" fill-opacity="0.13" stroke="#840028" stroke-width="1"/>
-<text x="722" y="100">wedge: backward rays from P</text>
-<text x="722" y="116">that end on the body,</text>
-<text x="722" y="132">f<tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> = wall Maxwellian ρ</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4"> M(0, T</tspan><tspan dy="4" font-size="9">w</tspan><tspan dy="-4">)</tspan></text>
-<line x1="690" y1="160" x2="714" y2="160" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="722" y="164">backward ray of v; it starts</text>
-<text x="722" y="180">at x<tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> on the wall</tspan></text>
-<line x1="690" y1="208" x2="714" y2="208" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="722" y="212">backward ray of v′; it starts</text>
-<text x="722" y="228">on the outer boundary,</text>
-<text x="722" y="244">f<tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> = free-stream Maxwellian</tspan></text>
-<circle cx="702" cy="268" r="4" fill="#c0502a"/>
-<text x="722" y="272">a collision on the ray: adds to</text>
-<text x="722" y="288">the collided part (1 − E) H,</text>
-<text x="722" y="304">learned by the network</text>
-<text x="690" y="340">E = exp(−τ / c): uncollided fraction</text>
-<text x="690" y="358">τ = ∫ ν ds along the backward ray</text>
-<text x="690" y="376">c = (v<tspan dy="4" font-size="9">x</tspan><tspan dy="-4">² + v</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">²)</tspan><tspan dy="-4" font-size="9">1/2</tspan><tspan dy="4">: in-plane speed</tspan></text>
-<text x="690" y="404" fill="#52636a" font-size="11.5">Molecules in the wedge move away</text>
-<text x="690" y="419" fill="#52636a" font-size="11.5">from the body; f jumps across its</text>
-<text x="690" y="434" fill="#52636a" font-size="11.5">two edges (the tangent directions).</text>
-<text x="690" y="488" fill="#52636a" font-size="11">Box, cylinder and P to scale;</text>
-<text x="690" y="503" fill="#52636a" font-size="11">shock position sketched.</text>
-</svg>
-<figcaption>The problem. Argon enters from the left; the cylinder (radius R, centre O) has a diffuse wall at \(T_{w}\) = 2.5 \(T_{\infty}\). The box −6.25 ≤ x/R ≤ 5.23, |y|/R ≤ 4.59 is the computational outer boundary; y = 0 is a symmetry line. For the point P, the backward ray of each molecular velocity is traced to the boundary it came from. The rays in the wine wedge end on the wall, the others on the box.</figcaption></figure>
-<p class="note">The full problem statement and all symbols are at the <a href="#notation">end of the page</a>.</p>
+<text x="650" y="74" text-anchor="end" fill="#52636a">outer boundary</text>
+<g stroke="#52636a" stroke-width="1.6" marker-end="url(#sc-a)"><line x1="100" y1="160" x2="160" y2="160"/><line x1="100" y1="215" x2="160" y2="215"/><line x1="100" y1="345" x2="160" y2="345"/><line x1="100" y1="400" x2="160" y2="400"/></g>
+<text x="100" y="82">argon, Mach 10</text><text x="100" y="102">n<tspan dy="4" font-size="10">∞</tspan><tspan dy="-4">, T</tspan><tspan dy="4" font-size="10">∞</tspan><tspan dy="-4">, U</tspan><tspan dy="4" font-size="10">∞</tspan></text>
+<path d="M441.4 509.5 Q188.6 280 441.4 50.5" fill="none" stroke="#ced7d4" stroke-width="13"/><path d="M441.4 509.5 Q188.6 280 441.4 50.5" fill="none" stroke="#52636a" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="400" y="110" fill="#52636a">bow shock</text>
+<line x1="88" y1="280" x2="350" y2="280" stroke="#52636a" stroke-dasharray="2 4"/><text x="108" y="272" fill="#52636a">stagnation line</text>
+<line x1="450" y1="280" x2="660" y2="280" stroke="#52636a" stroke-dasharray="2 4"/><text x="600" y="272" fill="#52636a">wake</text>
+<circle cx="400" cy="280" r="50" fill="#ced7d4" fill-opacity="0.55" stroke="#1d282b" stroke-width="2"/><circle cx="400" cy="280" r="2"/>
+<line x1="400" y1="280" x2="435.4" y2="315.4" stroke="#1d282b"/><text x="420" y="298" font-style="italic">R</text>
+<path d="M372 280 A28 28 0 0 1 383.3 257.5" fill="none" stroke="#1d282b" stroke-width="1.1"/><line x1="400" y1="280" x2="370.2" y2="239.9" stroke="#1d282b" stroke-width="0.8" stroke-dasharray="3 3"/><text x="361" y="266" font-style="italic">φ</text>
+<text x="400" y="356" text-anchor="middle">diffuse wall, T<tspan dy="4" font-size="10">w</tspan><tspan dy="-4"> = 2.5 T</tspan><tspan dy="4" font-size="10">∞</tspan></text>
+<g stroke="#1d282b" stroke-width="1.2" marker-end="url(#sc-a)"><line x1="110" y1="488" x2="152" y2="488"/><line x1="110" y1="488" x2="110" y2="446"/></g><text x="157" y="492" font-style="italic">x</text><text x="106" y="440" font-style="italic">y</text>
+</svg></figure>
+<div>
+<div class="scroll"><table class="cond"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>
+<tr><td>Gas</td><td>argon, variable hard spheres (VHS) with \(\omega = 0.81\) and diameter \(d = 4.17\times10^{-10}\) m at 273 K</td></tr>
+<tr><td>Free stream</td><td>Mach 10, \(T_\infty = 200\) K, \(U_\infty = 2634\) m/s \(= 12.911\,(kT_\infty/m)^{1/2}\)</td></tr>
+<tr><td>Wall</td><td>\(T_w = 500\) K \(= 2.5\,T_\infty\), diffuse reflection</td></tr>
+<tr><td>Cylinder</td><td>diameter \(D = 2R = 0.3048\) m</td></tr>
+<tr><td>Knudsen number</td><td>\(\mathrm{Kn} = \lambda_\infty/D\), \(\lambda_\infty = \big[\sqrt2\,\pi d^2\,(273\,\mathrm{K}/T_\infty)^{\omega-1/2}\,n_\infty\big]^{-1}\)</td></tr>
+<tr><td>Outer boundary</td><td>\(-6.2 \le x/R \le 5.2\), \(|y|/R \le 4.6\); smaller for the fast spectral solution at Kn 0.01</td></tr>
+</tbody></table></div>
+</div></div>
+<p>All solutions solve the steady Boltzmann equation \(\mathbf v\cdot\nabla f = Q(f,f)\) with the collision integral of these molecules. Lengths are given in \(R\), temperatures in \(T_\infty\), velocities in \((kT_\infty/m)^{1/2}\), stresses in \(n_\infty kT_\infty\) and heat fluxes in \(n_\infty kT_\infty(kT_\infty/m)^{1/2}\). The drag coefficient is the drag per unit length divided by \(\tfrac12\rho_\infty U_\infty^2D\). The heat load \(Q\) is the wall heat flux integrated over the angle \(\varphi\) from 0 to \(\pi\).</p>
 </section>
 
-<section id="formula"><span class="step-no">1 · The formula</span>
-<h2>The boundary part of f is written in exactly</h2>
-<p class="note">Symbols are defined in the <a href="#notation">notation table</a>.</p>
-<div class="ansatz"><p class="eq">\[\begin{gathered}f(\boldsymbol x,\boldsymbol v)=f_b(\boldsymbol v)\,E(\boldsymbol x,\boldsymbol v)+\big(1-E(\boldsymbol x,\boldsymbol v)\big)\,H(\boldsymbol x,\boldsymbol v),\\[2pt] E=e^{-\tau/c},\qquad H=B\,e^{N_1}\big[1+N_2\big]\quad(N_2=0\ \text{for Boltzmann and BGK})\end{gathered}\]</p>
-<div class="parts"><div class="k"><h3>Known exactly</h3><ul><li>\(f_{b}\): the free-stream Maxwellian, or the diffuse-wall Maxwellian at \(T_{w}\) = 2.5 \(T_{\infty}\), whichever the backward ray meets (body flag \(\chi_{b}\) = 0 or 1)</li><li>Wall density from zero net mass flux through the wall</li><li>E: probability that the molecule reached x without a collision; \(\tau\) is the collision frequency \(\nu\) integrated over path length along the backward ray, and c the in-plane speed (\(v_{x}^{2}\) + \(v_{y}^{2}\))<sup>1/2</sup></li></ul></div>
-<div class="l"><h3>Learned by the network</h3><ul><li>\(N_{1}\): the log of the collided part about a fixed envelope B (mostly the local Maxwellian)</li><li>\(N_{2}\): the Shakhov heat-flux correction (Shakhov only; the BGK and Boltzmann networks have \(N_{1}\) alone)</li><li>For Boltzmann, the collision frequency \(\nu\)(x, v) and the gain G(x, v) of the full VHS collision operator, through a source network</li><li>A small moment network for the density n, velocity u, temperature T (and heat flux q)</li></ul></div></div></div>
-<p class="note">Behind the body the backward rays of some velocities end on the wall and the rest in the free stream, so f has a jump along the tangent directions. The ansatz carries that jump exactly; the network learns the collided part.</p><p class="note">The formula is the integral form of the Boltzmann equation along its characteristics (Sone 2007, Eqs. A.168–A.169). Why it works, and the tests it suggests — jump decay along the tangent lines, the free-molecular limit, energy flux through closed curves — are on the <a href="../theory/">Theory page</a>.</p></section>
-
-<section id="f"><span class="step-no">2 · The distribution function</span>
-<h2>Where the molecules come from</h2>
-<figure><video autoplay muted loop playsinline preload="metadata" poster="fig/cyl_pinn_f_flythrough.jpg" style="width:100%;display:block"><source src="fig/cyl_pinn_f_flythrough.mp4" type="video/mp4"><a href="fig/cyl_pinn_f_flythrough.mp4">Open the film</a></video><figcaption>A flight through the trained Boltzmann (VHS) network, argon, Mach 10, Kn 0.25. Left: temperature \(T/T_\infty\) with the marker moving down the stagnation line, through the bow shock, round the body and into the near wake. Right: \(\log_{10} f\) at the marker in the plane \(\xi_z=0\). Ahead of the shock only the cold free-stream beam (+); in the shock f is bimodal; at the wall the cool molecules reflected from the 500 K wall form a dark core; round the shoulder and in the wake f jumps across the tangent directions (dashed), the edges of the wedge of molecules that come from the wall. Every frame is the network output itself, not an interpolation of stored data.</figcaption></figure>
-<figure><img src="fig/cyl_f_maps_boltz.png" alt="Boltzmann PINN distribution function in the plane of the flow at eight points around the cylinder" loading="lazy"><figcaption>The Boltzmann (VHS) network, final state bz17p: log<sub>10</sub> of the reduced distribution ∫ f dv<sub>z</sub> at eight points, from ahead of the shock to the outer wake. Colours and black lines: PINN; white dotted lines: deterministic fast-spectral Boltzmann solution at the same levels. Inside the white dashed wedge the molecules come from the cylinder wall, outside it from the free stream (+). Ahead of the shock the cold free-stream beam and the hot molecules reflected from the wall are separate; in the shock they merge into a bimodal f; in the wake f jumps across the edges of the wedge.</figcaption></figure>
-<figure><img src="fig/cyl_f_pdf_boltz.png" alt="PDF of v_x at eight points: Boltzmann PINN, fast spectral and BGK" loading="lazy"><figcaption>PDF of \(v_{x}\)/\(U_{\infty}\) (\(U_{\infty}\): free-stream speed) at the same eight points. Black: Boltzmann PINN; red dashed: fast-spectral Boltzmann solution; blue dash-dot: BGK from the same solver. Shaded red: molecules moving upstream. \(L_{1}\) = ∫|g − \(g_{\mathrm{ref}}\)| / ∫ \(g_{\mathrm{ref}}\) over the velocity plane, g = ∫ f dv<sub>z</sub>: 0.5–1.2 % at seven points. Behind the body (g) it is 11.7 %; there the reference itself differs by 10.7 % between its two velocity resolutions. The network follows the Boltzmann curve, not BGK.</figcaption></figure>
-<figure><img src="fig/cyl_f_probes_pinn_bz17p.png" alt="Cuts of the reduced distribution function along v_x and v_y at eight points: Boltzmann PINN against fast spectral, with BGK" loading="lazy"><figcaption>Cuts of ∫ f dv<sub>z</sub> along \(v_{x}\) and \(v_{y}\) through the same eight points. Grey: fast-spectral Boltzmann; dashed: PINN; blue: BGK.</figcaption></figure>
-<h2 style="margin-top:28px">Model equations: Shakhov and BGK</h2>
-<figure><img src="fig/f_maps.png?v=2" alt="Shakhov PINN distribution function in the plane of the flow at eight points" loading="lazy"><figcaption>The same map for the Shakhov network: log<sub>10</sub> of the reduced distribution ∫ f dv<sub>z</sub> at eight points, from ahead of the shock to the outer wake. Colours and black lines: PINN; white dotted lines: exact Shakhov solution (the <a href="#notation">grid solution</a> of the same integral equation) at the same levels. Inside the white dashed wedge the molecules come from the cylinder wall, outside it from the free stream (+). Ahead of the shock the cold free-stream beam and the hot molecules reflected from the wall are separate; in the shock they merge into a bimodal f; in the wake f jumps across the edges of the wedge.</figcaption></figure>
-<figure><img src="fig/f_shakhov.png?v=2" alt="PDF of v_x at eight points: PINN, exact Shakhov and BGK" loading="lazy"><figcaption>PDF of \(v_{x}\)/\(U_{\infty}\) (\(U_{\infty}\): free-stream speed) at the same eight points. Black: PINN; red dashed: exact Shakhov; blue dash-dot: BGK (DVM). Shaded red: molecules moving upstream. The network follows Shakhov, not BGK. In the run shown \(L_{1}\) = 1.5–4% of the full two-dimensional f; the final run L7Bc reduces it to 0.55–1.63% at these eight points (0.95% mean over 48 stations) (\(L_{1}\) = ∫|g − \(g_{\mathrm{exact}}\)| / ∫ \(g_{\mathrm{exact}}\) over the velocity plane, g = ∫ f dv<sub>z</sub>).</figcaption></figure>
-<figure><img src="fig/f_bgk.png?v=2" alt="BGK PINN PDF of v_x at eight points against DVM" loading="lazy"><figcaption>The same for the BGK network against the BGK discrete-velocity solution.</figcaption></figure>
+<section id="methods"><span class="step-no">2 · Methods</span>
+<h2>Three ways to solve the same equation</h2>
+<p>The methods differ in the velocity grid, in the spatial discretisation and in the way to the steady state. The two spectral methods evaluate the collision integral in the same way, with separate codes; the projection method has nothing in common with them. In the velocity unit of section 1 the free stream is a Maxwellian of width 1 centred at 12.9, and the gas behind the shock one of width 5 to 6.</p>
+<div class="scroll"><table class="meth"><thead><tr><th></th><th>Fast spectral, finite volumes</th><th>Conservative projection</th><th>DG fast spectral (DGFS)</th></tr></thead><tbody>
+<tr><td>Collision integral</td><td>Fourier series on a velocity cube, quadrature over collision directions and relative speed</td><td>sampled collisions on Korobov lattices; each result is distributed over neighbouring velocity nodes</td><td>Fourier series on a velocity cube, at every solution point</td></tr>
+<tr><td>Velocity grid: nodes, spacing</td><td>144³, 0.625 at Kn 0.25<br>192³, 0.625 at Kn 0.1<br>160³, 0.75 at Kn 0.05 and 0.01</td><td>329 764 nodes in a ball, 0.5</td><td>80³, 1.0</td></tr>
+<tr><td>Collision directions</td><td>8 × 16 on the sphere, 12 × 24 at Kn 0.1</td><td>sampled with the lattice</td><td>47 on the half-sphere, 24 at Kn 0.01</td></tr>
+<tr><td>Space</td><td>second-order finite volumes on polar cells: 60 × 64, 65 × 64, 94 × 64 and 148 × 64</td><td>second-order finite volumes on a ray grid: 64 × 90, 96 × 72, 64 × 48 and 64 × 48</td><td>polynomials of degree 2 on curved quadrilaterals: 352 elements (3 168 points); 1 760 (15 840 points) at Kn 0.01</td></tr>
+<tr><td>Mass, momentum, energy</td><td>corrected after every collision evaluation</td><td>conserved in every collision; <em>f</em> stays positive</td><td>corrected after every collision evaluation</td></tr>
+<tr><td>Steady state</td><td>implicit sweeps, source iteration</td><td>time marching with local steps</td><td>time marching, then accelerated iteration</td></tr>
+<tr><td>Equations and algorithm</td><td><a href="../theory/methods/fast-spectral/">fast spectral method</a>, <a href="../theory/methods/dvm/">discrete velocities</a></td><td><a href="../theory/methods/projection/">conservative projection</a></td><td><a href="../theory/methods/dg/">discontinuous Galerkin</a></td></tr>
+</tbody></table></div>
+<p>The reference is DSMC with the SPARTA code and the same gas:</p>
+<div class="scroll"><table><thead><tr><th>Kn</th><th>Cells</th><th>Particles</th><th>Sampling steps</th><th>Standard error of \(C_d\)</th></tr></thead><tbody>
+<tr><td>0.25</td><td>306 250</td><td>15.4 million</td><td>200 000</td><td>0.013 %</td></tr>
+<tr><td>0.1</td><td>1 225 000</td><td>48.0 million</td><td>62 500</td><td>0.016 %</td></tr>
+<tr><td>0.05</td><td>1 531 072</td><td>35.4 million</td><td>75 000</td><td>0.026 %</td></tr>
+<tr><td>0.01</td><td>6 037 906</td><td>74.4 million</td><td>90 000</td><td>0.013 %</td></tr>
+</tbody></table></div>
+<p class="muted">Processors and run times: <a href="../benchmark/cost/">cost records</a>.</p>
 </section>
 
-<section id="network"><span id="algorithm" class="step-no">3 · The algorithm and the neural network</span>
-<h2>The neural network: what is trained, and how</h2>
-<h3 class="nn">Boltzmann (VHS): four networks in one loop</h3>
-<p class="note">Symbols are defined in the <a href="#notation">notation table</a>. Settings are those of the final Boltzmann state bz17p and its parents (code <code>v3/train_b.py</code>, <code>v3/cyl_boltz.py</code>, <code>cyl_fnet.py</code>, <code>cyl_kin.py</code>; job logs).</p>
-<ol class="flow">
-<li><b>Ansatz</b>f = \(f_{b}\) E + (1 − E) B e<sup>\(N_{1}\)</sup>, one output \(N_{1}\) (no \(N_{2}\)). E = e<sup>−\(\tau\)</sup>, \(\tau\) = ∫ \(\nu\)(x′, v) dl / c along the backward ray, with \(\nu\) the VHS loss frequency from the source network.</li>
-<li><b>Ray integral</b>K[f] = \(f_{b}\) E + ∫ (G / c) e<sup>−\(\tau\)</sup> dl back to the boundary, 192 cosine-clustered points per ray, exact exponential weights between points. The wall density \(n_{w}\) = incident flux × (2\(\pi\)/\(T_{w}\))<sup>1/2</sup> is updated every loop.</li>
-<li><b>Collision operator</b>At 32 stations per loop the full fast-spectral VHS operator (\(\omega\) = 0.81) is applied to K[f], giving the gain G and the loss frequency \(\nu\) on 72&#8239;508 velocity nodes.</li>
-<li><b>Source network</b>learns G/\(\nu\) and \(\nu\) as functions of (x, v), so K[f] can be evaluated at any node, not only at those 32 stations.</li>
-<li><b>Correction network</b>adds a(x)·\(\phi\) to the fitted gain so that it conserves mass, momentum and energy exactly.</li>
-<li class="loop"><b>Loop</b>new stations → wall density → K[f] at all nodes → fit f-network → operator on K[f] → fit source, correction and field networks. 3180 loops in all.</li>
-<li><b>No data</b>No DSMC or deterministic solution is read during training; they are used only to check the result.</li>
-</ol>
-<div class="scroll"><table class="nnt2">
-<thead><tr><th>Network</th><th>Inputs</th><th>Outputs</th><th>Width × depth</th><th>Parameters</th><th>Target</th></tr></thead>
-<tbody>
-<tr><td>f-network</td><td>22: 8 position features (x/5, (y/4.6)<sup>2</sup>, 1/r, cos \(\phi\), cos<sup>2</sup> \(\phi\), tanh((r − 1)/ℓ), ℓ = 0.2, 0.6, 2) and 14 velocity and local features (w = (v − u)/T<sup>1/2</sup> components and |w|<sup>2</sup>, v/\(U_{\infty}\), c/\(U_{\infty}\), direction relative to r̂, body flag, E, ln n, ln T)</td><td>\(N_{1}\)</td><td>256&nbsp;×&nbsp;6, tanh</td><td>335&#8239;105</td><td>collided part of K[f]</td></tr>
-<tr><td>Source network</td><td>19: the 8 position features, 2 wall-layer features, 9 velocity and local features</td><td>S = G/\(\nu\) = B e<sup>\(N_{S}\)</sup>, \(\nu\) = \(\nu_{eq}\) e<sup>\(N_{\nu}\)</sup></td><td>256&nbsp;×&nbsp;6, tanh</td><td>334&#8239;594</td><td>G and \(\nu\) of the fast-spectral operator applied to K[f]</td></tr>
-<tr><td>Correction network</td><td>11: 8 position, 3 wall-layer</td><td>a (4), gain = S \(\nu\) (1 + a·\(\phi\)), \(\phi\) = (1, \(w_{x}\), \(w_{y}\), (|w|<sup>2</sup> − 3)/√6)</td><td>128&nbsp;×&nbsp;4, tanh</td><td>51&#8239;588</td><td>a that conserves mass, momentum, energy at each station (4 × 4 solve)</td></tr>
-<tr><td>Field network</td><td>8 position</td><td>ln n, \(u_{x}\), \(u_{y}\), ln T</td><td>64&nbsp;×&nbsp;4, tanh</td><td>13&#8239;316</td><td>halfway to the moments of K[f]</td></tr>
+<section id="loads"><span class="step-no">3 · Loads</span>
+<h2>Drag, heat load and peak values</h2>
+<div class="scroll"><table><caption>Drag coefficient \(C_d\)</caption><thead><tr><th>Kn</th><th>DSMC</th><th>Fast spectral</th><th>Projection</th><th>DG fast spectral</th></tr></thead><tbody>
+<tr><td>0.25</td><td>1.8083</td><td>1.8087 (+0.02 %)</td><td>1.8078 (−0.03 %)</td><td>1.8080 (−0.02 %)</td></tr>
+<tr><td>0.1</td><td>1.6518</td><td>1.6525 (+0.05 %)</td><td>1.6517 (0.00 %)</td><td>1.6517 (0.00 %)</td></tr>
+<tr><td>0.05</td><td>1.5361</td><td>1.5378 (+0.11 %)</td><td>1.5355 (−0.04 %)</td><td>1.5366 (+0.03 %)</td></tr>
+<tr><td>0.01</td><td>1.3575</td><td>1.3604 (+0.21 %)</td><td>1.3586 (+0.08 %)</td><td>1.3579 (+0.03 %)</td></tr>
 </tbody></table></div>
-<p class="muted">B is an envelope: the log-sum-exp of the local Maxwellian (from the field network), 0.01 × the free-stream Maxwellian and 0.01 × a hot Maxwellian (T = 30). \(\nu_{eq}\) = k n T<sup>\(\gamma\)/2</sup> h(|v − u|/T<sup>1/2</sup>), \(\gamma\) = 2(1 − \(\omega\)) = 0.38, is the exact VHS loss frequency of a Maxwellian; zero network outputs therefore give the equilibrium closure. The field network only feeds B, the inputs and \(\nu_{eq}\); all reported moments and loads come from f. The last layer of every network starts at zero.</p>
-<ul class="nnl">
-<li><b>Losses.</b> f-network: ℓ(e) = e<sup>e</sup> − 1 − e for e ≤ 1 and linear above, e = \(N_{1}\) − ln[\(F_{c}\) / ((1 − E) B)], \(F_{c}\) the collided part of K[f]. Source network: the same loss on ln S plus 0.5 (\(\Delta\) ln \(\nu\))<sup>2</sup>. Correction network: weighted mean-square error. Field network: mean-square error to the relaxed target.</li>
-<li><b>Training points.</b> Per loop, 32 operator stations (4 on the wall, 8 in the layer r − 1 &lt; 0.15 within 110° of the stagnation point, 20 random), plus 48 polar-rule and 24 wall stations for the f-network: about 6 million (x, v) nodes. Velocity lattice of the operator: 144³ cube, Δv = 0.625, restricted to a ball, 72&#8239;508 nodes. Nodes are drawn in proportion to quadrature weight × (\(F_{c}\) + 10<sup>−3</sup> B)(1 + |w|<sup>2</sup>/3); 15 % uniformly, at weight 0.1.</li>
-<li><b>Optimiser.</b> Adam for all four networks; batch 400&#8239;000 nodes. Per loop: 40 steps on the f-network, 80 on the source network (buffer of the last 8 loops), 200 on the correction network (buffer 32), 30 on the field network; gradient clip 10. Learning rates from loop 1230 on: f 10<sup>−4</sup>, sources 2·10<sup>−4</sup>, constant (earlier: decaying from 5·10<sup>−4</sup>).</li>
-<li><b>Final state bz17p.</b> Source, correction and field networks are replaced by the plain average of their weights over loops 2481–2880 and frozen; the f-network is then fitted alone for 300 loops (lr 10<sup>−4</sup> → 10<sup>−6</sup>).</li>
-<li><b>Cost.</b> 3180 loops in a chain of seven jobs (bz4, bz4k, bz9, bz9b, bz13, bz17, bz17p): 5.6 GPU-hours of job time by Slurm accounting, 4.9 h on one NVIDIA B200 and 0.8 h on one RTX Pro 6000 (loops 601&ndash;830). Up to loop 1830 a loop took about 2 s of compute on the B200 (3.4&ndash;3.8 s of wall time). From loop 1831 on, a loop takes 6.6 s of compute, most of it building K[f] and the targets, and 7.6&ndash;9.1 s of wall time with the diagnostics; the final stage (bz17p, loops 2881&ndash;3180) took 7.6 s per loop, and a separate 20-loop timing of it gives 7.4 s per loop (8.2 s all-FP64). The run starts from the BGK f-network Lg3 (not included in that time).</li>
-</ul>
-<figure><img src="fig/training_boltz.png" alt="Training history of the Boltzmann PINN: losses, loop consistency and wall loads against DSMC" loading="lazy"><figcaption>Training history of the Boltzmann PINN, loops 1–2879 (runs bz4 to bz17) and the final state bz17p (2880–3180). (a) Loss of the f-network and the source network, and the rms mismatch between the moments of f and the field network; thin lines every loop, thick lines a 25-loop mean. (b) \(L_{1}\) of the network’s f against K[f], and of the source network’s gain against the operator, every 10 loops. (c) Stagnation heat flux \(q_{0}\) and drag \(C_{d}\) of K[f] against DSMC (dots every 10 loops, lines a running mean), and \(q_{0}\) of the network’s f in the final state. Before loop 1830 the rays had 48 or 96 points and \(q_{0}\) was up to 2.5 % low; with 192 points its running mean stays between −1 % and +0.5 %. Shaded: the averaging window (pink) and the final fit (blue).</figcaption></figure>
-<h2 style="margin-top:32px">Model equations: Shakhov and BGK</h2>
-<p class="note">Symbols are defined in the <a href="#notation">notation table</a>. All settings and numbers below are those of the final Shakhov run L7Bc and its parents (code <code>shk0/train_f.py</code>, <code>cyl_fnet.py</code>, <code>cyl_kin.py</code>; options from <code>shk0/steps/over_L7B.sh</code>, <code>over_L7Bc.sh</code>; histories <code>runs/L7B</code>, <code>runs/L7Bc</code>).</p>
-<ol class="flow">
-<li><b>Ansatz and boundary</b>\(f_{b}\) is the free-stream or the diffuse-wall Maxwellian; the wall density follows from zero net mass flux.</li>
-<li><b>Rays</b>Each backward ray is traced in closed form to the wall or the box; \(\tau\) is integrated along it at 64 cosine-spaced points, giving E.</li>
-<li><b>Networks</b>A field network 256×5 gives n, u, T, q at any point. An f-network 256×6 takes position, velocity, E and the body flag \(\chi_{b}\) and outputs \(N_{1}\), \(N_{2}\).</li>
-<li><b>Loss, no data</b>The f-network is fitted to K[f] in log space with the loss exp(e) − 1 − e, e = \(N_{1}\) − \(y_{1}\). K[f] is computed from the field network by ray quadrature.</li>
-<li class="loop"><b>Outer loop</b>Compute K[f], take 40 Adam steps on the f-network, move the field network halfway to the moments of the network’s f (30 Adam steps), update the wall density.</li>
-<li><b>Fixed point</b>Run a fixed number of loops (700, then 250) and check that f = K[f]; no reference is read during training.</li>
-<li><b>Check</b>f at 8 points against an independent grid solution, the residual, wall loads, SPARTA and DSMC.</li>
-</ol>
-
-<h3 class="nn">Two networks in one loop</h3>
-<figure class="schem"><svg viewBox="0 0 980 600" role="img" aria-labelledby="nn-t nn-d" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#1d282b">
-<title id="nn-t">The two networks of the closed loop and the exact blocks between them</title>
-<desc id="nn-d">A field network maps position to the moments n, u, T, q. A ray tracer, exact, gives the optical depth tau, the uncollided fraction E, the body flag and the boundary value f_b. An f-network takes position, velocity, E, the body flag and the local n and T and outputs N1 and o2, with N2 = sinh o2. The distribution function is assembled as f = f_b E + (1 − E) B exp(N1) [1 + N2]. In the outer loop, K[f] is computed exactly from the field network along the rays and gives the targets of the f-network; the moments of the network's f give the targets of the field network.</desc>
-<defs>
-<marker id="nn-ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d282b"/></marker>
-<marker id="nn-ah-wine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#840028"/></marker>
-<marker id="nn-ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b6cb0"/></marker>
-<marker id="nn-ah-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0502a"/></marker>
-</defs>
-<!-- legend -->
-<rect x="22" y="48" width="26" height="16" rx="3" fill="#2b6cb0" fill-opacity="0.08" stroke="#2b6cb0" stroke-width="1.6"/>
-<text x="58" y="61">exact (geometry, quadrature)</text>
-<rect x="22" y="76" width="26" height="16" rx="3" fill="#c0502a" fill-opacity="0.08" stroke="#c0502a" stroke-width="1.6"/>
-<text x="58" y="89">learned (trained by Adam)</text>
-<line x1="22" y1="112" x2="48" y2="112" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="58" y="116">outer loop: targets and refits</text>
-<text x="22" y="146" fill="#52636a" font-size="11.5">One loop: 200 stations, 15.9 million</text>
-<text x="22" y="161" fill="#52636a" font-size="11.5">velocity nodes, new each loop</text>
-<!-- A: field network -->
-<rect x="20" y="200" width="230" height="150" rx="5" fill="#c0502a" fill-opacity="0.06" stroke="#c0502a" stroke-width="1.8"/>
-<text x="135" y="223" text-anchor="middle" font-weight="bold">Field network</text>
-<text x="135" y="241" text-anchor="middle" fill="#52636a" font-size="11.5">256 × 5, tanh, 268 550 parameters</text>
-<text x="34" y="265">in: x, y (14 position features)</text>
-<text x="34" y="285">out: n, u<tspan dy="4" font-size="9">x</tspan><tspan dy="-4">, u</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">, T, q</tspan><tspan dy="4" font-size="9">x</tspan><tspan dy="-4">, q</tspan><tspan dy="4" font-size="9">y</tspan></text>
-<text x="34" y="309" fill="#52636a" font-size="11.5">the moments of f, read anywhere,</text>
-<text x="34" y="325" fill="#52636a" font-size="11.5">in particular along every ray</text>
-<!-- B: ray tracer -->
-<rect x="330" y="40" width="300" height="120" rx="5" fill="#2b6cb0" fill-opacity="0.06" stroke="#2b6cb0" stroke-width="1.8"/>
-<text x="480" y="62" text-anchor="middle" font-weight="bold">Ray tracer (exact)</text>
-<text x="344" y="83">backward ray from x along −v to wall or box</text>
-<text x="344" y="101">64 points; τ = ∫ ν ds, E = exp(−τ / c)</text>
-<text x="344" y="119">χ<tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> = 1 if the ray ends on the cylinder</tspan></text>
-<text x="344" y="137">f<tspan dy="4" font-size="9">b</tspan><tspan dy="-4"> = wall or free-stream Maxwellian</tspan></text>
-<!-- C: f-network -->
-<rect x="330" y="215" width="300" height="150" rx="5" fill="#c0502a" fill-opacity="0.06" stroke="#c0502a" stroke-width="1.8"/>
-<text x="480" y="238" text-anchor="middle" font-weight="bold">f-network</text>
-<text x="480" y="256" text-anchor="middle" fill="#52636a" font-size="11.5">256 × 6, tanh, 335 362 parameters</text>
-<text x="344" y="280">in (22): x (8 position features);</text>
-<text x="344" y="298">v as (v − u)/T<tspan dy="-4" font-size="9">1/2</tspan><tspan dy="4">, v/U</tspan><tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">, c, direction;</tspan></text>
-<text x="344" y="316">E, χ<tspan dy="4" font-size="9">b</tspan><tspan dy="-4">, ln n, ln T</tspan></text>
-<text x="344" y="340" font-weight="bold">out: N<tspan dy="4" font-size="9">1</tspan><tspan dy="-4">, o</tspan><tspan dy="4" font-size="9">2</tspan><tspan dy="-4" font-weight="normal" fill="#52636a" font-size="11.5">  (N</tspan><tspan dy="4" font-size="8.5" font-weight="normal" fill="#52636a">2</tspan><tspan dy="-4" font-weight="normal" fill="#52636a" font-size="11.5"> = sinh o</tspan><tspan dy="4" font-size="8.5" font-weight="normal" fill="#52636a">2</tspan><tspan dy="-4" font-weight="normal" fill="#52636a" font-size="11.5">)</tspan></text>
-<text x="344" y="357" fill="#52636a" font-size="11.5">last layer zero at the start: N = 0</text>
-<!-- D: assembly -->
-<rect x="700" y="215" width="260" height="150" rx="5" fill="#ffffff" stroke="#1d282b" stroke-width="1.8"/>
-<text x="830" y="238" text-anchor="middle" font-weight="bold">Assembly of f</text>
-<text x="714" y="265" font-size="14">f = f<tspan dy="4" font-size="10">b</tspan><tspan dy="-4"> E + (1 − E) H</tspan></text>
-<text x="714" y="290" font-size="14">H = B e<tspan dy="-6" font-size="10">N₁</tspan><tspan dy="6"> [1 + N</tspan><tspan dy="4" font-size="10">2</tspan><tspan dy="-4">]</tspan></text>
-<text x="714" y="315" fill="#52636a" font-size="11.5">B: fixed envelope from n, u, T</text>
-<text x="714" y="333" fill="#52636a" font-size="11.5"><tspan fill="#2b6cb0">f</tspan><tspan dy="4" font-size="8.5" fill="#2b6cb0">b</tspan><tspan dy="-4" fill="#2b6cb0"> E exact</tspan>; <tspan fill="#c0502a">(1 − E) H learned</tspan></text>
-<!-- E: K[f] -->
-<rect x="330" y="440" width="300" height="112" rx="5" fill="#2b6cb0" fill-opacity="0.06" stroke="#2b6cb0" stroke-width="1.8"/>
-<text x="480" y="462" text-anchor="middle" font-weight="bold">K[f] (exact, no gradient)</text>
-<text x="344" y="483">ray integral of (ν/c) S e<tspan dy="-5" font-size="9">−τ/c</tspan><tspan dy="5">, S from the</tspan></text>
-<text x="344" y="501">n, u, T, q of the field network</text>
-<text x="344" y="521">targets y<tspan dy="4" font-size="9">1</tspan><tspan dy="-4">, y</tspan><tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> at 15.9 million nodes</tspan></text>
-<text x="344" y="539" fill="#52636a" font-size="11.5">(200 stations × 79 560 velocities)</text>
-<!-- F: moments -->
-<rect x="700" y="440" width="260" height="112" rx="5" fill="#ffffff" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="830" y="462" text-anchor="middle" font-weight="bold">Moments of the network’s f</text>
-<text x="714" y="483">quadrature at the 200 stations: M<tspan dy="4" font-size="9">f</tspan></text>
-<text x="714" y="503">field target F + ½ (M<tspan dy="4" font-size="9">f</tspan><tspan dy="-4"> − F)</tspan></text>
-<text x="714" y="523" fill="#52636a" font-size="11.5">F: field network before the update</text>
-<!-- arrows: data flow -->
-<line x1="250" y1="212" x2="326" y2="150" stroke="#1d282b" stroke-width="1.4" marker-end="url(#nn-ah-ink)"/>
-<text x="262" y="172" font-size="11.5">ν(n, T)</text>
-<line x1="250" y1="292" x2="326" y2="292" stroke="#1d282b" stroke-width="1.4" marker-end="url(#nn-ah-ink)"/>
-<text x="288" y="284" text-anchor="middle" font-size="11.5">n, u, T</text>
-<polyline points="215,350 215,496 326,496" fill="none" stroke="#1d282b" stroke-width="1.4" marker-end="url(#nn-ah-ink)"/>
-<text x="224" y="488" font-size="11.5">n, u, T, q</text>
-<line x1="480" y1="160" x2="480" y2="211" stroke="#2b6cb0" stroke-width="1.4" marker-end="url(#nn-ah-blue)"/>
-<text x="488" y="191" font-size="11.5">E, χ<tspan dy="4" font-size="8.5">b</tspan></text>
-<polyline points="630,100 830,100 830,211" fill="none" stroke="#2b6cb0" stroke-width="1.4" marker-end="url(#nn-ah-blue)"/>
-<text x="700" y="92" font-size="11.5">f<tspan dy="4" font-size="8.5">b</tspan><tspan dy="-4">, E</tspan></text>
-<line x1="630" y1="292" x2="696" y2="292" stroke="#c0502a" stroke-width="1.4" marker-end="url(#nn-ah-orange)"/>
-<text x="663" y="284" text-anchor="middle" font-size="11.5">N<tspan dy="4" font-size="8.5">1</tspan><tspan dy="-4">, o</tspan><tspan dy="4" font-size="8.5">2</tspan></text>
-<!-- arrows: outer loop -->
-<line x1="830" y1="365" x2="830" y2="436" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
-<text x="840" y="405" font-size="11.5" fill="#840028">f at the nodes</text>
-<line x1="480" y1="440" x2="480" y2="369" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
-<text x="490" y="398" font-size="11.5" fill="#840028">fit N to y: 40 Adam</text>
-<text x="490" y="413" font-size="11.5" fill="#840028">steps per loop</text>
-<polyline points="830,552 830,582 110,582 110,354" fill="none" stroke="#840028" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#nn-ah-wine)"/>
-<text x="470" y="575" text-anchor="middle" font-size="11.5" fill="#840028">refit the field network: 30 Adam steps on the stations of the last 8 loops</text>
-</svg>
-<figcaption>One outer loop. Blue blocks are exact; orange blocks are the two trained networks; wine dashed arrows close the loop. The field network supplies \(\nu\) along each ray (for \(\tau\) and E), the local n, u, T (inputs of the f-network and the envelope B) and the source S of K[f]. The f-network is fitted to K[f]; the field network is then moved halfway to the moments of the network’s f. At the fixed point the two agree and f = K[f].</figcaption></figure>
-
-<h3 class="nn">The two networks</h3>
-<p>Both are fully connected (MLP) with tanh activations; “256&nbsp;×&nbsp;6” means 6 hidden layers of 256 units. The last linear layer is set to zero at initialisation, so a new network starts at \(N_{1}\) = \(N_{2}\) = 0, and a new field network at the free stream. Parameter counts are from the layer sizes; the same formula gives the 13&#8239;446 parameters that the code printed for a 64&nbsp;×&nbsp;4 field network.</p>
-<div class="scroll"><table class="notation nnt">
-<caption>f-network (Shakhov, run L7Bc)</caption>
-<tbody>
-<tr><td>Inputs (22)</td><td>8 position features: x/5, (y/4.6)<sup>2</sup>, 1/r, cos \(\phi\), cos<sup>2</sup> \(\phi\), tanh((r − 1)/ℓ) for ℓ = 0.2, 0.6, 2 (cos \(\phi\) = x/r).<br>14 velocity and local features: \(w_{x}\)/3, \(w_{y}\)/3, \(w_{z}^{2}\)/9 − 1, |w|<sup>2</sup>/10 with w = (v − u)/T<sup>1/2</sup>; \(v_{x}\)/\(U_{\infty}\), \(v_{y}\)/\(U_{\infty}\), \(v_{z}^{2}\)/\(U_{\infty}^{2}\), c/\(U_{\infty}\); the radial and tangential components of the in-plane direction v/c and the body flag 2\(\chi\)<sub>b</sub> − 1, these three times c/(c + 0.5); <a href="#notation">E</a>; ln n / 3, ln T / 3</td></tr>
-<tr><td>Width × depth</td><td>256&nbsp;×&nbsp;6</td></tr>
-<tr><td>Activation</td><td>tanh</td></tr>
-<tr><td>Parameters</td><td>335&#8239;362</td></tr>
-<tr><td>Outputs</td><td>\(N_{1}\), and \(o_{2}\) with \(N_{2}\) = sinh \(o_{2}\) (option <code>--y2 asinh</code>; BGK has \(N_{1}\) only)</td></tr>
-<tr><td>Precision</td><td>float32 (everything else in float64)</td></tr>
+<div class="scroll"><table><caption>Heat load \(Q\) on the half cylinder</caption><thead><tr><th>Kn</th><th>DSMC</th><th>Fast spectral</th><th>Projection</th><th>DG fast spectral</th></tr></thead><tbody>
+<tr><td>0.25</td><td>660.0</td><td>660.8 (+0.13 %)</td><td>660.3 (+0.05 %)</td><td>660.4 (+0.06 %)</td></tr>
+<tr><td>0.1</td><td>494.0</td><td>495.5 (+0.29 %)</td><td>494.5 (+0.09 %)</td><td>494.4 (+0.09 %)</td></tr>
+<tr><td>0.05</td><td>375.8</td><td>380.0 (+1.1 %)</td><td>375.2 (−0.17 %)</td><td>376.2 (+0.10 %)</td></tr>
+<tr><td>0.01</td><td>185.6</td><td>188.9 (+1.8 %)</td><td>185.8 (+0.14 %)</td><td>185.7 (+0.10 %)</td></tr>
 </tbody></table></div>
-<div class="scroll"><table class="notation nnt">
-<caption>Field network (moments of f), run L7Bc</caption>
-<tbody>
-<tr><td>Inputs (14)</td><td>The 8 position features above and 6 for the wall and shock layers: tanh(d/0.06), tanh(d/0.02), d/(d + 0.008) − 1 with d = r − 1; tanh((r − 1.7)/0.35), tanh((r − 2.6)/0.6), tanh((x + 4)/1.2)</td></tr>
-<tr><td>Width × depth</td><td>256&nbsp;×&nbsp;5</td></tr>
-<tr><td>Activation</td><td>tanh</td></tr>
-<tr><td>Parameters</td><td>268&#8239;550</td></tr>
-<tr><td>Outputs (6)</td><td>n = e<sup>2g<sub>1</sub></sup>, \(u_{x}\) = \(U_{\infty}\)(1 + \(g_{2}\)), \(u_{y}\) = \(U_{\infty}\) ŷ \(g_{3}\), T = e<sup>2g<sub>4</sub></sup>, \(q_{x}\) = nT<sup>3/2</sup> \(g_{5}\), \(q_{y}\) = nT<sup>3/2</sup> ŷ \(g_{6}\) (g: raw outputs); ŷ = y/(y<sup>2</sup> + const)<sup>1/2</sup> makes \(u_{y}\), \(q_{y}\) odd in y</td></tr>
-<tr><td>Origin</td><td>Regressed (8000 Adam steps) to the 64&nbsp;×&nbsp;4 field network of the earlier run Sg3b at the start of L7B, then trained in the loop</td></tr>
+<figure><a href="fig/cyl-loads.png?v=20270102"><img src="fig/cyl-loads.png?v=20270102" alt="Difference of the drag coefficient and the heat load of each solution from DSMC, in per cent, for four Knudsen numbers" loading="lazy"></a><figcaption>Difference from DSMC in drag (left) and heat load (right). The two panels have different scales.</figcaption></figure>
+<p>The heat load of the fast spectral solution moves away from DSMC as the gas gets denser. <a href="#resolution">Section 11</a> shows that a part of this comes from the velocity grid and from the treatment of negative values of \(f\).</p>
+<div class="scroll"><table class="peaks"><thead><tr><th>Kn</th><th>Solution</th><th>\(p_0\)</th><th>\(q_0\)</th><th>largest \(\tau\)</th><th>largest \(T\)</th><th>largest \(T_{xx}\)</th><th>smallest \(q_x\)</th><th>shock \(x/R\)</th></tr></thead><tbody>
+<tr><td>0.25</td><td>DSMC</td><td>166.4</td><td>674.8</td><td>39.74</td><td>26.22</td><td>51.24</td><td>−292.7</td><td>−1.732</td></tr>
+<tr><td></td><td>Fast spectral</td><td>166.6</td><td>675.5</td><td>39.87</td><td>26.25</td><td>51.32</td><td>−293.7</td><td>−1.733</td></tr>
+<tr><td></td><td>Projection</td><td>166.5</td><td>674.9</td><td>39.85</td><td>26.25</td><td>51.34</td><td>−294.2</td><td>−1.732</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>166.5</td><td>676.1</td><td>39.83</td><td>26.21</td><td>51.21</td><td>−293.1</td><td>−1.733</td></tr>
+<tr><td>0.1</td><td>DSMC</td><td>160.4</td><td>507.3</td><td>26.72</td><td>29.58</td><td>49.51</td><td>−327.8</td><td>−1.594</td></tr>
+<tr><td></td><td>Fast spectral</td><td>160.7</td><td>508.9</td><td>26.68</td><td>29.60</td><td>49.63</td><td>−329.1</td><td>−1.594</td></tr>
+<tr><td></td><td>Projection</td><td>160.6</td><td>508.1</td><td>26.69</td><td>29.65</td><td>49.74</td><td>−331.4</td><td>−1.593</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>160.6</td><td>508.0</td><td>26.67</td><td>29.60</td><td>49.57</td><td>−329.8</td><td>−1.594</td></tr>
+<tr><td>0.05</td><td>DSMC</td><td>155.6</td><td>384.1</td><td>19.22</td><td>31.68</td><td>47.33</td><td>−342.2</td><td>−1.571</td></tr>
+<tr><td></td><td>Fast spectral</td><td>155.8</td><td>386.7</td><td>19.30</td><td>31.72</td><td>47.45</td><td>−343.5</td><td>−1.574</td></tr>
+<tr><td></td><td>Projection</td><td>155.7</td><td>383.0</td><td>19.25</td><td>31.75</td><td>47.47</td><td>−344.9</td><td>−1.572</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>155.7</td><td>383.4</td><td>19.33</td><td>31.70</td><td>47.41</td><td>−343.4</td><td>−1.573</td></tr>
+<tr><td>0.01</td><td>DSMC</td><td>149.3</td><td>188.4</td><td>9.64</td><td>33.00</td><td>43.22</td><td>−322.6</td><td>−1.612</td></tr>
+<tr><td></td><td>Fast spectral</td><td>149.6</td><td>191.4</td><td>9.65</td><td>33.02</td><td>43.27</td><td>−323.0</td><td>−1.614</td></tr>
+<tr><td></td><td>Projection</td><td>149.3</td><td>188.2</td><td>9.73</td><td>33.07</td><td>42.31</td><td>−305.8</td><td>−1.619</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>149.2</td><td>187.9</td><td>9.66</td><td>33.03</td><td>43.44</td><td>−325.9</td><td>−1.613</td></tr>
 </tbody></table></div>
-
-<h3 class="nn">The losses</h3>
-<p>There is no data term and no residual of v · ∇f. The equation enters only through the targets, which are computed exactly from the current field network. Split the collided part of K[f] into its Maxwellian-source part \(F_{M}\) and, for Shakhov, its heat-flux part \(F_{D}\). The targets at a velocity node are</p>
-<div class="ansatz"><p class="eq">\[y_1=\ln\frac{F_M}{(1-E)\,B},\qquad y_2=\operatorname{asinh}\frac{F_D}{F_M}\]</p>
-<p class="eq">\[L_f=\operatorname*{mean}_{\text{batch}}\;w\,\big[\ell_1(N_1-y_1)+\ell_2(o_2-y_2)\big]\]</p>
-<p class="eq">\[\ell_1(e)=e^{e}-1-e,\qquad \ell_2(e)=\begin{cases}e^{2}, &amp; |e|&lt;1,\\ 2|e|-1, &amp; \text{otherwise}\end{cases}\]</p>
-<p class="eq">\[L_g=\operatorname*{mean}_{\text{stations}}\;\sum_k\Big[s_k\Big(G_k-F_k-\tfrac12\big(M_{f,k}-F_k\big)\Big)\Big]^2\]</p></div>
-<ul class="nnl">
-<li><b>\(\ell_{1}\), collided part.</b> Its gradient in \(N_{1}\) is (1 − E) B e<sup>\(N_{1}\)</sup> / \(F_{M}\) − 1: the fit drives the ratio of the network’s collided part to that of K[f] to 1. At the minimum of the batch loss, the mean of this ratio over the drawn nodes is 1. Above e = 1 it continues linearly.</li>
-<li><b>\(\ell_{2}\), Shakhov heat-flux part.</b> A Huber loss on \(o_{2}\) = asinh of the signed ratio; asinh keeps large ratios bounded without a clamp.</li>
-<li><b>Weights w.</b> 1 for the 85 % of the batch drawn by importance, 0.1 for the 15 % drawn uniformly (the tails). The two terms are added with equal weight.</li>
-<li><b>\(L_{g}\), field network.</b> G = (ln n, \(u_{x}\), \(u_{y}\), ln T, \(q_{x}\), \(q_{y}\)) of the field network; F = its value before the update; \(M_{f}\) = the same moments of the network’s f by quadrature; s = (1, T<sup>−1/2</sup>, T<sup>−1/2</sup>, 1, (nT<sup>3/2</sup>)<sup>−1</sup>, (nT<sup>3/2</sup>)<sup>−1</sup>) from \(M_{f}\). Purpose: a relaxed fixed-point step (factor ½) towards the moments of f, not descent on a residual.</li>
-</ul>
-
-<h3 class="nn">Training points</h3>
-<ul class="nnl">
-<li><b>Stations (n-st).</b> 200 new stations per loop: 176 interior (105 in 1 &lt; r &lt; 3.5, clustered to the wall as r = 1 + 2.5 u<sup>1.5</sup>; 71 uniform in the box, y ≥ 0) and 24 on the wall (8 clustered at the stagnation point, angle \(\pi\)(0.001 + 0.998 u<sup>3</sup>); 16 uniform). u is uniform in (0, 1).</li>
-<li><b>Velocity quadrature per station.</b> 85 directions (17 angular sectors × 5 Gauss–Legendre points; the sector edges include the two tangent directions to the cylinder and the four box corners, so the jumps of f fall on sector edges), 52 in-plane speeds (13 panels × 4 points, 0 ≤ c ≤ 36), 18 values of \(v_{z}\) ≥ 0 (6 panels × 3 points, up to 34; f is even in \(v_{z}\)). That is 79&#8239;560 nodes per station and 15&#8239;912&#8239;000 per loop. The speed and fixed angle edges are rescaled at random each loop.</li>
-<li><b>Points per ray.</b> 64, cosine-spaced (fine at both ends); the source is taken linear in \(\tau\) between points and integrated exactly against e<sup>−\(\tau\)/c</sup>.</li>
-<li><b>Batch.</b> 400&#8239;000 nodes per Adam step, drawn from the 15.9 million: 340&#8239;000 with probability ∝ quadrature weight × (\(F_{M}\) + |\(F_{D}\)| + 10<sup>−3</sup> (1 − E) B) × (1 + |w|<sup>2</sup>/3), normalised per station, and 60&#8239;000 uniformly.</li>
-<li><b>Field regression.</b> The stations and moments of the last 8 loops (<code>--buf 8</code>, 1600 stations), all in one batch.</li>
-</ul>
-
-<h3 class="nn">Optimiser and schedule</h3>
-<p>Two separate Adam optimisers. In loop k of K the learning rate is lr (lr<sub>final</sub>/lr)<sup>k/K</sup>, constant within a loop. The f-network gradient is clipped to norm 10. The f-network weights are averaged with decay 0.998 per Adam step (exponential moving average, EMA); the averaged network is the one whose moments are fed back, evaluated and saved. The final network is the end of a chain of warm starts:</p>
-<div class="scroll"><table class="nnt2">
-<thead><tr><th>Stage</th><th>Run</th><th>Loops</th><th>f-network lr</th><th>Field lr</th><th>Other options</th></tr></thead>
-<tbody>
-<tr><td>start</td><td>Sg3b</td><td>300</td><td>2·10<sup>−4</sup> → 2·10<sup>−5</sup></td><td>10<sup>−3</sup></td><td>field network 64&nbsp;×&nbsp;4; earlier closed-loop Shakhov run</td></tr>
-<tr><td>fit (fields frozen)</td><td>L2f</td><td>80</td><td>3·10<sup>−4</sup> → 10<sup>−4</sup></td><td>—</td><td>refit of \(N_{2}\) as asinh; EMA 0.998</td></tr>
-<tr><td>closed loop</td><td>L7B</td><td>700</td><td>2·10<sup>−4</sup> → 10<sup>−5</sup></td><td>10<sup>−3</sup> → 3·10<sup>−5</sup></td><td>field network 256&nbsp;×&nbsp;5; buffer 8; EMA 0.998</td></tr>
-<tr><td>closed loop</td><td>L7Bc</td><td>250</td><td>3·10<sup>−5</sup> → 3·10<sup>−6</sup></td><td>3·10<sup>−5</sup> → 10<sup>−5</sup></td><td>buffer 8; EMA 0.998</td></tr>
+<p class="muted">\(p_0\) and \(q_0\) are the values at \(\varphi = 0\) of a fit \(a+b\varphi^2\) to the wall values up to 12°, the same for all solutions. The other columns are the extreme values along the stagnation line. The shock position is where the density reaches 2.44 \(n_\infty\), half of the jump of a normal shock at Mach 10.</p>
+<h3 class="nn">Differences over the whole field and the wall</h3>
+<div class="scroll"><table class="peaks"><thead><tr><th>Kn</th><th>Solution</th><th>\(n\)</th><th>\(u_x\)</th><th>\(T\)</th><th>\(T_{xx}\)</th><th>\(q_x\)</th><th>wall \(p\)</th><th>wall \(\tau\)</th><th>wall \(q\)</th><th>rear \(p\)</th><th>rear \(q\)</th></tr></thead><tbody>
+<tr><td>0.25</td><td>Fast spectral</td><td>0.11</td><td>0.20</td><td>0.25</td><td>0.16</td><td>0.10</td><td>0.06</td><td>0.17</td><td>0.10</td><td>−0.1</td><td>−0.4</td></tr>
+<tr><td></td><td>Projection</td><td>0.01</td><td>0.05</td><td>0.06</td><td>0.06</td><td>0.05</td><td>0.05</td><td>0.15</td><td>0.06</td><td>−0.1</td><td>−0.1</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>0.10</td><td>0.08</td><td>0.09</td><td>0.08</td><td>0.06</td><td>0.06</td><td>0.13</td><td>0.08</td><td>−0.3</td><td>−1.5</td></tr>
+<tr><td>0.1</td><td>Fast spectral</td><td>0.09</td><td>0.18</td><td>0.20</td><td>0.14</td><td>0.12</td><td>0.07</td><td>0.16</td><td>0.16</td><td>−0.2</td><td>0.0</td></tr>
+<tr><td></td><td>Projection</td><td>0.01</td><td>0.06</td><td>0.05</td><td>0.06</td><td>0.09</td><td>0.06</td><td>0.14</td><td>0.08</td><td>−0.9</td><td>−0.5</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>0.09</td><td>0.06</td><td>0.07</td><td>0.07</td><td>0.09</td><td>0.05</td><td>0.14</td><td>0.07</td><td>−0.4</td><td>−0.6</td></tr>
+<tr><td>0.05</td><td>Fast spectral</td><td>0.05</td><td>0.24</td><td>0.31</td><td>0.24</td><td>0.18</td><td>0.10</td><td>0.43</td><td>0.52</td><td>+1.2</td><td>+1.8</td></tr>
+<tr><td></td><td>Projection</td><td>0.02</td><td>0.10</td><td>0.12</td><td>0.11</td><td>0.15</td><td>0.07</td><td>0.30</td><td>0.16</td><td>−1.4</td><td>−0.8</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>0.10</td><td>0.08</td><td>0.11</td><td>0.09</td><td>0.18</td><td>0.07</td><td>0.43</td><td>0.16</td><td>+0.2</td><td>−0.2</td></tr>
+<tr><td>0.01</td><td>Fast spectral</td><td>0.16</td><td>1.72</td><td>2.80</td><td>2.12</td><td>0.73</td><td>0.11</td><td>0.46</td><td>0.87</td><td>−3.6</td><td>−1.0</td></tr>
+<tr><td></td><td>Projection</td><td>0.31</td><td>1.07</td><td>1.46</td><td>1.11</td><td>1.49</td><td>0.07</td><td>0.69</td><td>0.12</td><td>−2.8</td><td>−1.2</td></tr>
+<tr><td></td><td>DG fast spectral</td><td>0.03</td><td>0.11</td><td>0.23</td><td>0.23</td><td>0.28</td><td>0.06</td><td>0.38</td><td>0.11</td><td>−0.1</td><td>−0.1</td></tr>
 </tbody></table></div>
-<p>Per loop: 40 Adam steps on the f-network and 30 on the field network, so L7B and L7Bc together take 38&#8239;000 f-network steps. Wall-clock per loop (from the histories of L7B and L7Bc, one GPU): 3.2 s to compute the targets K[f] and 7.6 s for the 40 Adam steps; the field refit and the diagnostics (every 10 loops) are not timed separately. The whole L7Bc job, 250 loops plus the final evaluation and the comparison at the 8 points, took 1&nbsp;h&nbsp;05&nbsp;min.</p>
-<p class="note">BGK. The BGK wall loads on this page are those of run Lg3: the same code with \(N_{1}\) only (f-network 256&nbsp;×&nbsp;6, 335&#8239;105 parameters) and a field network 64&nbsp;×&nbsp;4 with the 8 position inputs and the outputs n, u, T (13&#8239;316 parameters). A later BGK study (best run L6r2, notes in <code>bgk0/</code>) adds a second f-network 512&nbsp;×&nbsp;6 fitted to what the first leaves, uses a 128&nbsp;×&nbsp;4 field network with wall-layer inputs and 128 points per ray, constant rates (f-network 10<sup>−5</sup>, field 10<sup>−4</sup>) and EMA 0.999.</p>
-
-<h3 class="nn">A training history</h3>
-<figure><img src="fig/training_shakhov.png" alt="Training history of the Shakhov run L7B and L7Bc: losses, drag coefficient and stagnation heat flux against the outer loop" loading="lazy"><figcaption>The final Shakhov network: L7B (700 loops) and its continuation L7Bc (250 loops). (a) The loss at the last of the 40 (f-network) and 30 (field network) Adam steps of each loop; thin lines every loop, thick lines the median over 25 loops. (b, c) <a href="#notation">\(C_{d}\)</a> and <a href="#notation">\(q_{0}\)</a> of K[f] (wine) and of the network’s f (orange), every 10 loops, against the exact grid solution (blue dashed; shaded ±0.5 %). L7B starts with a newly regressed 256&nbsp;×&nbsp;5 field network and a field learning rate of 10<sup>−3</sup>; the loads swing for about 200 loops. In the last 10 diagnostic records of L7Bc (its loops 160–250), \(C_{d}\) and \(q_{0}\) of f and of K[f] stay within 0.11 % of the exact values; the final evaluation gives \(C_{d}\) 1.8234 (exact 1.8239) and \(q_{0}\) 669.9 (exact 669.5).</figcaption></figure>
+<p class="muted">Fields: area-weighted root-mean-square difference from DSMC in per cent of the largest DSMC value, over \(x/R\le5\), \(|y|/R\le4.4\) and, for the fast spectral solution at Kn 0.01, over its smaller domain. Each solution is compared with DSMC averaged over its own cells, the DG solution on the cells of the fast spectral grid. Wall: root-mean-square difference in per cent of the maximum. Rear: difference of the mean over \(120^\circ\le\varphi\le180^\circ\) in per cent.</p>
 </section>
 
-<section id="results"><span class="step-no">4 · Physical results</span>
-<h2>Boltzmann (VHS) PINN against DSMC and the deterministic Boltzmann solution</h2>
-<p>The network is trained in closed loop with the full Boltzmann collision operator and reads no reference data. All PINN values are moments of the network’s f.</p>
-<div class="scroll"><table>
-<thead><tr><th>Quantity</th><th>PINN (final state bz17p)</th><th>DSMC</th><th>PINN − DSMC</th><th>Fast spectral (deterministic)</th></tr></thead>
-<tbody>
-<tr><td>Drag \(C_{d}\)</td><td>1.8096</td><td>1.8083</td><td>+0.07 %</td><td>1.8087</td></tr>
-<tr><td>Stagnation pressure \(p_{0}\)</td><td>166.55</td><td>166.34</td><td>+0.13 %</td><td>166.46</td></tr>
-<tr><td>Stagnation heat flux \(q_{0}\)</td><td>673.21</td><td>674.54</td><td>−0.20 %</td><td>675.26</td></tr>
-<tr><td>Total heat load Q</td><td>660.87</td><td>659.95</td><td>+0.14 %</td><td>660.84</td></tr>
-</tbody></table></div>
-<p class="muted">DSMC and fast spectral: first wall cell, \(\phi\) = 1.4°; PINN: \(\phi\) = 1.5°. Averaged over 0° to 3°, around the PINN’s angle, DSMC gives \(p_{0}\) = 166.4 and \(q_{0}\) = 674.6, so the PINN differs by +0.11 % and −0.20 %. In the final state bz17p the source and correction networks are averaged over 400 loop iterations and frozen, and the f-network is fitted to them. It passed an acceptance test fixed in advance: K[f] within 0.08 % of its window average (limit 0.15 %), the f-network within 0.1 % of K[f], mean \(L_{1}\) of f against K[f] 0.92 %. Loads of K[f] itself: \(C_{d}\) 1.8090, \(p_{0}\) 166.61, \(q_{0}\) 673.9, Q 660.7. Boltzmann residual of the PINN f: 3.8 %.</p>
-<p><strong>Best estimate of the loads.</strong> The loads of a single state still move with the training iteration. Averaged over three windows of the closed loop (K[f] with 192 points per ray), the Boltzmann PINN differs from DSMC by −0.42 ± 0.17 % in \(q_{0}\), −0.17 ± 0.16 % in Q and −0.10 ± 0.11 % in \(C_{d}\). The heat flux therefore agrees with DSMC to about 0.4 %; the \(q_{0}\) deficit is about 2.5 standard errors of a mean over only three windows and is not an established bias. The bz17p values in the table come from the highest of the three windows. A continuation of run bz17 to step 3580 kept the same high state rather than returning to the other windows, so the loop has at least two nearby stationary levels, about 0.4 % apart; replica runs are queued.</p>
-<h3 id="startup">How the bow shock forms</h3>
-<p>A film of the start-up: the cylinder is placed in a uniform Mach-10 stream at t = 0. The gas hits the body, piles up and heats; a compression wave runs upstream and becomes the diffuse bow shock, which stands about 1.9 R from the wall. DSMC (SPARTA, VHS argon, the same input as the first steady DSMC run) averaged over 40 independent runs and short time windows, so that the field is smooth. The small plot compares the stagnation line with that steady run (grey); on this line it differs from the present DSMC reference by at most 0.7 % of the maximum of each curve. At the end of the film (t = 24 R/\(U_{\infty}\), 1.4 ms) the shock is steady; the near-vacuum wake (grey, n &lt; 0.03 \(n_{\infty}\)) is still filling. There is no recirculation behind the body: in the steady solution \(u_{x}\) &gt; 0 everywhere in the wake.</p>
-<figure><video autoplay muted loop playsinline preload="metadata" poster="fig/cyl_startup_dsmc.jpg" style="width:100%;display:block"><source src="fig/cyl_startup_dsmc.mp4" type="video/mp4"><a href="fig/cyl_startup_dsmc.mp4">Open the film</a></video><figcaption>DSMC (Boltzmann, VHS argon), Mach 10, Kn 0.25: temperature T/\(T_{\infty}\) (left), density with streamlines (top right), stagnation-line profiles against the steady state (bottom right). 23 s.</figcaption></figure>
-<figure><video autoplay muted loop playsinline preload="metadata" poster="fig/cyl_startup_dg_bgk.jpg" style="width:100%;display:block"><source src="fig/cyl_startup_dg_bgk.mp4" type="video/mp4"><a href="fig/cyl_startup_dg_bgk.mp4">Open the film</a></video><figcaption>The same start-up from the time-accurate discontinuous-Galerkin solver with the BGK model (32 saved states, interpolated in time). BGK is a model equation; the DSMC film above is the Boltzmann reference. 21 s.</figcaption></figure>
-<h3>Flow field</h3>
-<figure><img src="fig/cyl_body_pinn_boltz.png" alt="Density and temperature around the cylinder from the Boltzmann PINN" loading="lazy"><figcaption>Boltzmann PINN, Mach 10, Kn 0.25: density (upper half) and temperature (lower half). The temperature peaks at 26 \(T_{\infty}\) inside the diffuse bow shock and falls to the wall value 2.5 \(T_{\infty}\).</figcaption></figure>
-<figure><img src="fig/cyl_contours_pinn_fsm.png" alt="Boltzmann PINN contours of density, temperature, speed and heat flux against the fast-spectral solution" loading="lazy"><figcaption>(a) density, (b) temperature, (c) speed with streamlines, (d) heat-flux magnitude. Upper halves: Boltzmann PINN; lower halves: deterministic fast-spectral Boltzmann solution, mirrored about y = 0, at the same contour levels. The contour lines meet across y = 0.</figcaption></figure>
-<h3>Stagnation line</h3>
-<figure><img src="fig/cyl_stagline_fsm_dsmc_pinn.png" alt="Stagnation-line profiles of density, velocity, heat flux and three temperatures: PINN, DSMC and fast spectral" loading="lazy"><figcaption>From the free stream (x/R = −6) to the wall (x/R = −1). Dashed: Boltzmann PINN; circles: DSMC; line: fast spectral. Peak temperature 26.21 \(T_{\infty}\) (PINN), 26.22 (DSMC), 26.25 (fast spectral); peak \(T_{xx}\) 51.1, 51.2, 51.3 \(T_{\infty}\). DSMC and fast spectral are cell averages (cell centre r = 1.01 R); the PINN is sampled on y = 0 up to the wall itself, which is why its density ends higher (26.0 at x/R = −1.001, against 21.8 and 22.5 at the first cell centre).</figcaption></figure>
-<h3>Wall distributions</h3>
-<figure><img src="fig/cyl_surface_fsm_dsmc_pinn.png" alt="Wall pressure, shear stress and heat flux against angle: PINN, DSMC and fast spectral" loading="lazy"><figcaption>Top: wall pressure p, shear stress \(\tau\) and heat flux q against \(\phi\). Bottom: difference from DSMC in per cent of the maximum of each curve. Largest difference of the PINN: 0.22 % (p), 0.72 % (\(\tau\)), 0.32 % (q); of the deterministic solution: 0.23 %, 0.47 %, 0.30 %. The scatter of the bottom curves is mostly DSMC noise.</figcaption></figure>
-<h3 id="moments">Higher moments: \(\Delta\), \(R_{ij}\) and \(m_{ijk}\)</h3>
-<p>The distribution function gives the moments that moment methods such as R13 and R26 have to model: the fourth moment \(\Delta\) = \(\rho\)⟨C<sup>4</sup>⟩ − 15ρθ<sup>2</sup>, the trace-free fourth-order moment \(R_{ij}\) = \(\rho\)⟨C<sup>2</sup>\(C_{⟨i}\)\(C_{j⟩}\)⟩ − 7θσ<sub>ij</sub>, and the third-order moment \(m_{ijk}\) = \(\rho\)⟨\(C_{⟨i}\)\(C_{j}\)\(C_{k⟩}\)⟩ (C = v − u, \(\theta\) = kT/m). The PINN values are computed directly from its f; DSMC is averaged over the same cells. The two methods share only the Boltzmann equation with VHS argon, and the fields are the same. The colour scale is cut so that the shock layer is visible; next to the cold wall the moments are larger still.</p>
-<figure><img src="fig/v4_cyl_mom3.png" alt="Fourth moment Delta, R_xy and m_xxy around the cylinder: Boltzmann PINN upper halves, DSMC lower halves" loading="lazy"><figcaption>Argon, Mach 10, Kn 0.25: (a) \(\Delta\), (b) \(R_{xy}\), (c) \(m_{xxy}\). Upper halves: Boltzmann PINN; lower halves: DSMC. Units \(\rho_{\infty}\)(kT<sub>∞</sub>/m)<sup>2</sup> and \(\rho_{\infty}\)(kT<sub>∞</sub>/m)<sup>3/2</sup>.</figcaption></figure>
-<figure><img src="fig/cyl_mom_kn025_stagline.png" alt="Delta, R_xx and m_xxx along the stagnation line: fast spectral, Boltzmann PINN and DSMC" loading="lazy"><figcaption>\(\Delta\), \(R_{xx}\) and \(m_{xxx}\) along the stagnation line: fast spectral (blue), Boltzmann PINN (red dashed) and DSMC (circles, ±2 standard errors). The three agree across the shock and through the wall layer.</figcaption></figure>
-<h3 id="antifourier">Heat flowing from cold to hot</h3>
-<p>As in the rarefied cavity and behind a normal shock, part of the heat flux here runs up the temperature gradient. A band along the shock layer, from the stagnation line at x = −1.8 R round the shoulder to x = 3 R, has q·∇T &gt; 0, with cos∠(q, −∇T) down to −1 and up to 18 % of the peak heat flux. DSMC, the fast spectral solver and the Boltzmann PINN find the same band (about 300 cells, 4.4 R<sup>2</sup>). In the band q points outward and upstream, while the temperature along the shock layer falls in the flow direction.</p>
-<figure><img src="fig/cyl_heatflux_direction_dsmc.png" alt="Heat flux magnitude and direction, and the cosine between q and minus grad T: DSMC upper halves, fast spectral lower halves" loading="lazy"><figcaption>Kn 0.25. Left: |q| with its direction (arrows) and isotherms (dashed). Right: cos∠(q, −∇T); blue, heat flows from cold to hot. Upper halves DSMC, lower halves fast spectral.</figcaption></figure>
-<p><strong>The mechanism.</strong> Taking the moment ½C<sup>2</sup>\(C_{i}\) of the steady Boltzmann equation gives an exact balance \(q_{i}\) = −\(\tau_{q}\)[F + (stress) + (½∇·R + ⅙∇\(\Delta\)) + (convective and nonlinear terms)], with \(\tau_{q}\) = 3\(\mu\)/(2p) and the Fourier driver F = (5/2)p∇\(\theta\). Evaluated with the DSMC moments, it closes to about 6 % in the band (with the linear production term); with the exact VHS collision production from the fast spectral solver it closes to 3 %. Averaged over the band, as fractions of q along −∇T (positive: hot to cold):</p>
-<div class="scroll"><table><thead><tr><th>driver</th><th>DSMC, Kn 0.25</th><th>fast spectral, Kn 0.25</th><th>Boltzmann PINN, Kn 0.25</th><th>DSMC, Kn 0.1</th></tr></thead><tbody>
-<tr><td>Fourier</td><td>+1.01</td><td>+1.03</td><td>+0.99</td><td>+0.81</td></tr>
-<tr><td>stress</td><td>+0.50</td><td>+0.51</td><td>+0.48</td><td>+0.54</td></tr>
-<tr><td>higher moments ½∇·R + ⅙∇\(\Delta\)</td><td>−0.59</td><td>−0.60</td><td>−0.57</td><td>−0.60</td></tr>
-<tr><td>convective and nonlinear (mainly u·∇q)</td><td>−1.34</td><td>−1.36</td><td>−1.32</td><td>−1.08</td></tr>
-<tr><td>sum</td><td>−0.41</td><td>−0.42</td><td>—</td><td>−0.33</td></tr>
-<tr><td>kinetic q</td><td>−0.43</td><td>−0.44</td><td>−0.43</td><td>−0.34</td></tr>
-</tbody></table></div>
-<figure><img src="fig/v4_cyl_qbudget_row.png" alt="Each group of the heat-flux balance projected on the temperature gradient: Fourier, stress, higher moments, convection" loading="lazy"><figcaption>Push of each driver along ∇T, divided by |q|<sub>max</sub>; red: towards cold-to-hot transport. Black line: the kinetic anti-Fourier band. Upper halves DSMC, lower halves fast spectral.</figcaption></figure>
-<p>The heat flux relaxes over \(\tau_{q}\), during which the flow carries it a distance |u|\(\tau_{q}\) ≈ 2 R at Kn 0.25 (0.5 R at Kn 0.1). In the shock the temperature rises along the flow, so q points upstream. As the gas turns round the body its temperature falls along the streamlines, but it still carries that upstream heat flux: the advected memory −\(\tau_{q}\)u·∇q nearly cancels Fourier and stress, and the fourth moments, mainly R, supply the rest. In terms of molecules, the band lacks fast molecules moving downstream relative to the gas (3–6 % of n). At Kn 0.1 the band is thinner (1.5 R<sup>2</sup>) with the same mechanism.</p>
-<p><strong>Closures.</strong> Fourier's law can never give the band. Grad-13 drops the higher moments, and the band disappears. Linearised R13 contains the right driver but overshoots it: its cold-to-hot flux is six times too strong. R26 was not evaluated.</p>
-<h3 id="kn01">Denser gas: Kn = 0.1</h3>
-<p>The same Boltzmann PINN, continued to Kn = 0.1 (run bz25, closed loop, no reference data). The collided part needs a finer rule along each backward ray here, 1536 points per ray; the loads below are averages over loops 2001–2400. Deterministic references: the <a href="../boltzmann/#cylinder-projection">conservative projection solution</a> and the <a href="../boltzmann/#cylinder-kn">fast-spectral solution</a>, which gives \(C_{d}\) 1.6525 and Q 495.5 at this Kn.</p>
-<div class="scroll"><table>
-<thead><tr><th>Quantity</th><th>PINN (bz25)</th><th>DSMC</th><th>PINN − DSMC</th><th>Conservative projection</th></tr></thead>
-<tbody>
-<tr><td>Drag \(C_{d}\)</td><td>1.6524</td><td>1.6518</td><td>+0.04 %</td><td>1.6517</td></tr>
-<tr><td>Stagnation pressure \(p_{0}\)</td><td>160.10</td><td>160.38</td><td>−0.17 %</td><td>160.6</td></tr>
-<tr><td>Stagnation heat flux \(q_{0}\)</td><td>504.4</td><td>507.41</td><td>−0.59 %</td><td>508.2</td></tr>
-<tr><td>Total heat load Q</td><td>495.2</td><td>494.01</td><td>+0.24 %</td><td>494.5</td></tr>
-</tbody></table></div>
-<p class="muted">Against the <a href="../boltzmann/#dsmc-runs">first DSMC run</a>, with standard errors from the loop-to-loop scatter: \(p_{0}\) −0.22 ± 0.19 %, \(q_{0}\) −0.55 ± 0.19 %. The \(q_{0}\) deficit falls as the ray rule is refined: −4.0 % (192 points per ray), −2.6 % (384), −1.7 % (768), −0.6 % (1536). Kn = 0.05 (3072 points per ray) is running.</p>
-<h2 style="margin-top:28px">Model equations: Shakhov and BGK</h2>
-<p>Each panel: PINN in the upper half, the exact grid solution of the same model mirrored in the lower half. All fields are moments of the network’s f.</p>
-<figure><img src="fig/body_shakhov.png" alt="Density and temperature around the cylinder from the Shakhov PINN" loading="lazy"><figcaption>Shakhov PINN, Mach 10, Kn 0.25: density (upper half) and temperature (lower half). The density reaches about 20 \(\rho_{\infty}\) at the wall; the temperature peaks at 27 \(T_{\infty}\) inside the diffuse bow shock and falls to the wall value 2.5 \(T_{\infty}\).</figcaption></figure>
-<figure><img src="fig/contours_shakhov.png?v=2" alt="Shakhov PINN contours of density, temperature, speed and heat flux against the exact solution" loading="lazy"><figcaption>Shakhov model. (a) density, (b) temperature, (c) speed with streamlines, (d) heat flux. Upper halves: PINN; lower halves: exact Shakhov solution. Against the exact grid solution, density differs by 0.7% on average (2.9% at most), temperature by 1.4% (5.5% at most).</figcaption></figure>
-<figure><img src="fig/contours_bgk.png?v=2" alt="BGK PINN contours against the exact solution" loading="lazy"><figcaption>BGK model. Mean difference 0.56% in density and 0.62% in temperature.</figcaption></figure>
-<h3>Wall loads of all models</h3>
-<div class="scroll"><table>
-<thead><tr><th>Model</th><th>Drag \(C_{d}\)</th><th>Stagnation pressure \(p_{0}\)</th><th>Stagnation heat flux \(q_{0}\)</th></tr></thead>
-<tbody>
-<tr><td>BGK, PINN (run Lg3)</td><td>1.8332</td><td>170.0</td><td>622.9</td></tr>
-<tr><td>BGK, exact grid solution</td><td>1.8349</td><td>169.1</td><td>623.1</td></tr>
-<tr><td>Shakhov, PINN (run L7Bc)</td><td>1.8234</td><td>167.87</td><td>669.9</td></tr>
-<tr><td>Shakhov, exact grid solution</td><td>1.8239</td><td>167.8</td><td>669.5</td></tr>
-<tr><td>Boltzmann VHS, PINN (final state bz17p)</td><td>1.8096</td><td>166.55</td><td>673.2</td></tr>
-<tr><td>Boltzmann VHS, fast spectral</td><td>1.8087</td><td>166.46</td><td>675.26</td></tr>
-<tr><td>DSMC</td><td>1.8083</td><td>166.34</td><td>674.5</td></tr>
-</tbody></table></div>
-<p class="muted">\(C_{d}\): drag per unit length / (½ \(\rho_{\infty}\) \(U_{\infty}^{2}\) D). \(p_{0}\), \(q_{0}\): pressure and heat flux into the wall at the stagnation point, in units of \(n_{\infty}\)kT<sub>∞</sub> and \(n_{\infty}\)kT<sub>∞</sub>(kT<sub>∞</sub>/m)<sup>1/2</sup>.</p>
-<p class="muted">BGK loads agree within 0.5%. The Shakhov PINN (final run L7Bc, closed loop, no reference data) is within 0.06% of the exact solution in all three loads. The deterministic Boltzmann solution and its comparison with DSMC are on the <a href="../boltzmann/#cylinder">Deterministic Boltzmann page</a>.</p>
+<section id="kn025"><span class="step-no">4 · Kn = 0.25</span>
+<h2>A shock merged with the gas at the wall</h2>
+<p>The mean free path of the free stream is half the cylinder radius. The shock is a broad layer merged with the gas in front of the wall: \(T_{xx}\) peaks at \(x = -1.9R\) with 51.2 \(T_\infty\), \(T\) at \(x = -1.8R\) with 26.2 \(T_\infty\). Fast molecules from the shock run far upstream: \(T\) is already 1.5 \(T_\infty\) at \(x = -5.8R\), close to the outer boundary, which is at the same place in all four solutions.</p>
+<figure><a href="fig/cyl-fields-kn025.webp?v=20270102"><img src="fig/cyl-fields-kn025.webp?v=20270102" alt="Temperature, density, speed, temperature anisotropy and heat flux around the cylinder at Kn 0.25: fast spectral, projection and DG solutions in the upper halves, DSMC in the lower halves" loading="lazy"></a><figcaption>Flow field at Kn = 0.25. Upper halves: the three Boltzmann solutions. Lower halves: DSMC, mirrored. Both halves use the same levels, so a contour line that crosses \(y = 0\) without a step marks agreement. From top to bottom: temperature, density (uneven levels), speed, \(T_{xx}-T_{yy}\) in units of \(T_\infty\), magnitude of the heat flux.</figcaption></figure>
+<figure><a href="fig/cyl-wall-kn025.png?v=20270102"><img src="fig/cyl-wall-kn025.png?v=20270102" alt="Wall pressure, shear stress and heat flux at Kn 0.25 for the three solutions and DSMC, with the differences below" loading="lazy"></a><figcaption>Wall values at Kn = 0.25. Top: pressure and heat flux on logarithmic scales, shear stress on a linear scale. Middle and bottom: difference from DSMC in per cent of the maximum and of the local value, grey: two standard errors of DSMC. Largest differences: 0.23, 0.47 and 0.30 % of the maximum of p, τ and q. Behind 160° the mean heat flux of the DG solution is 32 % below DSMC; the heat flux there is about 0.01 % of the stagnation value.</figcaption></figure>
+<figure><a href="fig/cyl-stagline-kn025.png?v=20270102"><img src="fig/cyl-stagline-kn025.png?v=20270102" alt="Density, velocity, temperature, directional temperatures and heat flux along the stagnation line at Kn 0.25" loading="lazy"></a><figcaption>Stagnation line at Kn = 0.25, from the free stream to the wall.</figcaption></figure>
 </section>
-<section id="notation"><span class="step-no">Problem and notation</span>
-<h2>Problem statement and notation</h2>
-<h3>What is solved</h3>
-<p><b>What is solved.</b> Steady, plane flow of argon past a circular cylinder of radius R (diameter D = 2R): free-stream Mach number 10, \(T_{\infty}\) = 200 K, \(U_{\infty}\) = 2634.1 m/s, Knudsen number Kn = \(\lambda_{\infty}\)/D = 0.25. Here \(\lambda_{\infty}\) is the free-stream mean free path in Bird’s VHS definition (viscosity \(\mu\) ∝ T<sup>\(\omega\)</sup>, \(\omega\) = 0.81), and D is the diameter, not the radius. The wall reflects diffusely at \(T_{w}\) = 2.5 \(T_{\infty}\); at each wall point the density of the reflected Maxwellian is set by zero net mass flux. The unknown is f(x, v): two space coordinates, three velocity components.</p>
-<p>The kinetic equation is v · ∇f = \(\nu\) (S[f] − f), with the BGK model (S the local Maxwellian, Prandtl number Pr = 1) or the Shakhov model (S the Shakhov function, Pr = 2/3), and \(\nu\) = p/\(\mu\). The Boltzmann equation with VHS molecules is treated on the <a href="../boltzmann/#cylinder">Boltzmann page</a>. Integrated along the backward ray from x, in the in-plane direction of −v, back to the boundary point \(x_{b}\), the equation becomes exact (Sone 2007, Eqs. A.168–A.169):</p>
-<div class="ansatz"><p class="eq">\[f=K[f]\equiv f_b\,E+\int_0^{s_b}\frac{\nu}{c}\,S\,e^{-\tau(s)/c}\,ds,\qquad \tau(s)=\int_0^{s}\nu\,ds',\qquad E=e^{-\tau(s_b)/c}\]</p>
-<p class="eq">\[f=f_b\,E+(1-E)\,H,\qquad H=B\,e^{N_1}\,\big[1+N_2\big]\]</p></div>
-<p>In K[f], \(\nu\) and S are built from the moments (n, u, T and, for Shakhov, q) of f along the ray, so K[f] is a functional of f. The first term, \(f_{b}\) E, is computed exactly by ray tracing; the network gives \(N_{1}\) and \(N_{2}\), i.e. the collided part (1 − E) H. That collided part is not assumed smooth: it may also jump across the tangent directions, and the network receives E and the body flag \(\chi_{b}\) so that it can represent such a jump. Training is closed-loop: K[f] is computed from the moments of the current f, the network is fitted to it, the moments are updated, and this repeats until f = K[f]. No reference solution is read. Units: length R, velocity (kT<sub>∞</sub>/m)<sup>1/2</sup>, density \(n_{\infty}\), temperature \(T_{\infty}\); in these units \(U_{\infty}\) = 12.91 and \(T_{w}\) = 2.5.</p>
-<h3 style="margin-top:26px">Symbols</h3>
+<section id="kn01"><span class="step-no">5 · Kn = 0.1</span>
+<h2>The shock begins to separate from the wall layer</h2>
+<p>The shock moves closer to the body and becomes thinner. The largest temperature on the stagnation line rises to 29.6 \(T_\infty\), and a hot layer begins to separate from the thermal layer at the wall.</p>
+<figure><a href="fig/cyl-fields-kn01.webp?v=20270102"><img src="fig/cyl-fields-kn01.webp?v=20270102" alt="Temperature, density, speed, temperature anisotropy and heat flux around the cylinder at Kn 0.1: fast spectral, projection and DG solutions in the upper halves, DSMC in the lower halves" loading="lazy"></a><figcaption>Flow field at Kn = 0.1. Upper halves: the three Boltzmann solutions. Lower halves: DSMC, mirrored. Both halves use the same levels, so a contour line that crosses \(y = 0\) without a step marks agreement. From top to bottom: temperature, density (uneven levels), speed, \(T_{xx}-T_{yy}\) in units of \(T_\infty\), magnitude of the heat flux.</figcaption></figure>
+<figure><a href="fig/cyl-wall-kn01.png?v=20270102"><img src="fig/cyl-wall-kn01.png?v=20270102" alt="Wall pressure, shear stress and heat flux at Kn 0.1 for the three solutions and DSMC, with the differences below" loading="lazy"></a><figcaption>Wall values at Kn = 0.1. Top: pressure and heat flux on logarithmic scales, shear stress on a linear scale. Middle and bottom: difference from DSMC in per cent of the maximum and of the local value, grey: two standard errors of DSMC. Largest differences: 0.21, 0.51 and 0.44 % of the maximum of p, τ and q. Behind 120° the projection solution is 0.9 % below DSMC in pressure and 0.5 % in heat flux. Behind 160° the mean heat flux of the DG solution is 9 % below DSMC.</figcaption></figure>
+<figure><a href="fig/cyl-stagline-kn01.png?v=20270102"><img src="fig/cyl-stagline-kn01.png?v=20270102" alt="Density, velocity, temperature, directional temperatures and heat flux along the stagnation line at Kn 0.1" loading="lazy"></a><figcaption>Stagnation line at Kn = 0.1, from the free stream to the wall.</figcaption></figure>
+</section>
+<section id="kn005"><span class="step-no">6 · Kn = 0.05</span>
+<h2>Distinct shock and wall layer</h2>
+<p>The shock and the layer at the wall are now distinct. The heat flux at the front of the fast spectral solution is 0.6 to 1.3 % of the maximum too high; finer velocity grids reduce it (<a href="#resolution">section 11</a>).</p>
+<figure><a href="fig/cyl-fields-kn005.webp?v=20270102"><img src="fig/cyl-fields-kn005.webp?v=20270102" alt="Temperature, density, speed, temperature anisotropy and heat flux around the cylinder at Kn 0.05: fast spectral, projection and DG solutions in the upper halves, DSMC in the lower halves" loading="lazy"></a><figcaption>Flow field at Kn = 0.05. Upper halves: the three Boltzmann solutions. Lower halves: DSMC, mirrored. Both halves use the same levels, so a contour line that crosses \(y = 0\) without a step marks agreement. From top to bottom: temperature, density (uneven levels), speed, \(T_{xx}-T_{yy}\) in units of \(T_\infty\), magnitude of the heat flux.</figcaption></figure>
+<figure><a href="fig/cyl-wall-kn005.png?v=20270102"><img src="fig/cyl-wall-kn005.png?v=20270102" alt="Wall pressure, shear stress and heat flux at Kn 0.05 for the three solutions and DSMC, with the differences below" loading="lazy"></a><figcaption>Wall values at Kn = 0.05. Top: pressure and heat flux on logarithmic scales, shear stress on a linear scale. Middle and bottom: difference from DSMC in per cent of the maximum and of the local value, grey: two standard errors of DSMC. Largest differences: 0.31, 1.55 and 1.27 % of the maximum of p, τ and q. Behind 120° the projection solution is 1.4 % below DSMC in pressure and 0.8 % in heat flux.</figcaption></figure>
+<figure><a href="fig/cyl-stagline-kn005.png?v=20270102"><img src="fig/cyl-stagline-kn005.png?v=20270102" alt="Density, velocity, temperature, directional temperatures and heat flux along the stagnation line at Kn 0.05" loading="lazy"></a><figcaption>Stagnation line at Kn = 0.05, from the free stream to the wall.</figcaption></figure>
+</section>
+<section id="kn001"><span class="step-no">7 · Kn = 0.01</span>
+<h2>A thin bow shock</h2>
+<p>A thin bow shock at \(x = -1.6R\) is followed by a layer close to equilibrium, with \(T_{xx} = 33.7\,T_\infty\) and \(T_{yy} = 32.2\,T_\infty\), and a thin layer at the wall. The fast spectral solution was computed on a smaller domain (\(-2.3 \le x/R \le 3.3\), \(y/R \le 2.6\)) than the other solutions, which changes its wake. The projection grid has radial cells of about 0.05 <em>R</em> at the shock, 2.5 mean free paths, and lowers the peaks of \(T_{xx}\) and \(q_x\) there by 2 and 5 %.</p>
+<figure><a href="fig/cyl-fields-kn001.webp?v=20270102"><img src="fig/cyl-fields-kn001.webp?v=20270102" alt="Temperature, density, speed, temperature anisotropy and heat flux around the cylinder at Kn 0.01: fast spectral, projection and DG solutions in the upper halves, DSMC in the lower halves" loading="lazy"></a><figcaption>Flow field at Kn = 0.01. Upper halves: the three Boltzmann solutions. Lower halves: DSMC, mirrored. Both halves use the same levels, so a contour line that crosses \(y = 0\) without a step marks agreement. From top to bottom: temperature, density (uneven levels), speed, \(T_{xx}-T_{yy}\) in units of \(T_\infty\), magnitude of the heat flux.</figcaption></figure>
+<figure><a href="fig/cyl-wall-kn001.png?v=20270102"><img src="fig/cyl-wall-kn001.png?v=20270102" alt="Wall pressure, shear stress and heat flux at Kn 0.01 for the three solutions and DSMC, with the differences below" loading="lazy"></a><figcaption>Wall values at Kn = 0.01. Top: pressure and heat flux on logarithmic scales, shear stress on a linear scale. Middle and bottom: difference from DSMC in per cent of the maximum and of the local value. Largest differences: 0.30, 2.16 and 1.83 % of the maximum of p, τ and q. Behind 140° the pressure of the fast spectral solution is 3 to 7 % low because of its smaller domain, and that of the projection solution is 2 to 6 % low: it was still falling slowly at the end of the run.</figcaption></figure>
+<figure><a href="fig/cyl-stagline-kn001.png?v=20270102"><img src="fig/cyl-stagline-kn001.png?v=20270102" alt="Density, velocity, temperature, directional temperatures and heat flux along the stagnation line at Kn 0.01" loading="lazy"></a><figcaption>Stagnation line at Kn = 0.01, from the free stream to the wall.</figcaption></figure>
+</section>
 
-<div class="scroll"><table class="notation">
-<thead><tr><th>Symbol</th><th>Meaning</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td>x = (x, y), r</td><td>Position in the plane of the flow; r = |x|</td><td>Origin O at the cylinder centre, x along the free stream; y = 0 is a symmetry line</td></tr>
-<tr><td>R, D</td><td>Cylinder radius, diameter D = 2R</td><td>R is the unit of length</td></tr>
-<tr><td>v = (\(v_{x}\), \(v_{y}\), \(v_{z}\))</td><td>Molecular velocity</td><td>\(v_{z}\) is normal to the plane of the flow</td></tr>
-<tr><td>c</td><td>In-plane speed (\(v_{x}^{2}\) + \(v_{y}^{2}\))<sup>1/2</sup></td><td>A molecule covers path length s in the plane in time s/c, so E does not depend on \(v_{z}\)</td></tr>
-<tr><td>f(x, v)</td><td>Velocity distribution function, the output of the network</td><td>n = ∫ f dv. The figures show the reduced distribution ∫ f dv<sub>z</sub></td></tr>
-<tr><td>Kn</td><td>Knudsen number \(\lambda_{\infty}\)/D = 0.25</td><td>Based on the diameter, with Bird’s VHS mean free path \(\lambda_{\infty}\) (\(\omega\) = 0.81)</td></tr>
-<tr><td>\(U_{\infty}\), \(T_{\infty}\), \(n_{\infty}\), \(\rho_{\infty}\)</td><td>Free-stream speed, temperature, number density, mass density \(\rho_{\infty}\) = m \(n_{\infty}\)</td><td>Mach 10: \(U_{\infty}\) = 2634.1 m/s, \(T_{\infty}\) = 200 K; \(U_{\infty}\) = 12.91 (kT<sub>∞</sub>/m)<sup>1/2</sup></td></tr>
-<tr><td>\(T_{w}\)</td><td>Wall temperature</td><td>2.5 \(T_{\infty}\)</td></tr>
-<tr><td>n, u, T, q, p</td><td>Number density, flow velocity, temperature, heat flux, pressure p = n k T: moments of f</td><td>q = (m/2) ∫ (v − u) |v − u|<sup>2</sup> f dv. The small moment (field) network carries n, u, T (and q) along the rays</td></tr>
-<tr><td>M(n, u, T)</td><td>Maxwellian with density n, mean velocity u, temperature T</td><td>Free-stream Maxwellian: M(\(n_{\infty}\), \(U_{\infty}\) \(e_{x}\), \(T_{\infty}\))</td></tr>
-<tr><td>\(x_{b}\), \(s_{b}\)</td><td>Start point and length of the backward ray from x in the in-plane direction of −v</td><td>\(x_{b}\) is on the wall or on the outer boundary (box)</td></tr>
-<tr><td>\(f_{b}\)</td><td>Boundary value of f at \(x_{b}\)</td><td>Free-stream Maxwellian if the ray starts on the box; \(\rho_{w}\) M(0, \(T_{w}\)) (diffuse wall) if it starts on the cylinder</td></tr>
-<tr><td>\(\rho_{w}\)</td><td>Number density of the wall Maxwellian at a wall point</td><td>Zero net mass flux: \(\rho_{w}\) = incident number flux × (2\(\pi\) m/kT<sub>w</sub>)<sup>1/2</sup>; the wall is convex, so the incident flux is known from the gas</td></tr>
-<tr><td>\(\chi_{b}\)</td><td>Body flag: 1 if the backward ray ends on the cylinder, 0 if on the box</td><td>An input of the network (“body flag” below)</td></tr>
-<tr><td>\(\nu\)</td><td>Collision frequency</td><td>BGK and Shakhov: \(\nu\) = p/\(\mu\) ∝ n T<sup>1−\(\omega\)</sup>, a function of position only. VHS Boltzmann: depends on v as well</td></tr>
-<tr><td>S[f]</td><td>Collision source built from the moments of f</td><td>BGK: M(n, u, T). Shakhov: M [1 + (1 − Pr) (v − u)·q / (5 p kT/m) ((v − u)<sup>2</sup> m/kT − 5)]</td></tr>
-<tr><td>Pr, \(\omega\)</td><td>Prandtl number; viscosity exponent \(\mu\) ∝ T<sup>\(\omega\)</sup></td><td>Pr = 1 (BGK), 2/3 (Shakhov); \(\omega\) = 0.81 (argon)</td></tr>
-<tr><td>\(\tau\)</td><td>Optical depth: \(\nu\) integrated over path length along the backward ray</td><td>\(\tau\) = ∫<sub>0</sub><sup>\(s_{b}\)</sup> \(\nu\) ds; for VHS Boltzmann \(\nu\) depends on v, so \(\tau\) does too</td></tr>
-<tr><td>E</td><td>Uncollided fraction exp(−\(\tau\)/c)</td><td>Probability that a molecule at x with velocity v left \(x_{b}\) without a collision. E → 1 in free-molecular flow; E → 0 for slow molecules</td></tr>
-<tr><td>\(f_{b}\) E</td><td>Uncollided part of f</td><td>Exact (ray tracing and quadrature of \(\nu\))</td></tr>
-<tr><td>(1 − E) H</td><td>Collided part of f</td><td>Learned. H is a weighted mean of S along the ray for the exact solution; it may be discontinuous across the tangent directions</td></tr>
-<tr><td>B</td><td>Fixed positive envelope of H</td><td>Local Maxwellian + 0.01 × free-stream Maxwellian + 0.01 × M(n, 0, 30 \(T_{\infty}\))</td></tr>
-<tr><td>\(N_{1}\)</td><td>Network output: ln(H/B) for BGK</td><td>Zero at the start of training</td></tr>
-<tr><td>\(N_{2}\)</td><td>Network output, Shakhov only: ratio of the heat-flux (signed) part of the collided source to its Maxwellian part</td><td>Zero at the start; absent for BGK</td></tr>
-<tr><td>K[f]</td><td>Right-hand side of the integral form, computed from the moments of f</td><td>The equation solved is f = K[f]</td></tr>
-<tr><td>e</td><td>Log error of the collided part, e = \(N_{1}\) − \(y_{1}\)</td><td>\(y_{1}\) = ln of the collided part of K[f] (its Maxwellian-source part for Shakhov) divided by (1 − E) B. Loss: exp(e) − 1 − e</td></tr>
-<tr><td>\(L_{1}\)</td><td>Relative \(L_{1}\) difference of two reduced distributions</td><td>∫|g − \(g_{\mathrm{ref}}\)| / ∫|\(g_{\mathrm{ref}}\)| over the (\(v_{x}\), \(v_{y}\)) plane, g = ∫ f dv<sub>z</sub></td></tr>
-<tr><td>\(C_{d}\)</td><td>Drag coefficient</td><td>Drag per unit length / (½ \(\rho_{\infty}\) \(U_{\infty}^{2}\) D), pressure plus shear</td></tr>
-<tr><td>\(p_{0}\), \(q_{0}\)</td><td>Pressure and heat flux into the wall at the stagnation point</td><td>\(p_{0}\) in units of \(n_{\infty}\) k \(T_{\infty}\); \(q_{0}\) in units of \(n_{\infty}\) k \(T_{\infty}\) (kT<sub>∞</sub>/m)<sup>1/2</sup></td></tr>
-<tr><td>Exact grid solution</td><td>The same integral equation f = K[f] solved without a network</td><td>Fixed-point iteration of the moments on a body-fitted polar grid; f then follows exactly along the rays</td></tr>
-<tr><td>BGK, Shakhov, VHS</td><td>Collision models: relaxation to a Maxwellian; relaxation with the correct Pr; variable hard sphere</td><td>VHS is used with the full Boltzmann collision operator</td></tr>
-<tr><td>PINN, MLP</td><td>Physics-informed neural network; multilayer perceptron</td><td>Here the PINN is fitted to the integral equation, not to data</td></tr>
-<tr><td>DVM, DSMC</td><td>Discrete-velocity method; direct simulation Monte Carlo</td><td>SPARTA is a DSMC code</td></tr>
+<section id="distribution"><span class="step-no">8 · Distribution function</span>
+<h2>The distribution function at eight points</h2>
+<p>A deterministic solution holds \(f\) at every velocity node of every cell. The maps show \(g(v_x,v_y)=\int f\,dv_z\) at Kn = 0.25 from the fast spectral solution. In front of the body two populations share the same place: the narrow beam of free-stream molecules that have not collided yet, at \(v_x = 12.9\), and the wide cloud of molecules that have. Next to the wall the beam is still visible. In the wake the body screens a range of directions and \(f\) splits into two lobes that come round the two sides.</p>
+<figure><a href="fig/cyl-f-kn025.png?v=20270102"><img src="fig/cyl-f-kn025.png?v=20270102" alt="Contours of the distribution function integrated over the third velocity component at eight points around the cylinder at Kn 0.25" loading="lazy"></a><figcaption>Fast spectral solution, Kn = 0.25, each panel divided by its own maximum, logarithmic scale; cross: mean velocity. The star-shaped edges in (a) to (c) are numerical. Molecules scattered out of the narrow beam leave along the 16 directions of the angular quadrature. With 12 × 24 instead of 8 × 16 directions the drag changes by 0.01 % and the heat load by 0.02 %.</figcaption></figure>
+</section>
+
+<section id="moments"><span class="step-no">9 · Higher moments</span>
+<h2>Moments beyond stress and heat flux</h2>
+<p>Moment methods such as R13 and R26 need closures for moments above the heat flux. Here they come directly from \(f\): the scalar fourth moment \(\Delta=\rho\langle C^4\rangle-15\rho\theta^2\), the fourth-order tensor \(R_{ij}=\rho\langle C^2C_{\langle i}C_{j\rangle}\rangle-7\theta\sigma_{ij}\) and the third-order tensor \(m_{ijk}=\rho\langle C_{\langle i}C_jC_{k\rangle}\rangle\), with \(\mathbf C=\mathbf v-\mathbf u\) and \(\theta=kT/m\).</p>
+<figure><a href="fig/cyl-moments-maps-kn025.webp?v=20270102"><img src="fig/cyl-moments-maps-kn025.webp?v=20270102" alt="Maps of Delta, R_xx, R_xy, m_xxx, m_xxy and the shear stress around the cylinder at Kn 0.25, fast spectral above and DSMC below" loading="lazy"></a><figcaption>Kn = 0.25. Upper halves: fast spectral. Lower halves: DSMC; \(R_{xy}\), \(m_{xxy}\) and \(\sigma_{xy}\) are odd in \(y\) and change sign. Outside \(r = 1.25R\) the root-mean-square difference is 0.1 to 0.8 % of the maximum. Nearer to the wall \(\Delta\) and \(R_{xx}\) exceed the colour scale.</figcaption></figure>
+<figure><a href="fig/cyl-moments-stagline.png?v=20270102"><img src="fig/cyl-moments-stagline.png?v=20270102" alt="Delta, R_xx, m_xxx and q_x along the stagnation line at Kn 0.25 and 0.1, fast spectral and DSMC" loading="lazy"></a><figcaption>Stagnation line at Kn = 0.25 (top) and 0.1 (bottom). Units: \(\rho_\infty(kT_\infty/m)^2\) for \(\Delta\) and \(R_{xx}\), \(\rho_\infty(kT_\infty/m)^{3/2}\) for \(m_{xxx}\) and \(q_x\). The error bars of DSMC are smaller than the circles.</figcaption></figure>
+</section>
+
+<section id="antifourier"><span class="step-no">10 · Cold to hot</span>
+<h2>Heat flowing from cold to hot</h2>
+<p>In a band along the shock layer, from the stagnation line at \(x=-1.8R\) round the shoulder to \(x=3R\), the heat flux has a component up the temperature gradient. At Kn = 0.25 the angle between \(\mathbf q\) and \(-\nabla T\) reaches 180° there and \(|\mathbf q|\) up to 18 % of its maximum. The fast spectral solution and DSMC give the same band, with an area of \(4.4\,R^2\).</p>
+<figure><a href="fig/cyl_heatflux_direction_dsmc.png"><img src="fig/cyl_heatflux_direction_dsmc.png" alt="Heat flux magnitude and direction, and the cosine between q and minus grad T: DSMC upper halves, fast spectral lower halves" loading="lazy"></a><figcaption>Kn = 0.25. Left: \(|\mathbf q|\) with its direction (arrows) and isotherms (dashed). Right: cosine of the angle between \(\mathbf q\) and \(-\nabla T\); blue, heat flows from cold to hot. Upper halves DSMC, lower halves fast spectral.</figcaption></figure>
+<p>The moment \(\tfrac12C^2C_i\) of the steady Boltzmann equation gives the exact balance \(q_i=-\tau_q\,[\,F_i+\text{stress}+(\tfrac12\nabla\cdot R+\tfrac16\nabla\Delta)_i+\text{convection}\,]\) with \(\tau_q=3\mu/(2p)\) and the Fourier driver \(\mathbf F=\tfrac52p\nabla\theta\). Averaged over the band, as fractions of \(|\mathbf q|\) along \(-\nabla T\) (positive: from hot to cold):</p>
+<div class="scroll"><table><thead><tr><th>Driver</th><th>Fast spectral, Kn 0.25</th><th>DSMC, Kn 0.25</th><th>DSMC, Kn 0.1</th></tr></thead><tbody>
+<tr><td>Fourier</td><td>+1.03</td><td>+1.01</td><td>+0.81</td></tr>
+<tr><td>stress</td><td>+0.51</td><td>+0.50</td><td>+0.54</td></tr>
+<tr><td>higher moments</td><td>−0.60</td><td>−0.59</td><td>−0.60</td></tr>
+<tr><td>convection and nonlinear terms, mainly \(\mathbf u\cdot\nabla\mathbf q\)</td><td>−1.36</td><td>−1.34</td><td>−1.08</td></tr>
+<tr><td>sum</td><td>−0.42</td><td>−0.41</td><td>−0.33</td></tr>
+<tr><td>heat flux from \(f\)</td><td>−0.44</td><td>−0.43</td><td>−0.34</td></tr>
 </tbody></table></div>
+<figure><a href="fig/v4_cyl_qbudget_row.png"><img src="fig/v4_cyl_qbudget_row.png" alt="Each group of the heat-flux balance projected on the temperature gradient: Fourier, stress, higher moments, convection" loading="lazy"></a><figcaption>Push of each driver along \(\nabla T\), divided by the largest \(|\mathbf q|\); red: towards transport from cold to hot. Black line: the band. Upper halves DSMC, lower halves fast spectral.</figcaption></figure>
+<p>The heat flux relaxes over the time \(\tau_q\), and the flow carries it over a distance \(|\mathbf u|\tau_q\approx2R\) meanwhile (0.5 \(R\) at Kn = 0.1). In the shock it points upstream because the temperature rises along the flow. The gas keeps this heat flux while it turns round the body and cools. Fourier's law cannot give the band. In the Grad-13 equations, which drop the higher moments, it is absent.</p>
+</section>
+
+<section id="resolution"><span class="step-no">11 · Resolution</span>
+<h2>How the results depend on the grids</h2>
+<h3 class="nn">Fast spectral method</h3>
+<p>Each row is a separate solution; bold values are the ones shown on this page. The second number of the velocity cube is its spacing. A spectral collision integral leaves small negative values of \(f\) in the tails. Setting them to zero after every sweep adds a little mass and energy; keeping them avoids that.</p>
+<div class="scroll"><table class="left5"><thead><tr><th>Kn</th><th>Cells</th><th>Velocity cube</th><th>Directions × radial points</th><th>Negative values of f</th><th>\(C_d\)</th><th>\(Q\)</th></tr></thead><tbody>
+<tr><td>0.25</td><td>35 × 48</td><td>144³, 0.625</td><td>8 × 16 × 64</td><td>set to zero</td><td>1.8091</td><td>661.6</td></tr>
+<tr><td></td><td>35 × 48</td><td>144³, 0.625</td><td>12 × 24 × 64</td><td>set to zero</td><td>1.8089</td><td>661.5</td></tr>
+<tr><td></td><td>35 × 48</td><td>192³, 0.625</td><td>8 × 16 × 64</td><td>set to zero</td><td>1.8097</td><td>663.4</td></tr>
+<tr><td></td><td><strong>60 × 64</strong></td><td>144³, 0.625</td><td>8 × 16 × 64</td><td>set to zero</td><td><strong>1.8087</strong></td><td><strong>660.8</strong></td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.8083</td><td>660.0</td></tr>
+<tr><td>0.1</td><td>44 × 64</td><td>192³, 0.625</td><td>8 × 16 × 64</td><td>set to zero</td><td>1.6531</td><td>497.5</td></tr>
+<tr><td></td><td>44 × 64</td><td>192³, 0.625</td><td>12 × 24 × 192</td><td>kept</td><td>1.6534</td><td>496.0</td></tr>
+<tr><td></td><td>65 × 64</td><td>192³, 0.625</td><td>8 × 16 × 64</td><td>set to zero</td><td>1.6523</td><td>497.0</td></tr>
+<tr><td></td><td><strong>65 × 64</strong></td><td>192³, 0.625</td><td>12 × 24 × 192</td><td>kept</td><td><strong>1.6525</strong></td><td><strong>495.5</strong></td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.6518</td><td>494.0</td></tr>
+<tr><td>0.05</td><td>65 × 64</td><td>160³, 0.75</td><td>8 × 16 × 64</td><td>set to zero</td><td>1.5382</td><td>380.1</td></tr>
+<tr><td></td><td>65 × 64</td><td>160³, 0.75</td><td>8 × 16 × 64</td><td>kept</td><td>1.5387</td><td>379.0</td></tr>
+<tr><td></td><td>65 × 64</td><td>160³, 0.75</td><td>12 × 24 × 64</td><td>kept</td><td>1.5384</td><td>378.5</td></tr>
+<tr><td></td><td>65 × 64</td><td>192³, 0.625</td><td>8 × 16 × 64</td><td>set to zero</td><td>1.5381</td><td>379.4</td></tr>
+<tr><td></td><td>65 × 64</td><td>192³, 0.625</td><td>12 × 24 × 192</td><td>kept</td><td>1.5380</td><td>377.6</td></tr>
+<tr><td></td><td><strong>94 × 64</strong></td><td>160³, 0.75</td><td>8 × 16 × 64</td><td>set to zero</td><td><strong>1.5378</strong></td><td><strong>380.0</strong></td></tr>
+<tr><td></td><td>94 × 64</td><td>160³, 0.75</td><td>8 × 16 × 64</td><td>kept</td><td>1.5385</td><td>379.1</td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.5361</td><td>375.8</td></tr>
+<tr><td>0.01</td><td>105 × 48</td><td>160³, 0.75</td><td>8 × 16 × 64</td><td>set to zero</td><td>1.3604</td><td>190.0</td></tr>
+<tr><td></td><td>105 × 48</td><td>160³, 0.75</td><td>8 × 16 × 64</td><td>kept</td><td>1.3609</td><td>188.7</td></tr>
+<tr><td></td><td><strong>148 × 64</strong></td><td>160³, 0.75</td><td>8 × 16 × 64</td><td>kept</td><td><strong>1.3604</strong></td><td><strong>188.9</strong></td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.3575</td><td>185.6</td></tr>
+</tbody></table></div>
+<p>The drag changes by less than 0.1 % in all these tests. The heat load is more sensitive. At Kn = 0.05, on 65 × 64 cells, the finest velocity grid with 12 × 24 directions and negative values kept lowers it from 380.1 to 377.6, which is 0.5 % above DSMC instead of 1.1 %.</p>
+<h3 class="nn">DG fast spectral method</h3>
+<div class="scroll"><table class="left5"><thead><tr><th>Kn</th><th>Elements</th><th>Velocity nodes</th><th>Directions</th><th>Radial points</th><th>\(C_d\)</th><th>\(Q\)</th></tr></thead><tbody>
+<tr><td>0.25</td><td>352</td><td>80³</td><td>24</td><td>24</td><td>1.8085</td><td>662.6</td></tr>
+<tr><td></td><td>352</td><td>80³</td><td>24</td><td>48</td><td>1.8084</td><td>662.7</td></tr>
+<tr><td></td><td>352</td><td>112³</td><td>24</td><td>24</td><td>1.8091</td><td>662.4</td></tr>
+<tr><td></td><td>792</td><td>80³</td><td>24</td><td>24</td><td>1.8086</td><td>662.7</td></tr>
+<tr><td></td><td><strong>352</strong></td><td>80³</td><td>47</td><td>24</td><td><strong>1.8080</strong></td><td><strong>660.4</strong></td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.8083</td><td>660.0</td></tr>
+<tr><td>0.1</td><td>352</td><td>80³</td><td>24</td><td>24</td><td>1.6512</td><td>494.9</td></tr>
+<tr><td></td><td><strong>352</strong></td><td>80³</td><td>47</td><td>24</td><td><strong>1.6517</strong></td><td><strong>494.4</strong></td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.6518</td><td>494.0</td></tr>
+<tr><td>0.05</td><td>352</td><td>80³</td><td>24</td><td>24</td><td>1.5363</td><td>376.3</td></tr>
+<tr><td></td><td><strong>352</strong></td><td>80³</td><td>47</td><td>24</td><td><strong>1.5366</strong></td><td><strong>376.2</strong></td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.5361</td><td>375.8</td></tr>
+<tr><td>0.01</td><td>352</td><td>80³</td><td>24</td><td>24</td><td>1.3555</td><td>183.1</td></tr>
+<tr><td></td><td>816</td><td>80³</td><td>24</td><td>24</td><td>1.3579</td><td>185.6</td></tr>
+<tr><td></td><td><strong>1 760</strong></td><td>80³</td><td>24</td><td>24</td><td><strong>1.3579</strong></td><td><strong>185.7</strong></td></tr>
+<tr><td></td><td>DSMC</td><td></td><td></td><td></td><td>1.3575</td><td>185.6</td></tr>
+</tbody></table></div>
+<p>At Kn = 0.25 the number of collision directions matters most: with 24 directions about 1 % too much gas flows round the shoulder, and the pressure on the rear is 1.5 % above DSMC instead of 0.3 % below. At Kn = 0.01 the mesh at the wall matters most: 352 elements do not resolve the thermal layer.</p>
+<h3 class="nn">Conservative projection method</h3>
+<p>At Kn = 0.25 a finer spatial grid changes the drag by less than 0.01 % and the heat load by 0.02 %; at Kn = 0.1 by less than 0.1 % and by 0.14 %. At Kn = 0.05 and 0.01 there is one spatial grid. At Kn = 0.01 the half time step changes the drag by 0.05 % and the heat load by 0.22 % (<a href="../boltzmann/#projection-kn001">details</a>).</p>
+<h3 class="nn">What is not settled</h3>
+<ul class="nnl"><li>The heat flux of the DG solution behind 160° is not converged at Kn = 0.25 (32 % below DSMC) and Kn = 0.1 (9 % below). It is less than 0.1 % of the stagnation value.</li>
+<li>The fast spectral solution at Kn = 0.01 needs the larger domain: its rear pressure is 3.6 % low.</li>
+<li>The projection solution at Kn = 0.01 needs a finer spatial grid at the shock and a longer run for the rear pressure.</li>
+<li>At Kn = 0.002 only the fast spectral solution exists for this gas (\(C_d\) = 1.2721); there is no DSMC run with the same molecules to check it.</li></ul>
+</section>
+
+<section id="data"><span class="step-no">12 · Data</span>
+<h2>Download and compare</h2>
+<p>Interactive comparison of wall values, profiles and maps: <a href="../benchmark/#cyl_vhs_kn025">Kn 0.25</a>, <a href="../benchmark/#cyl_vhs_kn01">Kn 0.1</a>, <a href="../benchmark/#cyl_det_kn005">Kn 0.05</a>, <a href="../benchmark/#cyl_det_kn001">Kn 0.01</a>.</p>
+<div class="scroll"><table class="dl"><thead><tr><th>Kn</th><th>Wall</th><th>Stagnation line</th><th colspan="4">Fields</th></tr></thead><tbody>
+<tr><td>0.25</td><td><a href="data/cyl-wall-kn025.csv?v=20270102" download>wall, all solutions</a> <span class="muted">(13 kB)</span></td><td><a href="data/cyl-stagline-kn025.csv?v=20270102" download>stagnation line, all solutions</a> <span class="muted">(49 kB)</span></td><td><a href="data/cyl-fields-kn025-fast-spectral.csv?v=20270102" download>fast spectral</a> <span class="muted">(366 kB)</span></td><td><a href="data/cyl-fields-kn025-projection.csv?v=20270102" download>projection</a> <span class="muted">(634 kB)</span></td><td><a href="data/cyl-fields-kn025-dg-fast-spectral.csv?v=20270102" download>DG fast spectral</a> <span class="muted">(349 kB)</span></td><td><a href="data/cyl-fields-kn025-dsmc.csv?v=20270102" download>DSMC</a> <span class="muted">(366 kB)</span></td></tr>
+<tr><td>0.1</td><td><a href="data/cyl-wall-kn01.csv?v=20270102" download>wall, all solutions</a> <span class="muted">(12 kB)</span></td><td><a href="data/cyl-stagline-kn01.csv?v=20270102" download>stagnation line, all solutions</a> <span class="muted">(52 kB)</span></td><td><a href="data/cyl-fields-kn01-fast-spectral.csv?v=20270102" download>fast spectral</a> <span class="muted">(409 kB)</span></td><td><a href="data/cyl-fields-kn01-projection.csv?v=20270102" download>projection</a> <span class="muted">(765 kB)</span></td><td><a href="data/cyl-fields-kn01-dg-fast-spectral.csv?v=20270102" download>DG fast spectral</a> <span class="muted">(350 kB)</span></td><td><a href="data/cyl-fields-kn01-dsmc.csv?v=20270102" download>DSMC</a> <span class="muted">(409 kB)</span></td></tr>
+<tr><td>0.05</td><td><a href="data/cyl-wall-kn005.csv?v=20270102" download>wall, all solutions</a> <span class="muted">(11 kB)</span></td><td><a href="data/cyl-stagline-kn005.csv?v=20270102" download>stagnation line, all solutions</a> <span class="muted">(54 kB)</span></td><td><a href="data/cyl-fields-kn005-fast-spectral.csv?v=20270102" download>fast spectral</a> <span class="muted">(606 kB)</span></td><td><a href="data/cyl-fields-kn005-projection.csv?v=20270102" download>projection</a> <span class="muted">(341 kB)</span></td><td><a href="data/cyl-fields-kn005-dg-fast-spectral.csv?v=20270102" download>DG fast spectral</a> <span class="muted">(352 kB)</span></td><td><a href="data/cyl-fields-kn005-dsmc.csv?v=20270102" download>DSMC</a> <span class="muted">(606 kB)</span></td></tr>
+<tr><td>0.01</td><td><a href="data/cyl-wall-kn001.csv?v=20270102" download>wall, all solutions</a> <span class="muted">(14 kB)</span></td><td><a href="data/cyl-stagline-kn001.csv?v=20270102" download>stagnation line, all solutions</a> <span class="muted">(59 kB)</span></td><td><a href="data/cyl-fields-kn001-fast-spectral.csv?v=20270102" download>fast spectral</a> <span class="muted">(1.0 MB)</span></td><td><a href="data/cyl-fields-kn001-projection.csv?v=20270102" download>projection</a> <span class="muted">(340 kB)</span></td><td><a href="data/cyl-fields-kn001-dg-fast-spectral.csv?v=20270102" download>DG fast spectral</a> <span class="muted">(1.8 MB)</span></td><td><a href="data/cyl-fields-kn001-dsmc.csv?v=20270102" download>DSMC</a> <span class="muted">(1.0 MB)</span></td></tr>
+</tbody></table></div>
+<p class="muted">CSV, units as in section 1, described in the header of each file. Field files hold density, velocity, temperature, its three directional parts, shear stress and heat flux on the cells or points of each solver. More on the separate runs, the DSMC restarts and the link to Lofthouse's results: <a href="../boltzmann/#cylinder-solvers">Deterministic Boltzmann, cylinder</a>. The sphere at Mach 1 to 10: <a href="../sphere/">Sphere</a>.</p>
 </section>
 </main>
 <footer><span>Boltzmann-SI · Boltzmann Super Intelligence</span><span>Led by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="../support/">Computing support · ACCESS · NAIRR Pilot · AICR · Unity</a></span></footer>

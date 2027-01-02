@@ -186,7 +186,7 @@ Each cell costs one division; no matrix is inverted. For second order, a limited
 <h2>Where we use it</h2>
 <ul>
 <li><strong>Lid-driven cavity, hard spheres.</strong> Finite volumes with first-order upwind fluxes on wall-clustered grids (64² to 256² cells), the fast spectral hard-sphere operator on velocity cubes of 32³ to 96³, source iteration to \(10^{-7}U\): the <a href="../../../boltzmann/#cavity">Deterministic Boltzmann</a> and <a href="../../../cavity/">Cavity</a> pages. Away from the lid this DVM converges to our <a href="../rayspec/">RaySpec</a> solution as the grid is refined; under the lid its remaining difference falls as the velocity grid is refined.</li>
-<li><strong>Cylinder at Mach 10.</strong> The fast spectral solver on a body-fitted polar grid, with implicit source-iteration sweeps (<a href="../../../boltzmann/#cylinder-kn">Kn 0.25 to 0.002</a>); BGK and Shakhov discrete-velocity references for the networks on the <a href="../../../cylinder/">Cylinder</a> page.</li>
+<li><strong>Cylinder at Mach 10.</strong> The fast spectral solver on a body-fitted polar grid, with implicit source-iteration sweeps (<a href="../../../boltzmann/#cylinder-kn">Kn 0.25 to 0.002</a>); BGK and Shakhov discrete-velocity references for the networks on the <a href="../../../cylinder/pinn/">Cylinder</a> page.</li>
 <li><strong>Sphere.</strong> Axisymmetric S-model DVM on 48², 72² and 96² grids, extrapolated to zero cell size (<a href="../../../sphere/">Sphere</a> page).</li>
 <li><strong>Shocks.</strong> BGK, Shakhov and Rykov references on discrete velocity grids (<a href="../../../benchmark/">Benchmark</a>).</li>
 </ul>
