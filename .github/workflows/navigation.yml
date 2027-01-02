@@ -27,6 +27,7 @@ jobs:
             docs/assets/*.js
             docs/assets/logo.svg
             docs/assets/umass_amherst.png
+            docs/assets/cylinder-kn*.png
             docs/assets/hero_cylinder*.jpg
             docs/assets/hero_cylinder*.mp4
             docs/turbulence/card.webp

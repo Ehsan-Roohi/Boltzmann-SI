@@ -57,6 +57,25 @@ nav[aria-label="Main"] a{white-space:nowrap}
 @media(max-width:1000px){nav[aria-label="Main"]{flex-wrap:wrap;gap:6px 18px}}
 .q{padding:16px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0}.q h3{margin:0 0 6px;font-size:1.2rem;line-height:1.25}.q p{margin:0 0 6px;max-width:78ch;line-height:1.6}.more{color:var(--wine);font-weight:600;text-decoration:none}.more:hover{text-decoration:underline}
 .defs{margin:2px 0 6px;font-size:.84rem;line-height:1.5;color:var(--muted);background:#f6f8f7;border-left:3px solid var(--line);padding:6px 9px}
+/* Shared colour scales across the cylinder sections. */
+.kn-plate{margin:clamp(18px,2vw,28px) 0 0;border-bottom:1px solid var(--line);padding-bottom:18px}
+.kn-plate img{display:block;width:100%;height:auto}
+.kn-plate a{color:var(--wine);font-weight:600}
+.kn-plate .kn-wide{display:block;background:white}
+.kn-plate figcaption{font:400 clamp(.92rem,1.15vw,1rem)/1.5 "Segoe UI",Arial,sans-serif;color:var(--muted);margin:10px 0 0;max-width:100%}
+.kn-plate figcaption strong{color:var(--ink)}
+.kn-plate fieldset,.kn-plate .kn-one{display:none}
+@media(max-width:760px){
+ .kn-plate .kn-wide{display:none}
+ .kn-plate fieldset{display:block;min-inline-size:0;padding:0;margin:0;border:0;text-align:center}
+ .kn-plate legend{margin:0 auto 8px;color:var(--ink);font-weight:600;font-size:.92rem}
+ .kn-plate input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+ .kn-plate label{cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block;min-width:26%;padding:9px 10px;line-height:1.35;border:1px solid var(--line);border-radius:5px}
+ .kn-plate input:checked+label{color:white;border-color:var(--wine);background:var(--wine)}
+ .kn-plate input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+ .kn-plate .kn-one{margin:10px auto 0;max-width:510px}
+ #kn01:checked~.kn01,#kn05:checked~.kn05,#kn25:checked~.kn25{display:block}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -208,6 +227,20 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <section class="hero" aria-labelledby="h-t">
 <h1 id="h-t">Boltzmann Super Intelligence <span class="pn">(Deterministic solvers and PINNs for Boltzmann)</span></h1>
 <p class="by">Research led by <a href="https://github.com/Ehsan-Roohi" target="_blank" rel="noopener">Ehsan Roohi, Ph.D.</a> &middot; University of Massachusetts Amherst</p>
+
+<figure class="kn-plate">
+<a href="assets/cylinder-kn.png" class="kn-wide"><img fetchpriority="high" src="assets/cylinder-kn.png" width="2655" height="837" alt="At Mach 10, the compression layer in front of a cylinder broadens as Kn increases from 0.01 to 0.05 to 0.25. Relative density above the axis and relative temperature below."></a>
+<fieldset>
+<legend>Knudsen number</legend>
+<input type="radio" name="cylinder-kn" id="kn01" value="0.01" checked><label for="kn01">0.01</label>
+<input type="radio" name="cylinder-kn" id="kn05" value="0.05"><label for="kn05">0.05</label>
+<input type="radio" name="cylinder-kn" id="kn25" value="0.25"><label for="kn25">0.25</label>
+<a class="kn-one kn01" href="assets/cylinder-kn01.png"><img loading="lazy" src="assets/cylinder-kn01.png" width="1046" height="825" alt="Mach 10 argon at Kn = 0.01. Relative density above the axis and relative temperature below."></a>
+<a class="kn-one kn05" href="assets/cylinder-kn05.png"><img loading="lazy" src="assets/cylinder-kn05.png" width="1046" height="825" alt="Mach 10 argon at Kn = 0.05. Relative density above the axis and relative temperature below."></a>
+<a class="kn-one kn25" href="assets/cylinder-kn25.png"><img loading="lazy" src="assets/cylinder-kn25.png" width="1046" height="825" alt="Mach 10 argon at Kn = 0.25. Relative density above the axis and relative temperature below."></a>
+</fieldset>
+<figcaption><strong>Mach 10 argon around a cylinder.</strong> The bow shock broadens as the gas becomes more rarefied. Density above the axis and temperature below it are relative to the incoming gas. The view widens with Kn while the colour scales stay fixed. <a href="boltzmannFoam/#lofthouse">Compare with DSMC&nbsp;→</a></figcaption>
+</figure>
 
 <div class="duo">
 <figure class="hv vortex">
